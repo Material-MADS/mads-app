@@ -20,9 +20,8 @@ The platform helps material scientists design new materials with:
 - node.js 14.16.1
   - yarn 1.22.19
 - Python 3.9
-  - pip 22.3.1
-  - pipenv 2022.11.30
-  - django 3.2.15
+  - [uv](https://docs.astral.sh/uv/) 0.13 or later
+  - django 3.2
 
 ### Setup
 
@@ -36,13 +35,15 @@ The platform helps material scientists design new materials with:
 - Open a command line window and go to the project's directory.
 - Python packaging and dependency management
   ```
-  # Install python packages.
-  pipenv install --dev
+  # Install python packages (including the dev group) into .venv from uv.lock.
+  uv sync
   ```
-  If you have any problems, please confirm Python version, pip version and pipenv version.<br>
-  And don't forget to remove virtualenv before you retry "pipenv install --dev".
+  The versions are pinned in `uv.lock`. To add or update a package, edit `pyproject.toml`
+  and run `uv lock`, then commit both files.<br>
+  If you have any problems, please confirm the Python and uv versions.
+  You can remove the virtualenv and retry with:
   ```
-  pipenv --rm
+  rm -rf .venv && uv sync
   ```
 - Install javascript packages by yarn.
   ```
@@ -57,8 +58,8 @@ The platform helps material scientists design new materials with:
   ```
 - Open another command line window and go to the project's directory.
   ```
-  # Activate python virtualenv.
-  pipenv shell
+  # Activate python virtualenv (or prefix each command with "uv run").
+  source .venv/bin/activate
   ```
 - Create the migrations for `users` app with:
   ```
@@ -66,7 +67,7 @@ The platform helps material scientists design new materials with:
   ```
   If you have any problems at this point, please consider to install and update to the proper setuptools, before trying again.
   ```
-  pipenv run pip install setuptools==68.2.2
+  uv pip install setuptools==68.2.2
   ```
 - Run the migrations:
   ```
@@ -75,6 +76,13 @@ The platform helps material scientists design new materials with:
 - Run the server app:
   ```
   python manage.py runserver
+  ```
+
+### Running the tests
+
+- Run all Python tests (the test settings use SQLite and need no frontend build):
+  ```
+  uv run python manage.py test
   ```
 
 ### Missing Data Info

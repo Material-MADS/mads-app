@@ -32,16 +32,20 @@ RUN apt-get update && apt-get install -y \
   && apt-get clean \
   && rm -rf /var/lib/apt/lists/*
 
-RUN pip install "pip<25" \
-  && pip install "setuptools<81" \
-  && pip install "pipenv==2023.12.1"
+COPY --from=ghcr.io/astral-sh/uv:0.13.14 /uv /usr/local/bin/uv
 
-COPY ./Pipfile /usr/src/app/
-COPY ./Pipfile.lock /usr/src/app/
-RUN pipenv install --deploy --system \
-  && rm -rf ~/.cache/pipenv
+# Install the locked dependencies into the system Python, which
+# bin/start-app.sh uses. --inexact keeps the packages of the base image.
+ENV UV_PROJECT_ENVIRONMENT=/usr/local \
+  UV_COMPILE_BYTECODE=1 \
+  UV_LINK_MODE=copy
+COPY ./pyproject.toml ./uv.lock /usr/src/app/
+RUN uv sync --frozen --no-dev --no-install-project --inexact \
+  && rm -rf /root/.cache/uv
 
-RUN pip install "setuptools==57.4.0"
+# Kept from the pipenv setup: setuptools is downgraded after the install.
+# The reason is not recorded (possibly the node-sass build by yarn below).
+RUN uv pip install --system "setuptools==57.4.0"
 
 COPY ./package.json /usr/src/app/
 COPY ./yarn.lock /usr/src/app/

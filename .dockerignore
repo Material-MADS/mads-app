@@ -11,3 +11,4 @@ htmlcov
 logs
 
 README.md
+.venv
