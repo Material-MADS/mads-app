@@ -61,17 +61,10 @@ dev = [
     "bandit",
     "coverage",
     "django-debug-toolbar",
-    "django-debug-toolbar-request-history",
     "django-naomi",
     "isort",
     "model-mommy",
     "pre-commit",
-    "safety",
-    "rope",
-    "coreapi-cli",
-    "black==21.5b0",
-    "autoflake",
-    "mypy",
     "pylint",
 ]
 
