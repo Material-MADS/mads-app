@@ -40,7 +40,7 @@ ENV UV_PROJECT_ENVIRONMENT=/usr/local \
   UV_COMPILE_BYTECODE=1 \
   UV_LINK_MODE=copy
 COPY ./pyproject.toml ./uv.lock /usr/src/app/
-RUN uv sync --frozen --no-dev --no-install-project --inexact \
+RUN uv sync --locked --no-dev --no-install-project --inexact \
   && rm -rf /root/.cache/uv
 
 # Kept from the pipenv setup: setuptools is downgraded after the install.
