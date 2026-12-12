@@ -16,6 +16,17 @@
 #-------------------------------------------------------------------------------------------------
 # Import required Libraries
 #-------------------------------------------------------------------------------------------------
+import atexit
+import os
+import shutil
+import tempfile
+
+# base.py reads these without defaults. Fixed values keep the tests independent
+# of the shell and of .env.
+os.environ['APP_DISABLE_SIGNUP'] = 'False'
+os.environ['MAX_FILE_SIZE'] = '10485760'
+os.environ['MAX_PRIVATE_DATA_FILES'] = '10'
+
 from .base import *  # noqa
 
 #-------------------------------------------------------------------------------------------------
@@ -48,4 +59,13 @@ PASSWORD_HASHERS = [
 # Celery
 CELERY_TASK_ALWAYS_EAGER = True
 CELERY_TASK_EAGER_PROPAGATES = True
+
+# Uploaded files go to a temporary directory that is removed after the run.
+PRIVATE_STORAGE_ROOT = tempfile.mkdtemp(prefix='cads-test-private-media-')
+atexit.register(shutil.rmtree, PRIVATE_STORAGE_ROOT, ignore_errors=True)
+PRIVATE_STORAGE_AUTH_FUNCTION = 'datamanagement.models.allow_custom_users'
+
+# Render templates without a frontend build (see madsapp/tests/webpack.py).
+for _webpack_config in WEBPACK_LOADER.values():  # noqa: F405
+    _webpack_config['LOADER_CLASS'] = 'madsapp.tests.webpack.NoBundleWebpackLoader'
 #-------------------------------------------------------------------------------------------------
