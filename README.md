@@ -69,6 +69,7 @@ The platform helps material scientists design new materials with:
   ```
   uv pip install setuptools==68.2.2
   ```
+  Note that `uv sync` and `uv run` restore the version in `uv.lock`; use `uv run --no-sync` to keep it.
 - Run the migrations:
   ```
   python manage.py migrate
