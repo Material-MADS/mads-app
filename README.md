@@ -94,6 +94,17 @@ and all the old data should have the correct info. New data added after the feat
 
 A docker-compose setting example is included. You can make a copy of `docker-compose.yml.example` and `nginx/nginx.conf.example`, then edit them to fit your requirements.
 
+`bin/appctl` runs the usual operations with Docker Compose v2 (`docker compose`) from the repository root, wherever it is called from:
+
+```
+bin/appctl start | stop | restart | status | logs [service]
+bin/appctl backup            # DB dump and private_media archive in ./backups/<timestamp>/
+bin/appctl update            # backup, keep the current image, git pull, build, start
+bin/appctl rollback          # start the image kept by the last update
+```
+
+It never removes volumes or images. `rollback` does not undo database migrations: restore the dump that `update` took if needed. Set `BACKUP_DIR` to write backups elsewhere.
+
 ## Documentations
 
 Visit https://cads.eng.hokudai.ac.jp/docs-static/ .
