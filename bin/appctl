@@ -72,7 +72,11 @@ cmd_logs() {
 }
 
 cmd_backup() {
-  local base dir n=1
+  local base dir n=1 old_umask
+  # The dump holds every user's data: readable by the group, not by others.
+  # Restore the umask afterwards so that update's git pull is not affected.
+  old_umask=$(umask)
+  umask 007
   base="${BACKUP_DIR:-backups}/$(date +%Y%m%d-%H%M%S)"
   dir=$base
   while [ -e "$dir" ]; do
@@ -88,9 +92,12 @@ cmd_backup() {
     rm -rf "$dir"
     die "database dump failed (is the db service running?)"
   fi
-  if [ -d private_media ]; then
-    tar -czf "$dir/private_media.tar.gz" private_media
+  if [ -d private_media ] &&
+    ! tar -czf "$dir/private_media.tar.gz" private_media; then
+    rm -rf "$dir"
+    die "archiving private_media failed"
   fi
+  umask "$old_umask"
   echo "Backup written to $dir"
 }
 

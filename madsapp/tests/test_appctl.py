@@ -39,6 +39,11 @@ esac
 exit 0
 '''
 
+TAR_STUB = r'''#!/bin/bash
+[ -n "$STUB_TAR_FAIL" ] && exit 2
+exec /bin/tar "$@"
+'''
+
 GIT_STUB = r'''#!/bin/bash
 echo "git $*" >> "$STUB_LOG"
 exit 0
@@ -64,6 +69,7 @@ class AppctlTestCase(SimpleTestCase):
         stubs.mkdir()
         write_executable(stubs / 'docker', DOCKER_STUB)
         write_executable(stubs / 'git', GIT_STUB)
+        write_executable(stubs / 'tar', TAR_STUB)
         self.log = self.tmp / 'calls.log'
         self.log.touch()
         self.env = {
@@ -74,8 +80,11 @@ class AppctlTestCase(SimpleTestCase):
 
     def run_appctl(self, *args, cwd=None, **stub_env):
         env = dict(self.env, **stub_env)
+        command = [str(self.root / 'bin' / 'appctl'), *args]
+        if 'STUB_UMASK' in stub_env:
+            command = ['/bin/bash', '-c', 'umask "$STUB_UMASK"; exec "$@"', 'appctl', *command]
         return subprocess.run(
-            [str(self.root / 'bin' / 'appctl'), *args],
+            command,
             cwd=cwd or self.tmp, env=env,
             capture_output=True, text=True, timeout=60,
         )
@@ -181,6 +190,20 @@ class AppctlBackupTest(AppctlTestCase):
             result = self.run_appctl('backup')
             self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(len(self.backups()), 3)
+
+    def test_backup_is_not_readable_by_others(self):
+        # The server shares the folder with umask 002
+        result = self.run_appctl('backup', cwd=self.tmp, STUB_UMASK='002')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        [backup] = self.backups()
+        for path in [backup, *backup.iterdir()]:
+            with self.subTest(path=path.name):
+                self.assertEqual(path.stat().st_mode & 0o007, 0)
+
+    def test_backup_fails_when_the_archive_fails(self):
+        result = self.run_appctl('backup', STUB_TAR_FAIL='1')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(self.backups(), [])
 
     def test_backup_fails_when_db_is_not_running(self):
         result = self.run_appctl('backup', STUB_DB_DOWN='1')
