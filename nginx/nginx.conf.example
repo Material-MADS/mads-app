@@ -43,6 +43,8 @@ server {
   proxy_set_header X-Real-IP $remote_addr;
   proxy_set_header Host $host;
   proxy_set_header X-Scheme $scheme;
+  # Longer than the gunicorn timeout in bin/start-app.sh
+  proxy_read_timeout 380s;
 
   ssl_certificate    /etc/ssl/certs/test.com-selfsigned.crt;
   ssl_certificate_key    /etc/ssl/certs/test.com-selfsigned.key;
