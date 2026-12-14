@@ -38,21 +38,15 @@ RUN apt-get update && apt-get install -y \
   && apt-get clean \
   && rm -rf /var/lib/apt/lists/*
 
-COPY --from=ghcr.io/astral-sh/uv:0.13.14 /uv /usr/local/bin/uv
-
 # Install the locked dependencies into the system Python, which
 # bin/start-app.sh uses. --inexact keeps the packages of the base image.
+# uv is mounted only for this step and leaves no binary or cache behind.
 ENV UV_PROJECT_ENVIRONMENT=/usr/local \
   UV_COMPILE_BYTECODE=1 \
   UV_LINK_MODE=copy
 COPY ./pyproject.toml ./uv.lock /usr/src/app/
-RUN uv sync --locked --no-dev --no-install-project --inexact \
-  && rm -rf /root/.cache/uv
-
-# Kept from the pipenv setup: setuptools is downgraded after the install.
-# The reason is not recorded (possibly the node-sass build, which now
-# runs in the frontend stage).
-RUN uv pip install --system "setuptools==57.4.0"
+RUN --mount=from=ghcr.io/astral-sh/uv:0.13.14,source=/uv,target=/bin/uv \
+  uv sync --locked --no-dev --no-install-project --inexact --no-cache
 
 COPY . /usr/src/app/
 COPY --from=frontend /usr/src/app/assets/bundles /usr/src/app/assets/bundles
