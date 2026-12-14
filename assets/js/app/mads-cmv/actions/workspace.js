@@ -17,8 +17,10 @@
 //-------------------------------------------------------------------------------------------------
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
+import isEqual from 'lodash/isEqual';
 import api from '../api';
 import Workspace from '../models/Workspace';
+import { updateMainDataset } from './dataset';
 import * as messageActions from './message';
 import * as loadingActions from './loading';
 
@@ -73,10 +75,54 @@ const fetchCurrentWorkspaceInfo = () => (dispatch) => {
     return api.workspace
       .fetchWorkspaceInfo(window.workspaceId)
       .then((res) => {
+        const workspace = res.data;
+        const sourceId =
+          workspace.contents?.dataSources?.selectedDataSource;
+        const savedDataset = workspace.contents?.dataset?.main;
+
         dispatch(loadingActions.setLoadingState(true));
-        dispatch(receiveWorkspaceInfo(res.data));
-        dispatch(resetWorkspace(res.data));
-        // dispatch(loadingActions.setLoadingState(false));
+        dispatch(receiveWorkspaceInfo(workspace));
+        dispatch(resetWorkspace(workspace));
+
+        if (
+          sourceId === undefined ||
+          sourceId === null ||
+          savedDataset === undefined ||
+          savedDataset === null
+        ) {
+          return;
+        }
+
+        return api.datasources
+          .fetchDataSourceContent(sourceId)
+          .then((response) => {
+            if (!response.ok) {
+              throw new Error(`Data source check failed: ${response.status}`);
+            }
+
+            return response.json();
+          })
+          .then((currentDataset) => {
+            if (!isEqual(savedDataset, currentDataset)) {
+              dispatch(
+                messageActions.showMessage({
+                  header: 'Data source changed',
+                  content:
+                    'The data source used in this workspace has changed. Would you like to load the updated data? If you do, save the workspace to keep the change.',
+                  type: 'workspace-data-changed',
+                })
+              );
+            }
+          }, () => {
+            dispatch(
+              messageActions.showMessage({
+                header: 'Unable to compare data',
+                content:
+                  'Could not check whether the data source used in this workspace has changed.',
+                type: 'warning',
+              })
+            );
+          });
       })
       .catch((err) => {
         dispatch(getWorkspaceInfoFailure(err));
@@ -88,6 +134,42 @@ const fetchCurrentWorkspaceInfo = () => (dispatch) => {
   }
 
   return dispatch(getWorkspaceInfoFailure());
+};
+//-------------------------------------------------------------------------------------------------
+
+//-------------------------------------------------------------------------------------------------
+export const loadUpdatedWorkspaceData = () => async (dispatch, getState) => {
+  const sourceId = getState().dataSources.selectedDataSource;
+  dispatch(loadingActions.setLoadingState(true));
+
+  try {
+    const response = await api.datasources.fetchDataSourceContent(sourceId);
+    if (!response.ok) {
+      throw new Error(`Data source request failed: ${response.status}`);
+    }
+
+    dispatch(updateMainDataset(await response.json()));
+    dispatch(
+      messageActions.setMessage({
+        header: 'Updated data loaded',
+        content:
+          'The updated data is loaded. Save the workspace to keep this change.',
+        type: 'info',
+      })
+    );
+    dispatch(messageActions.setMessageOpen(true));
+  } catch (error) {
+    dispatch(
+      messageActions.setMessage({
+        header: 'Unable to load updated data',
+        content: `The updated data could not be loaded: ${error.message}`,
+        type: 'warning',
+      })
+    );
+    dispatch(messageActions.setMessageOpen(true));
+  } finally {
+    dispatch(loadingActions.setLoadingState(false));
+  }
 };
 //-------------------------------------------------------------------------------------------------
 

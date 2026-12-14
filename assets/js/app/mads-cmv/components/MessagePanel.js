@@ -33,8 +33,14 @@ class MessagePanel extends Component {
     onDismiss();
   };
 
+  handleConfirm = () => {
+    const { onConfirm } = this.props;
+    onConfirm();
+  };
+
   render() {
     const { messageOpen, header, content, type } = this.props;
+    const isWorkspaceDataChanged = type === 'workspace-data-changed';
 
     return (
       <Modal size="small" open={messageOpen}>
@@ -45,9 +51,18 @@ class MessagePanel extends Component {
         </Modal.Content>
 
         <Modal.Actions>
-          <Button primary onClick={this.handleDismiss}>
-            Dismiss
-          </Button>
+          {isWorkspaceDataChanged ? (
+            <>
+              <Button onClick={this.handleDismiss}>No</Button>
+              <Button primary onClick={this.handleConfirm}>
+                Yes, load updated data
+              </Button>
+            </>
+          ) : (
+            <Button primary onClick={this.handleDismiss}>
+              Dismiss
+            </Button>
+          )}
         </Modal.Actions>
       </Modal>
     );
