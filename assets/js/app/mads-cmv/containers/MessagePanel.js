@@ -44,6 +44,10 @@ const mapDispatchToProps = (dispatch) => ({
   onDismiss() {
     dispatch(actions.setMessageOpen(false));
   },
+  onConfirm() {
+    dispatch(actions.setMessageOpen(false));
+    dispatch(actions.loadUpdatedWorkspaceData());
+  },
 });
 //-------------------------------------------------------------------------------------------------
 
