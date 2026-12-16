@@ -1,0 +1,145 @@
+"""Smoke tests: the REST APIs the frontend calls (assets/js/app/mads-cmv/api/)."""
+import re
+
+from django.urls import reverse
+
+from rest_framework.test import APIClient
+
+from analysis.models import Workspace
+
+from .base import WORKSPACE_CONTENTS, SmokeTestCase
+
+
+# URL names the frontend resolves with django-js-reverse (Urls['...']).
+FRONTEND_URL_NAMES = [
+    'analysis:analysis-view-update',
+    'analysis:cuser',
+    'analysis:workspace-api-detail',
+    'analysis:workspace-api-list',
+    'analysis:workspace-api-owned',
+    'analysis:workspace-detail',
+    'analysis:workspace-update',
+    'datamanagement:datasource_content',
+    'datamanagement:datasource_rest_api',
+    'prediction:models-api-create-with-param',
+    'prediction:models-api-owned',
+    'prediction:models-api-update-with-param',
+]
+
+
+class ReadApiSmokeTests(SmokeTestCase):
+
+    def setUp(self):
+        super().setUp()
+        self.api = APIClient()
+        self.api.force_authenticate(self.owner)
+
+    def test_get_endpoints(self):
+        endpoints = [
+            reverse('datamanagement:datasource_rest_api'),
+            reverse('datamanagement:datasource_rest_api', kwargs={'id': self.datasource.id}),
+            reverse('analysis:workspace-api-list'),
+            reverse('analysis:workspace-api-detail', kwargs={'pk': self.workspace.id}),
+            reverse('analysis:workspace-api-owned'),
+            reverse('analysis:cuser'),
+            reverse('prediction:models-api-list'),
+            reverse('prediction:models-api-detail', kwargs={'pk': self.pmodel.id}),
+            reverse('prediction:models-api-owned'),
+            reverse('rest_user_details'),
+        ]
+        for url in endpoints:
+            with self.subTest(url=url):
+                self.assertEqual(self.api.get(url).status_code, 200)
+
+    def test_owned_lists_contain_only_own_resources(self):
+        workspaces = self.api.get(reverse('analysis:workspace-api-owned')).json()
+        self.assertEqual([w['id'] for w in workspaces], [str(self.workspace.id)])
+        models = self.api.get(reverse('prediction:models-api-owned')).json()
+        self.assertEqual([m['id'] for m in models], [str(self.pmodel.id)])
+
+    def test_current_user(self):
+        data = self.api.get(reverse('analysis:cuser')).json()
+        self.assertEqual(data['email'], 'owner@example.com')
+
+    def test_other_user_does_not_see_private_workspace(self):
+        api = APIClient()
+        api.force_authenticate(self.other)
+        url = reverse('analysis:workspace-api-detail', kwargs={'pk': self.workspace.id})
+        self.assertEqual(api.get(url).status_code, 404)
+
+
+class WorkspaceWriteApiSmokeTests(SmokeTestCase):
+    """Workspace contents is a JSONField; it must round-trip as a dict."""
+
+    def setUp(self):
+        super().setUp()
+        self.api = APIClient()
+        self.api.force_authenticate(self.owner)
+
+    def test_create_workspace(self):
+        response = self.api.post(
+            reverse('analysis:workspace-api-list'),
+            {'name': 'Created', 'contents': WORKSPACE_CONTENTS},
+            format='json',
+        )
+        self.assertEqual(response.status_code, 201, response.content)
+        created = Workspace.objects.get(id=response.json()['id'])
+        self.assertEqual(created.owner, self.owner)
+        self.assertEqual(created.contents, WORKSPACE_CONTENTS)
+
+    def test_update_workspace_contents(self):
+        url = reverse('analysis:workspace-api-detail', kwargs={'pk': self.workspace.id})
+        new_contents = {'components': [], 'dataSource': {'id': str(self.datasource.id)}}
+        response = self.api.patch(url, {'contents': new_contents}, format='json')
+        self.assertEqual(response.status_code, 200, response.content)
+        self.assertEqual(self.api.get(url).json()['contents'], new_contents)
+        self.workspace.refresh_from_db()
+        self.assertIsInstance(self.workspace.contents, dict)
+        self.assertEqual(self.workspace.contents, new_contents)
+
+    def test_other_user_cannot_update_workspace(self):
+        api = APIClient()
+        api.force_authenticate(self.other)
+        url = reverse('analysis:workspace-api-detail', kwargs={'pk': self.workspace.id})
+        response = api.patch(url, {'name': 'hijacked'}, format='json')
+        # A private workspace of someone else is filtered out of the queryset.
+        self.assertEqual(response.status_code, 404)
+        self.workspace.refresh_from_db()
+        self.assertEqual(self.workspace.name, 'Smoke workspace')
+
+
+class ViewUpdateApiSmokeTests(SmokeTestCase):
+    """analysis-view-update runs the analysis components (numpy, pandas, scikit-learn)."""
+
+    def test_linear_regression(self):
+        payload = {
+            'view': {
+                'type': 'regression',
+                'settings': {
+                    'featureColumns': ['x'],
+                    'targetColumn': 'y',
+                    'method': 'Linear',
+                    'methodArguments': {},
+                    'cvmethod': 'KFold',
+                    'cvmethodArg': 2,
+                },
+            },
+            'data': {'x': [1, 2, 3, 4], 'y': [2, 4, 6, 8]},
+        }
+        api = APIClient()
+        api.force_authenticate(self.owner)
+        response = api.post(reverse('analysis:analysis-view-update'), payload, format='json')
+        self.assertEqual(response.status_code, 200, response.content)
+        result = response.json()
+        self.assertEqual(set(result), {'scores', 'd1', 'd2'})
+        for predicted, expected in zip(result['d1']['y--Predicted'], [2, 4, 6, 8]):
+            self.assertAlmostEqual(predicted, expected)
+
+
+class JsReverseSmokeTests(SmokeTestCase):
+
+    def test_frontend_url_names_are_exported(self):
+        script = self.client.get(reverse('js_reverse')).content.decode()
+        exported = set(re.findall(r'"([\w-]+:[\w-]+)"', script))
+        missing = [name for name in FRONTEND_URL_NAMES if name not in exported]
+        self.assertEqual(missing, [])
