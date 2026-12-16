@@ -19,7 +19,7 @@ The platform helps material scientists design new materials with:
 
 - node.js 14.16.1
   - yarn 1.22.19
-- Python 3.9
+- Python 3.11
   - [uv](https://docs.astral.sh/uv/) 0.13 or later
   - django 3.2
 

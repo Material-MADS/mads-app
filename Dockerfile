@@ -10,50 +10,46 @@
 #=================================================================================================
 
 #-------------------------------------------------------------------------------------------------
-FROM python:3.9
+# Frontend: build the webpack bundles with the locked JavaScript packages.
+# node-sass 6 needs Node 16 or older, so this stays on Node 14 until the
+# JavaScript dependencies are updated.
+FROM node:14-bullseye AS frontend
+
+WORKDIR /usr/src/app
+
+COPY ./package.json ./yarn.lock /usr/src/app/
+RUN yarn install --ignore-engines --frozen-lockfile
+
+COPY ./babel.config.js ./postcss.config.js ./webpack.base.config.js ./webpack.prod.config.js /usr/src/app/
+COPY ./assets /usr/src/app/assets
+RUN yarn run build
+
+#-------------------------------------------------------------------------------------------------
+# Application
+FROM python:3.11-bookworm
 
 ENV PYTHONUNBUFFERED 1
 
-RUN mkdir -p /usr/src/app
 WORKDIR /usr/src/app
 
-RUN apt-get update && apt-get install -y apt-transport-https
-
-RUN sh -c 'curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | apt-key add -' \
-  && sh -c 'echo "deb https://dl.yarnpkg.com/debian/ stable main" | tee /etc/apt/sources.list.d/yarn.list' \
-  && sh -c 'apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 1655A0AB68576280' \
-  && sh -c 'echo "deb https://deb.nodesource.com/node_14.x bullseye main" | tee /etc/apt/sources.list.d/nodesource.list'
-# sudo apt-get install -y nodejs
-
+# psql is used by bin/wait-for-postgres.sh.
 RUN apt-get update && apt-get install -y \
   postgresql-client \
-  yarn \
-  # s3cmd=1.1.* \
   && apt-get clean \
   && rm -rf /var/lib/apt/lists/*
 
-COPY --from=ghcr.io/astral-sh/uv:0.13.14 /uv /usr/local/bin/uv
-
 # Install the locked dependencies into the system Python, which
 # bin/start-app.sh uses. --inexact keeps the packages of the base image.
+# uv is mounted only for this step and leaves no binary or cache behind.
 ENV UV_PROJECT_ENVIRONMENT=/usr/local \
   UV_COMPILE_BYTECODE=1 \
   UV_LINK_MODE=copy
 COPY ./pyproject.toml ./uv.lock /usr/src/app/
-RUN uv sync --locked --no-dev --no-install-project --inexact \
-  && rm -rf /root/.cache/uv
-
-# Kept from the pipenv setup: setuptools is downgraded after the install.
-# The reason is not recorded (possibly the node-sass build by yarn below).
-RUN uv pip install --system "setuptools==57.4.0"
-
-COPY ./package.json /usr/src/app/
-COPY ./yarn.lock /usr/src/app/
-RUN yarn install --ignore-engines --frozen-lockfile
+RUN --mount=from=ghcr.io/astral-sh/uv:0.13.14,source=/uv,target=/bin/uv \
+  uv sync --locked --no-dev --no-install-project --inexact --no-cache
 
 COPY . /usr/src/app/
-
-RUN yarn run build
+COPY --from=frontend /usr/src/app/assets/bundles /usr/src/app/assets/bundles
 
 # CMD sh bin/start-app.sh
 EXPOSE 8000
