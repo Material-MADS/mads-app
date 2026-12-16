@@ -1,0 +1,161 @@
+#!/bin/bash
+# Start, stop and update the app with Docker Compose v2.
+#
+# Run it from anywhere: it works in the repository root, where the
+# deployment's docker-compose.yml and .env live (both are not in git).
+# It never removes volumes or images, so the database survives and the
+# image kept by "update" can be restored with "rollback".
+set -euo pipefail
+
+usage() {
+  cat <<'EOF'
+Usage: bin/appctl <command> [options]
+
+Commands:
+  start               Start all services (docker compose up -d)
+  stop                Stop and remove the containers; volumes and images stay
+  restart             stop, then start (does not rebuild the image)
+  status              Show the containers
+  logs [service...]   Follow the logs (default: app)
+  backup              Dump the database and archive private_media
+                      into $BACKUP_DIR/<timestamp>/ (default: ./backups)
+  update [--no-pull]  backup, keep the current app image as <image>:rollback,
+                      git pull --ff-only, build the app image, then start
+  rollback            Start the app from the image kept by the last update
+  help                Show this message
+EOF
+}
+
+die() {
+  echo "appctl: $*" >&2
+  exit 1
+}
+
+compose() {
+  docker compose "$@"
+}
+
+require_compose_v2() {
+  docker compose version >/dev/null 2>&1 ||
+    die "Docker Compose v2 ('docker compose') is required"
+}
+
+# "<image id> <image name>" of the app container, e.g. "sha256:... cads-app".
+# Empty when there is no app container.
+app_container_image() {
+  local cid
+  cid=$(compose ps -a -q app | head -n 1)
+  [ -n "$cid" ] || return 0
+  docker inspect --format '{{.Image}} {{.Config.Image}}' "$cid"
+}
+
+# The image name without its tag (keeps a registry port such as host:5000/x)
+image_repo() {
+  local image=$1
+  if [[ ${image##*/} == *:* ]]; then
+    echo "${image%:*}"
+  else
+    echo "$image"
+  fi
+}
+
+cmd_start() { compose up -d; }
+cmd_stop() { compose down; }
+cmd_restart() { cmd_stop; cmd_start; }
+cmd_status() { compose ps; }
+
+cmd_logs() {
+  if [ $# -eq 0 ]; then
+    set -- app
+  fi
+  compose logs -f --tail 200 "$@"
+}
+
+cmd_backup() {
+  local base dir n=1 old_umask
+  # The dump holds every user's data: readable by the group, not by others.
+  # Restore the umask afterwards so that update's git pull is not affected.
+  old_umask=$(umask)
+  umask 007
+  base="${BACKUP_DIR:-backups}/$(date +%Y%m%d-%H%M%S)"
+  dir=$base
+  while [ -e "$dir" ]; do
+    n=$((n + 1))
+    dir="$base-$n"
+  done
+  mkdir -p "$dir"
+  # Credentials come from the db container's own environment
+  # shellcheck disable=SC2016
+  if ! compose exec -T db sh -c \
+    'pg_dump -Fc --no-acl --no-owner -U "$POSTGRES_USER" "$POSTGRES_DB"' \
+    >"$dir/db.pg_dump" || [ ! -s "$dir/db.pg_dump" ]; then
+    rm -rf "$dir"
+    die "database dump failed (is the db service running?)"
+  fi
+  if [ -d private_media ] &&
+    ! tar -czf "$dir/private_media.tar.gz" private_media; then
+    rm -rf "$dir"
+    die "archiving private_media failed"
+  fi
+  umask "$old_umask"
+  echo "Backup written to $dir"
+}
+
+cmd_update() {
+  local pull=1
+  case "${1:-}" in
+    "") ;;
+    --no-pull) pull=0 ;;
+    *) usage >&2; exit 2 ;;
+  esac
+
+  cmd_backup
+
+  local current id image repo
+  current=$(app_container_image)
+  if [ -n "$current" ]; then
+    read -r id image <<<"$current"
+    repo=$(image_repo "$image")
+    docker tag "$id" "$repo:rollback"
+    echo "Kept the current app image as $repo:rollback"
+  else
+    echo "No app container; nothing to keep for rollback"
+  fi
+
+  if [ "$pull" -eq 1 ]; then
+    git pull --ff-only
+  fi
+  # Build while the old containers keep serving
+  compose build app
+  compose up -d
+}
+
+cmd_rollback() {
+  local current id image repo
+  current=$(app_container_image)
+  [ -n "$current" ] || die "no app container to find the image name; run 'start' first"
+  read -r id image <<<"$current"
+  repo=$(image_repo "$image")
+  docker image inspect "$repo:rollback" >/dev/null 2>&1 ||
+    die "no $repo:rollback image; run 'update' first"
+  echo "Database migrations are not undone. If the last update migrated" >&2
+  echo "the database, restore the dump taken before it (see backups/)." >&2
+  docker tag "$repo:rollback" "$image"
+  compose up -d --no-build
+}
+
+main() {
+  local command=${1:-}
+  case "$command" in
+    help | -h | --help) usage; return ;;
+    start | stop | restart | status | logs | backup | update | rollback) ;;
+    *) usage >&2; exit 2 ;;
+  esac
+  shift
+
+  cd "$(dirname "${BASH_SOURCE[0]}")/.."
+  require_compose_v2
+  "cmd_$command" "$@"
+}
+
+main "$@"

@@ -9,6 +9,7 @@ nginx/nginx.conf
 /staticfiles/*
 /mediafiles/*
 /private_media/*
+/backups/
 __pycache__/
 .cache
 *.bak
