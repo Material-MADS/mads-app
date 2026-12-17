@@ -118,7 +118,10 @@ module.exports = [
         },
         {
           test: /\.(jpg|png)?$/,
-          use: ['file-loader?name=i-[contenthash].[ext]'],
+          type: 'asset/resource',
+          generator: {
+            filename: 'i-[contenthash][ext]',
+          },
         },
       ],
     },
