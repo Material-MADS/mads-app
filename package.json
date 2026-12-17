@@ -45,7 +45,6 @@
     "marked": "^2.1.3",
     "ngraph.graph": "^20.0.1",
     "ngraph.path": "^1.4.0",
-    "node-sass": "^6.0.1",
     "numeric": "^1.2.6",
     "pandas-js": "^0.2.4",
     "parcoord-es": "^2.2.10",
