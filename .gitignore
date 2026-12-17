@@ -5,6 +5,7 @@
 .env
 */settings/local.py
 docker-compose.yml
+!/e2e/docker-compose.yml
 nginx/nginx.conf
 /staticfiles/*
 /mediafiles/*
@@ -61,3 +62,7 @@ yarn-error.log
 
 # uv
 .venv/
+
+# Playwright
+/e2e/test-results/
+/e2e/playwright-report/

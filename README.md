@@ -86,6 +86,17 @@ The platform helps material scientists design new materials with:
   uv run python manage.py test
   ```
 
+- Run the browser smoke tests. They start an app image with an empty database, click through
+  the main features in Chrome (log in, draw a chart, calculate on the server, save a workspace)
+  and remove the containers again:
+  ```
+  docker build --platform linux/amd64 -t cads_app:latest .
+  e2e/run.sh
+  ```
+  They need Docker Compose v2, Node.js 24, pnpm and Google Chrome. Set `E2E_IMAGE` to test another
+  image and `E2E_KEEP=1` to leave the app running. The Python tests replace the webpack
+  bundles with a stub, so only these tests notice a broken frontend build.
+
 ### Missing Data Info
 
 If you have an old database for your previous version of CADS and notice that some or all of that data does not contain file size info or number of rows and columns, then 
