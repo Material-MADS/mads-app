@@ -15,8 +15,7 @@
 # machine's own platform instead of emulating the target one.
 # Install scripts are skipped: only canvas needs its script, and only Jest
 # uses canvas.
-# This stays on Node 14 until the JavaScript dependencies are updated.
-FROM --platform=$BUILDPLATFORM node:14-bullseye AS frontend
+FROM --platform=$BUILDPLATFORM node:24-bookworm AS frontend
 
 WORKDIR /usr/src/app
 
