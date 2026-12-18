@@ -15,3 +15,5 @@ README.md
 .venv
 assets/bundles
 e2e
+staticfiles
+staticfiles-build

@@ -53,6 +53,18 @@ RUN --mount=from=ghcr.io/astral-sh/uv:0.13.14,source=/uv,target=/bin/uv \
 COPY . /usr/src/app/
 COPY --from=frontend /usr/src/app/assets/bundles /usr/src/app/assets/bundles
 
+# Collect and compress the static files once here instead of at every start;
+# bin/start-app.sh copies them from STATIC_BUILD_DIR. The production settings
+# need these values to load. They are placeholders and are not kept in the
+# image; the real ones are given when the container runs.
+RUN DJANGO_SETTINGS_MODULE=madsapp.settings.production \
+  SECRET_KEY=collectstatic DATABASE_URL=sqlite:// ALLOWED_HOSTS=localhost \
+  EMAIL_HOST=localhost EMAIL_HOST_USER= EMAIL_HOST_PASSWORD= \
+  REDIS_URL=redis://localhost APP_DISABLE_SIGNUP=False MAX_FILE_SIZE=0 \
+  python manage.py collectstatic --noinput \
+  && mv staticfiles staticfiles-build
+ENV STATIC_BUILD_DIR=/usr/src/app/staticfiles-build
+
 # CMD sh bin/start-app.sh
 EXPOSE 8000
 
