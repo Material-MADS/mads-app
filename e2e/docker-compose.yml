@@ -1,0 +1,54 @@
+# A throwaway stack for the browser smoke tests. It keeps no data on the host.
+# Set E2E_IMAGE to the app image to test.
+name: cads-e2e
+
+services:
+  db:
+    image: postgres:9.6
+    environment: &db-env
+      POSTGRES_DB: app_db
+      POSTGRES_USER: app_user
+      POSTGRES_PASSWORD: e2e-only
+
+  redis:
+    image: redis:7-alpine
+
+  app:
+    image: ${E2E_IMAGE:-cads_app:latest}
+    # The app image is built locally and is not on Docker Hub.
+    pull_policy: never
+    command: ["./bin/wait-for-postgres.sh", "db", "sh", "./bin/start-app.sh"]
+    environment:
+      <<: *db-env
+      DJANGO_SETTINGS_MODULE: madsapp.settings.production
+      DATABASE_URL: postgres://app_user:e2e-only@db/app_db
+      REDIS_URL: redis://redis
+      SECRET_KEY: e2e-only
+      ALLOWED_HOSTS: localhost,127.0.0.1
+      EMAIL_HOST: localhost
+      EMAIL_HOST_USER: ""
+      EMAIL_HOST_PASSWORD: ""
+      APP_DISABLE_SIGNUP: "False"
+      GOOGLE_ANALYTICS_TRACKING_ID: ""
+      MAX_FILE_SIZE: "10485760"
+      MAX_PRIVATE_DATA_FILES: "25"
+      PROJECT_NAME: Catalyst Acquisition by Data Science
+      PROJECT_NAME_ABBR: CADS
+      PROJECT_MAIN_LOGO_PATH: images/icons/cads.png
+      PROJECT_FAVICON_PATH: images/icons/cads16.png
+      PROJECT_ICON32_PATH: images/icons/cads32.png
+      PROJECT_ICON64_PATH: images/icons/cads64.png
+      NEWS_IFRAME_URL: about:blank
+      NEWS_VIEW_URL: about:blank
+    ports:
+      - "127.0.0.1:${E2E_PORT:-8020}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/')"]
+      interval: 5s
+      timeout: 20s
+      retries: 3
+      # Starting takes minutes when the image runs emulated.
+      start_period: 900s
+    depends_on:
+      - db
+      - redis

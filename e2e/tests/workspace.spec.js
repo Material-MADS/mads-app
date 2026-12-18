@@ -1,0 +1,62 @@
+import { randomUUID } from 'node:crypto';
+import { test, expect } from './fixtures.js';
+import { WorkspacePage, coloredPixels } from './workspace-page.js';
+
+// What seed.py puts in "E2E data": 20 rows, temperature 700, 710, ... 890.
+const DATA_SOURCE = 'E2E data';
+
+test('a table shows the rows of the data source', async ({ userPage }) => {
+  const workspace = new WorkspacePage(userPage);
+  await workspace.openNew();
+  await workspace.selectDataSource(DATA_SOURCE);
+  const table = await workspace.addView('Table');
+
+  await workspace.openSettings(table);
+  await workspace.chooseColumns('columns', ['temperature', 'yield_c2']);
+  await workspace.submitSettings();
+
+  await expect(table).toContainText('temperature');
+  await expect(table).toContainText('700');
+});
+
+test('a histogram is calculated on the server, saved and restored', async ({ userPage }) => {
+  const workspace = new WorkspacePage(userPage);
+  await workspace.openNew();
+  await workspace.selectDataSource(DATA_SOURCE);
+  const histogram = await workspace.addView('Histogram');
+  expect(await coloredPixels(histogram)).toBe(0);
+
+  await test.step('configure and calculate', async () => {
+    await workspace.openSettings(histogram);
+    await workspace.chooseColumns('targetColumns', ['temperature']);
+    await workspace.dialog.locator('[name="bins"]').fill('4');
+    const calculated = userPage.waitForResponse('**/analysis/api/view-update');
+    await workspace.submitSettings();
+    const response = await calculated;
+    expect(response.status()).toBe(200);
+    expect((await response.json()).data[0].hist).toEqual([5, 5, 5, 5]);
+    await expect.poll(() => coloredPixels(histogram)).toBeGreaterThan(1000);
+  });
+
+  // A name that is already used would open the overwrite dialog.
+  const name = `E2E ${randomUUID()}`;
+  await test.step('save', async () => {
+    await workspace.save(name);
+    await expect(userPage).toHaveURL(/\/analysis\/workspace\/[0-9a-f-]{36}\/$/);
+  });
+
+  await test.step('open it again from the list', async () => {
+    await userPage.goto('/analysis/');
+    const compared = userPage.waitForResponse('**/datamanagement/datasources/*/content');
+    await userPage.getByRole('link', { name }).first().click();
+    await (await compared).finished();
+    await expect(workspace.views).toHaveCount(1);
+    await expect.poll(() => coloredPixels(workspace.views)).toBeGreaterThan(1000);
+    // No "Data source changed" message: the saved data still matches.
+    await expect(workspace.dialog).toBeHidden();
+
+    await workspace.openSettings(workspace.views);
+    await expect(workspace.dialog.locator('[name="bins"]')).toHaveValue('4');
+    await expect(workspace.dialog.locator('[name="targetColumns"] a.label')).toHaveText('temperature');
+  });
+});
