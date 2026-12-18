@@ -17,7 +17,7 @@ The platform helps material scientists design new materials with:
 
 ### Requirements
 
-- node.js 14.16.1
+- node.js 24
   - yarn 1.22.19
 - Python 3.11
   - [uv](https://docs.astral.sh/uv/) 0.13 or later
@@ -47,7 +47,7 @@ The platform helps material scientists design new materials with:
   ```
 - Install javascript packages by yarn.
   ```
-  yarn --dev --frozen-lockfile
+  yarn install --ignore-engines --frozen-lockfile --ignore-scripts
   ```
 
 ### Running the project

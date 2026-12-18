@@ -57,10 +57,6 @@ module.exports = [
           use: ['style-loader', 'css-loader', 'postcss-loader'],
         },
         {
-          test: /\.scss$/,
-          use: ['style-loader', 'css-loader', 'postcss-loader', 'sass-loader'],
-        },
-        {
           test: /\.(svg)(\?v=\d+\.\d+\.\d+)?$/,
           type: 'asset',
         },
@@ -122,7 +118,10 @@ module.exports = [
         },
         {
           test: /\.(jpg|png)?$/,
-          use: ['file-loader?name=i-[contenthash].[ext]'],
+          type: 'asset/resource',
+          generator: {
+            filename: 'i-[contenthash][ext]',
+          },
         },
       ],
     },

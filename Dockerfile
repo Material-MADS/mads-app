@@ -11,14 +11,16 @@
 
 #-------------------------------------------------------------------------------------------------
 # Frontend: build the webpack bundles with the locked JavaScript packages.
-# node-sass 6 needs Node 16 or older, so this stays on Node 14 until the
-# JavaScript dependencies are updated.
-FROM node:14-bullseye AS frontend
+# The bundles do not depend on the CPU, so this stage runs on the build
+# machine's own platform instead of emulating the target one.
+# Install scripts are skipped: only canvas needs its script, and only Jest
+# uses canvas.
+FROM --platform=$BUILDPLATFORM node:24-bookworm AS frontend
 
 WORKDIR /usr/src/app
 
 COPY ./package.json ./yarn.lock /usr/src/app/
-RUN yarn install --ignore-engines --frozen-lockfile
+RUN yarn install --ignore-engines --frozen-lockfile --ignore-scripts
 
 COPY ./babel.config.js ./postcss.config.js ./webpack.base.config.js ./webpack.prod.config.js /usr/src/app/
 COPY ./assets /usr/src/app/assets
