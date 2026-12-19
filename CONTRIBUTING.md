@@ -81,6 +81,9 @@ Use the template. It asks for:
   including those prepared with AI agents, once CI passes and they have
   reviewed the change themselves.
 - AI agents do not merge, tag, release or change repository settings.
+- Attribution lines for AI tools (`Co-Authored-By: ...`, "Generated
+  with ...") in commits and pull requests are allowed but not required;
+  each author decides.
 
 ## Tests
 
@@ -110,8 +113,10 @@ Update the documents that the change affects, in the same pull request:
 ## Releases
 
 - Versions follow [Semantic Versioning](https://semver.org/) and are tagged
-  `vX.Y.Z` on `master`: `fix` raises the patch version, `feat` the minor
-  version, and `!` the major version.
+  `vX.Y.Z` on `master`: `fix`, `perf` and `build` raise the patch version,
+  `feat` the minor version, and `!` the major version. `build` counts
+  because a new image or new dependencies are deployed like a fix. Other
+  types wait for the next release.
 - Each release has a GitHub Release and an entry in `CHANGELOG.md`, both
   made from the pull request titles.
 - Deployments are managed outside this repository and use release tags. A

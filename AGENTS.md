@@ -8,6 +8,8 @@ Follow [CONTRIBUTING.md](CONTRIBUTING.md). The points that agents miss most:
 - Work on a `<type>/<topic>` branch from the latest `master`; never push to
   `master`. Never merge, tag, release or change repository settings; a
   maintainer does that.
+- Add attribution lines (`Co-Authored-By`, "Generated with") only if the
+  person you work for wants them.
 - Pull request titles follow Conventional Commits; they become the commit
   message on `master` and the changelog entry.
 - Write the failing test first. Python tests: `uv run python manage.py test`.
