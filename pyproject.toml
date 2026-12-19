@@ -49,7 +49,9 @@ dependencies = [
     "rdkit",
     "mordred",
     "matplotlib",
-    "xgboost",
+    # The CPU build of xgboost, which DOPtools needs: the default build for
+    # Linux brings CUDA and NCCL (about 700 MB), and CADS uses no GPU.
+    "xgboost-cpu==2.1.4; sys_platform == 'linux'",
     "optuna",
     "timeout-decorator",
     "ase",
@@ -71,6 +73,9 @@ dev = [
 [tool.uv]
 # The app is not a Python package; uv only manages its dependencies.
 package = false
+# xgboost-cpu has no macOS build; elsewhere it replaces xgboost, which it
+# installs as the same module.
+override-dependencies = ["xgboost==2.1.4; sys_platform != 'linux'"]
 
 [tool.uv.sources]
 doptools = { git = "https://github.com/PGantzer/DOPtools.git", branch = "CADS" }

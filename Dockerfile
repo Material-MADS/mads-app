@@ -28,27 +28,35 @@ RUN yarn run build
 
 #-------------------------------------------------------------------------------------------------
 # Application
-FROM python:3.11-bookworm
+# The slim image has no compilers; every locked package installs from a
+# wheel or is pure Python.
+FROM python:3.11-slim-bookworm
 
 ENV PYTHONUNBUFFERED 1
 
 WORKDIR /usr/src/app
 
-# psql is used by bin/wait-for-postgres.sh.
-RUN apt-get update && apt-get install -y \
+# psql is used by bin/wait-for-postgres.sh, libmagic by python-magic, and
+# the X and expat libraries by the drawing module of RDKit.
+RUN apt-get update && apt-get install -y --no-install-recommends \
   postgresql-client \
-  && apt-get clean \
+  libmagic1 \
+  libexpat1 libx11-6 libxext6 libxrender1 \
   && rm -rf /var/lib/apt/lists/*
 
 # Install the locked dependencies into the system Python, which
 # bin/start-app.sh uses. --inexact keeps the packages of the base image.
 # uv is mounted only for this step and leaves no binary or cache behind.
+# git fetches DOPtools and is removed again in the same step.
 ENV UV_PROJECT_ENVIRONMENT=/usr/local \
   UV_COMPILE_BYTECODE=1 \
   UV_LINK_MODE=copy
 COPY ./pyproject.toml ./uv.lock /usr/src/app/
 RUN --mount=from=ghcr.io/astral-sh/uv:0.13.14,source=/uv,target=/bin/uv \
-  uv sync --locked --no-dev --no-install-project --inexact --no-cache
+  apt-get update && apt-get install -y --no-install-recommends git ca-certificates \
+  && uv sync --locked --no-dev --no-install-project --inexact --no-cache \
+  && apt-get purge -y --auto-remove git \
+  && rm -rf /var/lib/apt/lists/*
 
 COPY . /usr/src/app/
 COPY --from=frontend /usr/src/app/assets/bundles /usr/src/app/assets/bundles
