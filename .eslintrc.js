@@ -5,8 +5,11 @@ module.exports = {
   extends: [
     // 'eslint:recommended',
     'plugin:react/recommended',
-    'plugin:prettier/recommended',
     'plugin:react-hooks/recommended',
+    // Turn off the rules that Prettier handles; Prettier itself runs
+    // separately (yarn format:check), which is much faster than running it
+    // inside eslint.
+    'prettier',
   ],
   rules: {
     'jsx-a11y/': 0,
