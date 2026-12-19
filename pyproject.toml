@@ -10,7 +10,7 @@ dependencies = [
     "django-js-reverse",
     "django-import-export",
     "python-decouple",
-    "brotlipy",
+    "brotli",
     "django-log-request-id",
     "dj-database-url",
     "gunicorn",
