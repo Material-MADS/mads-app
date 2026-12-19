@@ -1,0 +1,17 @@
+# Instructions for AI agents
+
+Follow [CONTRIBUTING.md](CONTRIBUTING.md). The points that agents miss most:
+
+- This repository is public. Write code, comments, commits, pull requests
+  and documents in English. Never write secrets, server names, internal
+  addresses or users' data.
+- Work on a `<type>/<topic>` branch from the latest `master`; never push to
+  `master`.
+- Pull request titles follow Conventional Commits; they become the commit
+  message on `master` and the changelog entry.
+- Write the failing test first. Python tests: `uv run python manage.py test`.
+  Browser smoke tests: `E2E_IMAGE=<image> e2e/run.sh` (see README).
+- Read the design notes before changing access rules or calculations:
+  [design/access-control.md](design/access-control.md) and
+  [design/calculations.md](design/calculations.md). Update them with the
+  code.

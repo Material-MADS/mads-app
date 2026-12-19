@@ -131,15 +131,7 @@ Visit https://cads.eng.hokudai.ac.jp/docs-static/ .
 
 ## Contributing
 
-Please see some guide line like https://opensource.guide/how-to-contribute/ .
-
-You may follow blow procedure:
-
-1. Fork the repository
-2. Create a branch
-3. Commit changes
-4. Push the branch
-5. Send a pull request
+See [CONTRIBUTING.md](CONTRIBUTING.md) for branches, pull requests, tests and releases.
 
 ## Publications
 
