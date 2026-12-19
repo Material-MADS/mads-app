@@ -126,9 +126,32 @@ Update the documents that the change affects, in the same pull request:
   a release pull request (`chore(master): release X.Y.Z`) open and updates
   it after every merge into `master`. A maintainer merges it when a release
   is wanted; that tags `vX.Y.Z` and creates the GitHub Release.
-- Do not edit `CHANGELOG.md` or the version in `package.json` by hand. To
-  set a version explicitly, end the description of the pull request with a
-  line `Release-As: X.Y.Z` as its own last paragraph.
+- Do not edit `CHANGELOG.md` or the version in `package.json` by hand, and
+  do not tag by hand. A normal release needs nothing more than the pull
+  request titles.
+- Two exceptions are written in the description of an ordinary pull
+  request (not the release pull request). The squash merge copies the
+  description into the commit message, where release-please reads it, so
+  write them before merging, as the last paragraph after an empty line:
+
+  - To set the next version yourself:
+
+    ```text
+    Release-As: 1.2.0
+    ```
+
+  - To mark a breaking change and say what needs care. This raises the
+    major version like a `!` in the title:
+
+    ```text
+    BREAKING CHANGE: the app reads APP_EXAMPLE_URL; add it to .env
+    before updating.
+    ```
+
+  Editing the description after the merge has no effect.
+- Notes that the pull request titles cannot carry, such as highlights or
+  deployment steps, may be added to the GitHub Release by hand after it is
+  created; release-please does not overwrite them.
 - The changelog lists `feat`, `fix`, `perf`, `build` and `revert`. The
   other types are not listed and do not cause a release by themselves.
 - Deployments are managed outside this repository and use release tags. A
