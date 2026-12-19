@@ -51,6 +51,23 @@ export class WorkspacePage {
     await expect(this.dialog).toBeHidden();
   }
 
+  /** Save the model of a machine learning view, from its settings dialog. */
+  async saveModel(view, name) {
+    await this.openSettings(view);
+    await this.dialog.getByRole('button', { name: 'Save model' }).click();
+    // The name dialog opens on top of the settings dialog.
+    const nameDialog = this.page.locator('.ui.modal.visible').last();
+    await nameDialog.getByPlaceholder('Enter Model name...').fill(name);
+    const saved = this.page.waitForResponse('**/prediction/api/models/create_with_param/');
+    await nameDialog.getByRole('button', { name: 'Save', exact: true }).click();
+    expect((await saved).status()).toBe(200);
+    const info = this.page.locator('.ui.modal.visible').last();
+    await expect(info).toContainText('The model is stored.');
+    await info.getByRole('button', { name: 'Dismiss' }).click();
+    await this.dialog.getByRole('button', { name: 'Cancel' }).click();
+    await expect(this.dialog).toBeHidden();
+  }
+
   async save(name) {
     await this.page.getByRole('button', { name: 'Save' }).click();
     await this.dialog.getByPlaceholder('Enter workspace name...').fill(name);
