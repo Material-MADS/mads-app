@@ -1,4 +1,5 @@
 assets/bundles/
 assets/webpack_bundles/
-assets/vendors/assets/docs/
+assets/vendors/
+assets/docs/
 **/testdata/
