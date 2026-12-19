@@ -6,7 +6,8 @@ Follow [CONTRIBUTING.md](CONTRIBUTING.md). The points that agents miss most:
   and documents in English. Never write secrets, server names, internal
   addresses or users' data.
 - Work on a `<type>/<topic>` branch from the latest `master`; never push to
-  `master`.
+  `master`. Never merge, tag, release or change repository settings; a
+  maintainer does that.
 - Pull request titles follow Conventional Commits; they become the commit
   message on `master` and the changelog entry.
 - Write the failing test first. Python tests: `uv run python manage.py test`.

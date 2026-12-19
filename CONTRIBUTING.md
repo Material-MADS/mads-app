@@ -1,7 +1,14 @@
 # Contributing
 
 These rules apply to everyone who changes this repository, people and AI
-agents alike. CI and the repository settings enforce what they can.
+agents alike. CI and the repository settings enforce what they can. The
+maintainers set the rules and change them through pull requests to this
+file.
+
+## Language
+
+Write code, comments, commit messages, pull requests and documents in
+English.
 
 ## Branches
 
@@ -39,8 +46,8 @@ form:
 | `test` | tests only |
 | `refactor` | code changes that change no behaviour |
 | `perf` | faster or lighter, same behaviour |
-| `build` | the Docker image, dependencies, the frontend build |
-| `ci` | GitHub Actions and Dependabot |
+| `build` | the Docker image, dependencies (also their updates), the frontend build |
+| `ci` | GitHub Actions, including updates of the actions |
 | `chore` | anything else that users do not notice |
 | `revert` | reverting an earlier change |
 
@@ -48,7 +55,12 @@ form:
   `fix: show administrators only their own data in the lists`.
 - Add `!` after the type for a change that breaks deployments or existing
   data, and explain it in the description.
-- CI checks the title.
+- GitHub's Revert button proposes `Revert "fix: ..."`; change it to
+  `revert: <the original summary>`.
+- Dependabot titles its pull requests `build(deps): ...` (packages) and
+  `ci(deps): ...` (actions).
+- CI checks the form of the title. Whether the summary is clear English is
+  for the reviewer.
 
 The commits inside a branch are free in form, but write them in English.
 
@@ -61,12 +73,39 @@ Use the template. It asks for:
   obvious.
 - **Test plan**: what you ran and what it showed. Note what you did not test.
 
+## Reviews and merging
+
+- A maintainer approves and merges every pull request after CI passes, and
+  is responsible for it. AI tools may help with the review.
+- While the team is small, maintainers may merge their own pull requests,
+  including those prepared with AI agents, once CI passes and they have
+  reviewed the change themselves.
+- AI agents do not merge, tag, release or change repository settings.
+
 ## Tests
 
 - Write the failing test first, then the change.
 - CI runs the Python tests, builds the Docker image and runs the browser
   smoke tests in `e2e/` on every pull request. Merge only when it passes.
 - Run them locally as described in the README.
+- Use generated or published data in tests and fixtures, never unpublished
+  research data or users' files.
+- `.pre-commit-config.yaml` is out of date and not used; rely on CI.
+
+## Database migrations
+
+- Never edit a migration that has been released; add a new one.
+- A migration that removes or rewrites data, or needs manual steps on the
+  server, makes the change breaking (`!`). Describe the steps in the pull
+  request and in a `BREAKING CHANGE:` footer, so they reach the changelog.
+
+## Documentation
+
+Update the documents that the change affects, in the same pull request:
+
+- `README.md` for how to run and test
+- `.env.example` and `docker-compose.yml.example` for settings
+- `design/` for access rules and calculations
 
 ## Releases
 
@@ -77,6 +116,11 @@ Use the template. It asks for:
   made from the pull request titles.
 - Deployments are managed outside this repository and use release tags. A
   merge into `master` does not deploy anything.
+
+## Licence
+
+Contributions are accepted under the licence of this repository
+(`LICENSE.txt`, MIT).
 
 ## Security
 

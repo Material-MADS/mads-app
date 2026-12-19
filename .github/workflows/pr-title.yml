@@ -31,8 +31,9 @@ jobs:
             chore
             revert
           requireScope: false
-          # The summary starts with a lower-case word and has no final period.
-          subjectPattern: ^[a-z].*[^.]$
+          # Reject a capitalised first word ("Fix ...") and a final period;
+          # names and acronyms ("CSV", "3D", "README") are fine.
+          subjectPattern: ^(?![A-Z][a-z]+\b).+[^.]$
           subjectPatternError: >
-            The summary "{subject}" must start with a lower-case letter and
-            must not end with a period.
+            The summary "{subject}" must not start with a capitalised word
+            and must not end with a period.
