@@ -1,0 +1,48 @@
+import { randomUUID } from 'node:crypto';
+import { test, expect } from './fixtures.js';
+import { WorkspacePage, coloredPixels } from './workspace-page.js';
+
+// In "E2E data" (seed.py), yield_c2 = 5 + 0.05 * (temperature - 700) exactly,
+// so a linear regression fits it perfectly.
+const DATA_SOURCE = 'E2E data';
+
+test('a regression model is trained, saved and predicts', async ({ userPage }) => {
+  const workspace = new WorkspacePage(userPage);
+  await workspace.openNew();
+  await workspace.selectDataSource(DATA_SOURCE);
+  const regression = await workspace.addView('Regression');
+
+  await test.step('train on the server', async () => {
+    await workspace.openSettings(regression);
+    await workspace.chooseColumns('featureColumns', ['temperature']);
+    await workspace.chooseColumns('targetColumn', ['yield_c2']);
+    const calculated = userPage.waitForResponse('**/analysis/api/view-update');
+    await workspace.submitSettings();
+    const response = await calculated;
+    expect(response.status()).toBe(200);
+    for (const r2 of (await response.json()).scores.test_r2) {
+      expect(r2).toBeGreaterThan(0.999);
+    }
+    await expect(regression).toContainText('mean r2');
+    await expect.poll(() => coloredPixels(regression)).toBeGreaterThan(100);
+  });
+
+  // A name that is already used would open the overwrite dialog.
+  const name = `E2E model ${randomUUID()}`;
+  await test.step('save the model', async () => {
+    await workspace.saveModel(regression, name);
+  });
+
+  await test.step('predict with the saved model', async () => {
+    await userPage.goto('/prediction/');
+    await userPage.getByRole('link', { name, exact: true }).click();
+    await expect(userPage).toHaveURL(/\/prediction\/model\/[0-9a-f-]{36}\/$/);
+    await userPage.locator('[name="temperature"]').fill('750');
+    await userPage.getByRole('button', { name: 'Predict' }).click();
+
+    const result = userPage.getByText(/^yield_c2: /);
+    await expect(result).toBeVisible();
+    const value = Number((await result.innerText()).replace('yield_c2:', ''));
+    expect(value).toBeCloseTo(7.5, 6);
+  });
+});
