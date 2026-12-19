@@ -22,6 +22,8 @@ import logging
 import numpy as np
 import pandas as pd
 
+from .limits import BINS, bounded_int
+
 logger = logging.getLogger(__name__)
 
 #-------------------------------------------------------------------------------------------------
@@ -32,7 +34,7 @@ def get_histogram(data):
     # logger.info(data)
     dummy_value = 999999999999
     x = data['data']
-    bins = data['view']['settings']['bins']
+    bins = bounded_int(data['view']['settings']['bins'], 'bins', BINS)
 
     x_df = pd.DataFrame(x, dtype="float64")
     x_dropna = x_df.dropna()

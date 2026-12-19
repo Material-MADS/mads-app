@@ -30,28 +30,26 @@ from ase.visualize import view
 from io import BytesIO, StringIO
 from ase.geometry import cellpar_to_cell
 
+from .limits import ase_upload_format
+
 #-------------------------------------------------------------------------------------------------
 
 
 #-------------------------------------------------------------------------------------------------
-def save_binary_to_file(binary_data):
-    with tempfile.NamedTemporaryFile(delete=False) as temp_file:
-        temp_file.write(binary_data)
-        temp_filename = temp_file.name
-    return temp_filename
+def read_traj_with_ase(binary_data, fmt):
+    # ASE reads from a path, so write the upload to a temporary file and
+    # remove it afterwards, also when reading fails.
+    fd, path = tempfile.mkstemp()
+    try:
+        with os.fdopen(fd, 'wb') as temp_file:
+            temp_file.write(binary_data)
+        return read(path, format=fmt)
+    finally:
+        os.remove(path)
+#-------------------------------------------------------------------------------------------------
 
 
-
-def read_traj_with_ase(binary_data,fmt):
-    traj_file_path = save_binary_to_file(binary_data)
-    if(fmt == "txt"):
-        atoms = read(traj_file_path)
-    else:
-        atoms = read(traj_file_path, format = fmt) 
-    return atoms
-
-
-
+#-------------------------------------------------------------------------------------------------
 def get_ase(data):
 
     options = data.get('view', {}).get('settings', {}).get('options', {})
@@ -66,9 +64,7 @@ def get_ase(data):
     if(something == "upload"):
         base64_data = data['view']['settings']['options']['upload']['buffer']
         filename = data['view']['settings']['options']['upload']['name']
-        fmt = os.path.splitext(filename)[1].lstrip(".")
-        if fmt =="xyz":
-            fmt = "extxyz"
+        fmt = ase_upload_format(filename)
         binary_data = base64.b64decode(base64_data)
         atoms = read_traj_with_ase(binary_data,fmt)
         result["cell"] = atoms.get_cell()

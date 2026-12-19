@@ -39,8 +39,15 @@ the browser sent.
   fail.
 - Nothing limits how many heavy calculations run at once, or how much memory
   they use.
-- The calculation API needs a login, but anyone can sign up; parameters
-  such as `n_estimators` and `max_iter` come from the request unchecked.
+- The calculation API needs a login, but anyone can sign up. The sizes
+  that come from the request are bounded in `analysis/api/utils/limits.py`
+  (a value out of range gets 400): trees in RandomForest and ExtraTrees
+  1-1000, MLP iterations 1-5000, MLP hidden layers 1-10 with 1-1000 units
+  each, histogram bins 1-1000. The number of rows is not limited.
+- The ASE view reads uploaded structure files only in the formats listed in
+  `limits.py` (CIF, XYZ, ASE trajectory, VASP, PDB, ASE JSON, cube, XSF),
+  so a request cannot reach ASE's rarer readers. The temporary file is
+  removed after reading.
 
 ## Planned: a task queue with Celery
 

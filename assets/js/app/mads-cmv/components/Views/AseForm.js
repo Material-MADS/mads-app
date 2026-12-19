@@ -80,11 +80,15 @@ const AseForm = (props) => {
           content={
             <div>
               <p>Please drag and drop or select the atomic structure file you want to load.</p>
+              {/* Keep in step with ASE_UPLOAD_FORMATS in analysis/api/utils/limits.py */}
               <p>
-                For the list of supported file formats, please check the 
+                Supported formats: CIF (.cif), XYZ (.xyz, .extxyz, .txt), ASE trajectory
+                (.traj), VASP (.vasp, POSCAR, CONTCAR), PDB (.pdb), ASE JSON (.json),
+                Gaussian cube (.cube) and XCrySDen (.xsf). See the{' '}
                 <a href="https://ase-lib.org/ase/io/io.html" target="_blank" rel="noopener noreferrer">
                   ASE documentation
-                </a>.
+                </a>{' '}
+                for details of each format.
               </p>
             </div>
           }

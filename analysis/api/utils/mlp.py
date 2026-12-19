@@ -26,6 +26,8 @@ from sklearn.model_selection import train_test_split, cross_validate
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import mean_squared_error
 
+from .limits import LAYER_SIZE, MAX_ITER, N_LAYERS, bounded_int
+
 # -------------------------------------------------------------------------------------------------
 
 
@@ -52,18 +54,18 @@ def get_mlp(data):
     patience = get_safe("patience", 5, int)
 
     alpha = get_safe("alpha", 0.0001, float)
-    max_iter = get_safe("max_iter", 200, int)
+    max_iter = bounded_int(get_safe("max_iter", 200, int), "max_iter", MAX_ITER)
     random_state = get_safe("random_state", 1, int)
     test_size = get_safe("test_size", 0.2, float)
     learning_rate_init = get_safe("learning_rate_init", 0.001, float)
 
-    layercount = get_safe("n_layers", 1, int)
+    layercount = bounded_int(get_safe("n_layers", 1, int), "n_layers", N_LAYERS)
     layer_list = []
 
     for i in range(1, layercount + 1):
         layer_key = f"layer_{i}"
         if layer_key in settings:
-            layer_list.append(int(settings.get(layer_key)))
+            layer_list.append(bounded_int(settings.get(layer_key), layer_key, LAYER_SIZE))
         else:  # default batch size: 4
             layer_list.append(4)
     hidden_layer_size = tuple(layer_list)

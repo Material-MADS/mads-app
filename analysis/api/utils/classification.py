@@ -30,6 +30,8 @@ from sklearn.linear_model import RidgeClassifier
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.neural_network import MLPClassifier
 
+from .limits import MAX_ITER, N_ESTIMATORS, bounded_int
+
 logger = logging.getLogger(__name__)
 
 #-------------------------------------------------------------------------------------------------
@@ -55,11 +57,11 @@ def get_classification(data):
     model = None
 
     if method == 'RandomForest':
-        model = RandomForestClassifier(random_state=int(method_args['arg1']), n_estimators=int(method_args['arg2']))
+        model = RandomForestClassifier(random_state=int(method_args['arg1']), n_estimators=bounded_int(method_args['arg2'], 'n_estimators', N_ESTIMATORS))
     elif method == 'SVC':
         model = SVC(C=float(method_args['arg1']), gamma=float(method_args['arg2']))
     elif method == 'ExtraTrees':
-        model = ExtraTreesClassifier(random_state=int(method_args['arg1']), n_estimators=int(method_args['arg2']))
+        model = ExtraTreesClassifier(random_state=int(method_args['arg1']), n_estimators=bounded_int(method_args['arg2'], 'n_estimators', N_ESTIMATORS))
     elif method == 'GradientBoosting':
         model = GradientBoostingClassifier()
     elif method == 'KNeighbors':
@@ -67,7 +69,7 @@ def get_classification(data):
     elif method == 'SGD':
         model = SGDClassifier()
     elif method == 'MLP':
-        model = MLPClassifier(random_state=int(method_args['arg1']), max_iter=int(method_args['arg2']))
+        model = MLPClassifier(random_state=int(method_args['arg1']), max_iter=bounded_int(method_args['arg2'], 'max_iter', MAX_ITER))
     else: #  Ridge
         model = RidgeClassifier(alpha=float(method_args['arg1']))
 
