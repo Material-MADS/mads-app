@@ -109,7 +109,7 @@ export const sendRequestViewUpdate = (view, values, data) => (dispatch) => {
       dispatch(
         messageActions.showMessage({
           header: '',
-          content: err.response.data.detail,
+          content: viewUpdateErrorMessage(err),
           type: 'error',
         })
       );
@@ -127,3 +127,16 @@ export const removeViewData = (id) => (dispatch) => {
   dispatch(removeView(id));
 };
 //-------------------------------------------------------------------------------------------------
+
+//-------------------------------------------------------------------------------------------------
+// The message to show when a calculation request fails. Calculations need a
+// login (design/access-control.md); a network error has no response.
+//-------------------------------------------------------------------------------------------------
+export function viewUpdateErrorMessage(err) {
+  const status = err && err.response && err.response.status;
+  if (status === 401 || status === 403) {
+    return 'Log in to run calculations. Saved results stay visible without logging in.';
+  }
+  const detail = err && err.response && err.response.data && err.response.data.detail;
+  return detail || 'The calculation failed. Please try again later.';
+}

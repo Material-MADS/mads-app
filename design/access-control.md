@@ -53,6 +53,22 @@ are served by django-private-storage, which applies the same read rule
 
 Tests: `datamanagement/tests/test_rules.py`, `madsapp/tests/test_pages.py`.
 
+## Calculations
+
+- The calculation API (`analysis:analysis-view-update`) needs a login, like
+  the other APIs (the project default, `IsAuthenticated`). It uses the
+  server's CPU and memory, and the browser sends the data in the request, so
+  without a login anyone could make the server calculate.
+- The "New analysis" page (`analysis:workspace-new`) needs a login too:
+  most views on it calculate through that API. Anonymous visitors are sent
+  to the login page.
+- Anonymous visitors still see public workspaces: a saved workspace keeps
+  the results of its views, and opening it does not calculate. If they
+  change a view's settings, the app asks them to log in.
+- Anyone can sign up when `APP_DISABLE_SIGNUP` is not `True`, so a login
+  identifies who calculates but does not limit how much; see the limits in
+  [calculations.md](calculations.md).
+
 ## Administrators
 
 - Superusers manage users and all resources in the Django admin site
@@ -66,7 +82,4 @@ Tests: `datamanagement/tests/test_rules.py`, `madsapp/tests/test_pages.py`.
 - **Superuser access by URL.** Keep it (for support), restrict it to the
   admin site, or keep it and log every access to another user's private
   resource.
-- **Calculations without login.** The calculation API
-  (`analysis:analysis-view-update`) allows anonymous requests, so visitors
-  can run public workspaces. It also lets anyone use the server's CPU and
-  memory; see [calculations.md](calculations.md).
+

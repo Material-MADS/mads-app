@@ -219,12 +219,3 @@ class WorkspaceNewView(PermissionRequiredMixin, WorkspaceActionMixin, TemplateVi
 #-------------------------------------------------------------------------------------------------
 
 
-#-------------------------------------------------------------------------------------------------
-class WorkspaceNewUnauthorizedView(WorkspaceActionMixin, TemplateView):
-    template_name = "analysis/workspace_default.html"
-
-    def get_context_data(self, **kwargs):
-        context = {}
-
-        return context
-#-------------------------------------------------------------------------------------------------

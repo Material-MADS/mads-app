@@ -23,4 +23,11 @@ if not DataSource.objects.filter(name='E2E data', owner=user).exists():
     source.file = SimpleUploadedFile('e2e.csv', CSV.encode(), content_type='text/csv')
     source.save()
 
+# A public data source, for a public workspace that anonymous visitors open.
+if not DataSource.objects.filter(name='E2E public data', owner=user).exists():
+    source = DataSource(name='E2E public data', owner=user,
+                        accessibility=DataSource.ACCESSIBILITY_PUBLIC)
+    source.file = SimpleUploadedFile('e2e-public.csv', CSV.encode(), content_type='text/csv')
+    source.save()
+
 print('E2E seed done')

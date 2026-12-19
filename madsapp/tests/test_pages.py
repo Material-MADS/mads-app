@@ -44,7 +44,9 @@ class PageSmokeTests(SmokeTestCase):
              {OWNER: 200, OTHER: 403, ANONYMOUS: 403}),
             # analysis
             ('workspace list', reverse('analysis:index'), ok_for_all),
-            ('workspace new', reverse('analysis:workspace-new'), ok_for_all),
+            # Calculations need a login, so a new analysis does too.
+            ('workspace new', reverse('analysis:workspace-new'),
+             {OWNER: 200, OTHER: 200, ANONYMOUS: 302}),
             ('workspace detail', reverse('analysis:workspace-detail', kwargs=ws), private),
             ('workspace edit', reverse('analysis:workspace-update', kwargs=ws), private),
             ('workspace delete', reverse('analysis:workspace-delete', kwargs=ws), private),

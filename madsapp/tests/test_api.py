@@ -111,8 +111,28 @@ class WorkspaceWriteApiSmokeTests(SmokeTestCase):
 class ViewUpdateApiSmokeTests(SmokeTestCase):
     """analysis-view-update runs the analysis components (numpy, pandas, scikit-learn)."""
 
+    def test_anonymous_request_is_refused(self):
+        # Calculations use the server's CPU and memory, so they need a login.
+        # Saved views keep their results, so public workspaces still show
+        # without this API (design/access-control.md).
+        response = APIClient().post(
+            reverse('analysis:analysis-view-update'), self.regression_payload(), format='json')
+        self.assertIn(response.status_code, (401, 403), response.content)
+
     def test_linear_regression(self):
-        payload = {
+        payload = self.regression_payload()
+        api = APIClient()
+        api.force_authenticate(self.owner)
+        response = api.post(reverse('analysis:analysis-view-update'), payload, format='json')
+        self.assertEqual(response.status_code, 200, response.content)
+        result = response.json()
+        self.assertEqual(set(result), {'scores', 'd1', 'd2'})
+        for predicted, expected in zip(result['d1']['y--Predicted'], [2, 4, 6, 8]):
+            self.assertAlmostEqual(predicted, expected)
+
+    @staticmethod
+    def regression_payload():
+        return {
             'view': {
                 'type': 'regression',
                 'settings': {
@@ -126,14 +146,6 @@ class ViewUpdateApiSmokeTests(SmokeTestCase):
             },
             'data': {'x': [1, 2, 3, 4], 'y': [2, 4, 6, 8]},
         }
-        api = APIClient()
-        api.force_authenticate(self.owner)
-        response = api.post(reverse('analysis:analysis-view-update'), payload, format='json')
-        self.assertEqual(response.status_code, 200, response.content)
-        result = response.json()
-        self.assertEqual(set(result), {'scores', 'd1', 'd2'})
-        for predicted, expected in zip(result['d1']['y--Predicted'], [2, 4, 6, 8]):
-            self.assertAlmostEqual(predicted, expected)
 
 
 class JsReverseSmokeTests(SmokeTestCase):
