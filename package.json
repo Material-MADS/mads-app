@@ -23,7 +23,7 @@
     "@babel/runtime": "^7.14.6",
     "@bokeh/bokehjs": "^2.3.2",
     "@tensorflow/tfjs": "^4.14.0",
-    "axios": "^0.21.1",
+    "axios": "^0.34.0",
     "babel-loader": "^8.2.2",
     "bootstrap": "^5.0.2",
     "chroma-js": "^2.1.2",
