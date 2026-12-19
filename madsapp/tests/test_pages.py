@@ -40,9 +40,8 @@ class PageSmokeTests(SmokeTestCase):
             ('datasource detail', reverse('datamanagement:datasource-detail', kwargs=ds), private),
             ('datasource edit', reverse('datamanagement:datasource-update', kwargs=ds), private),
             ('datasource delete', reverse('datamanagement:datasource-delete', kwargs=ds), private),
-            # get_data answers a denied read with 405 (HttpResponseNotAllowed).
             ('datasource content', reverse('datamanagement:datasource_content', kwargs=ds),
-             {OWNER: 200, OTHER: 405, ANONYMOUS: 405}),
+             {OWNER: 200, OTHER: 403, ANONYMOUS: 403}),
             # analysis
             ('workspace list', reverse('analysis:index'), ok_for_all),
             ('workspace new', reverse('analysis:workspace-new'), ok_for_all),

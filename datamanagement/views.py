@@ -23,7 +23,6 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.decorators import permission_required
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.db.models import Q
 from django.shortcuts import redirect
 from django.shortcuts import render
 from django.urls import reverse
@@ -37,8 +36,8 @@ from django.views.generic import UpdateView
 from decouple import config
 
 from django.http import HttpResponse
+from django.http import HttpResponseForbidden
 from django.http import HttpResponseNotFound
-from django.http import HttpResponseNotAllowed
 from django.http import HttpResponseServerError
 
 from django_filters.views import FilterView
@@ -117,39 +116,10 @@ class FilteredDataSourceListView(SingleTableMixin, FilterView):
     formhelper_class = DataSourceFilterHelper
 
     def get_queryset(self):
-
-        # Fetch only accessible data sources
-        queryset = super(FilteredDataSourceListView, self).get_queryset()
-
-        u = self.request.user
-        g = list(u.groups.all())
-
-        if u.is_anonymous:
-            return DataSource.objects.filter(
-                accessibility=DataSource.ACCESSIBILITY_PUBLIC
-            )
-
-        if u.is_superuser or u.is_staff:
-            queryset = queryset.filter(
-                Q(owner=u)
-                | Q(accessibility=DataSource.ACCESSIBILITY_PUBLIC)
-                | Q(accessibility=DataSource.ACCESSIBILITY_PRIVATE)
-                | (
-                    Q(accessibility=DataSource.ACCESSIBILITY_INTERNAL)
-                    & (Q(shared_users__in=[u]) | Q(shared_groups__in=g))
-                )
-            ).distinct()
-        else:
-            queryset = queryset.filter(
-                Q(owner=u)
-                | Q(accessibility=DataSource.ACCESSIBILITY_PUBLIC)
-                | (
-                    Q(accessibility=DataSource.ACCESSIBILITY_INTERNAL)
-                    & (Q(shared_users__in=[u]) | Q(shared_groups__in=g))
-                )
-            ).distinct()
-
-        return queryset
+        return DataSource.visible_to(
+            self.request.user,
+            super(FilteredDataSourceListView, self).get_queryset(),
+        )
 
     def get_context_data(self, **kwargs):
         context = super(FilteredDataSourceListView, self).get_context_data(**kwargs)
@@ -255,13 +225,13 @@ class DataSourceDeleteView(PermissionRequiredMixin, DeleteView):
 #-------------------------------------------------------------------------------------------------
 def get_data(request, id):
 
-    target = DataSource.objects.get(id=id)
+    target = DataSource.objects.filter(id=id).first()
 
     if target is None:
         return HttpResponseNotFound("The resource is not found.")
 
     if not rules.test_rule("can_read_datasource", request.user, target):
-        return HttpResponseNotAllowed("Access denied.")
+        return HttpResponseForbidden("Access denied.")
 
     logger.info(request.user.id)
     logger.info(target.name)
