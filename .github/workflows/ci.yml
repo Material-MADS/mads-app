@@ -76,9 +76,9 @@ jobs:
   lint-js:
     name: JavaScript lint (not blocking yet)
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    # The code has not been checked with eslint for a while; report only
-    # until the findings are cleaned up.
+    timeout-minutes: 10
+    # The code has not been checked with eslint or formatted with Prettier
+    # for a while; report only until the findings are cleaned up.
     continue-on-error: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -87,3 +87,5 @@ jobs:
           node-version: '24'
       - run: npx --yes yarn@1.22.22 install --frozen-lockfile --ignore-scripts --ignore-engines
       - run: npx --yes yarn@1.22.22 lint
+      - run: npx --yes yarn@1.22.22 format:check
+        if: success() || failure()
