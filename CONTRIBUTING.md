@@ -117,6 +117,9 @@ Update the documents that the change affects, in the same pull request:
   `feat` the minor version, and `!` the major version. `build` counts
   because a new image or new dependencies are deployed like a fix. Other
   types wait for the next release.
+- The first release is `1.0.0`: the software has been in production for
+  years. A major version marks changes that need care when deploying, not a
+  finished product.
 - Each release has a GitHub Release and an entry in `CHANGELOG.md`, both
   made from the pull request titles.
 - Deployments are managed outside this repository and use release tags. A
