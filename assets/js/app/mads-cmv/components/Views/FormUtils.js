@@ -15,8 +15,6 @@
 // References: None
 =================================================================================================*/
 
-import { A } from "@storybook/components";
-
 //-------------------------------------------------------------------------------------------------
 // Convert Extent Values
 // Takes the values (width and height) of the view component and make sure they are valid numbers

@@ -21,6 +21,18 @@ module.exports = {
     //     peerDependencies: false,
     //   },
     // ],
+    // Storybook is a development tool; the app bundle must not need it.
+    'no-restricted-imports': [
+      'error',
+      {
+        patterns: [
+          {
+            group: ['@storybook/*'],
+            message: 'Import Storybook only in *.stories.js files.',
+          },
+        ],
+      },
+    ],
     'react-hooks/rules-of-hooks': 'error',
     'react-hooks/exhaustive-deps': 'warn',
   },
@@ -43,4 +55,10 @@ module.exports = {
     $: false,
   },
   plugins: ['babel', 'react', 'react-hooks'],
+  overrides: [
+    {
+      files: ['**/*.stories.js', '.storybook/**'],
+      rules: { 'no-restricted-imports': 'off' },
+    },
+  ],
 };
