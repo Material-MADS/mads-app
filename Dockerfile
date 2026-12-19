@@ -19,12 +19,14 @@ FROM --platform=$BUILDPLATFORM node:24-bookworm AS frontend
 
 WORKDIR /usr/src/app
 
-COPY ./package.json ./yarn.lock /usr/src/app/
-RUN yarn install --ignore-engines --frozen-lockfile --ignore-scripts
+# The version must match "packageManager" in package.json.
+RUN npm install --global pnpm@12.30.1
+COPY ./package.json ./pnpm-lock.yaml ./pnpm-workspace.yaml /usr/src/app/
+RUN pnpm install --frozen-lockfile --ignore-scripts
 
 COPY ./babel.config.js ./postcss.config.js ./webpack.base.config.js ./webpack.prod.config.js /usr/src/app/
 COPY ./assets /usr/src/app/assets
-RUN yarn run build
+RUN pnpm run build
 
 #-------------------------------------------------------------------------------------------------
 # Application

@@ -1,0 +1,16 @@
+# Settings for pnpm (see "packageManager" in package.json).
+
+# A flat node_modules like yarn 1 made: some code imports packages that it
+# does not declare. Switch to the default (isolated) layout once those
+# imports are fixed.
+nodeLinker: hoisted
+
+# Install only what the lockfile names; do not add missing peer
+# dependencies (yarn 1 did not either).
+autoInstallPeers: false
+
+# Carried over from "resolutions" in package.json under yarn: the nested
+# postcss 7 and 8 ranges were forced to 8.3.5.
+overrides:
+  postcss@<8: 8.3.5
+  postcss@^8.2.15: 8.3.5

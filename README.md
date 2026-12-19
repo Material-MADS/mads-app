@@ -18,7 +18,7 @@ The platform helps material scientists design new materials with:
 ### Requirements
 
 - node.js 24
-  - yarn 1.22.19
+  - [pnpm](https://pnpm.io/) (the version in `packageManager` in `package.json`)
 - Python 3.11
   - [uv](https://docs.astral.sh/uv/) 0.13 or later
   - django 3.2
@@ -45,16 +45,17 @@ The platform helps material scientists design new materials with:
   ```
   rm -rf .venv && uv sync
   ```
-- Install javascript packages by yarn.
+- Install javascript packages with pnpm. The versions are pinned in `pnpm-lock.yaml`, and the
+  pnpm settings are in `pnpm-workspace.yaml`.
   ```
-  yarn install --ignore-engines --frozen-lockfile --ignore-scripts
+  pnpm install --frozen-lockfile --ignore-scripts
   ```
 
 ### Running the project
 
 - Open a command line window and go to the project's directory.
   ```
-  yarn run start
+  pnpm run start
   ```
 - Open another command line window and go to the project's directory.
   ```
