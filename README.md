@@ -129,6 +129,8 @@ It never removes volumes or images. `rollback` does not undo database migrations
 
 Visit https://cads.eng.hokudai.ac.jp/docs-static/ .
 
+Design notes for developers are in [design/](design/): [access control](design/access-control.md) and [calculations](design/calculations.md).
+
 ## Contributing
 
 Please see some guide line like https://opensource.guide/how-to-contribute/ .
