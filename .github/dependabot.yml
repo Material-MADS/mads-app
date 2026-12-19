@@ -1,24 +1,38 @@
 # Security updates only for packages (open-pull-requests-limit: 0 turns off
-# version updates); version updates for the GitHub Actions used by CI.
+# version updates; the security updates themselves are switched on in the
+# repository settings); version updates for the GitHub Actions used by CI.
+# The prefixes give titles that pass the pull request title check.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
+    commit-message:
+      prefix: build
+      include: scope
     schedule:
       interval: weekly
     open-pull-requests-limit: 0
   - package-ecosystem: npm
     directory: /e2e
+    commit-message:
+      prefix: build
+      include: scope
     schedule:
       interval: weekly
     open-pull-requests-limit: 0
   - package-ecosystem: uv
     directory: /
+    commit-message:
+      prefix: build
+      include: scope
     schedule:
       interval: weekly
     open-pull-requests-limit: 0
   - package-ecosystem: github-actions
     directory: /
+    commit-message:
+      prefix: ci
+      include: scope
     schedule:
       interval: monthly
     groups:
