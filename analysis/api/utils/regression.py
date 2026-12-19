@@ -30,6 +30,8 @@ from sklearn.kernel_ridge import KernelRidge
 from sklearn.svm import SVR
 from sklearn.model_selection import cross_validate, train_test_split, KFold
 
+from .limits import MAX_ITER, N_ESTIMATORS, bounded_int
+
 logger = logging.getLogger(__name__)
 #-------------------------------------------------------------------------------------------------
 
@@ -63,14 +65,14 @@ def get_regression(data):
         reg = SVR(C=float(method_args['arg1']), gamma=float(method_args['arg2']))
         cv_model = SVR(C=float(method_args['arg1']), gamma=float(method_args['arg2']))
     elif method == 'RandomForest':
-        reg = RandomForestRegressor(random_state=int(method_args['arg1']), n_estimators=int(method_args['arg2']))
-        cv_model = RandomForestRegressor(random_state=int(method_args['arg1']), n_estimators=int(method_args['arg2']))
+        reg = RandomForestRegressor(random_state=int(method_args['arg1']), n_estimators=bounded_int(method_args['arg2'], 'n_estimators', N_ESTIMATORS))
+        cv_model = RandomForestRegressor(random_state=int(method_args['arg1']), n_estimators=bounded_int(method_args['arg2'], 'n_estimators', N_ESTIMATORS))
     elif method == 'ExtraTrees':
-        reg = ExtraTreesRegressor(random_state=int(method_args['arg1']), n_estimators=int(method_args['arg2']))
-        cv_model = ExtraTreesRegressor(random_state=int(method_args['arg1']), n_estimators=int(method_args['arg2']))
+        reg = ExtraTreesRegressor(random_state=int(method_args['arg1']), n_estimators=bounded_int(method_args['arg2'], 'n_estimators', N_ESTIMATORS))
+        cv_model = ExtraTreesRegressor(random_state=int(method_args['arg1']), n_estimators=bounded_int(method_args['arg2'], 'n_estimators', N_ESTIMATORS))
     elif method == 'MLP':
-        reg = MLPRegressor(random_state=int(method_args['arg1']), max_iter=int(method_args['arg2']))
-        cv_model = MLPRegressor(random_state=int(method_args['arg1']), max_iter=int(method_args['arg2']))
+        reg = MLPRegressor(random_state=int(method_args['arg1']), max_iter=bounded_int(method_args['arg2'], 'max_iter', MAX_ITER))
+        cv_model = MLPRegressor(random_state=int(method_args['arg1']), max_iter=bounded_int(method_args['arg2'], 'max_iter', MAX_ITER))
     else: # KernelRidge
         reg = KernelRidge(alpha=float(method_args['arg1']))
         cv_model = KernelRidge(alpha=float(method_args['arg1']))
