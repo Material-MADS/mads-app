@@ -6621,8 +6621,8 @@ packages:
     peerDependencies:
       postcss: 8.3.5
 
-  postcss-selector-parser@6.0.6:
-    resolution: {integrity: sha512-9LXrvaaX3+mcv5xkg5kFwqSzSH1JIObIx51PrndZwlmznwXRfxMddDvo9gve3gVR8ZTKgoFDdWkbRFmEhT4PMg==}
+  postcss-selector-parser@6.1.6:
+    resolution: {integrity: sha512-BK87/Qgti3DIcgS2PaCVoteFIkjIFvCJBizZDIVSjdlFNg4Jv+SRqbN2JONb/qQUH4ZFqfXYF+izg15W2HVRvA==}
     engines: {node: '>=4'}
 
   postcss-value-parser@4.1.0:
@@ -16827,25 +16827,25 @@ snapshots:
     dependencies:
       icss-utils: 4.1.1
       postcss: 8.3.5
-      postcss-selector-parser: 6.0.6
+      postcss-selector-parser: 6.1.6
       postcss-value-parser: 4.1.0
 
   postcss-modules-local-by-default@4.0.0(postcss@8.3.5):
     dependencies:
       icss-utils: 5.1.0(postcss@8.3.5)
       postcss: 8.3.5
-      postcss-selector-parser: 6.0.6
+      postcss-selector-parser: 6.1.6
       postcss-value-parser: 4.1.0
 
   postcss-modules-scope@2.2.0:
     dependencies:
       postcss: 8.3.5
-      postcss-selector-parser: 6.0.6
+      postcss-selector-parser: 6.1.6
 
   postcss-modules-scope@3.0.0(postcss@8.3.5):
     dependencies:
       postcss: 8.3.5
-      postcss-selector-parser: 6.0.6
+      postcss-selector-parser: 6.1.6
 
   postcss-modules-values@3.0.0:
     dependencies:
@@ -16857,9 +16857,8 @@ snapshots:
       icss-utils: 5.1.0(postcss@8.3.5)
       postcss: 8.3.5
 
-  postcss-selector-parser@6.0.6:
+  postcss-selector-parser@6.1.6:
     dependencies:
-      cssesc: 3.0.0
       util-deprecate: 1.0.2
 
   postcss-value-parser@4.1.0: {}
