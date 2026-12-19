@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/Material-MADS/mads-app/compare/v1.0.0...v1.0.1) (2026-12-19)
+
+
+### Bug fixes
+
+* bound the sizes a calculation request may ask for ([#127](https://github.com/Material-MADS/mads-app/issues/127)) ([66a9195](https://github.com/Material-MADS/mads-app/commit/66a9195aebf0ee63bded267e0b6ce4a74e9d0121))
+
 ## [1.0.0](https://github.com/Material-MADS/mads-app/compare/v0.0.1...v1.0.0) (2026-12-19)
 
 
