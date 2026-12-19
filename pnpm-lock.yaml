@@ -341,7 +341,7 @@ importers:
         version: 4.1.1
       redux-form:
         specifier: ^8.3.7
-        version: 8.3.7(immutable@3.8.2)(react-redux@7.2.4(react-dom@17.0.2(react@17.0.2))(react@17.0.2))(react@17.0.2)(redux@4.1.1)
+        version: 8.3.7(immutable@3.8.4)(react-redux@7.2.4(react-dom@17.0.2(react@17.0.2))(react@17.0.2))(react@17.0.2)(redux@4.1.1)
       redux-logger:
         specifier: ^3.0.6
         version: 3.0.6
@@ -4804,8 +4804,8 @@ packages:
   immer@8.0.1:
     resolution: {integrity: sha512-aqXhGP7//Gui2+UrEtvxZxSquQVXTpZ7KDxfCcKAF3Vysvw0CViVaW9RZ1j1xlIYqaaaipBoqdqeibkc18PNvA==}
 
-  immutable@3.8.2:
-    resolution: {integrity: sha512-15gZoQ38eYjEjxkorfbcgBKBL6R7T459OuK+CpcWt7O3KF4uPCx2tD0uFETlUDIyo+1789crbMhTvQBSR5yBMg==}
+  immutable@3.8.4:
+    resolution: {integrity: sha512-ZQv17KolYrYmsDoDB8N67zhIKsNi9mGYlk96y/yuxyAqJB2hLzSGSM7k/sB0/ZvO4kx27U9+fBeD/XlLGh/uXQ==}
     engines: {node: '>=0.10.0'}
 
   import-fresh@3.3.0:
@@ -14769,7 +14769,7 @@ snapshots:
 
   immer@8.0.1: {}
 
-  immutable@3.8.2: {}
+  immutable@3.8.4: {}
 
   import-fresh@3.3.0:
     dependencies:
@@ -16519,7 +16519,7 @@ snapshots:
 
   pandas-js@0.2.4:
     dependencies:
-      immutable: 3.8.2
+      immutable: 3.8.4
 
   parallel-transform@1.2.0:
     dependencies:
@@ -17414,7 +17414,7 @@ snapshots:
     dependencies:
       minimatch: 3.0.4
 
-  redux-form@8.3.7(immutable@3.8.2)(react-redux@7.2.4(react-dom@17.0.2(react@17.0.2))(react@17.0.2))(react@17.0.2)(redux@4.1.1):
+  redux-form@8.3.7(immutable@3.8.4)(react-redux@7.2.4(react-dom@17.0.2(react@17.0.2))(react@17.0.2))(react@17.0.2)(redux@4.1.1):
     dependencies:
       '@babel/runtime': 7.17.2
       es6-error: 4.1.1
@@ -17428,7 +17428,7 @@ snapshots:
       react-redux: 7.2.4(react-dom@17.0.2(react@17.0.2))(react@17.0.2)
       redux: 4.1.1
     optionalDependencies:
-      immutable: 3.8.2
+      immutable: 3.8.4
 
   redux-logger@3.0.6:
     dependencies:
