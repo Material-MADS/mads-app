@@ -121,7 +121,16 @@ Update the documents that the change affects, in the same pull request:
   years. A major version marks changes that need care when deploying, not a
   finished product.
 - Each release has a GitHub Release and an entry in `CHANGELOG.md`, both
-  made from the pull request titles.
+  made from the pull request titles by
+  [release-please](https://github.com/googleapis/release-please). It keeps
+  a release pull request (`chore(master): release X.Y.Z`) open and updates
+  it after every merge into `master`. A maintainer merges it when a release
+  is wanted; that tags `vX.Y.Z` and creates the GitHub Release.
+- Do not edit `CHANGELOG.md` or the version in `package.json` by hand. To
+  set a version explicitly, end the description of the pull request with a
+  line `Release-As: X.Y.Z` as its own last paragraph.
+- The changelog lists `feat`, `fix`, `perf`, `build` and `revert`. The
+  other types are not listed and do not cause a release by themselves.
 - Deployments are managed outside this repository and use release tags. A
   merge into `master` does not deploy anything.
 
