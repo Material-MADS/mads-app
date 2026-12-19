@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.2](https://github.com/Material-MADS/mads-app/compare/v1.0.1...v1.0.2) (2026-12-19)
+
+
+### Build and dependencies
+
+* update six build-time packages from Dependabot ([#143](https://github.com/Material-MADS/mads-app/issues/143)) ([0e4e374](https://github.com/Material-MADS/mads-app/commit/0e4e3741ead215f4de0ba62cbb0080789a70b5f5))
+
 ## [1.0.1](https://github.com/Material-MADS/mads-app/compare/v1.0.0...v1.0.1) (2026-12-19)
 
 
