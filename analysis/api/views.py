@@ -233,10 +233,10 @@ class WorkspaceAPIViewSet(
 
 #-------------------------------------------------------------------------------------------------
 class ViewUpdateAPIs(APIView):
-
-    permission_classes = (
-        permissions.AllowAny,
-    )
+    # No permission_classes: the default (IsAuthenticated) applies.
+    # Calculations use the server's CPU and memory, so they need a login;
+    # saved views keep their results, so public workspaces still show
+    # without this API (design/access-control.md).
     parser_classes = (JSONParser,)
 
     def handle_exception(self, exc):

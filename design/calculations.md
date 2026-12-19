@@ -39,7 +39,8 @@ the browser sent.
   fail.
 - Nothing limits how many heavy calculations run at once, or how much memory
   they use.
-- The calculation API accepts requests without login.
+- The calculation API needs a login, but anyone can sign up; parameters
+  such as `n_estimators` and `max_iter` come from the request unchecked.
 
 ## Planned: a task queue with Celery
 
@@ -61,8 +62,6 @@ no tasks and no worker yet. The plan:
 
 Open questions:
 
-- Whether anonymous visitors may queue heavy calculations, or only
-  logged-in users.
 - Whether results are kept after the page has fetched them, and for how
   long.
 - The data travels in the request today. With a queue it could be large in

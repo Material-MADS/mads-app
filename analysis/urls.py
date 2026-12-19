@@ -40,7 +40,9 @@ schema_view = get_schema_view(title='MADS-analysis API')
 urlpatterns = [
     url(r'^$', views.FilteredWorkspaceListView.as_view(), name='index'),
 
-    url(r'^workspace-new/$', views.WorkspaceNewUnauthorizedView.as_view(),
+    # Needs a login: the views on the page run calculations through the
+    # calculation API, which needs one (design/access-control.md).
+    url(r'^workspace-new/$', views.WorkspaceNewView.as_view(),
         name='workspace-new'),
 
     url(r'^workspace/(?P<id>[-\w]+)/$',
