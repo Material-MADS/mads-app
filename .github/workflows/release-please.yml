@@ -1,0 +1,41 @@
+name: Release
+
+# release-please keeps a release pull request open with the next version
+# and the CHANGELOG.md entry, made from the pull request titles merged into
+# master. Merging that pull request tags the release (vX.Y.Z) and creates
+# the GitHub Release. See "Releases" in CONTRIBUTING.md.
+on:
+  push:
+    branches: [master]
+
+permissions: {}
+
+concurrency:
+  group: release-please
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    name: release-please
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    # The environment holds the GitHub App's key and is limited to master.
+    environment: release
+    steps:
+      # A token of the organisation's release App, not GITHUB_TOKEN: pull
+      # requests and tags made with GITHUB_TOKEN do not start workflows, so
+      # CI would not run on the release pull request.
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        id: app
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          # Only what release-please needs, even if the App has more.
+          permission-contents: write
+          permission-pull-requests: write
+          permission-issues: write
+      - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
+        with:
+          token: ${{ steps.app.outputs.token }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
