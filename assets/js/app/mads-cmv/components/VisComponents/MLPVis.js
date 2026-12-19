@@ -35,7 +35,6 @@ const Category10_10 = Category10.Category10_10;
 
 
 import $ from "jquery";
-import { Props } from "@storybook/addon-docs";
 import _ from "lodash";
 //-------------------------------------------------------------------------------------------------
 
