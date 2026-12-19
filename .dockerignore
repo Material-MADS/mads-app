@@ -17,3 +17,14 @@ assets/bundles
 e2e
 staticfiles
 staticfiles-build
+
+# Kept on the server next to the code: secrets and the users' files
+.env
+.env.*
+!.env.example
+docker-compose.yml
+nginx
+private_media
+mediafiles
+docs-static
+db.sqlite3
