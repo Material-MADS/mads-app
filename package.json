@@ -1,12 +1,13 @@
 {
   "name": "madsapp-frontend",
   "version": "0.0.1",
+  "packageManager": "pnpm@12.30.1",
   "private": true,
   "description": "madsapp frontend assets.",
   "main": "index.js",
   "scripts": {
     "test": "jest",
-    "test:watch": "yarn test -- --watch",
+    "test:watch": "pnpm test --watch",
     "start": "babel-node --trace-deprecation server.js",
     "build": "NODE_ENV=production webpack --mode production --progress --color --config webpack.prod.config.js",
     "lint": "eslint assets",
@@ -125,9 +126,6 @@
     "prettier": "^2.3.2",
     "redux-mock-store": "^1.5.4",
     "webpack-cli": "^4.7.2"
-  },
-  "resolutions": {
-    "postcss": "8.3.5"
   },
   "peerDependencies": {
     "postcss": "^8.3.5"

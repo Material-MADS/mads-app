@@ -7,7 +7,7 @@ module.exports = {
     'plugin:react/recommended',
     'plugin:react-hooks/recommended',
     // Turn off the rules that Prettier handles; Prettier itself runs
-    // separately (yarn format:check), which is much faster than running it
+    // separately (pnpm format:check), which is much faster than running it
     // inside eslint.
     'prettier',
   ],
