@@ -43,7 +43,6 @@ import QuadBarChart from "./QuadBarChartVis";
 import RegressionVis from "./RegressionVis";
 import Scatter from "./ScatterVis";
 import Scatter3D from './Scatter3DVis';
-import { root } from "postcss";
 
 
 // CONSTANTS AND VARIABLES

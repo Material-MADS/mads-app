@@ -21,7 +21,7 @@ module.exports = {
     //     peerDependencies: false,
     //   },
     // ],
-    // Storybook is a development tool; the app bundle must not need it.
+    // Development and build tools must not end up in the app bundle.
     'no-restricted-imports': [
       'error',
       {
@@ -29,6 +29,10 @@ module.exports = {
           {
             group: ['@storybook/*'],
             message: 'Import Storybook only in *.stories.js files.',
+          },
+          {
+            group: ['postcss', 'postcss-*'],
+            message: 'postcss is a build tool; the app must not import it.',
           },
         ],
       },
