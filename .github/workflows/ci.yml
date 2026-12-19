@@ -30,6 +30,8 @@ jobs:
       - run: uv sync --locked
       - name: Check for missing migrations
         run: uv run python manage.py has_missing_migrations
+        env:
+          DJANGO_SETTINGS_MODULE: madsapp.settings.test
       # manage.py uses madsapp.settings.test for tests: sqlite, no secrets,
       # and a stub for the webpack bundles.
       - run: uv run python manage.py test --parallel
