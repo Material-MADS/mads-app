@@ -19,7 +19,6 @@
 #-------------------------------------------------------------------------------------------------
 # Import required Libraries
 #-------------------------------------------------------------------------------------------------
-from django.db.models import Q
 from rest_framework.generics import (
     ListCreateAPIView,
     RetrieveUpdateDestroyAPIView
@@ -39,27 +38,7 @@ from .permissions import IsOwnerOrReadOnly
 class DataSourceFilteredLookupMixin(object):
 
     def get_queryset(self):
-        # Fetch only accessible data sources
-        queryset = DataSource.objects.all()
-
-        u = self.request.user
-        g = list(u.groups.all())
-
-        if u.is_anonymous:
-            return DataSource.objects.filter(
-                accessibility=DataSource.ACCESSIBILITY_PUBLIC
-            )
-
-        queryset = queryset.filter(
-            Q(owner=u) |
-            Q(accessibility=DataSource.ACCESSIBILITY_PUBLIC) |
-            (
-                Q(accessibility=DataSource.ACCESSIBILITY_INTERNAL) &
-                (Q(shared_users__in=[u]) | Q(shared_groups__in=g))
-            )
-        ).distinct()
-
-        return queryset
+        return DataSource.visible_to(self.request.user)
 #-------------------------------------------------------------------------------------------------
 
 

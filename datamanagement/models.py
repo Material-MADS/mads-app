@@ -19,6 +19,7 @@
 # Import required Libraries
 #-------------------------------------------------------------------------------------------------
 from django.db import models
+from django.db.models import Q
 from django.db.models.signals import post_delete
 from django.dispatch import receiver
 from django.contrib.auth.models import Group
@@ -124,6 +125,24 @@ class DataSource(OwnedResourceModel):
 
     objects = models.Manager()
 
+    @classmethod
+    def visible_to(cls, user, queryset=None):
+        """The data sources that the lists show to the user: their own, the
+        public ones and the internal ones shared with them. Administrators
+        get no exception here; they manage other users' data in the Django
+        admin site."""
+        if queryset is None:
+            queryset = cls.objects.all()
+        if user.is_anonymous:
+            return queryset.filter(accessibility=cls.ACCESSIBILITY_PUBLIC)
+        return queryset.filter(
+            Q(owner=user)
+            | Q(accessibility=cls.ACCESSIBILITY_PUBLIC)
+            | (
+                Q(accessibility=cls.ACCESSIBILITY_INTERNAL)
+                & (Q(shared_users__in=[user]) | Q(shared_groups__in=list(user.groups.all())))
+            )
+        ).distinct()
 
     def get_filename(self):
         return os.path.basename(self.file.name)
