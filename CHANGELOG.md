@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.0.2](https://github.com/Material-MADS/mads-app/compare/v1.0.1...v1.0.2) (2026-12-20)
+
+
+### Bug fixes
+
+* add rel="noopener noreferrer" to links that open a new tab ([#151](https://github.com/Material-MADS/mads-app/issues/151)) ([c259874](https://github.com/Material-MADS/mads-app/commit/c259874e53bb3fe512b337cce483aacd08932cc5))
+
+
+### Build and dependencies
+
+* update Babel and form-data, and drop the unused uuid package ([#149](https://github.com/Material-MADS/mads-app/issues/149)) ([b2b5c39](https://github.com/Material-MADS/mads-app/commit/b2b5c39783b71df20dd2e9bd21e625e242e6c870))
+* update six build-time packages from Dependabot ([#143](https://github.com/Material-MADS/mads-app/issues/143)) ([0e4e374](https://github.com/Material-MADS/mads-app/commit/0e4e3741ead215f4de0ba62cbb0080789a70b5f5))
+* update three build-time packages from Dependabot ([#155](https://github.com/Material-MADS/mads-app/issues/155)) ([994c5e8](https://github.com/Material-MADS/mads-app/commit/994c5e857f4204397ea8d5317904f73d779a8264))
+
 ## [1.0.1](https://github.com/Material-MADS/mads-app/compare/v1.0.0...v1.0.1) (2026-12-19)
 
 
