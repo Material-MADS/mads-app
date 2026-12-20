@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software, please cite the paper below.
+title: MADS
+type: software
+authors:
+  - family-names: Fujima
+    given-names: Jun
+  - family-names: Tanaka
+    given-names: Yuzuru
+  - family-names: Miyazato
+    given-names: Itsuki
+  - family-names: Takahashi
+    given-names: Lauren
+  - family-names: Takahashi
+    given-names: Keisuke
+repository-code: https://github.com/Material-MADS/mads-app
+license: MIT
+preferred-citation:
+  type: article
+  title: >-
+    Catalyst Acquisition by Data Science (CADS): a web-based catalyst
+    informatics platform for discovering catalysts
+  authors:
+    - family-names: Fujima
+      given-names: Jun
+    - family-names: Tanaka
+      given-names: Yuzuru
+    - family-names: Miyazato
+      given-names: Itsuki
+    - family-names: Takahashi
+      given-names: Lauren
+    - family-names: Takahashi
+      given-names: Keisuke
+  journal: Reaction Chemistry & Engineering
+  year: 2020
+  volume: 5
+  issue: 5
+  start: 903
+  end: 911
+  doi: 10.1039/D0RE00098A
