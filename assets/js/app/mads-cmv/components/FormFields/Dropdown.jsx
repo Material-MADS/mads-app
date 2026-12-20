@@ -35,7 +35,7 @@ const SemanticDropdown = ({
   label,
   placeholder,
   renderLabel,
-  styleMaker=styleMaker || (() => {return {}}),
+  styleMaker = () => ({}),
   meta: { touched, error, warning },
   ...props
 }) =>{
