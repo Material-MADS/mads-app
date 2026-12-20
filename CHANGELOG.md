@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.0.3](https://github.com/Material-MADS/mads-app/compare/v1.0.2...v1.0.3) (2026-12-20)
+
+
+### Bug fixes
+
+* pass the selection on from the MLP chart ([#171](https://github.com/Material-MADS/mads-app/issues/171)) ([c10b76d](https://github.com/Material-MADS/mads-app/commit/c10b76db628c60d58cfcec112091e0cc04ee767e))
+
+
+### Build and dependencies
+
+* update five build-time packages from Dependabot ([#163](https://github.com/Material-MADS/mads-app/issues/163)) ([07e5dac](https://github.com/Material-MADS/mads-app/commit/07e5dac095a22bbc5ff01b2258e6a113d64a2816))
+* update three build-time packages from Dependabot ([#172](https://github.com/Material-MADS/mads-app/issues/172)) ([d31dd00](https://github.com/Material-MADS/mads-app/commit/d31dd00bce5f98c6389a204bcde1f8acaa903250))
+
 ## [1.0.2](https://github.com/Material-MADS/mads-app/compare/v1.0.1...v1.0.2) (2026-12-20)
 
 
