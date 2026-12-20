@@ -8362,8 +8362,8 @@ packages:
       file-loader:
         optional: true
 
-  url-parse@1.5.3:
-    resolution: {integrity: sha512-IIORyIQD9rvj0A4CLWsHkBBJuNqWpFQe224b6j9t/ABmquIS0qDU2pY6kl6AuOrL5OkCXHMCFNe1jBcuAggjvQ==}
+  url-parse@1.5.10:
+    resolution: {integrity: sha512-WypcfiRhfeUP9vvF0j6rw0J3hrWrw6iZv3+22h6iRMJ/8z1Tj6XfLP4DsUix5MhMPnXpiHDoKyoZ/bdCkwBCiQ==}
 
   url@0.11.0:
     resolution: {integrity: sha512-kbailJa29QrtXnxgq+DdCEGlbTeYM2eJUxsz6vjZavrCYPMIFHMKQmSKYAIuUK2i7hgPm28a8piX5NTUtM/LKQ==}
@@ -16865,7 +16865,7 @@ snapshots:
 
   original@1.0.2:
     dependencies:
-      url-parse: 1.5.3
+      url-parse: 1.5.10
 
   os-browserify@0.3.0: {}
 
@@ -18483,7 +18483,7 @@ snapshots:
       faye-websocket: 0.11.4
       inherits: 2.0.4
       json3: 3.3.3
-      url-parse: 1.5.3
+      url-parse: 1.5.10
     transitivePeerDependencies:
       - supports-color
 
@@ -18494,7 +18494,7 @@ snapshots:
       faye-websocket: 0.11.4
       inherits: 2.0.4
       json3: 3.3.3
-      url-parse: 1.5.3
+      url-parse: 1.5.10
     transitivePeerDependencies:
       - supports-color
     optional: true
@@ -19198,7 +19198,7 @@ snapshots:
     optionalDependencies:
       file-loader: 6.2.0(webpack@5.113.0)
 
-  url-parse@1.5.3:
+  url-parse@1.5.10:
     dependencies:
       querystringify: 2.2.0
       requires-port: 1.0.0
