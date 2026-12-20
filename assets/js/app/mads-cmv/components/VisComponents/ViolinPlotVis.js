@@ -25,10 +25,12 @@ import PropTypes from "prop-types";
 import _, { forEach } from 'lodash';
 import $ from "jquery";
 import Plotly from 'plotly.js/lib/core';
+import PlotlyViolin from 'plotly.js/lib/violin';
+import PlotlyGroupby from 'plotly.js/lib/groupby';
 
 Plotly.register([
-  require('plotly.js/lib/violin'),
-  require('plotly.js/lib/groupby'),
+  PlotlyViolin,
+  PlotlyGroupby,
 ]);
 
 

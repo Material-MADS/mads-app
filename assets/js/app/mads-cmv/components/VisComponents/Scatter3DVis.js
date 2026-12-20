@@ -25,10 +25,12 @@ import PropTypes from "prop-types";
 import _ from 'lodash';
 import $ from "jquery";
 import Plotly from 'plotly.js/lib/core';
+import PlotlyScatter3d from 'plotly.js/lib/scatter3d';
+import PlotlyGroupby from 'plotly.js/lib/groupby';
 
 Plotly.register([
-  require('plotly.js/lib/scatter3d'),
-  require('plotly.js/lib/groupby'),
+  PlotlyScatter3d,
+  PlotlyGroupby,
 ]);
 
 

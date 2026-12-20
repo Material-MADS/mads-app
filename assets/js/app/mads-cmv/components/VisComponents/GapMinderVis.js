@@ -25,9 +25,10 @@ import PropTypes from "prop-types";
 import _ from 'lodash';
 import $ from "jquery";
 import Plotly from 'plotly.js/lib/core';
+import PlotlyScatter from 'plotly.js/lib/scatter';
 
 Plotly.register([
-  require('plotly.js/lib/scatter'),
+  PlotlyScatter,
 ]);
 
 import * as allPal from "@bokeh/bokehjs/build/js/lib/api/palettes";

@@ -20,9 +20,9 @@
 //-------------------------------------------------------------------------------------------------
 import 'semantic-ui-css/semantic.min.css';
 import 'datatables.net-dt/css/jquery.dataTables.css';
-import $ from 'jquery';
+import $ from './jquery-global';
 import 'semantic-ui-css';
-import 'imports-loader?imports=default|jquery|$!datatables.net';
+import 'datatables.net';
 import './advisor-bootstrap';
 
 //-------------------------------------------------------------------------------------------------

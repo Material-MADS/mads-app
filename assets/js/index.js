@@ -19,10 +19,10 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import 'semantic-ui-css/semantic.min.css';
+import $ from './jquery-global';
 import './app/mads-cmv';
-import $ from 'jquery';
 import 'semantic-ui-css';
-import 'imports-loader?imports=default|jquery|$!datatables.net';
+import 'datatables.net';
 
 //-------------------------------------------------------------------------------------------------
 
