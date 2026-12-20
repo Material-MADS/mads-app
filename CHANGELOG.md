@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/Material-MADS/mads-app/compare/v1.0.3...v1.1.0) (2026-12-20)
+
+
+### Build and dependencies
+
+* build the frontend with Vite ([#179](https://github.com/Material-MADS/mads-app/issues/179)) ([a44d01f](https://github.com/Material-MADS/mads-app/commit/a44d01f7d40d061137783dd49c99f325e79d7851))
+
 ## [1.0.3](https://github.com/Material-MADS/mads-app/compare/v1.0.2...v1.0.3) (2026-12-20)
 
 
