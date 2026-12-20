@@ -137,7 +137,7 @@ function MLP_Component(props) {
     if (onSelectedIndicesChange && !deepEqual(lastSelections, indices)) {
       selecting.current = true;
       lastSelections.current = [...indices];
-      onSelectedIndicesChange = indices;
+      onSelectedIndicesChange(indices);
       selecting.current = false;
     };
   };
