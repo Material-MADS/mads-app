@@ -246,15 +246,9 @@ importers:
       dependency-graph:
         specifier: ^0.11.0
         version: 0.11.0
-      expose-loader:
-        specifier: ^3.0.0
-        version: 3.0.0(webpack@5.113.0)
       google-palette:
         specifier: ^1.1.0
         version: 1.1.0
-      imports-loader:
-        specifier: ^3.0.0
-        version: 3.0.0(webpack@5.113.0)
       jeezy:
         specifier: ^1.13.1
         version: 1.13.1
@@ -357,9 +351,6 @@ importers:
       resolve-url-loader:
         specifier: ^4.0.0
         version: 4.0.0
-      script-loader:
-        specifier: ^0.7.2
-        version: 0.7.2
       semantic-ui-css:
         specifier: 2.4.1
         version: 2.4.1
@@ -4183,12 +4174,6 @@ packages:
     resolution: {integrity: sha512-psNLt8j2kwg42jGBDSfAlU49CEZxejN1f1PlANWDZqIhBOVU/c2Pm888FcjWJzFewhIsNWfZJeLjUjtKGiPuSw==}
     engines: {node: ^10.13.0 || ^12.13.0 || ^14.15.0 || >=15.0.0}
 
-  expose-loader@3.0.0:
-    resolution: {integrity: sha512-X7ncrzmiQbJHOyLwuymECHk4NYvoPFwnsINMYFaRrm4fxuxR59hV1v65bho3TpIoWieP8WZmhz6micKny8orWg==}
-    engines: {node: '>= 12.13.0'}
-    peerDependencies:
-      webpack: ^5.0.0
-
   express@4.17.1:
     resolution: {integrity: sha512-mHJ9O79RqluphRrcw2X/GTh3k9tVv8YcoyY4Kkh4WDMUYKRZUq0h1o0w2rrrxBqM7VoeUVqgb27xlEMXTnYt4g==}
     engines: {node: '>= 0.10.0'}
@@ -4968,12 +4953,6 @@ packages:
     resolution: {integrity: sha512-vjL3+w0oulAVZ0hBHnxa/Nm5TAurf9YLQJDhqRZyqb+VKGOB6LU8t9H1Nr5CIo16vh9XfJTOoHwU0B71S557gA==}
     engines: {node: '>=8'}
     hasBin: true
-
-  imports-loader@3.0.0:
-    resolution: {integrity: sha512-PhDB+rxpc95/1cM8ehxWAcuDIDi3eXhqHhax09iyUeAYBJ2bT6QbBp7aDj8IfU9Ns+2l1K226GhoWVAU823CTA==}
-    engines: {node: '>= 12.13.0'}
-    peerDependencies:
-      webpack: ^5.0.0
 
   imurmurhash@0.1.4:
     resolution: {integrity: sha512-JmXMZ6wuvDmLiHEml9ykzqO6lwFbof0GG4IkcGaENdCRDDmMVnny7s5HsIgHCbaq0w2MyPhDqkhTUgS2LU2PHA==}
@@ -6993,9 +6972,6 @@ packages:
     resolution: {integrity: sha512-4Oz8DUIwdvoa5qMJelxipzi/iJIi40O5cGV1wNYp5hvZP8ZN0T+jiNkL0QepXs+EsQ9XJ8ipEDoiH70ySUJP3Q==}
     engines: {node: '>= 0.8'}
 
-  raw-loader@0.5.1:
-    resolution: {integrity: sha512-sf7oGoLuaYAScB4VGr0tzetsYlS8EJH6qnTCfQ/WVEa89hALQ4RQfCKt5xCyPQKPDUbVUAIP1QsxAwfAjlDp7Q==}
-
   raw-loader@4.0.2:
     resolution: {integrity: sha512-ZnScIV3ag9A4wPX/ZayxL/jZH+euYb6FcUinPcgiQW0+UBtEv0O6Q3lGd3cqJ+GHH+rksEv3Pj99oxJ3u3VIKA==}
     engines: {node: '>= 10.13.0'}
@@ -7543,9 +7519,6 @@ packages:
       webpack:
         optional: true
 
-  script-loader@0.7.2:
-    resolution: {integrity: sha512-UMNLEvgOAQuzK8ji8qIscM3GIrRCWN6MmMXGD4SD5l6cSycgGsCo0tX5xRnfQcoghqct0tjHjcykgI1PyBE2aA==}
-
   seedrandom@3.0.5:
     resolution: {integrity: sha512-8OwmbklUNzwezjGInmZ+2clQmExQPvomqjL7LFqOYqtmuxRgQYqOD3mHaU+MvZn5FLUeVxVfQjwLZW/n/JFuqg==}
 
@@ -7901,10 +7874,6 @@ packages:
   strip-bom@4.0.0:
     resolution: {integrity: sha512-3xurFv5tEgii33Zi8Jtp55wEIILR9eh34FAW00PZf+JnSsTmV/ioewSgQl97JHvgjoRGwPShsWm+IdrxB35d0w==}
     engines: {node: '>=8'}
-
-  strip-comments@2.0.1:
-    resolution: {integrity: sha512-ZprKx+bBLXv067WTCALv8SSz5l2+XhpYCsVtSqlMnkAXMWDq+/ekVbl1ghqP9rUHTzv6sm/DwCOiYutU/yp1fw==}
-    engines: {node: '>=10'}
 
   strip-eof@1.0.0:
     resolution: {integrity: sha512-7FCwGGmx8mD5xQd3RPUvnSpUXHM3BWuzjtpD4TXsfcZ9EL4azvVVUscFYwD9nx8Kh+uCBC00XBtAykoMHwTh8Q==}
@@ -14098,10 +14067,6 @@ snapshots:
       jest-message-util: 27.0.6
       jest-regex-util: 27.0.6
 
-  expose-loader@3.0.0(webpack@5.113.0):
-    dependencies:
-      webpack: 5.113.0(clean-css@4.2.3)(html-minifier-terser@5.1.1)(postcss@8.3.5)(webpack-cli@4.8.0)
-
   express@4.17.1(supports-color@6.1.0):
     dependencies:
       accepts: 1.3.7
@@ -15171,12 +15136,6 @@ snapshots:
     dependencies:
       pkg-dir: 4.2.0
       resolve-cwd: 3.0.0
-
-  imports-loader@3.0.0(webpack@5.113.0):
-    dependencies:
-      source-map: 0.6.1
-      strip-comments: 2.0.1
-      webpack: 5.113.0(clean-css@4.2.3)(html-minifier-terser@5.1.1)(postcss@8.3.5)(webpack-cli@4.8.0)
 
   imurmurhash@0.1.4: {}
 
@@ -17472,8 +17431,6 @@ snapshots:
       iconv-lite: 0.4.24
       unpipe: 1.0.0
 
-  raw-loader@0.5.1: {}
-
   raw-loader@4.0.2(webpack@4.46.0):
     dependencies:
       loader-utils: 2.0.0
@@ -18199,10 +18156,6 @@ snapshots:
     optionalDependencies:
       webpack: 5.113.0(clean-css@4.2.3)(html-minifier-terser@5.1.1)(postcss@8.3.5)(webpack-cli@4.8.0)
 
-  script-loader@0.7.2:
-    dependencies:
-      raw-loader: 0.5.1
-
   seedrandom@3.0.5: {}
 
   select-hose@2.0.0: {}
@@ -18707,8 +18660,6 @@ snapshots:
   strip-bom@3.0.0: {}
 
   strip-bom@4.0.0: {}
-
-  strip-comments@2.0.1: {}
 
   strip-eof@1.0.0: {}
 

@@ -27,12 +27,16 @@ import PropTypes from "prop-types";
 import _ from 'lodash';
 import $ from "jquery";
 import Plotly from 'plotly.js/lib/core';
+import PlotlyTable from 'plotly.js/lib/table';
+import PlotlyScatter from 'plotly.js/lib/scatter';
+import PlotlySurface from 'plotly.js/lib/surface';
+import PlotlyParcoords from 'plotly.js/lib/parcoords';
 
 Plotly.register([
-  require('plotly.js/lib/table'),
-  require('plotly.js/lib/scatter'),
-  require('plotly.js/lib/surface'),
-  require('plotly.js/lib/parcoords'),
+  PlotlyTable,
+  PlotlyScatter,
+  PlotlySurface,
+  PlotlyParcoords,
 ]);
 
 

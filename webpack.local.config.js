@@ -60,11 +60,6 @@ baseConfig[1].module.rules.push(
   {
     test: /\.(woff(2)?|eot|ttf)(\?v=\d+\.\d+\.\d+)?$/,
     type: 'asset',
-  },
-  {
-    test: require.resolve('jquery'),
-    loader: 'expose-loader',
-    options: { exposes: ['$', 'jQuery', 'jquery'] },
   }
 );
 

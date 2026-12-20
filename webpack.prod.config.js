@@ -58,11 +58,6 @@ baseConfig[1].module.rules.push(
     generator: {
       filename: 'fonts/[name][ext]',
     },
-  },
-  {
-    test: require.resolve('jquery'),
-    loader: 'expose-loader',
-    options: { exposes: ['$', 'jQuery', 'jquery'] },
   }
 );
 
