@@ -43,11 +43,11 @@ export default function withCommandInterface(
 
     const TheDeveloper = () => {
       if (devInfo.length == 1) {
-        return (<p style={{marginLeft: "10px", fontFamily: "Georgia", fontWeight: "bold", fontSize: "18px"}}>{devInfo[0].name} <span style={{fontSize: "16px"}}>({devInfo[0].affiliation}) <a href={devInfo[0].link} target="_blank" style={{marginLeft: "7px"}}><Icon name='eye' /></a></span></p>);
+        return (<p style={{marginLeft: "10px", fontFamily: "Georgia", fontWeight: "bold", fontSize: "18px"}}>{devInfo[0].name} <span style={{fontSize: "16px"}}>({devInfo[0].affiliation}) <a href={devInfo[0].link} target="_blank" rel="noopener noreferrer" style={{marginLeft: "7px"}}><Icon name='eye' /></a></span></p>);
       }
       else if (devInfo.length > 1) {
         return (<ul>{devInfo.map((di,index)=>{
-          return <li style={{fontFamily: "Georgia", fontWeight: "bold", fontSize: "18px"}} key={index}>{di.name} <span style={{fontSize: "16px"}}>({di.affiliation}) <a href={di.link} target="_blank" style={{marginLeft: "7px"}}><Icon name='eye' /></a></span></li>
+          return <li style={{fontFamily: "Georgia", fontWeight: "bold", fontSize: "18px"}} key={index}>{di.name} <span style={{fontSize: "16px"}}>({di.affiliation}) <a href={di.link} target="_blank" rel="noopener noreferrer" style={{marginLeft: "7px"}}><Icon name='eye' /></a></span></li>
         })}</ul>);
       }
       else{
@@ -57,7 +57,7 @@ export default function withCommandInterface(
 
     const TheManual = () => {
       if (manual != "") {
-        return (<p style={{marginLeft: "10px", fontFamily: "Georgia", fontWeight: "bold", fontSize: "16px"}}><a href={manual} target="_blank" style={{marginLeft: "7px"}}>{compName} Online Manual <Icon name='eye' /></a> </p>);
+        return (<p style={{marginLeft: "10px", fontFamily: "Georgia", fontWeight: "bold", fontSize: "16px"}}><a href={manual} target="_blank" rel="noopener noreferrer" style={{marginLeft: "7px"}}>{compName} Online Manual <Icon name='eye' /></a> </p>);
       }
       else{
         return (<p style={{marginLeft: "10px", fontFamily: "Georgia", fontWeight: "normal", fontSize: "15px"}}>No Additional Manual Required</p>);
@@ -66,11 +66,11 @@ export default function withCommandInterface(
 
     const TheSupervisors = () => {
       if (superInfo.length == 1) {
-        return (<div><ModalDescription><Header>Under the Supervision and Guiding Hand of</Header><p style={{marginLeft: "10px", fontFamily: "Garamond", fontWeight: "bold", fontSize: "16px"}}>{superInfo[0].name} <span style={{fontSize: "14px"}}>({superInfo[0].affiliation}) <a href={superInfo[0].link} target="_blank" style={{marginLeft: "7px"}}><Icon name='eye' /></a></span></p></ModalDescription><hr/><br/></div>);
+        return (<div><ModalDescription><Header>Under the Supervision and Guiding Hand of</Header><p style={{marginLeft: "10px", fontFamily: "Garamond", fontWeight: "bold", fontSize: "16px"}}>{superInfo[0].name} <span style={{fontSize: "14px"}}>({superInfo[0].affiliation}) <a href={superInfo[0].link} target="_blank" rel="noopener noreferrer" style={{marginLeft: "7px"}}><Icon name='eye' /></a></span></p></ModalDescription><hr/><br/></div>);
       }
       else if (superInfo.length > 1) {
         return (<div><ModalDescription><Header>Under the Supervision and Guiding Hand of</Header><ul>{superInfo.map((si,index)=>{
-          return <li style={{fontFamily: "Garamond", fontWeight: "normal", fontSize: "16px"}} key={index}>{si.name} <span style={{fontSize: "14px"}}>({si.affiliation}) <a href={si.link} target="_blank" style={{marginLeft: "7px"}}><Icon name='eye' /></a></span></li>
+          return <li style={{fontFamily: "Garamond", fontWeight: "normal", fontSize: "16px"}} key={index}>{si.name} <span style={{fontSize: "14px"}}>({si.affiliation}) <a href={si.link} target="_blank" rel="noopener noreferrer" style={{marginLeft: "7px"}}><Icon name='eye' /></a></span></li>
         })}</ul></ModalDescription><hr/><br/></div>);
       }
       else{
@@ -81,7 +81,7 @@ export default function withCommandInterface(
     const TheAcademicInfo = () => {
       if (academicInfo.length > 0) {
         return (<ul>{academicInfo.map((ai,index)=>{
-          return <li style={{fontSize: "16px", fontStyle: "italic", fontWeight: "bold"}} key={index}>{ai.title} <a href={ai.link} target="_blank" style={{marginLeft: "7px"}}><Icon name='eye' /></a></li>
+          return <li style={{fontSize: "16px", fontStyle: "italic", fontWeight: "bold"}} key={index}>{ai.title} <a href={ai.link} target="_blank" rel="noopener noreferrer" style={{marginLeft: "7px"}}><Icon name='eye' /></a></li>
         })}</ul>);
       }
       else{

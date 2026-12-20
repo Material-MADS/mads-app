@@ -123,11 +123,11 @@ export default function Molecule3D({
     var containerDiv = $(rootNode.current).append("<div class='cd-container'></div>");
     var overlayDiv = containerDiv.append(`
       <div class='cd-overlay' style='width: ` + (parseInt(internalOptions.extent.width)-20) + `px;'>
-        <a name='cd-overlayLink0' href='#' target='_blank' style="float: left;"><img name='cd-overlayImg0' src='` + scanIconImg + `' width='30px' style='display: none;' /></a>
+        <a name='cd-overlayLink0' href='#' target='_blank' rel="noopener noreferrer" style="float: left;"><img name='cd-overlayImg0' src='` + scanIconImg + `' width='30px' style='display: none;' /></a>
         <span name='cd-overlayTxt1'>` + internalOptions.title + `</span>
         </br>
         <span name='cd-overlayTxt2' style='font-size: 14px;'></span>
-        <a name='cd-overlayLink1' href='#' target='_blank' style="float: right;"><img name='cd-overlayImg1' src='` + iconImg + `' width='30px' style='display: none;' /></a>
+        <a name='cd-overlayLink1' href='#' target='_blank' rel="noopener noreferrer" style="float: right;"><img name='cd-overlayImg1' src='` + iconImg + `' width='30px' style='display: none;' /></a>
         </br>
         <span name='cd-overlayTxt3' style='font-size: 11px; font-weight: normal;'></span>
       </div>

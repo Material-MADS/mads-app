@@ -450,7 +450,7 @@ const ImageViewForm = (props) => {
       <Form.Group>
         <Form.Field width={4}>
           <label>Enable SciKit Image Processing<Popup
-                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org" target="_blank">ⓘ</a></span>}
+                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org" target="_blank" rel="noopener noreferrer">ⓘ</a></span>}
                 size='small'
                 wide='very'
               >
@@ -498,7 +498,7 @@ const ImageViewForm = (props) => {
         <Form.Group>
           <Form.Field width={3}>
             <label>Grayscale<Popup
-                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/api/skimage.color.html#skimage.color.rgb2gray" target="_blank">ⓘ</a></span>}
+                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/api/skimage.color.html#skimage.color.rgb2gray" target="_blank" rel="noopener noreferrer">ⓘ</a></span>}
                 size='small'
                 wide='very'
               >
@@ -510,7 +510,7 @@ const ImageViewForm = (props) => {
                 <img src={info_grayscale} alt="Grayscale Example" style={{width: "220px"}} />
               </Popup>
               :
-              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Grayscale" target="_blank"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
+              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Grayscale" target="_blank" rel="noopener noreferrer"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
             </label>
             <Field
               name="options.skImg.grayscaleEnabled"
@@ -521,7 +521,7 @@ const ImageViewForm = (props) => {
           </Form.Field>
           <Form.Field width={3}>
             <label>Rotate<Popup
-                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/api/skimage.transform.html#rotate" target="_blank">ⓘ</a></span>}
+                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/api/skimage.transform.html#rotate" target="_blank" rel="noopener noreferrer">ⓘ</a></span>}
                 size='small'
                 wide='very'
               >
@@ -567,7 +567,7 @@ const ImageViewForm = (props) => {
           </Form.Field>
           <Form.Field width={3}>
             <label>Edge Detection<Popup
-                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/api/skimage.feature.html#canny" target="_blank">ⓘ</a></span>}
+                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/api/skimage.feature.html#canny" target="_blank" rel="noopener noreferrer">ⓘ</a></span>}
                 size='small'
                 wide='very'
               >
@@ -582,7 +582,7 @@ const ImageViewForm = (props) => {
                 <img src={info_cannyedge2} alt="Canny Edge Detection 2 Example" style={{width: "220px"}} />
               </Popup>
               :
-              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Canny_edge_detector" target="_blank"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
+              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Canny_edge_detector" target="_blank" rel="noopener noreferrer"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
              </label>
             <Field
               name="options.skImg.edgeDetectEnabled"
@@ -606,7 +606,7 @@ const ImageViewForm = (props) => {
           </Form.Field>
           <Form.Field width={3}>
             <label>Color Tint<Popup
-                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/stable/auto_examples/color_exposure/plot_tinting_grayscale_images.html" target="_blank">ⓘ</a></span>}
+                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/stable/auto_examples/color_exposure/plot_tinting_grayscale_images.html" target="_blank" rel="noopener noreferrer">ⓘ</a></span>}
                 size='small'
                 wide='very'
               >
@@ -620,7 +620,7 @@ const ImageViewForm = (props) => {
                 <img src={info_colortint} alt="Color Tint Example" style={{width: "220px"}} />
               </Popup>
               :
-              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Tint,_shade_and_tone" target="_blank"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
+              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Tint,_shade_and_tone" target="_blank" rel="noopener noreferrer"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
              </label>
             <Field
               name="options.skImg.colorTintEnabled"
@@ -640,7 +640,7 @@ const ImageViewForm = (props) => {
           </Form.Field>
           <Form.Field width={3}>
             <label>Invert Colors<Popup
-                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/api/skimage.util.html#invert" target="_blank">ⓘ</a></span>}
+                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/api/skimage.util.html#invert" target="_blank" rel="noopener noreferrer">ⓘ</a></span>}
                 size='small'
                 wide='very'
               >
@@ -653,7 +653,7 @@ const ImageViewForm = (props) => {
                 <img src={info_invertcolor} alt="Invert Color Example" style={{width: "220px"}} />
               </Popup>
               :
-              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Color_wheel" target="_blank"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
+              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Color_wheel" target="_blank" rel="noopener noreferrer"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
              </label>
             <Field
               name="options.skImg.invertEnabled"
@@ -666,7 +666,7 @@ const ImageViewForm = (props) => {
         <Form.Group>
           <Form.Field width={3}>
             <label>Gamma Change<Popup
-                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/api/skimage.exposure.html#adjust-gamma" target="_blank">ⓘ</a></span>}
+                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/api/skimage.exposure.html#adjust-gamma" target="_blank" rel="noopener noreferrer">ⓘ</a></span>}
                 size='small'
                 wide='very'
               >
@@ -680,7 +680,7 @@ const ImageViewForm = (props) => {
                 <img src={info_gamma2} alt="Gamma Correction 2 Example" style={{width: "220px"}} />
               </Popup>
               :
-              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Gamma_correction" target="_blank"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
+              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Gamma_correction" target="_blank" rel="noopener noreferrer"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
              </label>
             <Field
               name="options.skImg.gammaChangeEnabled"
@@ -703,7 +703,7 @@ const ImageViewForm = (props) => {
           </Form.Field>
           <Form.Field width={3}>
             <label>Enhance Contrast<Popup
-                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/api/skimage.exposure.html#equalize-adapthist" target="_blank">ⓘ</a></span>}
+                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/api/skimage.exposure.html#equalize-adapthist" target="_blank" rel="noopener noreferrer">ⓘ</a></span>}
                 size='small'
                 wide='very'
               >
@@ -716,7 +716,7 @@ const ImageViewForm = (props) => {
                 <img src={info_contrast} alt="Contrast Example" style={{width: "220px"}} />
               </Popup>
               :
-              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Contrast_(vision)" target="_blank"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
+              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Contrast_(vision)" target="_blank" rel="noopener noreferrer"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
              </label>
             <Field
               name="options.skImg.enhanceContrastEnabled"
@@ -739,7 +739,7 @@ const ImageViewForm = (props) => {
           </Form.Field>
           <Form.Field width={3}>
             <label>Histogram Matching<Popup
-                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/auto_examples/color_exposure/plot_histogram_matching.html" target="_blank">ⓘ</a></span>}
+                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/auto_examples/color_exposure/plot_histogram_matching.html" target="_blank" rel="noopener noreferrer">ⓘ</a></span>}
                 size='small'
                 wide='very'
               >
@@ -775,7 +775,7 @@ const ImageViewForm = (props) => {
           </Form.Field>
           <Form.Field width={3}>
             <label>Sharpen<Popup
-                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/api/skimage.filters.html#unsharp-mask" target="_blank">ⓘ</a></span>}
+                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/api/skimage.filters.html#unsharp-mask" target="_blank" rel="noopener noreferrer">ⓘ</a></span>}
                 size='small'
                 wide='very'
               >
@@ -789,7 +789,7 @@ const ImageViewForm = (props) => {
                 <img src={info_sharpen} alt="Sharpen Example" style={{width: "220px"}} />
               </Popup>
               :
-              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Unsharp_masking" target="_blank"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
+              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Unsharp_masking" target="_blank" rel="noopener noreferrer"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
              </label>
             <Field
               name="options.skImg.sharpenEnabled"
@@ -823,7 +823,7 @@ const ImageViewForm = (props) => {
           </Form.Field>
           <Form.Field width={3}>
             <label>Denoise<Popup
-                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/api/skimage.restoration.html#denoise-bilateral" target="_blank">ⓘ</a></span>}
+                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/api/skimage.restoration.html#denoise-bilateral" target="_blank" rel="noopener noreferrer">ⓘ</a></span>}
                 size='small'
                 wide='very'
               >
@@ -835,7 +835,7 @@ const ImageViewForm = (props) => {
                 <img src={info_denoise} alt="Denoising Example" style={{width: "220px"}} />
               </Popup>
               :
-              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Image_noise" target="_blank"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
+              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Image_noise" target="_blank" rel="noopener noreferrer"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
              </label>
             <Field
               name="options.skImg.denoiseEnabled"
@@ -846,7 +846,7 @@ const ImageViewForm = (props) => {
           </Form.Field>
           <Form.Field width={4}>
             <label>Erosion, Holes & Peaks<Popup
-                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/api/skimage.morphology.html#reconstruction" target="_blank">ⓘ</a></span>}
+                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/api/skimage.morphology.html#reconstruction" target="_blank" rel="noopener noreferrer">ⓘ</a></span>}
                 size='small'
                 wide='very'
               >
@@ -859,7 +859,7 @@ const ImageViewForm = (props) => {
                 <img src={info_erosion} alt="Erosion Example" style={{width: "220px"}} />
               </Popup>
               :
-              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Digital_image_processing" target="_blank"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
+              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Digital_image_processing" target="_blank" rel="noopener noreferrer"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
              </label>
             <Field
               name="options.skImg.erosionEnabled"
@@ -880,7 +880,7 @@ const ImageViewForm = (props) => {
         <Form.Group>
           <Form.Field width={3}>
             <label>HSV<Popup
-                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/api/skimage.color.html#rgb2hsv" target="_blank">ⓘ</a></span>}
+                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/api/skimage.color.html#rgb2hsv" target="_blank" rel="noopener noreferrer">ⓘ</a></span>}
                 size='small'
                 wide='very'
               >
@@ -895,7 +895,7 @@ const ImageViewForm = (props) => {
                 <img src={info_hsv} alt="HSV Example" style={{width: "220px"}} />
               </Popup>
               :
-              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/HSL_and_HSV" target="_blank"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
+              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/HSL_and_HSV" target="_blank" rel="noopener noreferrer"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
              </label>
             <Field
               name="options.skImg.hueSatValEnabled"
@@ -948,7 +948,7 @@ const ImageViewForm = (props) => {
           </Form.Field>
           <Form.Field width={3}>
             <label>Regional Maxima<Popup
-                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/stable/auto_examples/color_exposure/plot_regional_maxima.html" target="_blank">ⓘ</a></span>}
+                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/stable/auto_examples/color_exposure/plot_regional_maxima.html" target="_blank" rel="noopener noreferrer">ⓘ</a></span>}
                 size='small'
                 wide='very'
               >
@@ -970,7 +970,7 @@ const ImageViewForm = (props) => {
           </Form.Field>
           <Form.Field width={3}>
             <label>Convex Hull<Popup
-                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/api/skimage.morphology.html#convex-hull-image" target="_blank">ⓘ</a></span>}
+                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/api/skimage.morphology.html#convex-hull-image" target="_blank" rel="noopener noreferrer">ⓘ</a></span>}
                 size='small'
                 wide='very'
               >
@@ -982,7 +982,7 @@ const ImageViewForm = (props) => {
                 <img src={info_convexhull} alt="Convex Hull Example" style={{width: "220px"}} />
               </Popup>
               :
-              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Convex_hull" target="_blank"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
+              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Convex_hull" target="_blank" rel="noopener noreferrer"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
              </label>
             <Field
               name="options.skImg.convexHullEnabled"
@@ -993,7 +993,7 @@ const ImageViewForm = (props) => {
           </Form.Field>
           <Form.Field width={3}>
             <label>Ridge Detection<Popup
-                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/auto_examples/edges/plot_ridge_filter.html#sphx-glr-auto-examples-edges-plot-ridge-filter-py" target="_blank">ⓘ</a></span>}
+                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/auto_examples/edges/plot_ridge_filter.html#sphx-glr-auto-examples-edges-plot-ridge-filter-py" target="_blank" rel="noopener noreferrer">ⓘ</a></span>}
                 size='small'
                 wide='very'
               >
@@ -1007,7 +1007,7 @@ const ImageViewForm = (props) => {
                 <img src={info_ridgedetect2} alt="Ridge Detection hessian Example" style={{width: "220px"}} />
               </Popup>
               :
-              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Ridge_detection" target="_blank"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
+              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Ridge_detection" target="_blank" rel="noopener noreferrer"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
              </label>
             <Field
               name="options.skImg.ridgeDetectionEnabled"
@@ -1026,7 +1026,7 @@ const ImageViewForm = (props) => {
           </Form.Field>
           <Form.Field width={3}>
             <label>Swirl<Popup
-                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/api/skimage.transform.html#swirl" target="_blank">ⓘ</a></span>}
+                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/api/skimage.transform.html#swirl" target="_blank" rel="noopener noreferrer">ⓘ</a></span>}
                 size='small'
                 wide='very'
               >
@@ -1076,7 +1076,7 @@ const ImageViewForm = (props) => {
         <Form.Group>
           <Form.Field width={3}>
             <label>RAG<Popup
-                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/stable/auto_examples/segmentation/plot_rag_mean_color.html" target="_blank">ⓘ</a></span>}
+                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/stable/auto_examples/segmentation/plot_rag_mean_color.html" target="_blank" rel="noopener noreferrer">ⓘ</a></span>}
                 size='small'
                 wide='very'
               >
@@ -1107,7 +1107,7 @@ const ImageViewForm = (props) => {
           </Form.Field>
           <Form.Field width={3}>
             <label>Thresholding<Popup
-                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/auto_examples/segmentation/plot_thresholding.html" target="_blank">ⓘ</a></span>}
+                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/auto_examples/segmentation/plot_thresholding.html" target="_blank" rel="noopener noreferrer">ⓘ</a></span>}
                 size='small'
                 wide='very'
               >
@@ -1120,7 +1120,7 @@ const ImageViewForm = (props) => {
                 <img src={info_thresholding} alt="Thresholding Example" style={{width: "220px"}} />
               </Popup>
               :
-              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Thresholding_(image_processing)" target="_blank"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
+              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Thresholding_(image_processing)" target="_blank" rel="noopener noreferrer"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
              </label>
             <Field
               name="options.skImg.thresholdingEnabled"
@@ -1139,7 +1139,7 @@ const ImageViewForm = (props) => {
           </Form.Field>
           <Form.Field width={3}>
             <label>Chan-Vese Segmentation<Popup
-                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/api/skimage.segmentation.html#chan-vese" target="_blank">ⓘ</a></span>}
+                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/api/skimage.segmentation.html#chan-vese" target="_blank" rel="noopener noreferrer">ⓘ</a></span>}
                 size='small'
                 wide='very'
               >
@@ -1151,7 +1151,7 @@ const ImageViewForm = (props) => {
                 <img src={info_chanvesesegm} alt="Chan-Vese Example" style={{width: "220px"}} />
               </Popup>
               :
-              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Image_segmentation" target="_blank"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
+              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Image_segmentation" target="_blank" rel="noopener noreferrer"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
              </label>
             <Field
               name="options.skImg.CVSegmentationEnabled"
@@ -1162,7 +1162,7 @@ const ImageViewForm = (props) => {
           </Form.Field>
           <Form.Field width={3}>
             <label>Switch Color<Popup
-                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/stable/user_guide/transforming_image_data.html" target="_blank">ⓘ</a></span>}
+                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/stable/user_guide/transforming_image_data.html" target="_blank" rel="noopener noreferrer">ⓘ</a></span>}
                 size='small'
                 wide='very'
               >
@@ -1219,7 +1219,7 @@ const ImageViewForm = (props) => {
           </Form.Field>
           <Form.Field width={3}>
             <label>Flip<Popup
-                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/stable/user_guide/numpy_images.html" target="_blank">ⓘ</a></span>}
+                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/stable/user_guide/numpy_images.html" target="_blank" rel="noopener noreferrer">ⓘ</a></span>}
                 size='small'
                 wide='very'
               >
@@ -1263,7 +1263,7 @@ const ImageViewForm = (props) => {
         <Form.Group>
          <Form.Field width={3}>
             <label>Circle Frame<Popup
-                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/stable/auto_examples/numpy_operations/plot_camera_numpy.html#sphx-glr-auto-examples-numpy-operations-plot-camera-numpy-py" target="_blank">ⓘ</a></span>}
+                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/stable/auto_examples/numpy_operations/plot_camera_numpy.html#sphx-glr-auto-examples-numpy-operations-plot-camera-numpy-py" target="_blank" rel="noopener noreferrer">ⓘ</a></span>}
                 size='small'
                 wide='very'
               >
@@ -1328,7 +1328,7 @@ const ImageViewForm = (props) => {
           </Form.Field>
           <Form.Field width={3}>
             <label>Skeletonize<Popup
-                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/api/skimage.morphology.html#skeletonize" target="_blank">ⓘ</a></span>}
+                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/api/skimage.morphology.html#skeletonize" target="_blank" rel="noopener noreferrer">ⓘ</a></span>}
                 size='small'
                 wide='very'
               >
@@ -1340,7 +1340,7 @@ const ImageViewForm = (props) => {
                 <img src={info_skeletonize} alt="Skeletonize Example" style={{width: "220px"}} />
               </Popup>
               :
-              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Morphological_skeleton" target="_blank"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
+              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Morphological_skeleton" target="_blank" rel="noopener noreferrer"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
              </label>
             <Field
               name="options.skImg.skeletonizeEnabled"
@@ -1351,7 +1351,7 @@ const ImageViewForm = (props) => {
           </Form.Field>
           <Form.Field width={3}>
             <label>HOG - Object Detect<Popup
-                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/api/skimage.feature.html#hog" target="_blank">ⓘ</a></span>}
+                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/api/skimage.feature.html#hog" target="_blank" rel="noopener noreferrer">ⓘ</a></span>}
                 size='small'
                 wide='very'
               >
@@ -1363,7 +1363,7 @@ const ImageViewForm = (props) => {
                 <img src={info_objdetect} alt="Object Detection Example" style={{width: "220px"}} />
               </Popup>
               :
-              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Object_detection" target="_blank"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
+              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Object_detection" target="_blank" rel="noopener noreferrer"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
              </label>
             <Field
               name="options.skImg.objectDetectionEnabled"
@@ -1374,7 +1374,7 @@ const ImageViewForm = (props) => {
           </Form.Field>
           <Form.Field width={3}>
             <label>Contour Finding<Popup
-                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/api/skimage.measure.html#find-contours" target="_blank">ⓘ</a></span>}
+                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/api/skimage.measure.html#find-contours" target="_blank" rel="noopener noreferrer">ⓘ</a></span>}
                 size='small'
                 wide='very'
               >
@@ -1429,7 +1429,7 @@ const ImageViewForm = (props) => {
           </Form.Field>
           <Form.Field width={3}>
             <label>Florescent Colors<Popup
-                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/api/skimage.exposure.html#rescale-intensity" target="_blank">ⓘ</a></span>}
+                trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://scikit-image.org/docs/dev/api/skimage.exposure.html#rescale-intensity" target="_blank" rel="noopener noreferrer">ⓘ</a></span>}
                 size='small'
                 wide='very'
               >
@@ -1441,7 +1441,7 @@ const ImageViewForm = (props) => {
                 <img src={info_florescent} alt="Florescent Example" style={{width: "220px"}} />
               </Popup>
               :
-              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Fluorescence" target="_blank"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
+              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Fluorescence" target="_blank" rel="noopener noreferrer"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
              </label>
             <Field
               name="options.skImg.florescentColorsEnabled"

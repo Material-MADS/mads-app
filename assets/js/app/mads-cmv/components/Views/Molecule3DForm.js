@@ -157,7 +157,7 @@ const Molecule3DForm = (props) => {
       <hr />
 
       <Form.Field>
-      <label>MOL, XYZ or CIF File: <Button as="label" htmlFor="file" type="button" color="blue" style={{fontSize: "14px", padding: "4px", fontWeight: "bold", height: "22px", marginLeft: "5px"}}>Load File</Button> [Perhaps Use <a target='_blank' href='http://www.chemspider.com'>ChemSpider</a> for locating files]</label>
+      <label>MOL, XYZ or CIF File: <Button as="label" htmlFor="file" type="button" color="blue" style={{fontSize: "14px", padding: "4px", fontWeight: "bold", height: "22px", marginLeft: "5px"}}>Load File</Button> [Perhaps Use <a target='_blank' rel="noopener noreferrer" href='http://www.chemspider.com'>ChemSpider</a> for locating files]</label>
         <Field
           fluid
           name="molStr"
