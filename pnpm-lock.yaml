@@ -7781,8 +7781,8 @@ packages:
     resolution: {integrity: sha512-OpZ3zP+jT1PI7I8nemJX4AKmAX070ZkYPVWV/AaKTJl+tXCTGyVdC1a4SL8RUQYEwk/f34ZX8UTykN68FwrqAA==}
     engines: {node: '>= 0.6'}
 
-  store2@2.12.0:
-    resolution: {integrity: sha512-7t+/wpKLanLzSnQPX8WAcuLCCeuSHoWdQuh9SB3xD0kNOM38DNf+0Oa+wmvxmYueRzkmh6IcdKFtvTa+ecgPDw==}
+  store2@2.14.4:
+    resolution: {integrity: sha512-srTItn1GOvyvOycgxjAnPA63FZNwy0PTyUBFMHRM+hVFltAeoh0LmNBz9SZqUS9mMqGk8rfyWyXn3GH5ReJ8Zw==}
 
   stream-browserify@2.0.2:
     resolution: {integrity: sha512-nX6hmklHs/gr2FuxYDltq8fJA1GDlxKQCz8O/IM4atRqBH8OORmBNgfvW5gG10GT/qQ9u0CzIvr2X5Pkt6ntqg==}
@@ -10409,7 +10409,7 @@ snapshots:
       react: 17.0.2
       react-dom: 17.0.2(react@17.0.2)
       regenerator-runtime: 0.13.11
-      store2: 2.12.0
+      store2: 2.14.4
       telejson: 5.3.3
       ts-dedent: 2.2.0
       util-deprecate: 1.0.2
@@ -10532,7 +10532,7 @@ snapshots:
       react-dom: 17.0.2(react@17.0.2)
       regenerator-runtime: 0.13.11
       stable: 0.1.8
-      store2: 2.12.0
+      store2: 2.14.4
       ts-dedent: 2.2.0
       util-deprecate: 1.0.2
 
@@ -11002,7 +11002,7 @@ snapshots:
       react-sizeme: 3.0.1(react-dom@17.0.2(react@17.0.2))(react@17.0.2)
       regenerator-runtime: 0.13.11
       resolve-from: 5.0.0
-      store2: 2.12.0
+      store2: 2.14.4
     transitivePeerDependencies:
       - '@types/react'
 
@@ -18524,7 +18524,7 @@ snapshots:
 
   statuses@1.5.0: {}
 
-  store2@2.12.0: {}
+  store2@2.14.4: {}
 
   stream-browserify@2.0.2:
     dependencies:
