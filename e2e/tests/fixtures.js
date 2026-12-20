@@ -9,7 +9,8 @@ export const test = base.extend({
     const problems = [];
     page.on('pageerror', (error) => problems.push(`page error: ${error.message}`));
     page.on('console', (message) => {
-      if (message.type() === 'error') problems.push(`console error: ${message.text()}`);
+      if (message.type() !== 'error' || isExternalLoadFailure(message, baseURL)) return;
+      problems.push(`console error: ${message.text()}`);
     });
     page.on('response', (response) => {
       if (response.status() >= 400 && response.url().startsWith(baseURL)) {
@@ -36,3 +37,11 @@ export const test = base.extend({
 });
 
 export { expect };
+
+// A picture or script on another site that does not load is not a fault of
+// the app, and the test machine may have no internet access. Failed requests
+// to the app itself are still caught by the response check above.
+export function isExternalLoadFailure(message, baseURL) {
+  const { url } = message.location();
+  return message.text().startsWith('Failed to load resource') && !!url && !url.startsWith(baseURL);
+}
