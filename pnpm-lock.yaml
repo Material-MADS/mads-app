@@ -216,9 +216,6 @@ importers:
       babel-loader:
         specifier: ^8.2.2
         version: 8.2.2(@babel/core@7.29.6(supports-color@8.1.1))(webpack@5.113.0)
-      bootstrap:
-        specifier: ^5.0.2
-        version: 5.1.0(@popperjs/core@2.9.3)
       chroma-js:
         specifier: ^2.1.2
         version: 2.1.2
@@ -291,9 +288,6 @@ importers:
       plotly.js:
         specifier: 2.27.1
         version: 2.27.1(supports-color@8.1.1)
-      popper.js:
-        specifier: ^1.16.1
-        version: 1.16.1
       postcss-loader:
         specifier: ^6.1.1
         version: 6.1.1(postcss@8.3.5)(webpack@5.113.0)
@@ -336,6 +330,9 @@ importers:
       react-redux:
         specifier: ^7.2.4
         version: 7.2.4(react-dom@17.0.2(react@17.0.2))(react@17.0.2)
+      react-resizable:
+        specifier: ^3.0.4
+        version: 3.0.4(react-dom@17.0.2(react@17.0.2))(react@17.0.2)
       reactcss:
         specifier: ^1.2.3
         version: 1.2.3(react@17.0.2)
@@ -2749,11 +2746,6 @@ packages:
 
   boolbase@1.0.0:
     resolution: {integrity: sha512-JZOSA7Mo9sNGB8+UjSgzdLtokWAky1zbztM3WRLCbZ70/3cTANmQmOdR7y2g+J0e2WXywy1yS468tY+IruqEww==}
-
-  bootstrap@5.1.0:
-    resolution: {integrity: sha512-bs74WNI9BgBo3cEovmdMHikSKoXnDgA6VQjJ7TyTotU6L7d41ZyCEEelPwkYEzsG/Zjv3ie9IE3EMAje0W9Xew==}
-    peerDependencies:
-      '@popperjs/core': ^2.9.3
 
   boxen@4.2.0:
     resolution: {integrity: sha512-eB4uT9RGzg2odpER62bBwSLvUeGC+WbRjjyyFhGsKnc8wp/m0+hQsMUvUe3H2V0D5vw0nBdO1hCJoZo5mKeuIQ==}
@@ -6736,10 +6728,6 @@ packages:
 
   polybooljs@1.2.2:
     resolution: {integrity: sha512-ziHW/02J0XuNuUtmidBc6GXE8YohYydp3DWPWXYsd7O721TjcmN+k6ezjdwkDqep+gnWnFY+yqZHvzElra2oCg==}
-
-  popper.js@1.16.1:
-    resolution: {integrity: sha512-Wb4p1J4zyFTbM+u6WuO4XstYx4Ky9Cewe4DWrel7B0w6VVICvPwdOpotjzcf6eD8TsckVnIMNONQyPIUFOUbCQ==}
-    deprecated: You can find the new Popper v2 at @popperjs/core, this package is dedicated to the legacy v1
 
   portfinder@1.0.28:
     resolution: {integrity: sha512-Se+2isanIcEqf2XMHjyUKskczxbPH7dQnlMjXX6+dybayyHvAf/TCgyMRlzf/B6QDhAEFOGes0pzRo3by4AbMA==}
@@ -12155,10 +12143,6 @@ snapshots:
 
   boolbase@1.0.0: {}
 
-  bootstrap@5.1.0(@popperjs/core@2.9.3):
-    dependencies:
-      '@popperjs/core': 2.9.3
-
   boxen@4.2.0:
     dependencies:
       ansi-align: 3.0.0
@@ -17191,8 +17175,6 @@ snapshots:
       '@babel/runtime': 7.29.20
 
   polybooljs@1.2.2: {}
-
-  popper.js@1.16.1: {}
 
   portfinder@1.0.28(supports-color@6.1.0):
     dependencies:
