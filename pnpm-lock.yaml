@@ -4284,8 +4284,8 @@ packages:
     resolution: {integrity: sha512-mQw+2fkQbALzQ7V0MY0IqdnXNOeTtP4r0lN9z7AAawCXgqea7bDii20AYrIBrFd/Hx0M2Ocz6S111CaFkUcb0Q==}
     engines: {node: '>=0.8.x'}
 
-  eventsource@1.1.0:
-    resolution: {integrity: sha512-VSJjT5oCNrFvCS6igjzPAt5hBzQ2qPBFIbJ03zLI9SE0mxwZpMw6BfJrbFHm1a141AavMEB8JHmBhWAd66PfCg==}
+  eventsource@1.1.2:
+    resolution: {integrity: sha512-xAH3zWhgO2/3KIniEKYPr8plNSzlGINOUqYj0m0u7AB81iRw8b/3E73W6AuU+6klLbaSFmZnaETQ2lXPfAydrA==}
     engines: {node: '>=0.12.0'}
 
   evp_bytestokey@1.0.3:
@@ -6657,9 +6657,6 @@ packages:
   optionator@0.9.1:
     resolution: {integrity: sha512-74RlY5FCnhq4jRxVUPKDaRwrVNXMqsGsiW6AJw4XK8hmtm10wC0ypZBLw5IIp85NZMr91+qd1RvvENwg7jjRFw==}
     engines: {node: '>= 0.8.0'}
-
-  original@1.0.2:
-    resolution: {integrity: sha512-hyBVl6iqqUOJ8FqRe+l/gS8H+kKYjrEndd5Pm1MfBtsEKA038HkkdbAl/72EAXGyonD/PFsvmVG+EvcIpliMBg==}
 
   os-browserify@0.3.0:
     resolution: {integrity: sha512-gjcpUc3clBf9+210TRaDWbf+rZZZEshZ+DlXMRCeAjp0xhTrnQsKHypIy1J3d5hKdUzj69t708EHtU8P6bUn0A==}
@@ -14400,9 +14397,7 @@ snapshots:
 
   events@3.3.0: {}
 
-  eventsource@1.1.0:
-    dependencies:
-      original: 1.0.2
+  eventsource@1.1.2: {}
 
   evp_bytestokey@1.0.3:
     dependencies:
@@ -17267,10 +17262,6 @@ snapshots:
       type-check: 0.4.0
       word-wrap: 1.2.3
 
-  original@1.0.2:
-    dependencies:
-      url-parse: 1.5.10
-
   os-browserify@0.3.0: {}
 
   overlayscrollbars@1.13.1: {}
@@ -18938,7 +18929,7 @@ snapshots:
   sockjs-client@1.5.1(supports-color@6.1.0):
     dependencies:
       debug: 3.2.7(supports-color@6.1.0)
-      eventsource: 1.1.0
+      eventsource: 1.1.2
       faye-websocket: 0.11.4
       inherits: 2.0.4
       json3: 3.3.3
@@ -18949,7 +18940,7 @@ snapshots:
   sockjs-client@1.5.1(supports-color@8.1.1):
     dependencies:
       debug: 3.2.7(supports-color@8.1.1)
-      eventsource: 1.1.0
+      eventsource: 1.1.2
       faye-websocket: 0.11.4
       inherits: 2.0.4
       json3: 3.3.3
