@@ -53,7 +53,10 @@ The platform helps material scientists design new materials with:
 
 ### Running the project
 
-- Open a command line window and go to the project's directory.
+- Open a command line window and go to the project's directory, and start the Vite dev server
+  (port 3000, or `DEV_SERVER_PORT`). The pages load the frontend from it, and changes show up
+  without a reload. To use a build instead, run `pnpm run build` and set
+  `DJANGO_VITE_DEV_MODE=False`.
   ```
   pnpm run start
   ```
@@ -95,8 +98,8 @@ The platform helps material scientists design new materials with:
   e2e/run.sh
   ```
   They need Docker Compose v2, Node.js 24, pnpm and Google Chrome. Set `E2E_IMAGE` to test another
-  image and `E2E_KEEP=1` to leave the app running. The Python tests replace the webpack
-  bundles with a stub, so only these tests notice a broken frontend build.
+  image and `E2E_KEEP=1` to leave the app running. The Python tests render the pages
+  without the frontend build, so only these tests notice a broken build.
 
 ### Missing Data Info
 

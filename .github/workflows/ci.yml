@@ -33,7 +33,7 @@ jobs:
         env:
           DJANGO_SETTINGS_MODULE: madsapp.settings.test
       # manage.py uses madsapp.settings.test for tests: sqlite, no secrets,
-      # and a stub for the webpack bundles.
+      # and the frontend in Vite's dev mode, so no build is needed.
       - run: uv run python manage.py test --parallel
 
   image-and-smoke-tests:
