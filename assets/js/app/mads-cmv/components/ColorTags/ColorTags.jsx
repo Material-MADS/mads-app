@@ -20,7 +20,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { Button } from 'semantic-ui-react';
-import * as gPalette from 'google-palette';
+import gPalette from 'google-palette';
 
 import ColorTag from '../../models/ColorTag';
 import ColorTagView from './ColorTag';

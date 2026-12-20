@@ -19,7 +19,7 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React, { useState } from 'react';
-import { Field, reduxForm, Label, change } from 'redux-form';
+import { Field, reduxForm, change } from 'redux-form';
 import { Form, Popup } from 'semantic-ui-react';
 
 import Input from '../FormFields/Input';

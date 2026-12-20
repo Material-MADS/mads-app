@@ -27,7 +27,7 @@ import ColorTag from '../../models/ColorTag';
 
 import { Card, Accordion } from "semantic-ui-react";
 import * as Bokeh from '@bokeh/bokehjs';
-import * as deepEqual from 'deep-equal';
+import deepEqual from 'deep-equal';
 
 import { Category10 } from '@bokeh/bokehjs/build/js/lib/api/palettes';
 import { Greys9 } from '@bokeh/bokehjs/build/js/lib/api/palettes';

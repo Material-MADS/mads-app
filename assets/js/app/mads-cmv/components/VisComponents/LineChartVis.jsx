@@ -21,7 +21,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import PropTypes from "prop-types";
 
-import * as deepEqual from 'deep-equal';
+import deepEqual from 'deep-equal';
 import * as Bokeh from "@bokeh/bokehjs";
 import _ from 'lodash';
 

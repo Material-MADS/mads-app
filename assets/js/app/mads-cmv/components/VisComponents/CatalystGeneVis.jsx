@@ -25,8 +25,8 @@ import * as Bokeh from "@bokeh/bokehjs";
 import * as allPal from "@bokeh/bokehjs/build/js/lib/api/palettes";
 import { cmMax } from '../Views/FormUtils';
 import SemCheckbox from '../FormFields/Checkbox';
-import { Field, reduxForm, Label } from 'redux-form';
-import * as deepEqual from 'deep-equal'
+import { Field, reduxForm } from 'redux-form';
+import deepEqual from 'deep-equal'
 
 
 // Available Visual Components to be used with this customizable one

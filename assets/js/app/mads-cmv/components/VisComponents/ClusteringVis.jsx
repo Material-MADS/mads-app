@@ -23,12 +23,12 @@ import PropTypes from 'prop-types';
 import { getRGBAColorStrFromAnyColor, RGB_Linear_Blend } from './VisCompUtils';
 
 import { DataFrame } from 'pandas-js';
-import * as deepEqual from 'deep-equal';
+import deepEqual from 'deep-equal';
 import _ from 'lodash';
 import * as Bokeh from '@bokeh/bokehjs';
 
 import * as allPal from "@bokeh/bokehjs/build/js/lib/api/palettes";
-import * as gPalette from 'google-palette';
+import gPalette from 'google-palette';
 import { Category10 } from '@bokeh/bokehjs/build/js/lib/api/palettes';
 import { Greys9 } from '@bokeh/bokehjs/build/js/lib/api/palettes';
 const Category10_10 = Category10.Category10_10;

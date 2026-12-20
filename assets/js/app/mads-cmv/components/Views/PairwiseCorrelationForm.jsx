@@ -19,7 +19,7 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React, { useState } from 'react';
-import { Field, reduxForm, Label } from 'redux-form';
+import { Field, reduxForm } from 'redux-form';
 import { Form } from 'semantic-ui-react';
 
 import MultiSelectDropdown from '../FormFields/MultiSelectDropdown';

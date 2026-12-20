@@ -20,7 +20,7 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React, { useState, useRef, useEffect, forwardRef, useImperativeHandle } from 'react';
-import { Field, reduxForm, Label, change, formValueSelector } from 'redux-form';
+import { Field, reduxForm, change, formValueSelector } from 'redux-form';
 import { useSelector } from 'react-redux';
 
 import { Button, Form, Popup, Modal, Confirm, List, ListItem } from 'semantic-ui-react';
