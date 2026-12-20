@@ -7928,8 +7928,8 @@ packages:
   simple-concat@1.0.1:
     resolution: {integrity: sha512-cSFtAPtRhljv69IK0hTVZQ+OfE9nePi/rtJmw5UjHeVyVroEqJXP1sFztKUy1qU+xvz3u/sfYJLa947b7nAN2Q==}
 
-  simple-get@3.1.0:
-    resolution: {integrity: sha512-bCR6cP+aTdScaQCnQKbPKtJOKDp/hj9EDLJo3Nw4y1QksqaovlW/bnptB6/c1e+qmNIDHRK+oXFDdEqBT8WzUA==}
+  simple-get@3.1.1:
+    resolution: {integrity: sha512-CQ5LTKGfCpvE1K0n2us+kuMPbk/q0EKl82s4aheV9oXjFEz6W/Y7oQFVJuU6QG77hRT4Ghb5RURteF5vnWjupA==}
 
   simplesvg@0.0.10:
     resolution: {integrity: sha512-iCVx1A/kI4U3cGPRMRQaGLbIFNDXuB8rsaAsO2mM5wYFDs/MrfmHhrSCqNbOylgt9MhhZU3uMsSQnZM853kwXQ==}
@@ -12757,7 +12757,7 @@ snapshots:
     dependencies:
       '@mapbox/node-pre-gyp': 1.0.5(supports-color@8.1.1)
       nan: 2.15.0
-      simple-get: 3.1.0
+      simple-get: 3.1.1
     transitivePeerDependencies:
       - encoding
       - supports-color
@@ -18877,7 +18877,7 @@ snapshots:
 
   simple-concat@1.0.1: {}
 
-  simple-get@3.1.0:
+  simple-get@3.1.1:
     dependencies:
       decompress-response: 4.2.1
       once: 1.4.0
