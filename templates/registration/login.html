@@ -93,6 +93,9 @@
 </div>
 
 <script>
+// Wait for the bundle, which sets the global jQuery: it may load as a
+// module script, which runs after the page is parsed.
+document.addEventListener('DOMContentLoaded', () => {
   $(document)
     .ready(function () {
       $('.ui.form')
@@ -129,6 +132,7 @@
         ;
     })
     ;
+});
 </script>
 
 {% endblock %}

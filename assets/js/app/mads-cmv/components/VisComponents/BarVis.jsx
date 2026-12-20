@@ -22,7 +22,7 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { getRGBAColorStrFromAnyColor } from './VisCompUtils';
 
-import * as deepEqual from 'deep-equal';
+import deepEqual from 'deep-equal';
 import * as Bokeh from '@bokeh/bokehjs';
 
 import * as allPal from "@bokeh/bokehjs/build/js/lib/api/palettes";

@@ -28,10 +28,10 @@ import ColorTag from '../../models/ColorTag';
 
 import { DataFrame } from 'pandas-js';
 import * as Bokeh from '@bokeh/bokehjs';
-import * as deepEqual from 'deep-equal';
+import deepEqual from 'deep-equal';
 import _, { find } from 'lodash';
 
-import * as gPalette from 'google-palette';
+import gPalette from 'google-palette';
 import { Category10 } from '@bokeh/bokehjs/build/js/lib/api/palettes';
 import { Greys9 } from '@bokeh/bokehjs/build/js/lib/api/palettes';
 const Category10_10 = Category10.Category10_10;

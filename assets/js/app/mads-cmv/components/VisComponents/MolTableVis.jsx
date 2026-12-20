@@ -21,7 +21,7 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 
 import { DataFrame } from 'pandas-js';
-import * as deepEqual from 'deep-equal';
+import deepEqual from 'deep-equal';
 import _ from 'lodash';
 import * as Bokeh from '@bokeh/bokehjs';
 

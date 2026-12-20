@@ -23,7 +23,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import { Header } from 'semantic-ui-react';
 
-import * as deepEqual from 'deep-equal';
+import deepEqual from 'deep-equal';
 import 'parcoord-es/dist/parcoords.css';
 import ParCoords from 'parcoord-es';
 import { Series, DataFrame } from 'pandas-js';
