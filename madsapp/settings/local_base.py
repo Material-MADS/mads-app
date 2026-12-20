@@ -26,6 +26,14 @@ DEBUG = True
 
 HOST = 'http://localhost:8000'
 
+# Load the frontend from the Vite dev server (pnpm run start). Set
+# DJANGO_VITE_DEV_MODE=False to use a build (pnpm run build) instead.
+DJANGO_VITE["default"]["dev_mode"] = config(  # noqa: F405
+    "DJANGO_VITE_DEV_MODE", default=True, cast=bool)
+# The same port as vite.config.mjs.
+DJANGO_VITE["default"]["dev_server_port"] = int(  # noqa: F405
+    config("DEV_SERVER_PORT", default="") or 3000)
+
 SECRET_KEY = 'secret'
 
 DATABASES = {

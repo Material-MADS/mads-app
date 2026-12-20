@@ -41,7 +41,6 @@ dependencies = [
     "beautifulsoup4",
     "jsonfield2",
     "six",
-    "django-webpack-loader~=1.1.0",
     "scikit-image",
     "nltk",
     "doptools",
@@ -56,6 +55,7 @@ dependencies = [
     "timeout-decorator",
     "ase",
     "setuptools==67.8.0",
+    "django-vite==3.2.0",
 ]
 
 [dependency-groups]

@@ -1,0 +1,12 @@
+diff --git a/es/util/isHotReloading.js b/es/util/isHotReloading.js
+index 706eb6afaf3ae85ed8e1a8beb9e65286bb678fa7..1c65f34fdfa27b882f13ad3844ae3bb124f8e434 100644
+--- a/es/util/isHotReloading.js
++++ b/es/util/isHotReloading.js
+@@ -1,5 +1,6 @@
+ var isHotReloading = function isHotReloading() {
+-  var castModule = module;
++  // There is no CommonJS `module` in an ES module (Vite); webpack supplied one.
++  var castModule = typeof module !== 'undefined' ? module : undefined;
+   return !!(typeof castModule !== 'undefined' && castModule.hot && typeof castModule.hot.status === 'function' && castModule.hot.status() === 'apply');
+ };
+ 

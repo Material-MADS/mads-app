@@ -65,7 +65,8 @@ PRIVATE_STORAGE_ROOT = tempfile.mkdtemp(prefix='cads-test-private-media-')
 atexit.register(shutil.rmtree, PRIVATE_STORAGE_ROOT, ignore_errors=True)
 PRIVATE_STORAGE_AUTH_FUNCTION = 'datamanagement.models.allow_custom_users'
 
-# Render templates without a frontend build (see madsapp/tests/webpack.py).
-for _webpack_config in WEBPACK_LOADER.values():  # noqa: F405
-    _webpack_config['LOADER_CLASS'] = 'madsapp.tests.webpack.NoBundleWebpackLoader'
+# Render templates without a frontend build: dev mode needs no manifest. It
+# does not check that a real build matches the templates (the browser smoke
+# tests do).
+DJANGO_VITE["default"]["dev_mode"] = True  # noqa: F405
 #-------------------------------------------------------------------------------------------------

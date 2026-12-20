@@ -74,7 +74,7 @@ INSTALLED_APPS = [
     "more.apps.MoreConfig",
     "private_storage",
     "django_js_reverse",
-    "webpack_loader",
+    "django_vite",
     "import_export",
     "corsheaders",
     "crequest",
@@ -143,17 +143,14 @@ USE_TZ = True
 
 STATICFILES_DIRS = (base_dir_join("assets"),)
 
-# Webpack
-WEBPACK_LOADER = {
-    "DEFAULT": {
-        "CACHE": False,  # on DEBUG should be False
-        "STATS_FILE": base_dir_join("assets/bundles/webpack-stats.json"),
-        "POLL_INTERVAL": 0.1,
-        "IGNORE": [".+\.hot-update.js", ".+\.map"],
-    },
-    "COMMON": {
-        "BUNDLE_DIR_NAME": "assets/bundles/",
-        "STATS_FILE": base_dir_join("assets/bundles/common-webpack-stats.json"),
+# Frontend bundles, built by Vite into assets/bundles (see vite.config.mjs).
+# In dev mode the pages load the modules from the Vite dev server instead.
+DJANGO_VITE = {
+    "default": {
+        "dev_mode": False,
+        "dev_server_port": 3000,
+        "manifest_path": base_dir_join("assets/bundles/manifest.json"),
+        "static_url_prefix": "bundles",
     },
 }
 

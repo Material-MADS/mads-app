@@ -651,12 +651,15 @@ wheels = [
 ]
 
 [[package]]
-name = "django-webpack-loader"
-version = "1.1.0"
+name = "django-vite"
+version = "3.2.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/f8/b2/96ba6055faa681e67750d5b36289659aa4577033f4a21c6bdae4998cd7a4/django-webpack-loader-1.1.0.tar.gz", hash = "sha256:c7f89a272a177a17a045ceab26bbb7e35d28ca5597c384de96817784b610c977", size = 10956, upload-time = "2021-06-18T22:15:47.458Z" }
+dependencies = [
+    { name = "django" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/51/42/7c7a8b97f56468705bcd37cdd382b4d001c53890d04a9283ce2f151a01e6/django_vite-3.2.0.tar.gz", hash = "sha256:fdb96b3f4307466d1edd1c19a79cf7dbfabb1a7827c5cb2991d9a6aae528c9db", size = 23515, upload-time = "2026-09-14T12:09:44.277Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/10/88/2d4701b86b8735663048d9f34310c9dba330b5d26f4d28ff0c86d54aca25/django_webpack_loader-1.1.0-py2.py3-none-any.whl", hash = "sha256:8a428355de2f88418209d84ad38bf33ad175fc370d3f778ffec8ea26041e589d", size = 14598, upload-time = "2021-06-18T22:15:46.011Z" },
+    { url = "https://files.pythonhosted.org/packages/0a/0b/48e0b6c1c9c107da9039d0997e0ae283682da56ee2bee04eca1342f2c508/django_vite-3.2.0-py3-none-any.whl", hash = "sha256:0e3a6a36674b2a27d94d5ace469d871cab1c1da0d69067daca4f4ab4aa44cc04", size = 20244, upload-time = "2026-09-14T12:09:43.225Z" },
 ]
 
 [[package]]
@@ -991,7 +994,7 @@ dependencies = [
     { name = "django-private-storage" },
     { name = "django-rest-auth" },
     { name = "django-tables2" },
-    { name = "django-webpack-loader" },
+    { name = "django-vite" },
     { name = "djangorestframework" },
     { name = "djangorestframework-camel-case" },
     { name = "doptools" },
@@ -1057,7 +1060,7 @@ requires-dist = [
     { name = "django-private-storage" },
     { name = "django-rest-auth" },
     { name = "django-tables2" },
-    { name = "django-webpack-loader", specifier = "~=1.1.0" },
+    { name = "django-vite", specifier = "==3.2.0" },
     { name = "djangorestframework" },
     { name = "djangorestframework-camel-case" },
     { name = "doptools", git = "https://github.com/PGantzer/DOPtools.git?branch=CADS" },

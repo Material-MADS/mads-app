@@ -22,7 +22,10 @@ import 'semantic-ui-css/semantic.min.css';
 import $ from './jquery-global';
 import './app/mads-cmv';
 import 'semantic-ui-css';
-import 'datatables.net';
+import DataTable from 'datatables.net';
+
+// DataTables 1.x exports a factory when it is not loaded through AMD.
+DataTable(window, $);
 
 //-------------------------------------------------------------------------------------------------
 
