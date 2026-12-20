@@ -35,7 +35,7 @@ import $ from 'jquery';
 //-------------------------------------------------------------------------------------------------
 const middleware = [thunk];
 
-if (process.env.NODE_ENV !== 'production' && !generalSettings.reduxLoggingDisabled) {
+if (import.meta.env.DEV && !generalSettings.reduxLoggingDisabled) {
   middleware.push(createLogger());
 }
 

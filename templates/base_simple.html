@@ -15,7 +15,7 @@
 #=================================================================================================
 {% endcomment %}
 
-{% load render_bundle from webpack_loader %}
+{% load django_vite %}
 {% load static %}
 
 
@@ -35,14 +35,14 @@
   <!-- Site Properties -->
   <title>{% block title %}{% endblock %}</title>
 
-  <!-- Webpack rendered CSS -->
-  {% render_bundle 'main' 'css' 'COMMON' %}
 
   <!-- django-js-reverse -->
   <script src="{% url 'js_reverse' %}" type="text/javascript"></script>
 
-  <!-- Webpack rendered Javascript -->
-  {% render_bundle 'main' 'js' 'COMMON' %}
+  <!-- Vite bundle (a module script) and, in dev mode, its live reload -->
+  {% vite_hmr_client %}
+  {% vite_react_refresh %}
+  {% vite_asset 'assets/js/common-index.js' %}
 
   <style type="text/css">
     body {

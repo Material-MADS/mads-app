@@ -10,7 +10,7 @@
 #=================================================================================================
 
 #-------------------------------------------------------------------------------------------------
-# Frontend: build the webpack bundles with the locked JavaScript packages.
+# Frontend: build the Vite bundles with the locked JavaScript packages.
 # The bundles do not depend on the CPU, so this stage runs on the build
 # machine's own platform instead of emulating the target one.
 # Install scripts are skipped: only canvas needs its script, and only Jest
@@ -22,9 +22,10 @@ WORKDIR /usr/src/app
 # The version must match "packageManager" in package.json.
 RUN npm install --global pnpm@12.30.1
 COPY ./package.json ./pnpm-lock.yaml ./pnpm-workspace.yaml /usr/src/app/
+COPY ./patches /usr/src/app/patches
 RUN pnpm install --frozen-lockfile --ignore-scripts
 
-COPY ./babel.config.js ./postcss.config.js ./webpack.base.config.js ./webpack.prod.config.js /usr/src/app/
+COPY ./vite.config.mjs /usr/src/app/
 COPY ./assets /usr/src/app/assets
 RUN pnpm run build
 

@@ -8,8 +8,8 @@
   "scripts": {
     "test": "jest",
     "test:watch": "pnpm test --watch",
-    "start": "babel-node --trace-deprecation server.js",
-    "build": "NODE_ENV=production webpack --mode production --progress --color --config webpack.prod.config.js",
+    "start": "vite",
+    "build": "vite build",
     "lint": "eslint --ext .js,.jsx assets",
     "format:check": "prettier --check assets/js",
     "coverage": "jest --coverage",
@@ -94,6 +94,7 @@
     "@storybook/addon-postcss": "^2.0.0",
     "@storybook/react": "^v6.3.2",
     "@testing-library/react": "^12.0.0",
+    "@vitejs/plugin-react": "6.3.1",
     "ajv": "^8.6.0",
     "autoprefixer": "^10.2.6",
     "babel-eslint": "^10.1.0",
@@ -120,6 +121,7 @@
     "postcss": "^8.3.5",
     "prettier": "^2.3.2",
     "redux-mock-store": "^1.5.4",
+    "vite": "8.4.4",
     "webpack-cli": "^4.7.2"
   },
   "peerDependencies": {
