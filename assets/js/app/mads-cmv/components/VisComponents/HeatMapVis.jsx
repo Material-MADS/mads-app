@@ -25,6 +25,7 @@ import * as Bokeh from "@bokeh/bokehjs";
 
 import * as allPal from "@bokeh/bokehjs/build/js/lib/api/palettes";
 import { cmMax } from '../Views/FormUtils';
+import _ from 'lodash';
 
 //-------------------------------------------------------------------------------------------------
 

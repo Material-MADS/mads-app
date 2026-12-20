@@ -36,6 +36,7 @@ import { Series, DataFrame } from 'pandas-js';
 // Import Periodic Table Data and Prepare Periodic Table
 //=======================================================
 import elements from './data/elements';
+import deepEqual from 'deep-equal';
 
 const periods = ["I", "II", "III", "IV", "V", "VI", "VII"];
 const groups = _.range(1, 19).map(x => x.toString());

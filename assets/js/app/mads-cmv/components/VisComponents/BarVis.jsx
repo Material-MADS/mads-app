@@ -26,6 +26,7 @@ import deepEqual from 'deep-equal';
 import * as Bokeh from '@bokeh/bokehjs';
 
 import * as allPal from "@bokeh/bokehjs/build/js/lib/api/palettes";
+import _ from 'lodash';
 
 //-------------------------------------------------------------------------------------------------
 
