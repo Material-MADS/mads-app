@@ -33,11 +33,8 @@ npm-debug.log
 #Folders
 .DS_Store
 
-# Webpack
+# Frontend build (Vite)
 /assets/bundles/*
-/assets/webpack_bundles/*
-/webpack-stats.json
-/common-webpack-stats.json
 
 # General
 /venv/

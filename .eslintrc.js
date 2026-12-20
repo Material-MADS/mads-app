@@ -1,4 +1,3 @@
-const path = require('path');
 
 module.exports = {
   parser: 'babel-eslint',
@@ -47,11 +46,13 @@ module.exports = {
   },
   settings: {
     'import/resolver': {
-      webpack: {
-        config: path.join(__dirname, '/webpack.local.config.js'),
-        'config-index': 1,
-      },
+      node: { extensions: ['.js', '.jsx'] },
     },
+    // The @vendors alias is set in vite.config.mjs.
+    'import/core-modules': [
+      '@vendors/chem-doodle/ChemDoodleWeb',
+      '@vendors/chem-doodle/ChemDoodleWeb.css',
+    ],
   },
   globals: {
     Urls: false,
