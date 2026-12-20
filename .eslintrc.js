@@ -61,7 +61,7 @@ module.exports = {
   plugins: ['babel', 'react', 'react-hooks'],
   overrides: [
     {
-      files: ['**/*.stories.js', '.storybook/**'],
+      files: ['**/*.stories.js', '**/*.stories.jsx', '.storybook/**'],
       rules: { 'no-restricted-imports': 'off' },
     },
   ],

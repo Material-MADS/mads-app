@@ -35,6 +35,9 @@ module.exports = [
       filename: 'bundle-common.js',
     },
     name: 'common',
+    resolve: {
+      extensions: ['.js', '.jsx'],
+    },
     module: {
       rules: [
         {

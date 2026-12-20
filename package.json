@@ -10,7 +10,7 @@
     "test:watch": "pnpm test --watch",
     "start": "babel-node --trace-deprecation server.js",
     "build": "NODE_ENV=production webpack --mode production --progress --color --config webpack.prod.config.js",
-    "lint": "eslint assets",
+    "lint": "eslint --ext .js,.jsx assets",
     "format:check": "prettier --check assets/js",
     "coverage": "jest --coverage",
     "storybook": "start-storybook -p 9001 -c .storybook -s ./assets/vendors",

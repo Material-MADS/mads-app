@@ -22,7 +22,7 @@ const path = require('path');
 // Insert the needed modules for the storybook interface
 //-------------------------------------------------------------------------------------------------
 module.exports = {
-  stories: ['../assets/js/app/mads-cmv/components/**/*.stories.@(js|ts)'],
+  stories: ['../assets/js/app/mads-cmv/components/**/*.stories.@(js|jsx|ts)'],
   addons: [
     '@storybook/addon-actions',
     '@storybook/addon-controls',
