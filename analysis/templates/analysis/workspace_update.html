@@ -109,6 +109,9 @@
 <hr>
 
 <script>
+// Wait for the bundle, which sets the global jQuery: it may load as a
+// module script, which runs after the page is parsed.
+document.addEventListener('DOMContentLoaded', () => {
 
 const us = document.querySelector('#id_users_hidden');
 const users = us.value.split(',');
@@ -223,8 +226,7 @@ $('#add-group').on('click', (e) => {
     s_groups.remove(s_groups.selectedIndex);
     updateList();
   });
-
-
+});
 </script>
 
 

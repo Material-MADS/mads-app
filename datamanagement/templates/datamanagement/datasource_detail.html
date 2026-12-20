@@ -111,6 +111,9 @@
 <hr>
 
 <script>
+// Wait for the bundle, which sets the global jQuery: it may load as a
+// module script, which runs after the page is parsed.
+document.addEventListener('DOMContentLoaded', () => {
 
 // from https://stackoverflow.com/questions/33691507/datatables-columns-with-dot-in-header-not-displaying-correctly?utm_medium=organic&utm_source=google_rich_qa&utm_campaign=google_rich_qa
 
@@ -198,6 +201,7 @@ selected = $('#selectedColumns').on('change', () => {
             column.visible(false);
         }
     });
+});
 });
 </script>
 
