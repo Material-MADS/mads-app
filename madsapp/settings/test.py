@@ -21,6 +21,8 @@ import os
 import shutil
 import tempfile
 
+from dj_database_url import parse as db_url
+
 # base.py reads these without defaults. Fixed values keep the tests independent
 # of the shell and of .env.
 os.environ['APP_DISABLE_SIGNUP'] = 'False'
@@ -41,6 +43,12 @@ DATABASES = {
         'NAME': base_dir_join('db.sqlite3'),
     }
 }
+
+# CI also runs the tests on PostgreSQL, the database of the servers. A name of
+# its own, so that a DATABASE_URL in a developer's .env is never used here.
+if os.environ.get('TEST_DATABASE_URL'):
+    DATABASES['default'] = db_url(os.environ['TEST_DATABASE_URL'])
+    DATABASES['default']['ATOMIC_REQUESTS'] = True  # as in production.py
 
 STATIC_ROOT = base_dir_join('staticfiles')
 STATIC_URL = '/static/'
