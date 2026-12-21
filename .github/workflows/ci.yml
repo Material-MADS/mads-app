@@ -38,6 +38,36 @@ jobs:
       # and the frontend in Vite's dev mode, so no build is needed.
       - run: uv run python manage.py test --parallel
 
+  # The same tests on PostgreSQL, the database of the servers: sqlite does not
+  # check column types, constraints or transactions the same way.
+  python-tests-postgres:
+    name: Python tests (PostgreSQL)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: app_db
+          POSTGRES_USER: app_user
+          POSTGRES_PASSWORD: ci-only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U app_user -d app_db"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      TEST_DATABASE_URL: postgres://app_user:ci-only@localhost:5432/app_db
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install libmagic for python-magic
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libmagic1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: '3.11'
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run python manage.py test --parallel
+
   image-and-smoke-tests:
     name: Image and browser smoke tests
     runs-on: ubuntu-24.04

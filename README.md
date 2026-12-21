@@ -89,6 +89,12 @@ The platform helps material scientists design new materials with:
   ```
   uv run python manage.py test
   ```
+  CI also runs them on PostgreSQL. To do that locally, point `TEST_DATABASE_URL` to a server
+  where the user may create databases (Django creates and removes `test_<name>`):
+  ```
+  docker run -d --rm --name cads-test-db -e POSTGRES_PASSWORD=test -p 127.0.0.1:5433:5432 postgres:18
+  TEST_DATABASE_URL=postgres://postgres:test@127.0.0.1:5433/postgres uv run python manage.py test
+  ```
 
 - Run the browser smoke tests. They start an app image with an empty database, click through
   the main features in Chrome (log in, draw a chart, calculate on the server, save a workspace)
