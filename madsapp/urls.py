@@ -17,11 +17,10 @@
 # Import required Libraries
 #-------------------------------------------------------------------------------------------------
 from django.conf import settings
-from django.conf.urls import include, url  # noqa
+from django.urls import include, path, re_path
 from django.contrib import admin
 from django.conf.urls.static import static
 from django.views.generic import TemplateView
-from django.urls import path
 
 import django_js_reverse.views
 import private_storage.urls
@@ -41,19 +40,19 @@ schema_view = get_schema_view(title='MADS APIs')
 #-------------------------------------------------------------------------------------------------
 urlpatterns = [
 
-    url(r'^admin/', admin.site.urls),
+    re_path(r'^admin/', admin.site.urls),
 
     # for rest-auth
-    url(r'^rest-auth/', include('rest_auth.urls')),
+    re_path(r'^rest-auth/', include('rest_auth.urls')),
 
-    url(r'^jsreverse/$', django_js_reverse.views.urls_js, name='js_reverse'),
-    url('^private-media/', include(private_storage.urls)),
+    re_path(r'^jsreverse/$', django_js_reverse.views.urls_js, name='js_reverse'),
+    re_path('^private-media/', include(private_storage.urls)),
 
     # url(r'^$', TemplateView.as_view(template_name='exampleapp/itworks.html'), name='test'),
-    url(r'^$', TemplateView.as_view(template_name='index.html'), name='home'),
+    re_path(r'^$', TemplateView.as_view(template_name='index.html'), name='home'),
 
     # markdownx
-    url(r'^markdownx/', include(markdownx)),
+    re_path(r'^markdownx/', include(markdownx)),
 
     # Terms of services
     path('terms/', TemplateView.as_view(template_name='tos.html'), name='terms'),
@@ -63,12 +62,12 @@ urlpatterns = [
 # from other apps
 #-------------------------------------------------------------------------------------------------
 urlpatterns += [
-    url(r'^datamanagement/', include('datamanagement.urls', 'datamanagement')),
-    url(r'^analysis/', include(('analysis.urls', 'analysis'),)),
-    url(r'^prediction/', include(('prediction.urls', 'prediction'))),
-    url(r'^docs-static/', include(('docs.urls', 'docs'))),
-    url(r'^docs/', include_docs_urls(title='MADS APIs')),
-    url(r'^more/', include(('more.urls', 'more'))),
+    re_path(r'^datamanagement/', include('datamanagement.urls', 'datamanagement')),
+    re_path(r'^analysis/', include(('analysis.urls', 'analysis'),)),
+    re_path(r'^prediction/', include(('prediction.urls', 'prediction'))),
+    re_path(r'^docs-static/', include(('docs.urls', 'docs'))),
+    re_path(r'^docs/', include_docs_urls(title='MADS APIs')),
+    re_path(r'^more/', include(('more.urls', 'more'))),
     # url(r'^docs/', include(('docs.urls', 'docs'))),
 ]
 #-------------------------------------------------------------------------------------------------
@@ -76,7 +75,7 @@ urlpatterns += [
 # Add Django site authentication urls (for login, logout, password management)
 #-------------------------------------------------------------------------------------------------
 urlpatterns += [
-    url(r'^accounts/', include('django.contrib.auth.urls')),
+    re_path(r'^accounts/', include('django.contrib.auth.urls')),
 ]
 #-------------------------------------------------------------------------------------------------
 
@@ -84,7 +83,7 @@ urlpatterns += [
 #-------------------------------------------------------------------------------------------------
 if not settings.DISABLE_SIGNUP:
     urlpatterns += [
-        url(r'^signup/$', views.signup, name='signup'),
+        re_path(r'^signup/$', views.signup, name='signup'),
         path('activate/<slug:uidb64>/<token>/',  views.activate, name='activate'),
     ]
 #-------------------------------------------------------------------------------------------------
@@ -92,7 +91,7 @@ if not settings.DISABLE_SIGNUP:
 # for api authentication
 #-------------------------------------------------------------------------------------------------
 urlpatterns += [
-    url(r'^api-auth/', include('rest_framework.urls',
+    re_path(r'^api-auth/', include('rest_framework.urls',
                                namespace='rest_framework')),
 ]
 #-------------------------------------------------------------------------------------------------
@@ -108,7 +107,7 @@ admin.site.index_title = 'CADS Admin'
 if settings.DEBUG:
     import debug_toolbar
     urlpatterns = [
-        url(r'^__debug__/', include(debug_toolbar.urls)),
+        re_path(r'^__debug__/', include(debug_toolbar.urls)),
     ] + urlpatterns
 
 if settings.DEBUG:

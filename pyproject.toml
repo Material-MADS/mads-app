@@ -40,7 +40,6 @@ dependencies = [
     "django-crequest",
     "beautifulsoup4",
     "jsonfield2",
-    "six",
     "scikit-image",
     "nltk",
     "doptools",
@@ -68,7 +67,25 @@ dev = [
     "model-mommy",
     "pre-commit",
     "pylint",
+    "ruff",
 ]
+
+[tool.ruff.lint]
+# Only the banned imports, and no blanket noqa that would hide them, for
+# now. The full rule set comes with the update of the lint and format tools.
+select = ["PGH004", "TID251"]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+# Removed in Django 4.0 (#131).
+"django.conf.urls.url".msg = "Removed in Django 4.0: use django.urls.re_path or path."
+"django.utils.translation.ugettext".msg = "Removed in Django 4.0: use gettext."
+"django.utils.translation.ugettext_lazy".msg = "Removed in Django 4.0: use gettext_lazy."
+"django.utils.translation.ugettext_noop".msg = "Removed in Django 4.0: use gettext_noop."
+"django.utils.translation.ungettext".msg = "Removed in Django 4.0: use ngettext."
+"django.utils.translation.ungettext_lazy".msg = "Removed in Django 4.0: use ngettext_lazy."
+"django.utils.encoding.force_text".msg = "Removed in Django 4.0: use force_str."
+"django.utils.encoding.smart_text".msg = "Removed in Django 4.0: use smart_str."
+"six".msg = "Python 2 compatibility is not needed: use str."
 
 [tool.uv]
 # The app is not a Python package; uv only manages its dependencies.
