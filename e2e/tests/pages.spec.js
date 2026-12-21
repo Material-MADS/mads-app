@@ -11,6 +11,15 @@ test('the main pages open after login', async ({ userPage: page }) => {
   }
 });
 
+// Logging out is a POST form (Django 5 refuses GET) that returns to the page.
+test('logging out returns to the page as a visitor', async ({ userPage: page }) => {
+  await page.goto('/analysis/');
+  await page.getByRole('button', { name: 'Log out' }).first().click();
+  await expect(page).toHaveURL(/\/analysis\/$/);
+  await expect(page.getByRole('link', { name: 'Log in' }).first()).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Log out' })).toHaveCount(0);
+});
+
 test('the data management page lists the data source', async ({ userPage: page }) => {
   await page.goto('/datamanagement/');
   await expect(page.getByText('E2E data').first()).toBeVisible();

@@ -4,6 +4,7 @@ Expected status codes record the current behaviour (Django 3.2). If an upgrade
 changes one of them, decide whether the change is intended before editing it.
 """
 import json
+import re
 
 from django.conf import settings
 from django.urls import reverse
@@ -120,11 +121,38 @@ class AuthSmokeTests(SmokeTestCase):
         self.assertRedirects(response, settings.LOGIN_REDIRECT_URL, fetch_redirect_response=False)
         self.assertEqual(int(self.client.session['_auth_user_id']), self.owner.pk)
 
-    def test_logout_by_get_link(self):
-        # The templates log out with a GET link (templates/base.html). Django 5
-        # accepts only POST on LogoutView, so this test will fail after the
-        # upgrade until the links become forms.
+    def test_pages_log_out_with_a_post_form(self):
+        # Django 5 accepts only POST on LogoutView, so no page may log out
+        # with a GET link. Logging out by POST is tested in test_auth_flows.
         self.client.force_login(self.owner)
-        response = self.client.get(f"{reverse('logout')}?next=/analysis/")
-        self.assertRedirects(response, '/analysis/', fetch_redirect_response=False)
-        self.assertNotIn('_auth_user_id', self.client.session)
+        logout = reverse('logout')
+        # template: (a page that uses it, how many menus offer to log out)
+        pages = {
+            'index.html': (reverse('home'), 3),
+            'base.html': (reverse('analysis:index'), 2),
+            'base_workspace.html': (
+                reverse('analysis:workspace-detail', kwargs={'id': self.workspace.id}), 2,
+            ),
+        }
+        form_re = re.compile(rf'<form([^>]*\baction="{re.escape(logout)}"[^>]*)>(.*?)</form>', re.S)
+        button_re = re.compile(r'<button\b[^>]*\bform="logout-form"[^>]*>\s*Log out\s*</button>')
+        for template, (url, menus) in pages.items():
+            with self.subTest(template=template):
+                html = self.client.get(url).content.decode()
+                self.assertFalse(f'href="{logout}' in html, 'a GET link logs out')
+                forms = form_re.findall(html)
+                self.assertEqual(len(forms), 1, 'logout forms')
+                attributes, body = forms[0]
+                self.assertIn('id="logout-form"', attributes)
+                self.assertIn('method="post"', attributes)
+                self.assertIn('name="csrfmiddlewaretoken"', body)
+                self.assertIn(f'name="next" value="{url}"', body)
+                buttons = button_re.findall(html)
+                self.assertEqual(len(buttons), menus, 'logout buttons')
+                for button in buttons:
+                    self.assertIn('type="submit"', button)
+
+    def test_visitor_pages_have_no_logout_form(self):
+        for url in (reverse('home'), reverse('analysis:index')):
+            with self.subTest(url=url):
+                self.assertNotContains(self.client.get(url), 'logout-form')

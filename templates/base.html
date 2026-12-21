@@ -159,7 +159,7 @@
 
     {% if user.is_authenticated %}
     <div class="item">{{ user.get_username }}</div>
-    <a class="item" href="{% url 'logout'%}?next={{request.path}}">Log out</a>
+    <button type="submit" form="logout-form" class="item">Log out</button>
     {% else %}
     <a class="item" href="{% url 'login'%}?next={{request.path}}">Log in</a>
     {% if APP_DISABLE_SIGNUP is False %}
@@ -196,7 +196,7 @@
       <div class="right item">
         {% if user.is_authenticated %}
         <div class="ui inverted">{{ user.get_username }}</div>
-        <a class="ui inverted button mbutton" href="{% url 'logout'%}?next={{request.path}}">Log out</a>
+        <button type="submit" form="logout-form" class="ui inverted button mbutton">Log out</button>
         {% else %}
         <a class="ui inverted button mbutton" href="{% url 'login'%}?next={{request.path}}">Log in</a>
         {% if APP_DISABLE_SIGNUP is False %}
@@ -267,6 +267,7 @@
 
   </script> {% endcomment %} -->
   <!-- End Google Tag Manager -->
+  {% if user.is_authenticated %}{% include 'logout_form.html' %}{% endif %}
 </body>
 
 </html>
