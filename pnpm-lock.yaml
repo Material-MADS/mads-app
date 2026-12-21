@@ -5401,8 +5401,8 @@ packages:
       node-notifier:
         optional: true
 
-  jquery-ui@1.12.1:
-    resolution: {integrity: sha512-K/kDBMXkTky5LH+gqbMvttU1ipqCTaecKyAFjwHjUnPTVfm5I5PZC7We31iNR3yWtAHNqoxkLoit06lR/gKVlA==}
+  jquery-ui@1.14.2:
+    resolution: {integrity: sha512-1gSl7PUjyipa2adSr780Ujk16faicrV7PjPPzPtvWk7tTqBnsqp67NNV9jZK2+BIxUPXWSnIUU/LBCgwgGZE+Q==}
 
   jquery@3.6.0:
     resolution: {integrity: sha512-JVzAR/AjBvVt2BmYhxRCSYysDsPcssdmTFnzyLEts9qNwmjmu4JTAMYubEfwVOSwpQ1I1sKKFcxhZCI2buerfw==}
@@ -9391,7 +9391,7 @@ snapshots:
     dependencies:
       '@types/slickgrid': 2.1.31
       jquery: 3.6.0
-      jquery-ui: 1.12.1
+      jquery-ui: 1.14.2
       tslib: 1.14.1
 
   '@choojs/findup@0.2.1':
@@ -15099,7 +15099,9 @@ snapshots:
       - ts-node
       - utf-8-validate
 
-  jquery-ui@1.12.1: {}
+  jquery-ui@1.14.2:
+    dependencies:
+      jquery: 3.6.0
 
   jquery@3.6.0: {}
 
