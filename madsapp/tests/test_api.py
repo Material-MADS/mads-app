@@ -115,6 +115,35 @@ class WorkspaceWriteApiSmokeTests(SmokeTestCase):
         self.assertEqual(self.workspace.name, 'Smoke workspace')
 
 
+class AnonymousApiTests(SmokeTestCase):
+    """Visitors who are not logged in (design/access-control.md)."""
+
+    def setUp(self):
+        super().setUp()
+        self.api = APIClient()
+
+    def test_owned_lists_need_a_login(self):
+        for name in ('analysis:workspace-api-owned', 'prediction:models-api-owned'):
+            with self.subTest(name=name):
+                self.assertEqual(self.api.get(reverse(name)).status_code, 403)
+
+    def test_creating_needs_a_login(self):
+        requests = [
+            ('analysis:workspace-api-list', {'name': 'Anonymous', 'contents': WORKSPACE_CONTENTS}),
+            ('prediction:models-api-list', {'name': 'Anonymous'}),
+        ]
+        for name, data in requests:
+            with self.subTest(name=name):
+                response = self.api.post(reverse(name), data, format='json')
+                self.assertEqual(response.status_code, 403, response.content)
+
+    def test_public_workspace_is_still_readable(self):
+        self.workspace.accessibility = Workspace.ACCESSIBILITY_PUBLIC
+        self.workspace.save()
+        url = reverse('analysis:workspace-api-detail', kwargs={'pk': self.workspace.id})
+        self.assertEqual(self.api.get(url).status_code, 200)
+
+
 class ViewUpdateApiSmokeTests(SmokeTestCase):
     """analysis-view-update runs the analysis components (numpy, pandas, scikit-learn)."""
 

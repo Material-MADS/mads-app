@@ -33,6 +33,11 @@ class IsOwnerOrReadOnly(permissions.BasePermission):
     Custom permission to only allow owners of an object to edit it.
     """
 
+    def has_permission(self, request, view):
+        # Anyone may read (each object is then checked below); creating and
+        # changing need a login, as the owner is the logged-in user.
+        return request.method in permissions.SAFE_METHODS or request.user.is_authenticated
+
     def has_object_permission(self, request, view, obj):
         # Read permissions are allowed following rule 'can_read_datasource',
 

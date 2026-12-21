@@ -76,6 +76,14 @@ RUN DJANGO_SETTINGS_MODULE=madsapp.settings.production \
   && mv staticfiles staticfiles-build
 ENV STATIC_BUILD_DIR=/usr/src/app/staticfiles-build
 
+# The app runs as a user that is not root, so that a break-in can change
+# less. The entrypoint starts as root to take over the folders the app
+# writes to (it writes only there and to /tmp), then switches to this user.
+# The home folder is for the caches of libraries.
+RUN useradd --uid 10001 --user-group --create-home --shell /usr/sbin/nologin app \
+  && mkdir -p staticfiles mediafiles private_media
+ENTRYPOINT ["./bin/docker-entrypoint.sh"]
+
 # CMD sh bin/start-app.sh
 EXPOSE 8000
 

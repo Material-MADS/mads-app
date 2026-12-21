@@ -99,17 +99,6 @@ class PretrainedModelAPIViewSet(
         IsOwnerOrReadOnly,
     )
 
-    def get_permissions(self):
-        """
-        Instantiates and returns the list of permissions that this view requires.
-        """
-        if self.action == 'create_with_param':
-            permission_classes = [IsOwnerOrReadOnly]
-        else:
-            permission_classes = [IsOwnerOrReadOnly]
-        return [permission() for permission in permission_classes]
-
-
     def get_serializer_class(self):
         if self.action == 'list' or self.action == 'owned':
             return PretrainedModelSimpleSerializer
@@ -121,7 +110,7 @@ class PretrainedModelAPIViewSet(
         serializer.save(owner=self.request.user)
 
 
-    @action(detail=False)
+    @action(detail=False, permission_classes=[permissions.IsAuthenticated])
     def owned(self, request):
         owned_models = PretrainedModel.objects.all().filter(owner=request.user)
 

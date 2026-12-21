@@ -171,6 +171,17 @@ old volume stays untouched for a rollback.
 
 To go back, stop the app, restore the old image and volume lines, and start it again.
 
+#### The app's user and the data folders
+
+The app runs as the user `app` (uid 10001), not root. The container starts as root only to make
+`app` the owner of the folders it writes to, `staticfiles`, `mediafiles` and `private_media`, and
+then switches to `app`. Files that root leaves there, for example after a rollback to an older
+image or a restore from a backup, are taken over at the next start, so restart the app after
+either.
+
+`docker compose exec app ...` runs as root. Add `-u app` to commands that create files, such as
+`docker compose exec -u app app python manage.py ...`.
+
 ## Documentations
 
 Visit https://cads.eng.hokudai.ac.jp/docs-static/ .

@@ -65,7 +65,6 @@ dev = [
     "django-debug-toolbar",
     "django-naomi",
     "isort",
-    "model-mommy",
     "pre-commit",
     "pylint",
     "ruff",

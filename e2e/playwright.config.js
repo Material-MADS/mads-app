@@ -20,4 +20,9 @@ export default defineConfig({
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
+  projects: [
+    { name: 'smoke', testIgnore: 'restart.spec.js' },
+    // Restarts the app, so it waits until the other tests are done.
+    { name: 'restart', testMatch: 'restart.spec.js', dependencies: ['smoke'] },
+  ],
 });
