@@ -18,11 +18,13 @@ services:
     #   POSTGRES_PASSWORD: "changeme"
     env_file: .env
     restart: always
-    image: postgres:9.6
+    image: postgres:18
     expose:
       - "5432"
     volumes:
-      - dbdata:/var/lib/postgresql/data
+      # PostgreSQL 18 keeps its data in /var/lib/postgresql/18/docker. A volume
+      # with the data of an older major version needs a dump and restore (README).
+      - dbdata:/var/lib/postgresql
     logging:
       driver: "json-file" # defaults if not specified
       options:

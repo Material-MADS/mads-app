@@ -129,6 +129,31 @@ bin/appctl rollback          # start the image kept by the last update
 
 It never removes volumes or images. `rollback` does not undo database migrations: restore the dump that `update` took if needed. Set `BACKUP_DIR` to write backups elsewhere.
 
+#### Moving the database to PostgreSQL 18
+
+The example now runs PostgreSQL 18; the next major version of the app (Django 5.2) needs 14 or
+later. PostgreSQL does not read the data of an older major version, and from 18 the image keeps
+its data in `/var/lib/postgresql/18/docker`, so move the data with a dump into a new volume. The
+old volume stays untouched for a rollback.
+
+1. With the old database running, take a backup: `bin/appctl backup`.
+2. `bin/appctl stop`.
+3. In your `docker-compose.yml`, set the `db` image to `postgres:18` and mount a new volume at
+   `/var/lib/postgresql` (for example `dbdata18:/var/lib/postgresql`, and add `dbdata18:` under
+   `volumes:`).
+4. Start the new, empty database and restore the dump into it:
+   ```
+   docker compose up -d db
+   until docker compose exec -T db pg_isready -q -h 127.0.0.1; do sleep 1; done
+   docker compose exec -T db sh -c 'pg_restore --clean --if-exists --no-acl --no-owner -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < backups/<timestamp>/db.pg_dump
+   ```
+   The first start initialises the database and restarts it; the loop waits for the real
+   server, which unlike the first one listens on TCP. `--clean --if-exists` lets the restore
+   replace the empty `public` schema that the new database already has.
+5. `bin/appctl start`, then log in and open some workspaces and data sources.
+
+To go back, stop the app, restore the old image and volume lines, and start it again.
+
 ## Documentations
 
 Visit https://cads.eng.hokudai.ac.jp/docs-static/ .
