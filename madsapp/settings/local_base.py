@@ -52,9 +52,6 @@ MEDIA_URL = '/media/'
 PRIVATE_STORAGE_ROOT = './private_media/'
 PRIVATE_STORAGE_AUTH_FUNCTION = 'datamanagement.models.allow_custom_users'
 
-DEFAULT_FILE_STORAGE = 'django.core.files.storage.FileSystemStorage'
-STATICFILES_STORAGE = 'django.contrib.staticfiles.storage.StaticFilesStorage'
-
 AUTH_PASSWORD_VALIDATORS = []  # allow easy passwords only on local
 
 # Celery

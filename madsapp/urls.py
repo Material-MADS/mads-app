@@ -42,8 +42,6 @@ urlpatterns = [
 
     re_path(r'^admin/', admin.site.urls),
 
-    # for rest-auth
-    re_path(r'^rest-auth/', include('rest_auth.urls')),
 
     re_path(r'^jsreverse/$', django_js_reverse.views.urls_js, name='js_reverse'),
     re_path('^private-media/', include(private_storage.urls)),
