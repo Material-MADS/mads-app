@@ -42,7 +42,10 @@ server {
   proxy_set_header X-Forwarded-For $remote_addr;
   proxy_set_header X-Real-IP $remote_addr;
   proxy_set_header Host $host;
-  proxy_set_header X-Scheme $scheme;
+  # Django trusts this header for HTTPS (SECURE_PROXY_SSL_HEADER in
+  # madsapp/settings/production.py). Without it, Django 4.0+ refuses POSTs
+  # from https:// pages (CSRF Origin check).
+  proxy_set_header X-Forwarded-Proto $scheme;
   # Longer than the gunicorn timeout in bin/start-app.sh
   proxy_read_timeout 380s;
 
