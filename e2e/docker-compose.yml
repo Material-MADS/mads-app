@@ -42,6 +42,11 @@ services:
       NEWS_VIEW_URL: about:blank
     ports:
       - "127.0.0.1:${E2E_PORT:-8020}:8000"
+    # Mounted as on the server, so the app writes to volumes, not its image.
+    volumes:
+      - staticfiles:/usr/src/app/staticfiles
+      - mediafiles:/usr/src/app/mediafiles
+      - private_media:/usr/src/app/private_media
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/')"]
       interval: 5s
@@ -52,3 +57,8 @@ services:
     depends_on:
       - db
       - redis
+
+volumes:
+  staticfiles:
+  mediafiles:
+  private_media:
