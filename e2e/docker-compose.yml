@@ -4,7 +4,7 @@ name: cads-e2e
 
 services:
   db:
-    image: postgres:9.6
+    image: postgres:18
     environment: &db-env
       POSTGRES_DB: app_db
       POSTGRES_USER: app_user

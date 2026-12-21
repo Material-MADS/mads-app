@@ -25,7 +25,7 @@ case "$*" in
     echo "cwd $PWD" >> "$STUB_LOG" ;;
   "compose config --images"*)
     # Like the real one: prints the images of dependencies too
-    printf 'postgres:9.6\n%s\n' "${STUB_IMAGE_NAME:-cads-app}" ;;
+    printf 'postgres:18\n%s\n' "${STUB_IMAGE_NAME:-cads-app}" ;;
   "compose ps -a -q app")
     [ -n "$STUB_NO_CONTAINER" ] || echo cid1 ;;
   "inspect --format {{.Image}} {{.Config.Image}} cid1")
