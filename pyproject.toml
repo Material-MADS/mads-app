@@ -21,7 +21,7 @@ dependencies = [
     "rules",
     "django-private-storage",
     # 3.16 is the last series with CoreAPI, which /docs/ and the API schemas
-    # still use (#137 moves them to OpenAPI); it supports Django 5.2.
+    # still use (#202 moves them to OpenAPI); it supports Django 5.2.
     "djangorestframework~=3.16.0",
     "django-tables2",
     "django-filter",
