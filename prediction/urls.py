@@ -18,7 +18,7 @@
 #-------------------------------------------------------------------------------------------------
 # Import required Libraries
 #-------------------------------------------------------------------------------------------------
-from django.conf.urls import include, url
+from django.urls import include, re_path
 from rest_framework.routers import DefaultRouter
 
 from . import views
@@ -31,17 +31,17 @@ router.register(r'api/models', api_views.PretrainedModelAPIViewSet, basename='mo
 #-------------------------------------------------------------------------------------------------
 urlpatterns = [
     # ex: /
-    url(r'^$', views.FilteredPModelListView.as_view(), name='index'),
+    re_path(r'^$', views.FilteredPModelListView.as_view(), name='index'),
 
-    url(r'^model/(?P<id>[-\w]+)/$',
+    re_path(r'^model/(?P<id>[-\w]+)/$',
         views.PretrainedModelDetailView.as_view(),
         name='model-detail'),
-    url(r'^model/(?P<id>[-\w]+)/edit/$',
+    re_path(r'^model/(?P<id>[-\w]+)/edit/$',
         views.PretrainedModelUpdateView.as_view(), name='model-update'),
-    url(r'^model/(?P<id>[-\w]+)/delete/$',
+    re_path(r'^model/(?P<id>[-\w]+)/delete/$',
         views.PretrainedModelDeleteView.as_view(), name='model-delete'),
 
     # for APIs
-    url(r'^', include(router.urls)),
+    re_path(r'^', include(router.urls)),
 ]
 #-------------------------------------------------------------------------------------------------

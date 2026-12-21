@@ -18,11 +18,10 @@
 #-------------------------------------------------------------------------------------------------
 # Import required Libraries
 #-------------------------------------------------------------------------------------------------
-from django.conf.urls import include, url
+from django.urls import include, path, re_path
 from rest_framework.routers import DefaultRouter
 from rest_framework.schemas import get_schema_view
 
-from django.urls import path
 
 from . import views
 from .api import views as api_views
@@ -38,19 +37,19 @@ schema_view = get_schema_view(title='MADS-analysis API')
 
 #-------------------------------------------------------------------------------------------------
 urlpatterns = [
-    url(r'^$', views.FilteredWorkspaceListView.as_view(), name='index'),
+    re_path(r'^$', views.FilteredWorkspaceListView.as_view(), name='index'),
 
     # Needs a login: the views on the page run calculations through the
     # calculation API, which needs one (design/access-control.md).
-    url(r'^workspace-new/$', views.WorkspaceNewView.as_view(),
+    re_path(r'^workspace-new/$', views.WorkspaceNewView.as_view(),
         name='workspace-new'),
 
-    url(r'^workspace/(?P<id>[-\w]+)/$',
+    re_path(r'^workspace/(?P<id>[-\w]+)/$',
         views.WorkspaceDetailView.as_view(),
         name='workspace-detail'),
-    url(r'^workspace/(?P<id>[-\w]+)/edit/$',
+    re_path(r'^workspace/(?P<id>[-\w]+)/edit/$',
         views.WorkspaceUpdateView.as_view(), name='workspace-update'),
-    url(r'^workspace/(?P<id>[-\w]+)/delete/$',
+    re_path(r'^workspace/(?P<id>[-\w]+)/delete/$',
         views.WorkspaceDeleteView.as_view(), name='workspace-delete'),
 
     # API
@@ -62,6 +61,6 @@ urlpatterns = [
 
     path('api/cuser', view=api_views.CurrentUserView.as_view(), name='cuser'),
 
-    url(r'^', include(router.urls)),
+    re_path(r'^', include(router.urls)),
 ]
 #-------------------------------------------------------------------------------------------------

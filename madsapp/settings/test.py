@@ -27,7 +27,7 @@ os.environ['APP_DISABLE_SIGNUP'] = 'False'
 os.environ['MAX_FILE_SIZE'] = '10485760'
 os.environ['MAX_PRIVATE_DATA_FILES'] = '10'
 
-from .base import *  # noqa
+from .base import *  # noqa: F403
 
 #-------------------------------------------------------------------------------------------------
 

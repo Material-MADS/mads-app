@@ -16,9 +16,7 @@
 #-------------------------------------------------------------------------------------------------
 # Import required Libraries
 #-------------------------------------------------------------------------------------------------
-from django.conf.urls import include, url  # noqa
-from django.urls import path
-from django.urls import re_path
+from django.urls import path, re_path
 from . import views
 from datamanagement.api import views as views2
 from .models import DataSource
@@ -51,13 +49,13 @@ urlpatterns = [
         views.DataSourceDeleteView.as_view(),
         name="datasource-delete",
     ),
-    url(
-        regex=r"^api/datasource/$",
+    re_path(
+        route=r"^api/datasource/$",
         view=views2.DataSourceCreateAPIView.as_view(),
         name="datasource_rest_api",
     ),
-    url(
-        regex=r"^api/datasource/(?P<id>[-\w]+)/$",
+    re_path(
+        route=r"^api/datasource/(?P<id>[-\w]+)/$",
         view=views2.DataSourceRetrieveUpdateDestroyAPIView.as_view(),
         name="datasource_rest_api",
     ),

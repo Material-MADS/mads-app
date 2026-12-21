@@ -16,7 +16,7 @@
 #-------------------------------------------------------------------------------------------------
 # Import required Libraries
 #-------------------------------------------------------------------------------------------------
-from django.conf.urls import include, url
+from django.urls import re_path
 
 from . import views
 #-------------------------------------------------------------------------------------------------
@@ -24,7 +24,7 @@ from . import views
 
 #-------------------------------------------------------------------------------------------------
 urlpatterns = [
-    url(r'^$', views.index, name='index'),
+    re_path(r'^$', views.index, name='index'),
 
     # url(r'^datasources/', views.DataSourceListView.as_view(), name='datasources'),
     # url(r'^datasources/<int:pk>', views.DataSourceDetailView.as_view(), name='datasource-detail'),
