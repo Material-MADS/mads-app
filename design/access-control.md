@@ -33,7 +33,11 @@ Data Management page and the API. Workspaces and models still repeat the
 same filter in each view (`analysis/views.py`, `analysis/api/views.py`,
 `prediction/views.py`, `prediction/api/views.py`).
 
-Tests: `datamanagement/tests/test_visibility.py`.
+The "owned" lists of the workspace and model APIs
+(`analysis:workspace-api-owned`, `prediction:models-api-owned`) need a login
+and answer 403 to visitors.
+
+Tests: `datamanagement/tests/test_visibility.py`, `madsapp/tests/test_api.py`.
 
 ## Single resources
 
@@ -51,7 +55,12 @@ The contents of a data source (`datamanagement:datasource_content`) answer
 are served by django-private-storage, which applies the same read rule
 (`datamanagement.models.allow_custom_users`).
 
-Tests: `datamanagement/tests/test_rules.py`, `madsapp/tests/test_pages.py`.
+In the workspace and model APIs, `IsOwnerOrReadOnly` refuses creating and
+changing to visitors before any object is looked up (403), so a request
+without a login never reaches code that needs an owner.
+
+Tests: `datamanagement/tests/test_rules.py`, `madsapp/tests/test_pages.py`,
+`madsapp/tests/test_api.py`.
 
 ## Calculations
 

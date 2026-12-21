@@ -151,7 +151,7 @@ class WorkspaceAPIViewSet(
         serializer.save(owner=self.request.user)
 
 
-    @action(detail=False)
+    @action(detail=False, permission_classes=[permissions.IsAuthenticated])
     def owned(self, request):
         owned_workspaces = Workspace.objects.all().filter(owner=request.user)
 
