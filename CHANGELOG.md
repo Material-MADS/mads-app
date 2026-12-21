@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.1.1](https://github.com/Material-MADS/mads-app/compare/v1.1.0...v1.1.1) (2026-12-21)
+
+
+### Bug fixes
+
+* log out with a POST form instead of a GET link ([#196](https://github.com/Material-MADS/mads-app/issues/196)) ([4c040d5](https://github.com/Material-MADS/mads-app/commit/4c040d536dde1d0ce4229afe14283b8e4e73dd42))
+* refuse API writes and owned lists to visitors with 403 ([#203](https://github.com/Material-MADS/mads-app/issues/203)) ([ed8af3a](https://github.com/Material-MADS/mads-app/commit/ed8af3a0cbba32d5b3c4bbfffe230c8f1a40ad54))
+* send X-Forwarded-Proto from the nginx example ([#197](https://github.com/Material-MADS/mads-app/issues/197)) ([d3f0d8b](https://github.com/Material-MADS/mads-app/commit/d3f0d8b09146e987237d4745e1bf415c102ae7df))
+
+
+### Build and dependencies
+
+* move the compose files to PostgreSQL 18 ([#199](https://github.com/Material-MADS/mads-app/issues/199)) ([c4cb559](https://github.com/Material-MADS/mads-app/commit/c4cb559a802d36d8ed4af7e8247b2f1fb4153e49))
+* remove webpack ([#184](https://github.com/Material-MADS/mads-app/issues/184)) ([358dd7a](https://github.com/Material-MADS/mads-app/commit/358dd7a5bc00c340c9cbcbd2d2294833b6cd0a16))
+* update five packages from Dependabot ([#191](https://github.com/Material-MADS/mads-app/issues/191)) ([9551a9e](https://github.com/Material-MADS/mads-app/commit/9551a9e7681004cf0132616ecd58d1baac360f01))
+* update jquery-ui to 1.14.2 ([#192](https://github.com/Material-MADS/mads-app/issues/192)) ([fae1d8c](https://github.com/Material-MADS/mads-app/commit/fae1d8c27eace1ea94fc7f1aeffef35efc59d517))
+
 ## [1.1.0](https://github.com/Material-MADS/mads-app/compare/v1.0.3...v1.1.0) (2026-12-20)
 
 
