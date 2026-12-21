@@ -30,7 +30,7 @@ export const test = base.extend({
     await page.getByPlaceholder('E-mail address').fill(E2E_USER);
     await page.getByPlaceholder('Password').fill(E2E_PASSWORD);
     await page.getByRole('button', { name: 'login' }).click();
-    await expect(page.getByRole('link', { name: 'Log out' }).first()).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Log out' }).first()).toBeVisible();
 
     await use(page);
   },

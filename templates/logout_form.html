@@ -1,0 +1,23 @@
+{% comment %}
+The form behind every "Log out" button of a page: Django 5 accepts only POST
+on LogoutView. Include it once per page for a logged-in user; the buttons sit
+where the old links were and point to it, so the menus keep their markup and
+Semantic UI's child selectors (.item > .button) still apply:
+
+  <button type="submit" form="logout-form" class="ui inverted button">Log out</button>
+{% endcomment %}
+<form id="logout-form" method="post" action="{% url 'logout' %}" hidden>
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.path }}">
+</form>
+<style>
+  /* A menu item that was a link: drop the browser's button look. */
+  button.item[form="logout-form"] {
+    width: 100%;
+    border: 0;
+    background: none;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+</style>

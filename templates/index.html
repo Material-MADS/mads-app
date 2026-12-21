@@ -182,7 +182,7 @@
           {% if user.is_authenticated %}
             <div class="item">{{ user.get_username }}</div>
             <div class="item">
-              <a class="ui primary button" href="{% url 'logout'%}?next={{request.path}}">Log out</a>
+              <button type="submit" form="logout-form" class="ui primary button">Log out</button>
             </div>
           {% else %}
             <div class="item">
@@ -209,7 +209,7 @@
 
       {% if user.is_authenticated %}
         <div class="item">{{ user.get_username }}</div>
-        <a class="item" href="{% url 'logout'%}?next={{request.path}}">Log out</a>
+        <button type="submit" form="logout-form" class="item">Log out</button>
       {% else %}
         <a class="item" href="{% url 'login'%}">Log in</a>
         {% if APP_DISABLE_SIGNUP is False %}
@@ -236,7 +236,7 @@
             <div class="right item">
               {% if user.is_authenticated %}
                 <div class="ui inverted">{{ user.get_username }}</div>
-                <a class="ui inverted button" href="{% url 'logout'%}?next={{request.path}}">Log out</a>
+                <button type="submit" form="logout-form" class="ui inverted button">Log out</button>
               {% else %}
                 <a class="ui inverted button" href="{% url 'login'%}">Log in</a>
                 {% if APP_DISABLE_SIGNUP is False %}
@@ -396,6 +396,7 @@
         </div>
       </div>
     </div>
+    {% if user.is_authenticated %}{% include 'logout_form.html' %}{% endif %}
   </body>
 
 </html>
