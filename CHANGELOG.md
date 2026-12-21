@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.1.2](https://github.com/Material-MADS/mads-app/compare/v1.1.1...v1.1.2) (2026-12-21)
+
+
+### Bug fixes
+
+* run the app as a user that is not root ([#206](https://github.com/Material-MADS/mads-app/issues/206)) ([64de586](https://github.com/Material-MADS/mads-app/commit/64de586cebd44ac497d44204af2a2283d7058365))
+
+
+### Build and dependencies
+
+* **deps-dev:** bump pylint from 3.3.9 to 4.0.9 ([#189](https://github.com/Material-MADS/mads-app/issues/189)) ([6d5a8ff](https://github.com/Material-MADS/mads-app/commit/6d5a8ffaf5c4e2015710ab765651c76243d7c381))
+* remove the unused marked package ([#205](https://github.com/Material-MADS/mads-app/issues/205)) ([fe48c4f](https://github.com/Material-MADS/mads-app/commit/fe48c4fb856fe0d08f4e0aac4e26f29e2e6fe2c1))
+
 ## [1.1.1](https://github.com/Material-MADS/mads-app/compare/v1.1.0...v1.1.1) (2026-12-21)
 
 
