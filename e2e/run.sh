@@ -24,7 +24,7 @@ trap finish EXIT
 
 echo "Starting $E2E_IMAGE"
 docker compose up --detach --wait
-docker compose exec -T -e E2E_USER -e E2E_PASSWORD app python manage.py shell < seed.py
+docker compose exec -T -u app -e E2E_USER -e E2E_PASSWORD app python manage.py shell < seed.py
 
 pnpm install --frozen-lockfile
 pnpm exec playwright test "$@"
