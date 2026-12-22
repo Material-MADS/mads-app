@@ -200,8 +200,9 @@ class WorkspaceDeleteView(PermissionRequiredMixin, DeleteView):
     success_url = reverse_lazy("analysis:index")
     permission_required = "analysis.delete_workspace"
 
-    def delete(self, request, *args, **kwargs):
-        result = super().delete(request, *args, **kwargs)
+    def form_valid(self, form):
+        # Django 4.0+ deletes in form_valid(); post() no longer calls delete().
+        result = super().form_valid(form)
         messages.success(self.request, "The workspace is deleted.")
         return result
 #-------------------------------------------------------------------------------------------------

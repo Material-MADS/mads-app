@@ -4,7 +4,7 @@ version = "0.0.0"
 description = "CADS/MADS - An Integrated Web-based Visual Platform for Materials Informatics"
 requires-python = "==3.11.*"
 dependencies = [
-    "django~=3.2",
+    "django~=5.2.20",
     "celery[redis]",
     "django-model-utils",
     "django-js-reverse",
@@ -20,7 +20,9 @@ dependencies = [
     "django-guardian",
     "rules",
     "django-private-storage",
-    "djangorestframework",
+    # 3.16 is the last series with CoreAPI, which /docs/ and the API schemas
+    # still use (#202 moves them to OpenAPI); it supports Django 5.2.
+    "djangorestframework~=3.16.0",
     "django-tables2",
     "django-filter",
     "psycopg2-binary",
@@ -33,7 +35,6 @@ dependencies = [
     "coreapi",
     "django-datatables-view",
     "python-magic",
-    "django-rest-auth",
     "djangorestframework-camel-case",
     "joblib",
     "django-markdownx",

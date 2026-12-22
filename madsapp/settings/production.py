@@ -45,9 +45,6 @@ MEDIA_URL = '/media/'
 PRIVATE_STORAGE_ROOT = './private_media/'
 PRIVATE_STORAGE_AUTH_FUNCTION = 'datamanagement.models.allow_custom_users'
 
-DEFAULT_FILE_STORAGE = 'django.core.files.storage.FileSystemStorage'
-STATICFILES_STORAGE = 'django.contrib.staticfiles.storage.StaticFilesStorage'
-
 SERVER_EMAIL = 'material.mads@gmail.com'
 # SERVER_EMAIL = 'cads.team@sci.hokudai.ac.jp'
 
@@ -60,6 +57,9 @@ EMAIL_USE_TLS = True
 
 # Security
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+# Origins (with scheme) whose POSTs pass the CSRF check besides the site's own,
+# e.g. when users reach the site under another name or port than nginx's Host.
+CSRF_TRUSTED_ORIGINS = config('CSRF_TRUSTED_ORIGINS', default='', cast=Csv())
 # SECURE_SSL_REDIRECT = True
 # SESSION_COOKIE_SECURE = True
 # CSRF_COOKIE_SECURE = True
@@ -67,7 +67,6 @@ SECURE_HSTS_SECONDS = 3600
 SECURE_HSTS_INCLUDE_SUBDOMAINS = True
 
 SECURE_CONTENT_TYPE_NOSNIFF = True
-SECURE_BROWSER_XSS_FILTER = True
 X_FRAME_OPTIONS = 'DENY'
 
 # Celery
@@ -75,8 +74,11 @@ CELERY_BROKER_URL = config('REDIS_URL')
 CELERY_RESULT_BACKEND = config('REDIS_URL')
 CELERY_SEND_TASK_ERROR_EMAILS = True
 
-# Whitenoise
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+# Whitenoise serves the static files, compressed and with hashed names.
+STORAGES = {
+    'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
+    'staticfiles': {'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage'},
+}
 MIDDLEWARE.insert(  # insert WhiteNoiseMiddleware right after SecurityMiddleware
     MIDDLEWARE.index('django.middleware.security.SecurityMiddleware') + 1,
     'whitenoise.middleware.WhiteNoiseMiddleware')

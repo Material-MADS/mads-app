@@ -45,11 +45,18 @@ class ReadApiSmokeTests(SmokeTestCase):
             reverse('prediction:models-api-list'),
             reverse('prediction:models-api-detail', kwargs={'pk': self.pmodel.id}),
             reverse('prediction:models-api-owned'),
-            reverse('rest_user_details'),
         ]
         for url in endpoints:
             with self.subTest(url=url):
                 self.assertEqual(self.api.get(url).status_code, 200)
+
+    def test_rest_auth_endpoints_are_gone(self):
+        # django-rest-auth does not work on Django 4+. No code in this repository
+        # calls it: the frontend reads the current user from analysis:cuser and
+        # logs in with the session. Tokens made in the admin still work.
+        for path in ('/rest-auth/user/', '/rest-auth/login/'):
+            with self.subTest(path=path):
+                self.assertEqual(self.api.get(path).status_code, 404)
 
     def test_owned_lists_contain_only_own_resources(self):
         workspaces = self.api.get(reverse('analysis:workspace-api-owned')).json()

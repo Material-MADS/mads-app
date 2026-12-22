@@ -255,8 +255,9 @@ class PretrainedModelDeleteView(PermissionRequiredMixin, DeleteView):
     success_url = reverse_lazy("prediction:index")
     permission_required = "prediction.delete_model"
 
-    def delete(self, request, *args, **kwargs):
-        result = super().delete(request, *args, **kwargs)
+    def form_valid(self, form):
+        # Django 4.0+ deletes in form_valid(); post() no longer calls delete().
+        result = super().form_valid(form)
         messages.success(self.request, "The pretrained model is deleted.")
         return result
 #-------------------------------------------------------------------------------------------------

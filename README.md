@@ -21,7 +21,8 @@ The platform helps material scientists design new materials with:
   - [pnpm](https://pnpm.io/) (the version in `packageManager` in `package.json`)
 - Python 3.11
   - [uv](https://docs.astral.sh/uv/) 0.13 or later
-  - django 3.2
+  - Django 5.2 (installed by uv)
+- PostgreSQL 14 or later on servers
 
 ### Setup
 
@@ -135,10 +136,20 @@ bin/appctl rollback          # start the image kept by the last update
 
 It never removes volumes or images. `rollback` does not undo database migrations: restore the dump that `update` took if needed. Set `BACKUP_DIR` to write backups elsewhere.
 
+#### Upgrading to 2.0.0 (Django 5.2)
+
+- Move the database to PostgreSQL 14 or later first (next section); 1.x runs on both.
+- The proxy must send `X-Forwarded-Proto` (as `nginx/nginx.conf.example` does). Django now checks
+  the `Origin` of form posts, and without the header every login and form post fails with 403.
+- If users reach the site under a name or port other than the `Host` that the proxy sends, list
+  those origins in `CSRF_TRUSTED_ORIGINS` (see `.env.example`).
+- The `/rest-auth/` API endpoints are removed. API tokens made in the admin still work.
+- The app container runs the new migrations when it starts (`bin/start-app.sh`); `bin/appctl update`
+  takes a backup before that.
+
 #### Moving the database to PostgreSQL 18
 
-The example now runs PostgreSQL 18; the next major version of the app (Django 5.2) needs 14 or
-later. PostgreSQL does not read the data of an older major version, and from 18 the image keeps
+The example now runs PostgreSQL 18; the app needs 14 or later from 2.0.0 (Django 5.2). PostgreSQL does not read the data of an older major version, and from 18 the image keeps
 its data in `/var/lib/postgresql/18/docker`, so move the data with a dump into a new volume. The
 old volume stays untouched for a rollback.
 
