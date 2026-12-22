@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.3](https://github.com/Material-MADS/mads-app/compare/v1.1.2...v1.1.3) (2026-12-22)
+
+
+### Bug fixes
+
+* explain instead of failing when a saved model cannot be loaded ([#209](https://github.com/Material-MADS/mads-app/issues/209)) ([91facc8](https://github.com/Material-MADS/mads-app/commit/91facc8a857e52259f35fcdc2b5cbfdda9089e14))
+* open workspaces whose views have no saved position ([#208](https://github.com/Material-MADS/mads-app/issues/208)) ([a9d858d](https://github.com/Material-MADS/mads-app/commit/a9d858d7b0203d6da7ee482398a64abf865b48ae))
+
 ## [1.1.2](https://github.com/Material-MADS/mads-app/compare/v1.1.1...v1.1.2) (2026-12-21)
 
 
