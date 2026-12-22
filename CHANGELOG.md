@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0](https://github.com/Material-MADS/mads-app/compare/v1.1.3...v2.0.0) (2026-12-22)
+
+
+### ⚠ BREAKING CHANGES
+
+* require PostgreSQL 14 and move to Django 5.2 ([#200](https://github.com/Material-MADS/mads-app/issues/200))
+
+### Build and dependencies
+
+* require PostgreSQL 14 and move to Django 5.2 ([#200](https://github.com/Material-MADS/mads-app/issues/200)) ([3ef83a8](https://github.com/Material-MADS/mads-app/commit/3ef83a8842ced9eb5119acb2d58b337305002681))
+
 ## [1.1.3](https://github.com/Material-MADS/mads-app/compare/v1.1.2...v1.1.3) (2026-12-22)
 
 
