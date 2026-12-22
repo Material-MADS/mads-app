@@ -1,6 +1,12 @@
+import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { test, expect } from './fixtures.js';
 import { WorkspacePage, coloredPixels } from './workspace-page.js';
+
+// The folder with the compose file that run.sh started.
+const e2eDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 // What seed.py puts in "E2E data": 20 rows, temperature 700, 710, ... 890.
 const DATA_SOURCE = 'E2E data';
@@ -59,4 +65,34 @@ test('a histogram is calculated on the server, saved and restored', async ({ use
     await expect(workspace.dialog.locator('[name="bins"]')).toHaveValue('4');
     await expect(workspace.dialog.locator('[name="targetColumns"] a.label')).toHaveText('temperature');
   });
+});
+
+// Workspaces saved before the views could be moved, and views that were
+// never moved, have no position ("rgl"). Such a workspace once opened as an
+// empty page: sorting the views by position read rgl.y of undefined.
+test('a workspace whose views have no saved position opens', async ({ userPage }) => {
+  const workspace = new WorkspacePage(userPage);
+  const errors = [];
+  userPage.on('pageerror', (error) => errors.push(error.message));
+  await workspace.openNew();
+  await workspace.selectDataSource(DATA_SOURCE);
+  await workspace.addView('Table');
+  await workspace.addView('Table');
+  const name = `E2E ${randomUUID()}`;
+  await workspace.save(name);
+  const url = userPage.url();
+
+  execFileSync('docker', ['compose', 'exec', '-T', '-u', 'app', 'app', 'python', 'manage.py', 'shell', '-c', [
+    'from analysis.models import Workspace',
+    `w = Workspace.objects.get(name=${JSON.stringify(name)})`,
+    'views = w.contents["views"]',
+    'assert len(views) == 2, views',
+    '[v.pop("rgl", None) for v in views]',
+    'w.save()',
+  ].join('\n')], { cwd: e2eDir });
+
+  await userPage.goto(url);
+  await expect(workspace.views).toHaveCount(2);
+  await expect(userPage.getByRole('button', { name: 'Add View' })).toBeVisible();
+  expect(errors).toEqual([]);
 });
