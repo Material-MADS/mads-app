@@ -56,6 +56,11 @@ server {
 
   client_max_body_size 10m;
 
+# To ask for a second password before the admin site, uncomment this and
+# create .htpasswd next to this file. nginx reads it as its worker user
+# (uid and gid 101 in the official image), so let that group read it:
+#   chgrp 101 .htpasswd && chmod 640 .htpasswd
+# Otherwise /admin/ gives 500 once the password is entered.
 #  location /admin/ {
 #   auth_basic "admin only";
 #    auth_basic_user_file /etc/nginx/conf.d/.htpasswd;
