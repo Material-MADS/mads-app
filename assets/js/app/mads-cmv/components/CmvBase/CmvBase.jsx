@@ -130,8 +130,12 @@ export default function CmvBase({
     }
   }
 
-  if(sortNeedsUpdate == undefined && views.length > 0){ sortNeedsUpdate = false; views.sort((a, b) => a.rgl.y - b.rgl.y || a.rgl.x - b.rgl.x); }
-  if(sortNeedsUpdate){ sortNeedsUpdate = false; views.sort((a, b) => a.rgl.y - b.rgl.y || a.rgl.x - b.rgl.x); }
+  // A view that was never moved, or saved before views could be moved, has
+  // no position; like the layout below, treat it as the top left.
+  const byPosition = (a, b) =>
+    (a.rgl?.y ?? 0) - (b.rgl?.y ?? 0) || (a.rgl?.x ?? 0) - (b.rgl?.x ?? 0);
+  if(sortNeedsUpdate == undefined && views.length > 0){ sortNeedsUpdate = false; views.sort(byPosition); }
+  if(sortNeedsUpdate){ sortNeedsUpdate = false; views.sort(byPosition); }
 
   const viewContainers = views.map((view) => {
     const componentDef = config.find((c) => view.type === c.type);
