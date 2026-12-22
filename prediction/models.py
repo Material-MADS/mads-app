@@ -95,6 +95,10 @@ def delete_previous_file(function):
 
 
 #-------------------------------------------------------------------------------------------------
+class ModelNotLoadable(Exception):
+    """A saved model that this server cannot load."""
+
+
 class PretrainedModel(OwnedResourceModel):
     shared_users = models.ManyToManyField(
         'users.User', blank=True,
@@ -129,10 +133,27 @@ class PretrainedModel(OwnedResourceModel):
     def get_public_models(self):
         return PretrainedModel.objects.filter(accessibility=PretrainedModel.ACCESSIBILITY_PUBLIC)
 
+    def load(self):
+        """Load the saved model, or raise ModelNotLoadable.
+
+        Models are pickles, which only the scikit-learn version that saved
+        them reads for sure. Older ones may refer to modules that are gone
+        (sklearn.ensemble.forest) or store their trees in another layout.
+        """
+        try:
+            return joblib.load(self.file)
+        except Exception as error:
+            logger.warning('Model %s could not be loaded: %r', self.id, error)
+            raise ModelNotLoadable(
+                'This model could not be loaded. It was probably saved with an '
+                'older version of scikit-learn, which this server no longer reads. '
+                'Train and save the model again.'
+            ) from error
+
     def predict(self, inports, coloratom:bool = False):
         outport = {}
         inputs = []
-        model = joblib.load(self.file)
+        model = self.load()
 
         # Model without DOPtools
         if 'input_type' not in self.metadata.keys() or not self.metadata['input_type'] or self.metadata['input_type'] == "descriptors_values":

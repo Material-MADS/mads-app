@@ -42,7 +42,7 @@ from common.helpers import OwnedResourceModelFilter
 from .forms import PredictionForm
 from .forms import PretrainedModelForm
 
-from .models import PretrainedModel
+from .models import ModelNotLoadable, PretrainedModel
 from .helpers import PretrainedModelTable
 from users.models import User
 
@@ -207,10 +207,14 @@ class PretrainedModelDetailView(PermissionRequiredMixin, ModelFormMixin, DetailV
 
         context = self.get_context_data(form=form)
 
-        if 'input_type' in context["metadata"].keys():  # doptools optimizer
-            out = self.object.predict(form.cleaned_data, coloratom)
-        else:
-            out = self.object.predict(form.cleaned_data)
+        try:
+            if 'input_type' in context["metadata"].keys():  # doptools optimizer
+                out = self.object.predict(form.cleaned_data, coloratom)
+            else:
+                out = self.object.predict(form.cleaned_data)
+        except ModelNotLoadable as error:
+            form.add_error(None, str(error))
+            return self.form_invalid(form)
         logger.info(out)
         self.inputs = form.cleaned_data
         self.outputs = out
