@@ -25,6 +25,20 @@ test('a table shows the rows of the data source', async ({ userPage }) => {
   await expect(table).toContainText('700');
 });
 
+test('opening a workspace does not contact the ChemDoodle server', async ({ userPage }) => {
+  // The library looks for updates on every page load and sends the page's
+  // address, which contains the workspace ID, to its maker.
+  const sent = [];
+  userPage.on('request', (request) => {
+    if (new URL(request.url()).hostname.endsWith('chemdoodle.com')) sent.push(request.postData());
+  });
+
+  await new WorkspacePage(userPage).openNew();
+  await userPage.waitForLoadState('load');
+
+  expect(sent, 'requests to chemdoodle.com').toEqual([]);
+});
+
 test('a histogram is calculated on the server, saved and restored', async ({ userPage }) => {
   const workspace = new WorkspacePage(userPage);
   await workspace.openNew();

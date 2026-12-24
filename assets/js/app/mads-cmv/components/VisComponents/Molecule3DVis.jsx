@@ -32,6 +32,10 @@ import { getStandarizedColor, getRGBAColorStrFromAnyColor, create_UUID } from '.
 import iconImg from './images/webLinkIcon.png';
 import scanIconImg from './images/scanLogo.png';
 
+// When the page has loaded, ChemDoodle looks for updates and sends the page's
+// address to its maker's server. It skips this if the function is missing.
+ChemDoodle.iChemLabs.checkForUpdates = undefined;
+
 //-------------------------------------------------------------------------------------------------
 
 
