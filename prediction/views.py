@@ -107,7 +107,7 @@ class FilteredPModelListView(SingleTableMixin, FilterView):
 
     paginate_by = 10
     filterset_class = OwnedResourceModelFilter
-    ordering = ["-id"]
+    ordering = ["-modified", "-id"]
 
     def get_queryset(self):
         # Fetch only accessible data sources
@@ -117,7 +117,7 @@ class FilteredPModelListView(SingleTableMixin, FilterView):
         g = list(u.groups.all())
 
         if u.is_anonymous:
-            return PretrainedModel.objects.filter(
+            return queryset.filter(
                 accessibility=PretrainedModel.ACCESSIBILITY_PUBLIC
             )
 

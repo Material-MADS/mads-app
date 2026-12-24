@@ -97,7 +97,7 @@ class FilteredWorkspaceListView(SingleTableMixin, FilterView):
 
     paginate_by = 10
     filterset_class = OwnedResourceModelFilter
-    ordering = ["-id"]
+    ordering = ["-modified", "-id"]
 
     def get_queryset(self):
         # Fetch only accessible data sources
@@ -107,7 +107,7 @@ class FilteredWorkspaceListView(SingleTableMixin, FilterView):
         g = list(u.groups.all())
 
         if u.is_anonymous:
-            return Workspace.objects.filter(
+            return queryset.filter(
                 accessibility=Workspace.ACCESSIBILITY_PUBLIC
             )
 
