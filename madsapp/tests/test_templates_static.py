@@ -26,6 +26,8 @@ class TemplateStaticFilesTest(SimpleTestCase):
             (str(template.relative_to(REPO_ROOT)), match['path'])
             for template in templates
             for match in STATIC_TAG.finditer(template.read_text())
+            # Written by the frontend build; the browser tests cover them.
+            if not match['path'].startswith('bundles/')
         }
         self.assertTrue(used, 'no {% static %} tag was found')
         missing = sorted(

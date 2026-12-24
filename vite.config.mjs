@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, loadEnv } from 'vite';
@@ -23,6 +24,33 @@ const dropIgnoredCss = () => ({
 dropIgnoredCss.postcss = true;
 
 const root = path.dirname(fileURLToPath(import.meta.url));
+
+// Vite writes the licenses of the bundled npm packages into this file, which
+// the "More" page links to. Add the notices that Vite cannot find, and stop
+// the build when a package without a license text is not among them.
+const licenseFile = 'third-party-licenses.txt';
+const handWrittenLicenses = path.join(root, 'assets/vendors/third-party-licenses.md');
+const completeLicenses = () => ({
+  name: 'complete-licenses',
+  enforce: 'post',
+  generateBundle: {
+    order: 'post',
+    handler(_options, bundle) {
+      const asset = bundle[licenseFile];
+      if (!asset) this.error(`Vite did not write ${licenseFile}`);
+      const notices = readFileSync(handWrittenLicenses, 'utf8');
+      const listed = new Set([...notices.matchAll(/^- ([^\s:]+)/gm)].map(([, name]) => name));
+      const missing = [...String(asset.source).matchAll(/^## (\S+) - \d.*\n+(?=## \S+ - \d|$(?![^]))/gm)]
+        .map(([, name]) => name)
+        .filter((name) => !listed.has(name));
+      if (missing.length) {
+        this.error(`No license text for ${missing.join(', ')}: add it to ${handWrittenLicenses}`);
+      }
+      asset.source = `${asset.source}\n${notices}`;
+    },
+  },
+});
+
 // Read from .env as Django does (madsapp/settings/local_base.py).
 const devServerPort = Number(loadEnv('', root, 'DEV_SERVER_').DEV_SERVER_PORT || 3000);
 
@@ -31,7 +59,7 @@ const devServerPort = Number(loadEnv('', root, 'DEV_SERVER_').DEV_SERVER_PORT ||
 // uses the same base, so django-vite's dev mode URLs match.
 export default defineConfig({
   base: '/static/bundles/',
-  plugins: [react()],
+  plugins: [react(), completeLicenses()],
   define: {
     // Some CommonJS packages (has-bigints, through deep-equal) read Node's
     // global object; webpack 5 supplied it.
@@ -53,6 +81,7 @@ export default defineConfig({
     outDir: 'assets/bundles',
     emptyOutDir: true,
     manifest: 'manifest.json',
+    license: { fileName: licenseFile },
     rolldownOptions: {
       input: {
         // Every page except the workspace pages.
