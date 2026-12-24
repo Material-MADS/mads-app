@@ -31,6 +31,7 @@ import * as allPal from "@bokeh/bokehjs/build/js/lib/api/palettes";
 import gPalette from 'google-palette';
 import { Category10 } from '@bokeh/bokehjs/build/js/lib/api/palettes';
 import { Greys9 } from '@bokeh/bokehjs/build/js/lib/api/palettes';
+import { tooltipField, tooltipText } from './componentSupport/bokehSupport';
 const Category10_10 = Category10.Category10_10;
 
 //-------------------------------------------------------------------------------------------------
@@ -294,9 +295,9 @@ export default class ClusteringVis extends Component {
           }
 
           const tooltip = [
-            [dimension, '@'+dimension+'\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0'],
-            ["Group", m],
-            ["Value", '@'+m],
+            [dimension, tooltipField(dimension)+'\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0'],
+            ["Group", tooltipText(m)],
+            ["Value", tooltipField(m)],
           ]
           this.mainFigure.add_tools(new Bokeh.HoverTool({ tooltips: tooltip, renderers: [renderer] }));
           this.mainFigure.legend.location = internalOptions.legendLocation || 'top_right';

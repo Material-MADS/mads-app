@@ -31,6 +31,7 @@ import { getStandarizedColor, getRGBAColorStrFromAnyColor, create_UUID } from '.
 
 import iconImg from './images/webLinkIcon.png';
 import scanIconImg from './images/scanLogo.png';
+import { html, webUrl } from './componentSupport/safeHtml';
 
 // When the page has loaded, ChemDoodle looks for updates and sends the page's
 // address to its maker's server. It skips this if the function is missing.
@@ -125,20 +126,20 @@ export default function Molecule3D({
     molViewer3dCanvas.id = mv3dc_id;
     molViewer3dCanvas.class = "ChemDoodleWebComponent";
     var containerDiv = $(rootNode.current).append("<div class='cd-container'></div>");
-    var overlayDiv = containerDiv.append(`
-      <div class='cd-overlay' style='width: ` + (parseInt(internalOptions.extent.width)-20) + `px;'>
-        <a name='cd-overlayLink0' href='#' target='_blank' rel="noopener noreferrer" style="float: left;"><img name='cd-overlayImg0' src='` + scanIconImg + `' width='30px' style='display: none;' /></a>
-        <span name='cd-overlayTxt1'>` + internalOptions.title + `</span>
+    var overlayDiv = containerDiv.append(html`
+      <div class='cd-overlay' style='width: ${(parseInt(internalOptions.extent.width)-20)}px;'>
+        <a name='cd-overlayLink0' href='#' target='_blank' rel="noopener noreferrer" style="float: left;"><img name='cd-overlayImg0' src='${scanIconImg}' width='30px' style='display: none;' /></a>
+        <span name='cd-overlayTxt1'>${internalOptions.title}</span>
         </br>
         <span name='cd-overlayTxt2' style='font-size: 14px;'></span>
-        <a name='cd-overlayLink1' href='#' target='_blank' rel="noopener noreferrer" style="float: right;"><img name='cd-overlayImg1' src='` + iconImg + `' width='30px' style='display: none;' /></a>
+        <a name='cd-overlayLink1' href='#' target='_blank' rel="noopener noreferrer" style="float: right;"><img name='cd-overlayImg1' src='${iconImg}' width='30px' style='display: none;' /></a>
         </br>
         <span name='cd-overlayTxt3' style='font-size: 11px; font-weight: normal;'></span>
       </div>
     `);
     containerDiv.append(molViewer3dCanvas);
-    var instructions = containerDiv.append(`
-      <div name='instCont' style='width: ` + (parseInt(internalOptions.extent.width)-20) + `px; text-align: left; margin-top: -2px; line-height: 1.0; cursor: pointer;'>
+    var instructions = containerDiv.append(html`
+      <div name='instCont' style='width: ${(parseInt(internalOptions.extent.width)-20)}px; text-align: left; margin-top: -2px; line-height: 1.0; cursor: pointer;'>
         <span name='molViewInstrHdr' style='font-size: 14px; font-weight: bold;'>
           Click to show Full Instructions:</br>
         </span>
@@ -175,7 +176,7 @@ export default function Molecule3D({
         }
         selectedAtom = -1;
         lockedAtoms = [];
-        overlayDiv.find("[name='cd-overlayTxt3']").html('This molecule contains ' + molecule.atoms.length + ' atoms and ' + molecule.bonds.length + ' bonds.');
+        overlayDiv.find("[name='cd-overlayTxt3']").text('This molecule contains ' + molecule.atoms.length + ' atoms and ' + molecule.bonds.length + ' bonds.');
       }
     }
 
@@ -226,7 +227,7 @@ export default function Molecule3D({
           selAtomStyle.atoms_vdwMultiplier_3D = 0.6;
           molecule.atoms[selectedAtom].styles = selAtomStyle;
           var selAtomInfo = ChemDoodle.ELEMENT[molecule.atoms[selectedAtom].label];
-          overlayDiv.find("[name='cd-overlayTxt3']").html('This molecule contains ' + molecule.atoms.length + ' atoms and ' + molecule.bonds.length + ' bonds. </br><span style="font-weight: bold;">[Selected: ' + selAtomInfo.symbol + ' - ' + selAtomInfo.name + ' (Z: ' + selAtomInfo.atomicNumber + ', amu: ' + selAtomInfo.mass + 'u)]</span>');
+          overlayDiv.find("[name='cd-overlayTxt3']").html(html`This molecule contains ${molecule.atoms.length} atoms and ${molecule.bonds.length} bonds. </br><span style="font-weight: bold;">[Selected: ${selAtomInfo.symbol} - ${selAtomInfo.name} (Z: ${selAtomInfo.atomicNumber}, amu: ${selAtomInfo.mass}u)]</span>`);
         }
       }
       else if(e.keyCode == 27 || e.keyCode == 37){ //Press Esc to reset selected atom
@@ -291,8 +292,8 @@ export default function Molecule3D({
         const scanLink = "https://scan.sci.hokudai.ac.jp/map-search?q=" + internalData.smiles + "&search-target=smiles&sort=id&order=asc&page=1";
         overlayDiv.find("[name='cd-overlayLink0']").attr("href", scanLink); overlayDiv.find("[name='cd-overlayImg0']").show();
       }
-      if(internalData.formula){ overlayDiv.find("[name='cd-overlayTxt2']").html(internalData.formula.replace(/(\d+)/g, '<sub>$1</sub>')); }
-      if(internalData.url){ overlayDiv.find("[name='cd-overlayLink1']").attr("href", internalData.url); overlayDiv.find("[name='cd-overlayImg1']").show(); }
+      if(internalData.formula){ overlayDiv.find("[name='cd-overlayTxt2']").empty().append(`${internalData.formula}`.split(/(\d+)/).map((part, i) => (i % 2 ? $('<sub>').text(part) : document.createTextNode(part)))); }
+      if(webUrl(internalData.url)){ overlayDiv.find("[name='cd-overlayLink1']").attr("href", internalData.url); overlayDiv.find("[name='cd-overlayImg1']").show(); }
       if(molecule && molecule.atoms){
         overlayDiv.find("[name='cd-overlayTxt3']").text('This molecule contains ' + molecule.atoms.length + ' atoms and ' + molecule.bonds.length + ' bonds.');
       }

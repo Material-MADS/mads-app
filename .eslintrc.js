@@ -36,6 +36,22 @@ module.exports = {
         ],
       },
     ],
+    // Workspaces and data sources come from other users, so a value put into
+    // HTML must be escaped or sanitized (componentSupport/safeHtml.js).
+    'no-restricted-syntax': [
+      'error',
+      ...[
+        "JSXAttribute[name.name='dangerouslySetInnerHTML']",
+        "AssignmentExpression[left.property.name='innerHTML'][right.type!='Literal']",
+        'CallExpression[callee.property.name=/^(html|append|prepend|after|before)$/] > TemplateLiteral[expressions.length>0]',
+        'CallExpression[callee.property.name=/^(html|append|prepend|after|before)$/] > BinaryExpression',
+        "NewExpression[callee.property.name='HTMLTemplateFormatter'][arguments.length>0]",
+        "NewExpression[callee.property.name='HoverTool'] Property[key.name='tooltips'] > :matches(Literal, TemplateLiteral, BinaryExpression).value",
+      ].map((selector) => ({
+        selector,
+        message: 'Show values as text, or use the helpers in componentSupport/safeHtml.js.',
+      })),
+    ],
     'react-hooks/rules-of-hooks': 'error',
     'react-hooks/exhaustive-deps': 'warn',
   },

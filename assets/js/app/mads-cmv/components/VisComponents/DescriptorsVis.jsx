@@ -32,6 +32,7 @@ import _, { find } from 'lodash';
 import gPalette from 'google-palette';
 import { Category10 } from '@bokeh/bokehjs/build/js/lib/api/palettes';
 import { Greys9 } from '@bokeh/bokehjs/build/js/lib/api/palettes';
+import { createCellFormatter, createTableColumn } from './componentSupport/bokehSupport';
 const Category10_10 = Category10.Category10_10;
 
 //-------------------------------------------------------------------------------------------------
@@ -231,32 +232,9 @@ export default class DescriptorsVis extends Component {
     });
     this.cds = new Bokeh.ColumnDataSource({ data: tmpData });
 
-    const tString = JSON.stringify(colorTags);
-    const template = `
-      <div style="color:<%=
-        (function() {
-          var colorTags = ${tString}
-          var color = 'black'
-          colorTags.forEach(t => {
-            if (t.itemIndices.includes(__bkdt_internal_index__)) {
-              color = t.color;
-              return;
-            }
-          });
-          return color;
-        }())
-      %>"><%= value %></div>
-    `;
-    const formatter = new Bokeh.Tables.HTMLTemplateFormatter({ template });
+    const formatter = createCellFormatter(colorTags);
 
-    let displayColumns = colNamesInProperOrder.map((v) => {
-      const c = new Bokeh.Tables.TableColumn({
-        field: v,
-        title: v,
-        formatter,
-      });
-      return c;
-    });
+    let displayColumns = colNamesInProperOrder.map((v) => createTableColumn(v, { formatter }));
 
     // Custom Download CSV button
     var tableDataString = "empty";

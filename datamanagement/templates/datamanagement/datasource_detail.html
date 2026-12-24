@@ -110,6 +110,8 @@
 
 <hr>
 
+{% if contents %}{{ contents | json_script:"contents" }}{% endif %}
+
 <script>
 // Wait for the bundle, which sets the global jQuery: it may load as a
 // module script, which runs after the page is parsed.
@@ -139,7 +141,8 @@ function sanitizeColumns(jsonArray) {
     jsonArray.forEach(function(item) {
         dataProp = item['data'].replace(/\./g, '__');
         item['data'] = dataProp;
-        item['title'] = dataProp;
+        // DataTables puts titles in the page as HTML.
+        item['title'] = $('<div>').text(dataProp).html();
     })
     return jsonArray;
 }
@@ -147,7 +150,8 @@ function sanitizeColumns(jsonArray) {
 
 {% if contents %}
 
-const dataSet = {{ contents | safe }};
+// The view gives JSON text, which json_script wrote as a JSON string.
+const dataSet = JSON.parse(JSON.parse(document.getElementById('contents').textContent));
 let columns = dataSet.schema.fields.map(i => {
     return { 'data': i.name, 'title': i.name };
 });
@@ -158,6 +162,7 @@ columns = sanitizeColumns(columns);
 let table = $('#example').dataTable({
     "data": data,
     "columns": columns,
+    "columnDefs": [{ "targets": "_all", "render": $.fn.dataTable.render.text() }],
     'drawCallback': () => { }
 });
 

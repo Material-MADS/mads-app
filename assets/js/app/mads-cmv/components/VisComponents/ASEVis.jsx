@@ -27,6 +27,7 @@ import './Cads_Component_TemplateVisStyles.css';
 import $ from "jquery";
 import convertExtentValues from '../Views/FormUtils';
 import ASEView from '../Views/AseView.js'
+import { html } from './componentSupport/safeHtml';
 
 //-------------------------------------------------------------------------------------------------
 
@@ -98,9 +99,9 @@ export default function ASE ({
   // Create the VizComp based on the incomming parameters
   const createChart = async () => {
     $(rootNode.current).empty();
-    $(rootNode.current).append(`
+    $(rootNode.current).append(html`
       <div class="compBody">
-        <div className="main" id="outputContainer` + id + `" style="
+        <div className="main" id="outputContainer${id}" style="
           position: relative;
           border: solid black 1px;
           padding: 10px;
@@ -166,7 +167,7 @@ export default function ASE ({
     var outputContainer = $(rootNode.current).find("#outputContainer" + id);
 
 
-    outputContainer.html(`
+    outputContainer.html(html`
       <div>
         <h1 class="compH1Style">3D Viewer</h1>
         <div ref=${containerRef} id="three-container${id}" style="width: 100%; height: 500px;"></div>

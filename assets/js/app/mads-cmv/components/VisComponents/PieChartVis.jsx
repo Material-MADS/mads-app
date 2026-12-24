@@ -251,7 +251,7 @@ export default class PieChart extends Component {
         });
       }
 
-      this.mainFigure.add_tools(new Bokeh.HoverTool({ tooltips: '@' + dimensions + ': @' + values + ' (@percentage %)' }));
+      this.mainFigure.add_tools(new Bokeh.HoverTool({ tooltips: [[dimensions, '@dimensions'], [values, '@values (@percentage %)']] }));
 
       this.mainFigure.wedge({
         x: 0,

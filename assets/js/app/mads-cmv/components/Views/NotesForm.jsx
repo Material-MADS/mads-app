@@ -15,6 +15,7 @@ import Input from '../FormFields/Input';
 import inputTrad from '../FormFields/inputTraditional';
 
 import { getDropdownOptions } from './FormUtils';
+import { sanitizeNote } from '../VisComponents/componentSupport/safeHtml';
 
 const noteTypeOptions = [
   'None',
@@ -50,7 +51,8 @@ const getCurrentTimestamp = () => {
 const RichTextField = ({ input, onContentModified }) => (
   <ReactQuill
     theme="snow"
-    value={input.value || ''}
+    // The editor would run what a stranger put in the saved note.
+    value={sanitizeNote(input.value)}
     onChange={(value) => {
       input.onChange(value);
       onContentModified();

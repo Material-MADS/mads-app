@@ -27,6 +27,7 @@ import * as Bokeh from '@bokeh/bokehjs';
 
 import * as allPal from "@bokeh/bokehjs/build/js/lib/api/palettes";
 import _ from 'lodash';
+import { tooltipField, tooltipText } from './componentSupport/bokehSupport';
 
 //-------------------------------------------------------------------------------------------------
 
@@ -281,9 +282,9 @@ export default class BokehBarChart extends Component {
         }
 
         const tooltip = [
-          [dimension, '@'+dimension+'\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0'],
-          ["Group", m],
-          ["Value", '@'+m],
+          [dimension, tooltipField(dimension)+'\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0'],
+          ["Group", tooltipText(m)],
+          ["Value", tooltipField(m)],
         ]
         this.mainFigure.add_tools(new Bokeh.HoverTool({ tooltips: tooltip, renderers: [renderer] }));
         this.mainFigure.legend.location = internalOptions.legendLocation || 'top_right';

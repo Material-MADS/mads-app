@@ -23,6 +23,7 @@ import './TensorFlowVisStyles.css';
 
 import * as tf from '@tensorflow/tfjs';
 import $ from "jquery";
+import { html, trusted } from './componentSupport/safeHtml';
 
 //-------------------------------------------------------------------------------------------------
 
@@ -381,15 +382,15 @@ export default function TensorFlow({
     $(rootNode.current).empty();
     camObjDetect.CLASS_NAMES = [];
 
-    $(rootNode.current).append(`
+    $(rootNode.current).append(html`
       <div class="tfBody">
-        <div className="main" id="outputContainer` + id + `" style="
+        <div className="main" id="outputContainer${id}" style="
           position: relative;
           border: solid black 1px;
           padding: 10px;
           font-weight: bold;
           font-size: 20px;
-          width: ` + internalOptions.extent.width + `;
+          width: ${internalOptions.extent.width};
         ">
         </div>
       </div>`
@@ -405,20 +406,19 @@ export default function TensorFlow({
         classButtonsHtmlStr += '<button class="tfbutton dataCollector" data-1hot="' + i + '" data-name="Class ' + (i+1) + '">Gather Class ' + (i+1) + ' Data</button>';
       }
 
-      outputContainer.html(`
+      outputContainer.html(html`
         <img src="https://ww2.freelogovectors.net/wp-content/uploads/2018/07/tensorflow-logo.png" alt="TensorFlow Logo" width="100" />
-        <h1 class="tfh1">Mode: ` + whatTFMode + `</h1>
-        <p id="status` + id + `">Awaiting TF.js load</p>
-        <video class="tfvideo" id="webcam` + id + `" autoplay></video>
+        <h1 class="tfh1">Mode: ${whatTFMode}</h1>
+        <p id="status${id}">Awaiting TF.js load</p>
+        <video class="tfvideo" id="webcam${id}" autoplay></video>
 
         <div>
-          <button class="tfbutton" id="enableCam` + id + `">Enable Webcam</button>`
-            + classButtonsHtmlStr + `
-          <button class="tfbutton" id="train` + id + `">Train &amp; Predict!</button>
-          <button class="tfbutton" id="reset` + id + `">Reset</button>
+          <button class="tfbutton" id="enableCam${id}">Enable Webcam</button>${trusted(classButtonsHtmlStr)}
+          <button class="tfbutton" id="train${id}">Train &amp; Predict!</button>
+          <button class="tfbutton" id="reset${id}">Reset</button>
         </div>
 
-        <p id="tfError` + id + `" style="color: red;"></p>
+        <p id="tfError${id}" style="color: red;"></p>
 
         <ol class="tfol">
           <li>First enable webcam and allow access when asked.</li>
@@ -472,9 +472,9 @@ export default function TensorFlow({
     }
 
     else if(whatTFMode == 'Image Classification'){
-      outputContainer.html(`
+      outputContainer.html(html`
         <img src="https://ww2.freelogovectors.net/wp-content/uploads/2018/07/tensorflow-logo.png" alt="TensorFlow Logo" width="100" />
-        <h1 class="tfh1">Mode: ` + whatTFMode + `</h1>
+        <h1 class="tfh1">Mode: ${whatTFMode}</h1>
         <main class="tfmain">
           <div class="loader">
             <h2>Loading ...</h2>
@@ -483,13 +483,13 @@ export default function TensorFlow({
           <section class="file-section any-section">
             <div class="file-group">
               <label for="file-input">Upload a picture</label>
-              <input type="file" id="file-input` + id + `" />
+              <input type="file" id="file-input${id}" />
             </div>
           </section>
 
           <section class="tfsection image-section any-section">
-            <img src="" id="tfimage` + id + `" />
-            <div id="prediction` + id + `" class="image-prediction"></div>
+            <img src="" id="tfimage${id}" />
+            <div id="prediction${id}" class="image-prediction"></div>
           </section>
 
         </main>
@@ -510,7 +510,7 @@ export default function TensorFlow({
     }
 
     else{
-      outputContainer.html(`
+      outputContainer.html(html`
         <img src="https://ww2.freelogovectors.net/wp-content/uploads/2018/07/tensorflow-logo.png" alt="TensorFlow Logo" width="400" />
       `);
     }

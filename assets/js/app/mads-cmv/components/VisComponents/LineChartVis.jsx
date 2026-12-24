@@ -27,6 +27,7 @@ import _ from 'lodash';
 
 import * as allPal from "@bokeh/bokehjs/build/js/lib/api/palettes";
 import { cmMax } from '../Views/FormUtils';
+import { tooltipField } from './componentSupport/bokehSupport';
 
 //-------------------------------------------------------------------------------------------------
 
@@ -198,8 +199,8 @@ export default function LineChart({
             source: bData,
           });
           const tooltip = [
-            [xData, '@{'+xData+'}'],
-            [dataKeys[i], '@{'+ dataKeys[i] + '}'],
+            [xData, tooltipField(xData)],
+            [dataKeys[i], tooltipField(dataKeys[i])],
           ]
           fig.add_tools(new Bokeh.HoverTool({ tooltips: tooltip, renderers: [renderer] }));
           if(internalOptions.lineMarkersEnabled){

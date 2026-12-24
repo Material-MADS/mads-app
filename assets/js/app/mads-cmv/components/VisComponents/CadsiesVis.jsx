@@ -23,6 +23,7 @@ import './CadsiesVisStyles.css';
 import { rgbToHex } from './VisCompUtils';
 
 import $ from "jquery";
+import { html, sanitizeHtml, trusted } from './componentSupport/safeHtml';
 
 //-------------------------------------------------------------------------------------------------
 
@@ -129,7 +130,7 @@ function startDrag(event, rootNode, id) {
       });
 
       duplicate.addClass('tooltip');
-      duplicate.html(`<span class="tooltiptext">${objectId}</span>`+duplicate.html());
+      duplicate.prepend($('<span class="tooltiptext">').text(objectId));
 
       duplicate.on('contextmenu', function (event) { showContextMenu(event, duplicate, rootNode, id); });
 
@@ -280,7 +281,7 @@ function duplicateElement(event, rootNode, id) {
       top: dropLocation.top + 'px',
     });
 
-    newDuplicate.find('.tooltiptext').html(newObjectId);
+    newDuplicate.find('.tooltiptext').text(newObjectId);
     newDuplicate.on('contextmenu', function (e) { showContextMenu(e, newDuplicate, rootNode, id); });
   }
 
@@ -315,16 +316,16 @@ function openSettingsForm(event, rootNode, id) {
       let inputType = 'text';
       contentsStr += `<div class="form-row">`;
       if(key.toLowerCase().includes('color')){
-        contentsStr += `<div class="color-display" style="${cssKey}: ${cssVal};"></div>`;
+        contentsStr += html`<div class="color-display" style="${cssKey}: ${cssVal};"></div>`;
         inputType = 'color';
         cssVal = rgbToHex(cssVal);
       }
       if(key.toLowerCase().includes('text')){
         cssVal = clickedElement.html().substr(clickedElement.html().indexOf('</span>')+7);
       }
-      contentsStr += `
+      contentsStr += html`
         <label class="label-width" for="${cssKey}_${id}_${objectId}">${cssKey}:</label>
-        <input ${(inputType == 'text' ? ' class="form-input"' : '')} type="${inputType}" id="${cssKey}_${id}_${objectId}" value="${cssVal}">
+        <input class="${inputType == 'text' ? 'form-input' : ''}" type="${inputType}" id="${cssKey}_${id}_${objectId}" value="${cssVal}">
         </div>
       `;
     }
@@ -334,7 +335,7 @@ function openSettingsForm(event, rootNode, id) {
     const toop = JSON.parse(clickedElement[0].dataset["cp"]);
     for (const [key, value] of Object.entries(toop)) {
       contentsStr += `<div class="form-row">`;
-      contentsStr += `
+      contentsStr += html`
         <label class="label-width" for="${key}_${id}_${objectId}">${key}:</label>
         <input class="form-input" type="text" id="${key}_${id}_${objectId}" value="${value}">
         </div>
@@ -344,12 +345,12 @@ function openSettingsForm(event, rootNode, id) {
     contentsStr += "<hr>";
 
     // Create the settings form
-    const modal = $(`
+    const modal = $(html`
       <div class="modal">
         <h2>${objectId}</h2>
         <hr>
         <div class="form-grid">
-          ${contentsStr}
+          ${trusted(contentsStr)}
         </div>
         <div class="button-container">
           <button id="cancelSettingsButton_${id}">Cancel</button>
@@ -403,7 +404,7 @@ function submitSettings(rootNode, objectId, id, templateId) {
     const cssKey = CamelToSnake(key);
     const newVal = $('#'+cssKey+'_'+id+'_'+objectId).val();
     if(key.toLowerCase().includes('text')){
-      thisObj.html(`<span class="tooltiptext">${objectId}</span>`+newVal);
+      thisObj.html(html`<span class="tooltiptext">${objectId}</span>${trusted(sanitizeHtml(newVal))}`);
     }
     else{
       thisObj.css(cssKey, newVal);
@@ -514,7 +515,7 @@ export default function Cadsies({
         else { txtStr += value }
       }
 
-      elemObjectsStr += `<div id='cadsiesTemplate${i}' style='${styleStr}' class='draggable' data-template-id='${i}' data-cp='${dataStr}'>${txtStr}</div>`;
+      elemObjectsStr += html`<div id='cadsiesTemplate${i}' style='${styleStr}' class='draggable' data-template-id='${i}' data-cp='${dataStr}'>${trusted(sanitizeHtml(txtStr))}</div>`;
     }
 
     let wsMemory = "";
@@ -522,13 +523,13 @@ export default function Cadsies({
       wsMemory = thisComponent[id].currentWS;
     }
 
-    $(rootNode.current).append(`
+    $(rootNode.current).append(html`
       <div class="cadsiesBody" style="width: ${internalOptions.extent.width}${internalOptions.extentUnit.width}; height: ${internalOptions.extent.height}${internalOptions.extentUnit.height};">
         <div id="container_${id}" style="display: flex; height: 100%;">
           <div id="smallerArea_${id}" style="border: 1px solid #ccc; overflow-y: auto; flex: 0 0 auto;">
-            ${elemObjectsStr}
+            ${trusted(elemObjectsStr)}
           </div>
-          <div id="largerArea_${id}" style="border: 1px solid #ccc; flex: 1; position: relative;">${wsMemory}</div>
+          <div id="largerArea_${id}" style="border: 1px solid #ccc; flex: 1; position: relative;">${trusted(sanitizeHtml(wsMemory))}</div>
           <div id="contextMenu_${id}" class="context-menu">
             <div data-action="delete">Delete</div>
             <div data-action="openSettings">Open Settings</div>

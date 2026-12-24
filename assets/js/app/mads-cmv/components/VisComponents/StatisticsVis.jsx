@@ -28,6 +28,7 @@ import * as Bokeh from '@bokeh/bokehjs';
 
 import $ from "jquery";
 import { Greys9 } from '@bokeh/bokehjs/build/js/lib/api/palettes';
+import { createTableColumn } from './componentSupport/bokehSupport';
 
 //-------------------------------------------------------------------------------------------------
 
@@ -170,13 +171,7 @@ class StatisticsVis extends Component {
 
       const ds = new Bokeh.ColumnDataSource({ data: tmpData });
 
-      const displayColumns = columns.map((v) => {
-        const c = new Bokeh.Tables.TableColumn({
-          field: v,
-          title: v,
-        });
-        return c;
-      });
+      const displayColumns = columns.map((v) => createTableColumn(v));
       const params = Object.assign({}, defaultOptions, options);
         fig = new Bokeh.Tables.DataTable({
           source: ds,

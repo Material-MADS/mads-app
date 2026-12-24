@@ -256,7 +256,7 @@ export default class OptimizerClassificationVis extends Component {
           );
 
         });
-        const tips_auc_r = "<div style='padding:2.5px 0px'><p><strong> @legend </strong><br /> FPR: @x{0.000} <br /> TPR: @y{0.000}<br /> AUC: @auc{0.000}</p></div>";
+        const tips_auc_r = [['ROC', '@legend'], ['FPR', '@x{0.000}'], ['TPR', '@y{0.000}'], ['AUC', '@auc{0.000}']];
         this.mainFigure.add_tools(new Bokeh.HoverTool({tooltips: tips_auc_r, renderers: Object.values(roc_repeats_lines), description: "Repeats ROC Tooltips"},))
 
         const roc_mean_data = new Bokeh.ColumnDataSource({
@@ -292,7 +292,7 @@ export default class OptimizerClassificationVis extends Component {
         });
         this.mainFigure.add_layout(roc_mean_fill);
 
-        const tips_auc = "<div style='padding:2.5px 0px'><p><strong>Mean ROC</strong><br /> FPR: @x{0.000}<br /> TPR: @y{0.000}±@std_tpr{0.000}<br /> AUC: @auc{0.000}±@std_auc{0.000}</p></div>";
+        const tips_auc = [['ROC', 'Mean'], ['FPR', '@x{0.000}'], ['TPR', '@y{0.000}±@std_tpr{0.000}'], ['AUC', '@auc{0.000}±@std_auc{0.000}']];
         this.mainFigure.add_tools(new Bokeh.HoverTool({tooltips: tips_auc, renderers: [roc_mean_line], description: "Mean ROC Tooltips"},))
 
         this.mainFigure.legend.location = 'bottom_right';

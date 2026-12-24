@@ -26,6 +26,7 @@ import * as Bokeh from "@bokeh/bokehjs";
 import * as allPal from "@bokeh/bokehjs/build/js/lib/api/palettes";
 import { cmMax } from '../Views/FormUtils';
 import _ from 'lodash';
+import { tooltipField, tooltipText } from './componentSupport/bokehSupport';
 
 //-------------------------------------------------------------------------------------------------
 
@@ -257,13 +258,13 @@ export default class HeatMap extends Component {
       if(activeHeatValUnit == "%%"){ activeHeatValUnit = "%" }
       const tooltip = activeToolTipTitles.length == 2 ?
       [
-        [activeToolTipTitles[0], '@'+xData+' @'+yData],
-        [activeToolTipTitles[1], '@'+heatVal+' '+activeHeatValUnit],
+        [activeToolTipTitles[0], tooltipField(xData)+' '+tooltipField(yData)],
+        [activeToolTipTitles[1], tooltipField(heatVal)+' '+tooltipText(activeHeatValUnit)],
       ] :
       [
-        [activeToolTipTitles[0], '@'+xData],
-        [activeToolTipTitles[1], '@'+yData],
-        [activeToolTipTitles[2], '@'+heatVal+' '+activeHeatValUnit],
+        [activeToolTipTitles[0], tooltipField(xData)],
+        [activeToolTipTitles[1], tooltipField(yData)],
+        [activeToolTipTitles[2], tooltipField(heatVal)+' '+tooltipText(activeHeatValUnit)],
       ];
 
       this.mainFigure.add_tools(new Bokeh.HoverTool({ tooltips: tooltip, renderers: [renderer] }));

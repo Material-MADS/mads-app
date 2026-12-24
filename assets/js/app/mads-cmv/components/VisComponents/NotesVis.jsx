@@ -1,5 +1,6 @@
-import React from "react";
+import React, { useMemo } from "react";
 import PropTypes from "prop-types";
+import { sanitizeNote } from './componentSupport/safeHtml';
 
 const defaultOptions = {
   title: "",
@@ -18,6 +19,7 @@ const defaultOptions = {
 
 const htmlToPlainText = (html) => {
   const tmp = document.createElement("div");
+  // eslint-disable-next-line no-restricted-syntax -- sanitized by sanitizeNote
   tmp.innerHTML = html || "";
   return tmp.innerText || tmp.textContent || "";
 };
@@ -39,6 +41,7 @@ const htmlToMarkdown = (html) => {
   markdown = markdown.replace(/<[^>]+>/g, "");
 
   const tmp = document.createElement("textarea");
+  // eslint-disable-next-line no-restricted-syntax -- sanitized by sanitizeNote
   tmp.innerHTML = markdown;
 
   return tmp.value.trim();
@@ -72,6 +75,9 @@ export default function Notes({ options }) {
       ...((options && options.extent) || {}),
     },
   };
+
+  // The exports read the content as HTML too, so clean it here, once.
+  const content = useMemo(() => sanitizeNote(internalOptions.content), [internalOptions.content]);
 
   const getNoteTypeBadgeStyle = (noteType) => {
     const colors = {
@@ -114,7 +120,7 @@ export default function Notes({ options }) {
     }
 
     lines.push("");
-    lines.push(htmlToPlainText(internalOptions.content));
+    lines.push(htmlToPlainText(content));
 
     downloadTextFile(
       makeSafeFilename(internalOptions.title, "txt"),
@@ -145,7 +151,7 @@ export default function Notes({ options }) {
     }
 
     lines.push("");
-    lines.push(htmlToMarkdown(internalOptions.content));
+    lines.push(htmlToMarkdown(content));
 
     downloadTextFile(
       makeSafeFilename(internalOptions.title, "md"),
@@ -236,8 +242,9 @@ export default function Notes({ options }) {
           lineHeight: "1.45",
           backgroundColor: "rgba(255,255,255,0.1)",
         }}
+        // eslint-disable-next-line no-restricted-syntax -- sanitized by sanitizeNote
         dangerouslySetInnerHTML={{
-          __html: internalOptions.content || "<p><em>No note content yet.</em></p>",
+          __html: content || "<p><em>No note content yet.</em></p>",
         }}
       />
 

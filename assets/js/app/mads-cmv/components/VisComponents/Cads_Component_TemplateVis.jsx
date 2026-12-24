@@ -22,6 +22,7 @@ import PropTypes from "prop-types";
 import './Cads_Component_TemplateVisStyles.css';
 
 import $ from "jquery";
+import { html } from './componentSupport/safeHtml';
 
 //-------------------------------------------------------------------------------------------------
 
@@ -65,18 +66,18 @@ export default function Cads_Component_Template({
   const createChart = async () => {
     $(rootNode.current).empty();
 
-    $(rootNode.current).append(`
+    $(rootNode.current).append(html`
       <div class="compBody">
-        <div className="main" id="outputContainer` + id + `" style="
+        <div className="main" id="outputContainer${id}" style="
           position: relative;
           border: solid black 1px;
           padding: 10px;
           font-weight: bold;
           font-size: 20px;
-          width: ` + internalOptions.extent.width + `;
+          width: ${internalOptions.extent.width};
         ">
         </div>
-        <div>Server Say: ` + data.content + `</div>
+        <div>Server Say: ${data.content}</div>
       </div>`
     );
 
@@ -86,23 +87,23 @@ export default function Cads_Component_Template({
     if(whatChoice == 'Something'){
       const whatParameter = internalOptions.anotherThing;
 
-      outputContainer.html(`
-        <h1 class="compH1Style">Choice: ` + whatChoice + `</h1>
-        <p>We are going to do something ` + whatParameter + ` times</p>
+      outputContainer.html(html`
+        <h1 class="compH1Style">Choice: ${whatChoice}</h1>
+        <p>We are going to do something ${whatParameter} times</p>
       `);
     }
 
     else if(whatChoice == 'Something Else'){
       const whatParameter = internalOptions.diff;
 
-      outputContainer.html(`
-        <h1 class="compH1Style">Choice: ` + whatChoice + `</h1>
-        <p>We are going to do something else, that is related to ` + whatParameter + `</p>
+      outputContainer.html(html`
+        <h1 class="compH1Style">Choice: ${whatChoice}</h1>
+        <p>We are going to do something else, that is related to ${whatParameter}</p>
       `);
     }
 
     else{
-      outputContainer.html(`
+      outputContainer.html(html`
         <h1 class="compH1Style">Choice: None</h1>
         <p>We are going to do nothing (right now)</p>
       `);
