@@ -131,6 +131,11 @@ bin/appctl rollback          # start the image kept by the last update
 
 It never removes volumes or images. `rollback` does not undo database migrations: restore the dump that `update` took if needed. Set `BACKUP_DIR` to write backups elsewhere.
 
+#### Upgrading to 2.1.0
+
+- Users must reach the site over HTTPS, or at `http://localhost`: browsers no longer send the
+  login cookie over plain HTTP to other addresses.
+
 #### Upgrading to 2.0.0 (Django 5.2)
 
 - Move the database to PostgreSQL 14 or later first (next section); 1.x runs on both.

@@ -42,7 +42,9 @@ def production_settings(**env):
     code = (
         'import json, django; django.setup(); from django.conf import settings; '
         'print(json.dumps({"STORAGES": settings.STORAGES, '
-        '"CSRF_TRUSTED_ORIGINS": list(settings.CSRF_TRUSTED_ORIGINS)}))'
+        '"CSRF_TRUSTED_ORIGINS": list(settings.CSRF_TRUSTED_ORIGINS), '
+        '"SESSION_COOKIE_SECURE": settings.SESSION_COOKIE_SECURE, '
+        '"CSRF_COOKIE_SECURE": settings.CSRF_COOKIE_SECURE}))'
     )
     child_env = {key: value for key, value in os.environ.items()
                  if key not in SERVER_ENV and key != 'CSRF_TRUSTED_ORIGINS'}
@@ -73,6 +75,11 @@ class ProductionSettingsTest(SimpleTestCase):
             CSRF_TRUSTED_ORIGINS='https://cads.example.org,https://cads.example.org:8443',
         )['CSRF_TRUSTED_ORIGINS']
         self.assertEqual(origins, ['https://cads.example.org', 'https://cads.example.org:8443'])
+
+    def test_cookies_are_sent_over_https_only(self):
+        settings = production_settings()
+        self.assertIs(settings['SESSION_COOKIE_SECURE'], True)
+        self.assertIs(settings['CSRF_COOKIE_SECURE'], True)
 
 
 class RemovedSettingsTest(SimpleTestCase):
