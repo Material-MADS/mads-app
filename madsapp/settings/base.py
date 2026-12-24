@@ -78,7 +78,6 @@ INSTALLED_APPS = [
     "private_storage",
     "django_js_reverse",
     "django_vite",
-    "import_export",
     "corsheaders",
     "crequest",
     "common",

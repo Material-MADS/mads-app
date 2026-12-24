@@ -8,7 +8,6 @@ dependencies = [
     "celery[redis]",
     "django-model-utils",
     "django-js-reverse",
-    "django-import-export",
     "python-decouple",
     "brotli",
     "django-log-request-id",
