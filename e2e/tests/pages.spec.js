@@ -39,3 +39,17 @@ test('the data source page shows the rows and filters the columns', async ({ use
   await page.getByText('Select All').click();
   await expect(column).toBeVisible();
 });
+
+test('the More page links to the licenses of the third-party software', async ({ userPage }) => {
+  await userPage.goto('/more/');
+  const link = userPage.getByRole('link', { name: 'Licenses of the third-party software' });
+  const response = await userPage.request.get(await link.getAttribute('href'));
+
+  expect(response.status()).toBe(200);
+  expect(response.headers()['content-type']).toBe('text/plain; charset="utf-8"');
+  const text = await response.text();
+  // An npm package, and code that Vite cannot know about.
+  expect(text).toMatch(/^## react - .*\(MIT\)$/m);
+  expect(text).toContain('## ChemDoodle Web Components');
+  expect(text).toContain('GNU GENERAL PUBLIC LICENSE');
+});
