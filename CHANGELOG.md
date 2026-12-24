@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.0.1](https://github.com/Material-MADS/mads-app/compare/v2.0.0...v2.0.1) (2026-12-24)
+
+
+### Bug fixes
+
+* stop ChemDoodle from sending page addresses to its maker ([#217](https://github.com/Material-MADS/mads-app/issues/217)) ([c137813](https://github.com/Material-MADS/mads-app/commit/c137813b69f9490f3886a50d0219daa6866965a1))
+* upgrade Django REST framework to 3.18 and remove /docs/ ([#215](https://github.com/Material-MADS/mads-app/issues/215)) ([890e33b](https://github.com/Material-MADS/mads-app/commit/890e33b50031cbeede3efe7d478f6b06b8629564))
+
 ## [2.0.0](https://github.com/Material-MADS/mads-app/compare/v1.1.3...v2.0.0) (2026-12-22)
 
 
