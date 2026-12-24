@@ -25,14 +25,9 @@ from django.views.generic import TemplateView
 import django_js_reverse.views
 import private_storage.urls
 import datamanagement
-from rest_framework.documentation import include_docs_urls
-from rest_framework.schemas import get_schema_view
-from rest_framework.views import exception_handler
 from markdownx import urls as markdownx
 
 from users import views
-
-schema_view = get_schema_view(title='MADS APIs')
 
 #-------------------------------------------------------------------------------------------------
 
@@ -64,7 +59,6 @@ urlpatterns += [
     re_path(r'^analysis/', include(('analysis.urls', 'analysis'),)),
     re_path(r'^prediction/', include(('prediction.urls', 'prediction'))),
     re_path(r'^docs-static/', include(('docs.urls', 'docs'))),
-    re_path(r'^docs/', include_docs_urls(title='MADS APIs')),
     re_path(r'^more/', include(('more.urls', 'more'))),
     # url(r'^docs/', include(('docs.urls', 'docs'))),
 ]

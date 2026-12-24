@@ -56,7 +56,6 @@ module.exports = {
   },
   globals: {
     Urls: false,
-    coreapi: false,
     $: false,
   },
   plugins: ['babel', 'react', 'react-hooks'],

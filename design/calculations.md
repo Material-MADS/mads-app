@@ -44,6 +44,9 @@ the browser sent.
   (a value out of range gets 400): trees in RandomForest and ExtraTrees
   1-1000, MLP iterations 1-5000, MLP hidden layers 1-10 with 1-1000 units
   each, histogram bins 1-1000. The number of rows is not limited.
+- A request body can be up to 10 MB: `client_max_body_size` in nginx (413)
+  and `DATA_UPLOAD_MAX_MEMORY_SIZE` in Django (400). It holds the data as
+  JSON, which is usually larger than the uploaded CSV file.
 - The ASE view reads uploaded structure files only in the formats listed in
   `limits.py` (CIF, XYZ, ASE trajectory, VASP, PDB, ASE JSON, cube, XSF),
   so a request cannot reach ASE's rarer readers. The temporary file is
