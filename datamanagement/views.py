@@ -111,7 +111,7 @@ class FilteredDataSourceListView(SingleTableMixin, FilterView):
     table_pagination = {"per_page": 10}
 
     filterset_class = DataSourceFilter
-    ordering = ["-id"]
+    ordering = ["-modified", "-id"]
 
     formhelper_class = DataSourceFilterHelper
 
