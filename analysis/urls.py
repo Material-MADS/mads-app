@@ -20,7 +20,6 @@
 #-------------------------------------------------------------------------------------------------
 from django.urls import include, path, re_path
 from rest_framework.routers import DefaultRouter
-from rest_framework.schemas import get_schema_view
 
 
 from . import views
@@ -31,8 +30,6 @@ from .api import views as api_views
 # Create a router and register our viewsets with it.
 router = DefaultRouter()
 router.register(r'api/workspaces', api_views.WorkspaceAPIViewSet, basename='workspace-api')
-
-schema_view = get_schema_view(title='MADS-analysis API')
 
 
 #-------------------------------------------------------------------------------------------------

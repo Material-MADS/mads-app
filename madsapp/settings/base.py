@@ -47,6 +47,10 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # UPLOAD LIMITS (10MB)   ...5242880 (5MB)
 FILE_UPLOAD_MAX_MEMORY_SIZE = 10485760
+# The request body without uploaded files. Calculations and saved models get
+# their data as JSON in it, so it is as large as client_max_body_size in
+# nginx.conf.example. Django's default is 2.5 MB.
+DATA_UPLOAD_MAX_MEMORY_SIZE = 10485760
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -174,7 +178,6 @@ REST_FRAMEWORK = {
         "rest_framework.authentication.TokenAuthentication",
     ),
     "DEFAULT_PERMISSION_CLASSES": ("rest_framework.permissions.IsAuthenticated",),
-    "DEFAULT_SCHEMA_CLASS": "rest_framework.schemas.coreapi.AutoSchema",
 }
 
 CORS_ORIGIN_WHITELIST = ("http://localhost:4200",)

@@ -184,6 +184,28 @@ class ViewUpdateApiSmokeTests(SmokeTestCase):
         }
 
 
+class RequestBodySizeTests(SmokeTestCase):
+    """The browser sends the data with each calculation (design/calculations.md).
+
+    DRF 3.17.2+ applies DATA_UPLOAD_MAX_MEMORY_SIZE to JSON bodies, and
+    Django's default for it is only 2.5 MB.
+    """
+
+    def post_with_body_of(self, megabytes):
+        payload = ViewUpdateApiSmokeTests.regression_payload()
+        payload['padding'] = 'x' * (megabytes * 1024 * 1024)
+        self.client.force_login(self.owner)
+        return self.client.post(
+            reverse('analysis:analysis-view-update'), payload, content_type='application/json')
+
+    def test_a_large_data_source_is_accepted(self):
+        response = self.post_with_body_of(3)
+        self.assertEqual(response.status_code, 200, response.content[:200])
+
+    def test_a_body_over_the_limit_is_refused(self):
+        self.assertEqual(self.post_with_body_of(11).status_code, 400)
+
+
 class JsReverseSmokeTests(SmokeTestCase):
 
     def test_frontend_url_names_are_exported(self):

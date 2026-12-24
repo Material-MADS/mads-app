@@ -100,11 +100,10 @@ class PageSmokeTests(SmokeTestCase):
             with self.subTest(url=url):
                 self.assertEqual(self.client.get(url).status_code, 200)
 
-    def test_api_docs_page(self):
-        # DRF's coreapi docs (/docs/) are deprecated upstream. This test may be
-        # removed together with the page when DRF is upgraded.
+    def test_api_docs_page_is_gone(self):
+        # DRF removed CoreAPI, which built this page, in 3.17 (#202).
         self.client.force_login(self.owner)
-        self.assertEqual(self.client.get('/docs/').status_code, 200)
+        self.assertEqual(self.client.get('/docs/').status_code, 404)
 
     def test_signup_page(self):
         # Signup is only routed when APP_DISABLE_SIGNUP is not "True".

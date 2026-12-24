@@ -20,9 +20,7 @@ dependencies = [
     "django-guardian",
     "rules",
     "django-private-storage",
-    # 3.16 is the last series with CoreAPI, which /docs/ and the API schemas
-    # still use (#202 moves them to OpenAPI); it supports Django 5.2.
-    "djangorestframework~=3.16.0",
+    "djangorestframework>=3.18.3",
     "django-tables2",
     "django-filter",
     "psycopg2-binary",
@@ -32,7 +30,6 @@ dependencies = [
     "scikit-learn",
     "numpy",
     "scipy",
-    "coreapi",
     "django-datatables-view",
     "python-magic",
     "djangorestframework-camel-case",
@@ -54,7 +51,6 @@ dependencies = [
     "optuna",
     "timeout-decorator",
     "ase",
-    "setuptools==67.8.0",
     "django-vite==3.2.0",
 ]
 
