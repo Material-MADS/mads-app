@@ -1,5 +1,24 @@
 # Changelog
 
+## [2.1.0](https://github.com/Material-MADS/mads-app/compare/v2.0.1...v2.1.0) (2026-12-25)
+
+
+### Features
+
+* list the licenses of the third-party software in the pages ([#220](https://github.com/Material-MADS/mads-app/issues/220)) ([9b5ec94](https://github.com/Material-MADS/mads-app/commit/9b5ec940ea558cc0d6dc2498d842efd60921f30b))
+
+
+### Bug fixes
+
+* list the resources that were changed last first ([#222](https://github.com/Material-MADS/mads-app/issues/222)) ([7705fa0](https://github.com/Material-MADS/mads-app/commit/7705fa0f1063e908610a37a7a467b0625112410a))
+* send the session and CSRF cookies over HTTPS only ([#223](https://github.com/Material-MADS/mads-app/issues/223)) ([94c80d2](https://github.com/Material-MADS/mads-app/commit/94c80d2a1e4c63ba7d89dfa0e78f38c300a56e2d))
+* show the content of workspaces and data sources as text ([#225](https://github.com/Material-MADS/mads-app/issues/225)) ([8101159](https://github.com/Material-MADS/mads-app/commit/81011590a39e2910766c7a0e8da23b3b725d7ecc))
+
+
+### Build and dependencies
+
+* remove django-import-export, which nothing uses ([#224](https://github.com/Material-MADS/mads-app/issues/224)) ([56e6502](https://github.com/Material-MADS/mads-app/commit/56e65029c5edd546e78b508d0b640e739585a1a8))
+
 ## [2.0.1](https://github.com/Material-MADS/mads-app/compare/v2.0.0...v2.0.1) (2026-12-24)
 
 
