@@ -13,8 +13,7 @@
 # Frontend: build the Vite bundles with the locked JavaScript packages.
 # The bundles do not depend on the CPU, so this stage runs on the build
 # machine's own platform instead of emulating the target one.
-# Install scripts are skipped: only canvas needs its script, and only Jest
-# uses canvas.
+# Install scripts are skipped: no package needs one for the build.
 FROM --platform=$BUILDPLATFORM node:24-bookworm AS frontend
 
 WORKDIR /usr/src/app

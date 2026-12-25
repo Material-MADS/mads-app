@@ -10,13 +10,13 @@
 // ------------------------------------------------------------------------------------------------
 // Notes: 'View' let us look at the data in various ways via multiple visualization components
 // ------------------------------------------------------------------------------------------------
-// References: 3rd Party lib ShortId
+// References: None
 =================================================================================================*/
 
 //-------------------------------------------------------------------------------------------------
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
-import * as ShortId from 'shortid';
+import createId from './createId';
 
 //-------------------------------------------------------------------------------------------------
 
@@ -26,7 +26,7 @@ import * as ShortId from 'shortid';
 //-------------------------------------------------------------------------------------------------
 export default class View {
   constructor(initialState = {}) {
-    this.id = initialState.id || ShortId.generate();
+    this.id = initialState.id || createId();
     this.name = initialState.name || '';
     this.type = initialState.type || '';
     this.rgl = initialState.rgl || {};

@@ -10,13 +10,13 @@
 // ------------------------------------------------------------------------------------------------
 // Notes: 'Color Tags' let us assign specific colors to our data as displayed in the components
 // ------------------------------------------------------------------------------------------------
-// References: 3rd Party lib ShortId
+// References: None
 =================================================================================================*/
 
 //-------------------------------------------------------------------------------------------------
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
-import * as ShortId from 'shortid';
+import createId from './createId';
 
 //-------------------------------------------------------------------------------------------------
 
@@ -26,7 +26,7 @@ import * as ShortId from 'shortid';
 //-------------------------------------------------------------------------------------------------
 export default class ColorTag {
   constructor(initialState = {}) {
-    this.id = initialState.id || ShortId.generate();
+    this.id = initialState.id || createId();
     this.color = initialState.color || '';
     this.itemIndices = initialState.itemIndices
       ? [...initialState.itemIndices]

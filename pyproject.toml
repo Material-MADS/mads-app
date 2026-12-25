@@ -2,7 +2,8 @@
 name = "mads-app"
 version = "0.0.0"
 description = "CADS/MADS - An Integrated Web-based Visual Platform for Materials Informatics"
-requires-python = "==3.11.*"
+# From 3.11.5, which the current soupsieve needs.
+requires-python = ">=3.11.5,<3.12"
 dependencies = [
     "django~=5.2.20",
     "celery[redis]",
@@ -87,7 +88,12 @@ select = ["PGH004", "TID251"]
 package = false
 # xgboost-cpu has no macOS build; elsewhere it replaces xgboost, which it
 # installs as the same module.
-override-dependencies = ["xgboost==2.1.4; sys_platform != 'linux'"]
+# chython 1.78 asks for lxml below 5, which gets no fixes any more. It only
+# uses lxml for ChemAxon files, and test_molecules.py checks it with this one.
+override-dependencies = [
+    "xgboost==2.1.4; sys_platform != 'linux'",
+    "lxml>=6.1.0",
+]
 
 [tool.uv.sources]
 doptools = { git = "https://github.com/PGantzer/DOPtools.git", branch = "CADS" }
