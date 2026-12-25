@@ -58,6 +58,13 @@ class ReadApiSmokeTests(SmokeTestCase):
             with self.subTest(path=path):
                 self.assertEqual(self.api.get(path).status_code, 404)
 
+    def test_answers_json_to_a_browser_too(self):
+        # Not the browsable API of REST framework, a page for developers.
+        response = self.api.get(
+            reverse('analysis:workspace-api-owned'), HTTP_ACCEPT='text/html,*/*;q=0.8')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response['Content-Type'], 'application/json')
+
     def test_owned_lists_contain_only_own_resources(self):
         workspaces = self.api.get(reverse('analysis:workspace-api-owned')).json()
         self.assertEqual([w['id'] for w in workspaces], [str(self.workspace.id)])
@@ -165,6 +172,25 @@ class ViewUpdateApiSmokeTests(SmokeTestCase):
         self.assertEqual(set(result), {'scores', 'd1', 'd2'})
         for predicted, expected in zip(result['d1']['y--Predicted'], [2, 4, 6, 8]):
             self.assertAlmostEqual(predicted, expected)
+
+    def test_unknown_requests_are_refused_with_a_reason(self):
+        api = APIClient()
+        api.force_authenticate(self.owner)
+        view = self.regression_payload()['view']
+        for name, payload in {
+            'unknown type': {'view': {**view, 'type': 'no-such-view'}, 'data': {}},
+            # Only the prediction API builds models.
+            'internal type': {'view': {**view, 'type': 'optimizer_model'}, 'data': {}},
+            'type is not text': {'view': {**view, 'type': ['regression']}, 'data': {}},
+            'no type': {'view': {}, 'data': {}},
+            'no view': {'data': {}},
+            'view is not an object': {'view': 'regression'},
+            'not an object': ['regression'],
+        }.items():
+            with self.subTest(name):
+                response = api.post(reverse('analysis:analysis-view-update'), payload, format='json')
+                self.assertEqual(response.status_code, 400, response.content[:300])
+                self.assertIn('view type', response.json()['detail'])
 
     @staticmethod
     def regression_payload():
