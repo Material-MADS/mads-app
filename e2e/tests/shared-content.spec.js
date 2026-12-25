@@ -293,9 +293,9 @@ test('a note keeps its text and formatting while it is edited', async ({ userPag
   const editor = page.locator('.ql-editor');
   await editor.click();
   await page.keyboard.type('plain ');
-  await page.keyboard.press('Control+b');
+  await page.keyboard.press('ControlOrMeta+b');
   await page.keyboard.type('bold');
-  await page.keyboard.press('Control+b');
+  await page.keyboard.press('ControlOrMeta+b');
   await page.keyboard.type(' & <tag> link');
   for (let i = 0; i < 4; i += 1) await page.keyboard.press('Shift+ArrowLeft');
   await page.locator('.ql-toolbar .ql-link').click();
@@ -303,7 +303,7 @@ test('a note keeps its text and formatting while it is edited', async ({ userPag
   await page.keyboard.press('Enter');
   // The caret stays where it is put.
   await editor.click();
-  await page.keyboard.press('Control+Home');
+  await page.keyboard.press(process.platform === 'darwin' ? 'Meta+ArrowUp' : 'Control+Home');
   await page.keyboard.type('Very ');
   await workspace.submitSettings();
   await expect(view).toContainText('Very plain bold & <tag> link');
