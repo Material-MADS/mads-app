@@ -31,7 +31,8 @@ for (const [count, values] of [['one category', [4]], ['two categories', [3, 1]]
   test(`a pie chart with ${count} is drawn`, async ({ userPage: page, baseURL }) => {
     const url = await saveWorkspace(page, baseURL, {
       type: 'pie',
-      settings: { targetColumn: 'n', mappings: { dimensions: 'n', values: 'v' }, options: { extent } },
+      // The view drops its data when the source has no such column.
+      settings: { targetColumn: 'temperature', mappings: { dimensions: 'n', values: 'v' }, options: { extent } },
       data: { n: ['a', 'b', 'c'].slice(0, values.length), v: values },
     });
     await page.goto(url);
