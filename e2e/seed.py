@@ -2,6 +2,8 @@
 
 Run through `manage.py shell` (see run.sh), so the app image needs no test code.
 """
+import csv
+import io
 import os
 
 from django.core.files.uploadedfile import SimpleUploadedFile
@@ -28,6 +30,22 @@ if not DataSource.objects.filter(name='E2E public data', owner=user).exists():
     source = DataSource(name='E2E public data', owner=user,
                         accessibility=DataSource.ACCESSIBILITY_PUBLIC)
     source.file = SimpleUploadedFile('e2e-public.csv', CSV.encode(), content_type='text/csv')
+    source.save()
+
+# A public data source whose name, column and cell contain HTML. The pages must
+# show them as text (shared-content.spec.js).
+def markup(name):
+    return ('<img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="'
+            ' onload="(window.ran=window.ran||[]).push(\'%s\')">' % name)
+
+
+if not DataSource.objects.filter(owner=user, name__startswith='E2E markup').exists():
+    out = io.StringIO()
+    csv.writer(out).writerows([['plain', markup('column')], [markup('cell'), 1], ['b', 2]])
+    source = DataSource(name='E2E markup ' + markup('source'), owner=user,
+                        accessibility=DataSource.ACCESSIBILITY_PUBLIC)
+    source.file = SimpleUploadedFile('e2e-markup.csv', out.getvalue().encode(),
+                                     content_type='text/csv')
     source.save()
 
 print('E2E seed done')

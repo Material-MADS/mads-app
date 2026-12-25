@@ -24,6 +24,7 @@ import $ from "jquery";
 import { fillObjectWithMissingKeys, getRGBAColorStrFromAnyColor } from './VisCompUtils';
 
 import noImg from './images/noimage.jpg';
+import { html } from './componentSupport/safeHtml';
 
 //-------------------------------------------------------------------------------------------------
 
@@ -283,28 +284,28 @@ export default function ImageView({
     }
 
     const cssFilters = internalOptions.cssFilters.isEnabled ? internalOptions.cssFilters : {grayscaleVal: 0, blurVal: 0, brightnessVal: 100, contrastVal: 100, hueRotateVal: 0, invertVal: 0, opacityVal: 100, saturateVal: 100, sepiaVal: 0,};
-    $(rootNode.current).append(`
+    $(rootNode.current).append(html`
       <div>
         <figure>
-          <label id="CadsWSUserImageTitle` + id + `" style="font-weight: bold; font-size: 16px;"></label></br>
-          <div id="drawingContainer` + id + `" style="
+          <label id="CadsWSUserImageTitle${id}" style="font-weight: bold; font-size: 16px;"></label></br>
+          <div id="drawingContainer${id}" style="
             position: relative;
-            border: ` + internalOptions.border.style + ` ` + internalOptions.border.color + ` ` + internalOptions.border.size + `px;
-            width: ` + internalOptions.extent.width + `;
+            border: ${internalOptions.border.style} ${internalOptions.border.color} ${internalOptions.border.size}px;
+            width: ${internalOptions.extent.width};
             height: 280;
           ">
-            <img id="CadsWSUserImage` + id + `"
+            <img id="CadsWSUserImage${id}"
               src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
               style="
                 position:absolute;
-                padding: ` + internalOptions.pad + `px;
-                filter: grayscale(` + cssFilters.grayscaleVal + `%) blur(` + cssFilters.blurVal + `px) brightness(` + cssFilters.brightnessVal + `%) contrast(` + cssFilters.contrastVal + `%) hue-rotate(` + cssFilters.hueRotateVal + `deg) invert(` + cssFilters.invertVal + `%) saturate(` + cssFilters.saturateVal + `%) sepia(` + cssFilters.sepiaVal + `%) opacity(` + cssFilters.opacityVal + `%);
+                padding: ${internalOptions.pad}px;
+                filter: grayscale(${cssFilters.grayscaleVal}%) blur(${cssFilters.blurVal}px) brightness(${cssFilters.brightnessVal}%) contrast(${cssFilters.contrastVal}%) hue-rotate(${cssFilters.hueRotateVal}deg) invert(${cssFilters.invertVal}%) saturate(${cssFilters.saturateVal}%) sepia(${cssFilters.sepiaVal}%) opacity(${cssFilters.opacityVal}%);
               "
-              width="` + internalOptions.extent.width + `"
+              width="${internalOptions.extent.width}"
             />
-            <canvas id="drawSurface` + id + `" style="position: absolute;"></canvas>
+            <canvas id="drawSurface${id}" style="position: absolute;"></canvas>
           </div>
-          <figcaption id="CadsWSUserImageCaption` + id + `"style="font-style: italic; font-size: 12px; font-weight: lighter; text-align: center;"></figcaption>
+          <figcaption id="CadsWSUserImageCaption${id}"style="font-style: italic; font-size: 12px; font-weight: lighter; text-align: center;"></figcaption>
         </figure>
       </div>`
     );

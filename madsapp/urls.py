@@ -23,7 +23,7 @@ from django.conf.urls.static import static
 from django.views.generic import TemplateView
 
 import django_js_reverse.views
-import private_storage.urls
+from private_storage.views import PrivateStorageView
 import datamanagement
 from markdownx import urls as markdownx
 
@@ -39,7 +39,13 @@ urlpatterns = [
 
 
     re_path(r'^jsreverse/$', django_js_reverse.views.urls_js, name='js_reverse'),
-    re_path('^private-media/', include(private_storage.urls)),
+    # Users upload these files, so the browser must save them, not open them.
+    # The storage finds its URL by this name.
+    re_path(
+        r'^private-media/(?P<path>.*)$',
+        PrivateStorageView.as_view(content_disposition='attachment'),
+        name='serve_private_file',
+    ),
 
     # url(r'^$', TemplateView.as_view(template_name='exampleapp/itworks.html'), name='test'),
     re_path(r'^$', TemplateView.as_view(template_name='index.html'), name='home'),

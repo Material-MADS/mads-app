@@ -240,7 +240,8 @@ def get_data(request, id):
     contents, file_type, columns = get_contents_from_file(target.file)
 
     if file_type == "csv":
-        return HttpResponse(contents)
+        # Not the default text/html: a browser would open the data as a page.
+        return HttpResponse(contents, content_type="application/json")
 
     return HttpResponseServerError("The file type is not supported.")
 #-------------------------------------------------------------------------------------------------

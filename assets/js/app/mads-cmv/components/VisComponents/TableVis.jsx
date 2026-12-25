@@ -29,6 +29,7 @@ import * as Bokeh from '@bokeh/bokehjs';
 
 
 import api from '../../api';
+import { createCellFormatter, createTableColumn } from './componentSupport/bokehSupport';
 
 
 //To Surpress unwanted warnings
@@ -182,51 +183,9 @@ class BokehTable extends Component {
     });
     this.cds = new Bokeh.ColumnDataSource({ data: tmpData });
 
-    const tString = JSON.stringify(colorTags);
-    const template = `
-      <div style="color:<%=
-        (function() {
-          var colorTags = ${tString}
-          var color = 'black'
-          colorTags.forEach(t => {
-            if (t.itemIndices.includes(__bkdt_internal_index__)) {
-              color = t.color;
-              return;
-            }
-          });
-          return color;
-        }())
-      %>"><%= value %></div>
-    `;
-    const formatter = new Bokeh.Tables.HTMLTemplateFormatter({ template });
+    const formatter = createCellFormatter(colorTags);
 
-    let displayColumns = colNamesInProperOrder.map((v) => {
-      const c = new Bokeh.Tables.TableColumn({
-        field: v,
-        title: v,
-        formatter,
-      });
-      return c;
-    });
-    // if (columns.length > 0) {
-    //   displayColumns = columns.map((v) => {
-    //     const c = new Bokeh.Tables.TableColumn({
-    //       field: v,
-    //       title: v,
-    //       formatter,
-    //     });
-    //     return c;
-    //   });
-    // } else {
-    //   displayColumns = colNamesInOriginalOrder.map((v) => {
-    //     const c = new Bokeh.Tables.TableColumn({
-    //       field: v,
-    //       title: v,
-    //       formatter,
-    //     });
-    //     return c;
-    //   });
-    // }
+    let displayColumns = colNamesInProperOrder.map((v) => createTableColumn(v, { formatter }));
 
     // selection
     if (selectedIndices.length > 0) {

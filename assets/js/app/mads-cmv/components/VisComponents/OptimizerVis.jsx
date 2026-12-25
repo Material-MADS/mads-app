@@ -362,7 +362,7 @@ export default class OptimizerVis extends Component {
       });
       this.mainFigure.add_layout(whiskers);
 
-      const tips_train = "<div style='padding:2.5px 0px'><p>Index: $index <br /> True: @x{0.000} <br /> Predicted: @y{0.000}±@y_i{0.000}</p></div>";
+      const tips_train = [['Index', '$index'], ['True', '@x{0.000}'], ['Predicted', '@y{0.000}±@y_i{0.000}']];
       this.mainFigure.add_tools(new Bokeh.HoverTool({tooltips: tips_train, renderers: [circles], description: "Training Tooltips"},))
 
       // Plot Test data if such exists
@@ -402,7 +402,7 @@ export default class OptimizerVis extends Component {
           this.handleSelectedIndicesChange();
         });
 
-        const tips_test = "<div style='padding:2.5px 0px'><p>Index: @true_index <br /> True: @x2{0.000} <br /> Predicted: @y2{0.000}</p></div>";
+        const tips_test = [['Index', '@true_index'], ['True', '@x2{0.000}'], ['Predicted', '@y2{0.000}']];
         this.mainFigure.add_tools(new Bokeh.HoverTool({tooltips: tips_test, renderers: [circles2], description: "Test Tooltips"},))
       }
 

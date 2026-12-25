@@ -30,6 +30,7 @@ import './NetworkAnalysisVisStyles.css';
 
 import _ from 'lodash';
 import $ from "jquery";
+import { html } from './componentSupport/safeHtml';
 
 //-------------------------------------------------------------------------------------------------
 
@@ -562,7 +563,7 @@ export default function NetworkAnalysis({
         // console.log(linkedEdges)
 
         // Set Tooltip contents
-        tooltip.html(`
+        tooltip.html(html`
           <font size="3"><b>《 ${node.id}》</b></font><br>
           <strong>Link count</strong> ${linkCount}<br>
           <strong>Link to:</strong> ${linkTargets}
@@ -723,9 +724,7 @@ export default function NetworkAnalysis({
         node.attr('stroke', d => {return shortestPath.includes(d.id) ? '#000':'#fff' });
 
         const pathContents= shortestPath.join(' ⇒ ');
-        setHighlightedInfo(`
-          <string><b>${pathContents}</b></string>
-       `);
+        setHighlightedInfo(pathContents);
         setHighlightedInfoOpen((prev) => true);
       };
 
@@ -976,7 +975,7 @@ export default function NetworkAnalysis({
   const PopupNodeInfo = () => (
     <Popup id={'infoPopup'} context={rootNode} position={"top left"} wide={true} offset={highlightedInfoOffset} 
       open={highlightedInfoOpen} style={{zIndex: '900'}}>
-      <div dangerouslySetInnerHTML={{__html: highlightedInfo}} />             
+      <div><b>{highlightedInfo}</b></div>
     </Popup>
   ) 
 

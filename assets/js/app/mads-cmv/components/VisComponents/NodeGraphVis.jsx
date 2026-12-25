@@ -34,6 +34,7 @@ import noImg from './images/noimage.jpg';
 import isSelectedImg from './images/isSelectedImg.png';
 
 import { Turbo256 } from '@bokeh/bokehjs/build/js/lib/api/palettes';
+import { html } from './componentSupport/safeHtml';
 
 
 
@@ -622,7 +623,7 @@ export default function NodeGraph({
   const gs = useRef();
 
   const [nodeInfoOpen, setNodeInfoOpen] = useState(false);
-  const [nodeInfoContent, setNodeInfoContent] = useState('');
+  const [nodeInfoContent, setNodeInfoContent] = useState(null);
   const [pinned, setPinned] = useState(false);
   const [nodeLabelEnabled, setNodeLabelEnabled] = useState(false);
   const [linkLabelEnabled, setLinkLabelEnabled] = useState(false);
@@ -631,7 +632,7 @@ export default function NodeGraph({
 
   const PopupNodeInfo = () => (
     <Popup id={'infoPopup'} context={rootNode} position={"top left"} offset={nodeInfoOffset} open={nodeInfoOpen} style={{zIndex: '100'}}>
-      <div dangerouslySetInnerHTML={{__html: nodeInfoContent}} />
+      <div>{nodeInfoContent}</div>
     </Popup>
   )
 
@@ -640,23 +641,21 @@ export default function NodeGraph({
   }
 
   const handleMouseEnter = (node) => {
-    var linkNodesIdsStr = "";
-    for(var i = 0; i < node.links.length; i++){
-      if(node.links[i].fromId != node.id){ linkNodesIdsStr += '<li style="margin-left: 10px;">' + node.links[i].fromId + '</li>'; }
-      if(node.links[i].toId != node.id){ linkNodesIdsStr += '<li style="margin-left: 10px;">' + node.links[i].toId + '</li>'; }
-      if(i == 3 && node.links.length > 4){ linkNodesIdsStr += '<li style="margin-left: 10px;">...and ' + (node.links.length-4) + ' more</li>'; break; }
-    }
+    const neighbours = node.links.flatMap((link) => [link.fromId, link.toId]).filter((n) => n != node.id);
     var cn = node.data.color;
     var hexColor = '#' + (cn >> 24 & 0xFF).toString(16).padStart(2, '0') + (cn >> 16 & 0xFF).toString(16).padStart(2, '0') + (cn >> 8 & 0xFF).toString(16).padStart(2, '0') + (cn & 0xFF).toString(16).padStart(2, '0');
-    setNodeInfoContent(`
-      <h4 style="font-family: Times New Roman; color: blue; font-weight: bold;">Node: ${node.id}</h4>
-      <ul>
-        <li>Color: <span style="width: 20px; height: 20px; background-color: ${hexColor}; color: ${hexColor};">___</span>${hexColor}</li>
-        <li>Size: ${node.data.size}</li>
-        <li>Number of Links: <span style="font-weight: bold;">${node.links.length}</span></li>
-        ${linkNodesIdsStr}
-      </ul>
-    `);
+    setNodeInfoContent(
+      <>
+        <h4 style={{fontFamily: 'Times New Roman', color: 'blue', fontWeight: 'bold'}}>Node: {node.id}</h4>
+        <ul>
+          <li>Color: <span style={{backgroundColor: hexColor, color: hexColor}}>___</span>{hexColor}</li>
+          <li>Size: {node.data.size}</li>
+          <li>Number of Links: <span style={{fontWeight: 'bold'}}>{node.links.length}</span></li>
+          {neighbours.slice(0, 4).map((n, i) => <li key={i} style={{marginLeft: '10px'}}>{n}</li>)}
+          {neighbours.length > 4 && <li style={{marginLeft: '10px'}}>...and {neighbours.length - 4} more</li>}
+        </ul>
+      </>
+    );
     setNodeInfoOpen((prev) => true);
   };
 
@@ -728,12 +727,12 @@ export default function NodeGraph({
   const createChart = async () => {
     $(rootNode.current).empty();
 
-    $(rootNode.current).append(`
+    $(rootNode.current).append(html`
       <div id="${ngd}" style="position:relative; width: ${internalOptions.extent.width}px; height: ${internalOptions.extent.height}px; border: ${internalOptions.border}; background-color: ${internalOptions.bkgCol}; color: ${internalOptions.txtCol}; overflow: hidden;">
         <span id="networkTitle" style="position: absolute; font-weight: bold; font-family: Times New Roman; margin-left: 2px; margin-top: 2px; background-color: transparent;">${internalOptions.title}</span>
         <div class="graph-overlay"></div>
       </div>
-      <div name='instCont' style='width: ` + (parseInt(internalOptions.extent.width)-20) + `px; text-align: left; margin-top: -2px; line-height: 1.0; cursor: pointer;'>
+      <div name='instCont' style='width: ${parseInt(internalOptions.extent.width)-20}px; text-align: left; margin-top: -2px; line-height: 1.0; cursor: pointer;'>
         <span name='molViewInstrHdr' style='font-size: 14px; font-weight: bold;'>
           Click to show Full Instructions:</br>
         </span>
@@ -760,7 +759,7 @@ export default function NodeGraph({
     var imgNode; //Only used if images for nodes are enabled
 
     if(internalData.linkList){
-      setTimeout(function(){ $(rootNode.current).find('#networkTitle').html("Node Graph for '" + currentDataSource.name + "' data"); }, 1000);
+      setTimeout(function(){ $(rootNode.current).find('#networkTitle').text("Node Graph for '" + currentDataSource.name + "' data"); }, 1000);
 
       // Setting Layout  (including Link lengths and interaction forces)
       //---------------------------------------

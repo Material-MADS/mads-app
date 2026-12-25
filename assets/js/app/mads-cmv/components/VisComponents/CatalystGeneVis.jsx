@@ -43,6 +43,7 @@ import QuadBarChart from "./QuadBarChartVis";
 import RegressionVis from "./RegressionVis";
 import Scatter from "./ScatterVis";
 import Scatter3D from './Scatter3DVis';
+import { createCellFormatter, createTableColumn } from './componentSupport/bokehSupport';
 
 
 // CONSTANTS AND VARIABLES
@@ -762,25 +763,7 @@ function GeneTable({
     //  Initiate the rootNode
     rootNode.current.innerHTML = '';
 
-    const tString = JSON.stringify(colorTags);
-
-    const template = `
-      <div style="color:<%=
-        (function() {
-          var colorTags = ${tString}
-          var color = 'black'
-          colorTags.forEach(t => {
-            if (t.itemIndices.includes(__bkdt_internal_index__)) {
-              color = t.color;
-              return;
-            }
-          });
-          return color;
-        }())
-      %>"><%= value %></div>
-    `;
-
-    const formatter = new Bokeh.Tables.HTMLTemplateFormatter({ template });
+    const formatter = createCellFormatter(colorTags);
 
     if(!isPatternData){
       // return dataframe
@@ -799,14 +782,7 @@ function GeneTable({
       tableSource.selected.indices = [...selectedIndices];
       tableSource.connect(tableSource.selected.change, () => handleSelectedIndicesChange());
 
-      let displayColumns = colNamesInProperOrder.map((v) => {
-        const c = new Bokeh.Tables.TableColumn({
-          field: v,
-          title: v,
-          formatter,
-        });
-        return c;
-      });
+      let displayColumns = colNamesInProperOrder.map((v) => createTableColumn(v, { formatter }));
 
       const dataTable = new Bokeh.Tables.DataTable({
         source: tableSource,
@@ -823,14 +799,7 @@ function GeneTable({
       const patternData = internalData.patternCounts[similarDistance];
       const tableSource = new Bokeh.ColumnDataSource({ data: patternData });
 
-      let displayColumns = Object.keys(patternData).map((v) => {
-        const c = new Bokeh.Tables.TableColumn({
-          field: v,
-          title: v,
-          formatter,
-        });
-        return c;
-      });
+      let displayColumns = Object.keys(patternData).map((v) => createTableColumn(v, { formatter }));
 
       const dataTable = new Bokeh.Tables.DataTable({
         source: tableSource,
