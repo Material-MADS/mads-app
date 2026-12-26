@@ -103,7 +103,7 @@ export function fillObjectWithMissingKeys(from, to) {
               if (!to.hasOwnProperty(key)) {
                   to[key] = {};
               }
-              fillObject(from[key], to[key]);
+              fillObjectWithMissingKeys(from[key], to[key]);
           }
           else if (!to.hasOwnProperty(key)) {
               to[key] = from[key];

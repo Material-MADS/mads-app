@@ -275,17 +275,6 @@ function MLP_Component(props) {
       const selectionColor = options.selectionColor || defaultOptions.selectionColor;
       const nonselectionColor = options.nonselectionColor || defaultOptions.nonselectionColor;
 
-      if (filteredIndices.length > 0) {
-        const iFilter = new Bokeh.IndexFilter({
-          indices: filteredIndices,
-        });
-        const view = new Bokeh.CDSView({
-          source: cds.current,
-          filters: [iFilter],
-        });
-        circles.current.view = view;
-      }
-
 
       // Test or R2
       if (!internalData.d1.data[0].Predict) {
@@ -354,6 +343,14 @@ function MLP_Component(props) {
             legend: 'Train',
           }
         );
+
+        // Only here is a point a row of the data; a learning curve has epochs.
+        if (filteredIndices.length > 0) {
+          circles.view = new Bokeh.CDSView({
+            source: cds.current,
+            filters: [new Bokeh.IndexFilter({ indices: filteredIndices })],
+          });
+        }
 
         // y = x----------------------------------------------
         let xMax = Math.max.apply(null, x);
