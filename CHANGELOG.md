@@ -1,5 +1,20 @@
 # Changelog
 
+## [2.1.1](https://github.com/Material-MADS/mads-app/compare/v2.1.0...v2.1.1) (2026-12-26)
+
+
+### Bug fixes
+
+* draw bar and MLP charts with color tags, and overwrite classification models ([#231](https://github.com/Material-MADS/mads-app/issues/231)) ([f3417b4](https://github.com/Material-MADS/mads-app/commit/f3417b4fa0759832dccaacbe68eade36161a4d48))
+* draw pie charts with one or two categories, and the gene view before the data source list ([#230](https://github.com/Material-MADS/mads-app/issues/230)) ([5cee530](https://github.com/Material-MADS/mads-app/commit/5cee5304e881db9fc5db2415b250a0c66ef1b3bf))
+* refuse unknown view requests with 400, and answer only JSON ([#229](https://github.com/Material-MADS/mads-app/issues/229)) ([8b5ef3b](https://github.com/Material-MADS/mads-app/commit/8b5ef3bffe92e64c675734c5cb787dfa24eeee9e))
+* show pictures from the app instead of other sites ([#228](https://github.com/Material-MADS/mads-app/issues/228)) ([5d89fe8](https://github.com/Material-MADS/mads-app/commit/5d89fe864f37bd71a9b556409cf889557d0c3aae))
+
+
+### Build and dependencies
+
+* update lxml and the frontend packages, remove unused ones ([#226](https://github.com/Material-MADS/mads-app/issues/226)) ([7443117](https://github.com/Material-MADS/mads-app/commit/7443117cc4f07e3bb6d0906c3796ce4c878baadf))
+
 ## [2.1.0](https://github.com/Material-MADS/mads-app/compare/v2.0.1...v2.1.0) (2026-12-25)
 
 
