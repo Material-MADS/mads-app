@@ -19,6 +19,7 @@
 //-------------------------------------------------------------------------------------------------
 import React, { useState,useCallback } from 'react';
 import { useDropzone } from 'react-dropzone';
+import { Icon } from 'semantic-ui-react';
 
 //-------------------------------------------------------------------------------------------------
 
@@ -128,12 +129,7 @@ const DropzoneField = ({ input, meta }) => {
             &times;
           </button>
 
-          {/* image */}
-          <img
-            src="https://www.iconsdb.com/icons/preview/black/file-xxl.png"
-            alt="File icon"
-            style={{ width: '48px', height: '48px', marginBottom: '10px' }}
-          />
+          <Icon name="file" size="huge" style={{ margin: '0 0 10px' }} />
 
           {/* file name */}
           <div style={{ fontSize: '14px', wordBreak: 'break-all' }}>{fileData.name}</div>

@@ -20,7 +20,7 @@
 //-------------------------------------------------------------------------------------------------
 import React, { useState } from 'react';
 import { Field, reduxForm, change } from 'redux-form';
-import { Button, Form, Popup, Label } from 'semantic-ui-react';
+import { Button, Form, Icon, Popup, Label } from 'semantic-ui-react';
 
 import SemanticDropdown from '../FormFields/Dropdown';
 import Input from '../FormFields/Input';
@@ -458,7 +458,6 @@ const ImageViewForm = (props) => {
                 <p>
                   When enabled it allows the user to use a wide range of available SciKit Image algorithms directly out of the box without any hassle or additional setup. Just apply one or many with a few clicks and discover the world of image maipulation.<br />
                 </p>
-                <img src="https://scikit-image.org/_static/img/logo.png" alt="SciKit Image Logo" style={{width: "220px"}} />
               </Popup>
               :
             </label>
@@ -510,7 +509,7 @@ const ImageViewForm = (props) => {
                 <img src={info_grayscale} alt="Grayscale Example" style={{width: "220px"}} />
               </Popup>
               :
-              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Grayscale" target="_blank" rel="noopener noreferrer"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
+              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Grayscale" target="_blank" rel="noopener noreferrer"><Icon name="wikipedia w" aria-label="Wikipedia Link" /></a></span>} content='Wikipedia Link' size='small' />
             </label>
             <Field
               name="options.skImg.grayscaleEnabled"
@@ -582,7 +581,7 @@ const ImageViewForm = (props) => {
                 <img src={info_cannyedge2} alt="Canny Edge Detection 2 Example" style={{width: "220px"}} />
               </Popup>
               :
-              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Canny_edge_detector" target="_blank" rel="noopener noreferrer"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
+              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Canny_edge_detector" target="_blank" rel="noopener noreferrer"><Icon name="wikipedia w" aria-label="Wikipedia Link" /></a></span>} content='Wikipedia Link' size='small' />
              </label>
             <Field
               name="options.skImg.edgeDetectEnabled"
@@ -620,7 +619,7 @@ const ImageViewForm = (props) => {
                 <img src={info_colortint} alt="Color Tint Example" style={{width: "220px"}} />
               </Popup>
               :
-              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Tint,_shade_and_tone" target="_blank" rel="noopener noreferrer"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
+              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Tint,_shade_and_tone" target="_blank" rel="noopener noreferrer"><Icon name="wikipedia w" aria-label="Wikipedia Link" /></a></span>} content='Wikipedia Link' size='small' />
              </label>
             <Field
               name="options.skImg.colorTintEnabled"
@@ -653,7 +652,7 @@ const ImageViewForm = (props) => {
                 <img src={info_invertcolor} alt="Invert Color Example" style={{width: "220px"}} />
               </Popup>
               :
-              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Color_wheel" target="_blank" rel="noopener noreferrer"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
+              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Color_wheel" target="_blank" rel="noopener noreferrer"><Icon name="wikipedia w" aria-label="Wikipedia Link" /></a></span>} content='Wikipedia Link' size='small' />
              </label>
             <Field
               name="options.skImg.invertEnabled"
@@ -680,7 +679,7 @@ const ImageViewForm = (props) => {
                 <img src={info_gamma2} alt="Gamma Correction 2 Example" style={{width: "220px"}} />
               </Popup>
               :
-              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Gamma_correction" target="_blank" rel="noopener noreferrer"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
+              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Gamma_correction" target="_blank" rel="noopener noreferrer"><Icon name="wikipedia w" aria-label="Wikipedia Link" /></a></span>} content='Wikipedia Link' size='small' />
              </label>
             <Field
               name="options.skImg.gammaChangeEnabled"
@@ -716,7 +715,7 @@ const ImageViewForm = (props) => {
                 <img src={info_contrast} alt="Contrast Example" style={{width: "220px"}} />
               </Popup>
               :
-              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Contrast_(vision)" target="_blank" rel="noopener noreferrer"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
+              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Contrast_(vision)" target="_blank" rel="noopener noreferrer"><Icon name="wikipedia w" aria-label="Wikipedia Link" /></a></span>} content='Wikipedia Link' size='small' />
              </label>
             <Field
               name="options.skImg.enhanceContrastEnabled"
@@ -789,7 +788,7 @@ const ImageViewForm = (props) => {
                 <img src={info_sharpen} alt="Sharpen Example" style={{width: "220px"}} />
               </Popup>
               :
-              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Unsharp_masking" target="_blank" rel="noopener noreferrer"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
+              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Unsharp_masking" target="_blank" rel="noopener noreferrer"><Icon name="wikipedia w" aria-label="Wikipedia Link" /></a></span>} content='Wikipedia Link' size='small' />
              </label>
             <Field
               name="options.skImg.sharpenEnabled"
@@ -835,7 +834,7 @@ const ImageViewForm = (props) => {
                 <img src={info_denoise} alt="Denoising Example" style={{width: "220px"}} />
               </Popup>
               :
-              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Image_noise" target="_blank" rel="noopener noreferrer"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
+              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Image_noise" target="_blank" rel="noopener noreferrer"><Icon name="wikipedia w" aria-label="Wikipedia Link" /></a></span>} content='Wikipedia Link' size='small' />
              </label>
             <Field
               name="options.skImg.denoiseEnabled"
@@ -859,7 +858,7 @@ const ImageViewForm = (props) => {
                 <img src={info_erosion} alt="Erosion Example" style={{width: "220px"}} />
               </Popup>
               :
-              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Digital_image_processing" target="_blank" rel="noopener noreferrer"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
+              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Digital_image_processing" target="_blank" rel="noopener noreferrer"><Icon name="wikipedia w" aria-label="Wikipedia Link" /></a></span>} content='Wikipedia Link' size='small' />
              </label>
             <Field
               name="options.skImg.erosionEnabled"
@@ -895,7 +894,7 @@ const ImageViewForm = (props) => {
                 <img src={info_hsv} alt="HSV Example" style={{width: "220px"}} />
               </Popup>
               :
-              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/HSL_and_HSV" target="_blank" rel="noopener noreferrer"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
+              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/HSL_and_HSV" target="_blank" rel="noopener noreferrer"><Icon name="wikipedia w" aria-label="Wikipedia Link" /></a></span>} content='Wikipedia Link' size='small' />
              </label>
             <Field
               name="options.skImg.hueSatValEnabled"
@@ -982,7 +981,7 @@ const ImageViewForm = (props) => {
                 <img src={info_convexhull} alt="Convex Hull Example" style={{width: "220px"}} />
               </Popup>
               :
-              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Convex_hull" target="_blank" rel="noopener noreferrer"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
+              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Convex_hull" target="_blank" rel="noopener noreferrer"><Icon name="wikipedia w" aria-label="Wikipedia Link" /></a></span>} content='Wikipedia Link' size='small' />
              </label>
             <Field
               name="options.skImg.convexHullEnabled"
@@ -1007,7 +1006,7 @@ const ImageViewForm = (props) => {
                 <img src={info_ridgedetect2} alt="Ridge Detection hessian Example" style={{width: "220px"}} />
               </Popup>
               :
-              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Ridge_detection" target="_blank" rel="noopener noreferrer"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
+              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Ridge_detection" target="_blank" rel="noopener noreferrer"><Icon name="wikipedia w" aria-label="Wikipedia Link" /></a></span>} content='Wikipedia Link' size='small' />
              </label>
             <Field
               name="options.skImg.ridgeDetectionEnabled"
@@ -1120,7 +1119,7 @@ const ImageViewForm = (props) => {
                 <img src={info_thresholding} alt="Thresholding Example" style={{width: "220px"}} />
               </Popup>
               :
-              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Thresholding_(image_processing)" target="_blank" rel="noopener noreferrer"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
+              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Thresholding_(image_processing)" target="_blank" rel="noopener noreferrer"><Icon name="wikipedia w" aria-label="Wikipedia Link" /></a></span>} content='Wikipedia Link' size='small' />
              </label>
             <Field
               name="options.skImg.thresholdingEnabled"
@@ -1151,7 +1150,7 @@ const ImageViewForm = (props) => {
                 <img src={info_chanvesesegm} alt="Chan-Vese Example" style={{width: "220px"}} />
               </Popup>
               :
-              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Image_segmentation" target="_blank" rel="noopener noreferrer"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
+              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Image_segmentation" target="_blank" rel="noopener noreferrer"><Icon name="wikipedia w" aria-label="Wikipedia Link" /></a></span>} content='Wikipedia Link' size='small' />
              </label>
             <Field
               name="options.skImg.CVSegmentationEnabled"
@@ -1340,7 +1339,7 @@ const ImageViewForm = (props) => {
                 <img src={info_skeletonize} alt="Skeletonize Example" style={{width: "220px"}} />
               </Popup>
               :
-              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Morphological_skeleton" target="_blank" rel="noopener noreferrer"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
+              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Morphological_skeleton" target="_blank" rel="noopener noreferrer"><Icon name="wikipedia w" aria-label="Wikipedia Link" /></a></span>} content='Wikipedia Link' size='small' />
              </label>
             <Field
               name="options.skImg.skeletonizeEnabled"
@@ -1363,7 +1362,7 @@ const ImageViewForm = (props) => {
                 <img src={info_objdetect} alt="Object Detection Example" style={{width: "220px"}} />
               </Popup>
               :
-              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Object_detection" target="_blank" rel="noopener noreferrer"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
+              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Object_detection" target="_blank" rel="noopener noreferrer"><Icon name="wikipedia w" aria-label="Wikipedia Link" /></a></span>} content='Wikipedia Link' size='small' />
              </label>
             <Field
               name="options.skImg.objectDetectionEnabled"
@@ -1441,7 +1440,7 @@ const ImageViewForm = (props) => {
                 <img src={info_florescent} alt="Florescent Example" style={{width: "220px"}} />
               </Popup>
               :
-              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Fluorescence" target="_blank" rel="noopener noreferrer"><img src="https://en.wikipedia.org/static/images/icons/wikipedia.png" alt="Wikipedia Link" style={{width: "20px"}} /></a></span>} content='Wikipedia Link' size='small' />
+              &nbsp;&nbsp;<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}><a className='infohelp' href="https://en.wikipedia.org/wiki/Fluorescence" target="_blank" rel="noopener noreferrer"><Icon name="wikipedia w" aria-label="Wikipedia Link" /></a></span>} content='Wikipedia Link' size='small' />
              </label>
             <Field
               name="options.skImg.florescentColorsEnabled"

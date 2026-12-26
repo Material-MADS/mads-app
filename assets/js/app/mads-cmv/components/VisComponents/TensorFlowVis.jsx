@@ -407,7 +407,6 @@ export default function TensorFlow({
       }
 
       outputContainer.html(html`
-        <img src="https://ww2.freelogovectors.net/wp-content/uploads/2018/07/tensorflow-logo.png" alt="TensorFlow Logo" width="100" />
         <h1 class="tfh1">Mode: ${whatTFMode}</h1>
         <p id="status${id}">Awaiting TF.js load</p>
         <video class="tfvideo" id="webcam${id}" autoplay></video>
@@ -473,7 +472,6 @@ export default function TensorFlow({
 
     else if(whatTFMode == 'Image Classification'){
       outputContainer.html(html`
-        <img src="https://ww2.freelogovectors.net/wp-content/uploads/2018/07/tensorflow-logo.png" alt="TensorFlow Logo" width="100" />
         <h1 class="tfh1">Mode: ${whatTFMode}</h1>
         <main class="tfmain">
           <div class="loader">
@@ -511,7 +509,7 @@ export default function TensorFlow({
 
     else{
       outputContainer.html(html`
-        <img src="https://ww2.freelogovectors.net/wp-content/uploads/2018/07/tensorflow-logo.png" alt="TensorFlow Logo" width="400" />
+        <h1 class="tfh1">TensorFlow</h1>
       `);
     }
   };
