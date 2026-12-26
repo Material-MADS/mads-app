@@ -130,7 +130,7 @@ const cData_options = {
 //-------------------------------------------------------------------------------------------------
 const stories = storiesOf('Scatter3D', module);
 stories
-  .add('...empty', () => <Scatter3D />)
+  .add('...empty', () => <NetworkAnalysis />)
   .add('...with small data', () => (
     <NetworkAnalysis
       data = { data }

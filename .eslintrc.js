@@ -11,6 +11,8 @@ module.exports = {
     'prettier',
   ],
   rules: {
+    // Such a name throws only when its line runs, so nobody notices.
+    'no-undef': 'error',
     'jsx-a11y/': 0,
     'react/jsx-filename-extension': 0,
     // 'import/no-extraneous-dependencies': [
@@ -78,6 +80,7 @@ module.exports = {
   overrides: [
     {
       files: ['**/*.stories.js', '**/*.stories.jsx', '.storybook/**'],
+      globals: { module: false },
       rules: { 'no-restricted-imports': 'off' },
     },
   ],

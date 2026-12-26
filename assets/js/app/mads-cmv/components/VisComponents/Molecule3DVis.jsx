@@ -270,7 +270,7 @@ export default function Molecule3D({
           // Do nothing
         }
         else{
-          throw new Exception("Wrong Filetype");
+          throw new Error("Wrong Filetype");
         }
       } catch (error) {
         internalData.name = "MOL DATA ERROR";

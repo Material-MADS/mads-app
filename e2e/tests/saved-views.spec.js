@@ -1,9 +1,10 @@
 import { randomUUID } from 'node:crypto';
 
 import { test, expect } from './fixtures.js';
+import { coloredPixels } from './workspace-page.js';
 
 // Save a workspace with one view through the API, as the page saves it.
-const saveWorkspace = async (page, baseURL, { type, settings, data }) => {
+const saveWorkspace = async (page, baseURL, { type, settings, data, colorTags = [] }) => {
   const sources = await (await page.request.get('/datamanagement/api/datasource/')).json();
   const source = sources.find((s) => s.name.startsWith('E2E data'));
   const main = await (await page.request.get(`/datamanagement/datasources/${source.id}/content`)).json();
@@ -13,7 +14,7 @@ const saveWorkspace = async (page, baseURL, { type, settings, data }) => {
     data: {
       name: `E2E ${type} ${randomUUID()}`,
       contents: {
-        colorTags: [],
+        colorTags,
         dataSources: { selectedDataSource: source.id },
         dataset: { main, view1: data },
         selection: [],
@@ -78,4 +79,62 @@ test('a gene view shows its table when the list of data sources arrives last', a
   await page.goto(url);
   await listed;
   await expect(page.locator('.view-container .slick-cell', { hasText: 'ABC' })).toBeVisible();
+});
+
+const tag = { id: 'tag1', color: '#00aa00', itemIndices: [0, 1] };
+
+test('a bar chart is drawn when the workspace has a color tag', async ({ userPage: page, baseURL }) => {
+  const url = await saveWorkspace(page, baseURL, {
+    type: 'bar',
+    settings: {
+      mappings: { dimension: 'temperature', measures: ['yield_c2'] },
+      options: { extent, barType: 'Vertical' },
+      data: { temperature: ['700', '710', '720'], yield_c2: [5, 5.5, 6] },
+    },
+    colorTags: [tag],
+  });
+  await page.goto(url);
+  await expect.poll(() => coloredPixels(page.locator('.view-container'))).toBeGreaterThan(1000);
+});
+
+test('an MLP chart filtered by a color tag shows only the tagged points', async ({ userPage: page, baseURL }) => {
+  const values = Array.from({ length: 20 }, (_, i) => 5 + i * 0.5);
+  const draw = async (filter) => {
+    await page.goto(await saveWorkspace(page, baseURL, {
+      type: 'mlp',
+      settings: {
+        filter,
+        metric: 'True vs Predict',
+        featureColumns: ['temperature'],
+        targetColumn: 'yield_c2',
+        mappings: { x: 'yield_c2', y: 'yield_c2--Predicted' },
+        options: { extent },
+      },
+      data: { d1: { Predict: values, True: values }, d2: {} },
+      colorTags: [tag],
+    }));
+    const view = page.locator('.view-container');
+    await expect.poll(() => coloredPixels(view)).toBeGreaterThan(100);
+    return coloredPixels(view);
+  };
+  const all = await draw([]);
+  expect(await draw([tag.id])).toBeLessThan(all);
+});
+
+test('an MLP learning curve is drawn whatever the filter', async ({ userPage: page, baseURL }) => {
+  const url = await saveWorkspace(page, baseURL, {
+    type: 'mlp',
+    settings: {
+      filter: [tag.id],
+      metric: 'Loss',
+      featureColumns: ['temperature'],
+      targetColumn: 'yield_c2',
+      mappings: { x: 'yield_c2', y: 'yield_c2--Predicted' },
+      options: { extent },
+    },
+    data: { d1: { epoch: [1, 2, 3], Loss: [3, 2, 1] }, d2: {} },
+    colorTags: [tag],
+  });
+  await page.goto(url);
+  await expect.poll(() => coloredPixels(page.locator('.view-container'))).toBeGreaterThan(100);
 });

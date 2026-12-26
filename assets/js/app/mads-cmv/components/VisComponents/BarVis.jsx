@@ -20,7 +20,7 @@
 //-------------------------------------------------------------------------------------------------
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { getRGBAColorStrFromAnyColor } from './VisCompUtils';
+import { getRGBAColorStrFromAnyColor, RGB_Linear_Blend } from './VisCompUtils';
 
 import deepEqual from 'deep-equal';
 import * as Bokeh from '@bokeh/bokehjs';

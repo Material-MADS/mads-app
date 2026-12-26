@@ -37,6 +37,7 @@ const defaultOptions = {
 };
 
 let tfFromCDNAlreadyLoaded = false;
+/* global mobilenet -- set by the script that loadMobileNetModelFromCDN adds */
 let mobilenetFromCDNLoaded = false;
 //-------------------------------------------------------------------------------------------------
 

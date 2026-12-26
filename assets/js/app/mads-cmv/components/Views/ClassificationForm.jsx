@@ -41,6 +41,8 @@ import api from '../../api';
 // Form Initiation Values
 //-------------------------------------------------------------------------------------------------
 
+let confirmResolve = null;
+
 //=======================
 const getDropdownOptions = (list) =>
   list.map((i) => ({ key: i, text: i, value: i }));
