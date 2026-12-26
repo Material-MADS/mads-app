@@ -84,6 +84,10 @@ processor_map = {
     "cads_component_template": get_cads_component_template_stuff,
 }
 
+# What the page may ask for. The "..._model" entries build a model for the
+# prediction API (get_model below).
+VIEW_TYPES = frozenset(name for name in processor_map if not name.endswith("_model"))
+
 
 # -------------------------------------------------------------------------------------------------
 def process_view(data):

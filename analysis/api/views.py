@@ -23,6 +23,7 @@
 from django.db.models import Q
 import logging
 from rest_framework.generics import ( ListCreateAPIView, RetrieveUpdateDestroyAPIView )
+from rest_framework.exceptions import ParseError
 from rest_framework import permissions
 from rest_framework import viewsets
 from rest_framework.decorators import action
@@ -35,7 +36,7 @@ from ..models import Workspace
 from .serializers import WorkspaceSerializer
 from .serializers import WorkspaceSimpleSerializer
 from .permissions import IsOwnerOrReadOnly
-from .utils.processor import process_view
+from .utils.processor import VIEW_TYPES, process_view
 from users.serializers import CustomUserDetailsSerializer
 
 import sys
@@ -252,7 +253,10 @@ class ViewUpdateAPIs(APIView):
 
 
     def post(self, request):
-        result = {'status': 'success' }
+        view = request.data.get('view') if isinstance(request.data, dict) else None
+        view_type = view.get('type') if isinstance(view, dict) else None
+        if not isinstance(view_type, str) or view_type not in VIEW_TYPES:
+            raise ParseError('The request has no known view type.')
 
         result = process_view(request.data)
 
