@@ -46,3 +46,29 @@ test('a regression model is trained, saved and predicts', async ({ userPage }) =
     expect(value).toBeCloseTo(7.5, 6);
   });
 });
+
+test('a classification model can be saved again under the same name', async ({ userPage }) => {
+  const workspace = new WorkspacePage(userPage);
+  await workspace.openNew();
+  await workspace.selectDataSource(DATA_SOURCE);
+  const classification = await workspace.addView('Classification');
+
+  await workspace.openSettings(classification);
+  await workspace.chooseColumns('featureColumns', ['temperature']);
+  await workspace.chooseColumns('targetColumn', ['catalyst']);
+  const calculated = userPage.waitForResponse('**/analysis/api/view-update');
+  await workspace.submitSettings();
+  expect((await calculated).status()).toBe(200);
+
+  const name = `E2E model ${randomUUID()}`;
+  await workspace.saveModel(classification, name);
+
+  await workspace.openSettings(classification);
+  await workspace.dialog.getByRole('button', { name: 'Save model' }).click();
+  const top = userPage.locator('.ui.modal.visible').last();
+  await top.getByPlaceholder('Enter Model name...').fill(name);
+  await top.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(top).toContainText('Do you want to overwrite it?');
+  await top.getByRole('button', { name: 'OK' }).click();
+  await expect(top).toContainText('The model is stored.');
+});
