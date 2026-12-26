@@ -907,11 +907,11 @@ export default function CatalystGene({
 }){
   const internalData = data
   const internalOptions = Object.assign({}, defaultOptions, options);
-  const [currentDataSource, setCurrentDataSource] = useState({id: '', name: ''});
-  const availableDataSources = useSelector((state) => state.dataSources);
+  const [shownDataSource, setShownDataSource] = useState('');
+  const selectedDataSource = useSelector((state) => state.dataSources.selectedDataSource);
 
   // detect the change of dataset
-  const dataChanged = availableDataSources.selectedDataSource != currentDataSource.id ? true : false;
+  const dataChanged = selectedDataSource != shownDataSource;
 
   const SelComp = componentSelector(internalData, dataChanged)
 
@@ -922,11 +922,7 @@ export default function CatalystGene({
       internalOptions.title = "EMPTY CUSTOM COMPONENT";
       delete data.resetRequest;
     }
-    try {
-      if (dataChanged) {
-        setCurrentDataSource({id: availableDataSources.selectedDataSource, name: (availableDataSources.items.find(item => availableDataSources.selectedDataSource == item.id).name)})
-      }
-    } catch (error) { /*Just ignore and move on*/ }
+    setShownDataSource(selectedDataSource);
   }, [data]);
 
   return (

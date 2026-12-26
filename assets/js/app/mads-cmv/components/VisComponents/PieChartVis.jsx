@@ -23,8 +23,9 @@ import PropTypes from 'prop-types';
 import deepEqual from 'deep-equal';
 import * as Bokeh from '@bokeh/bokehjs';
 
-import * as allPal from "@bokeh/bokehjs/build/js/lib/api/palettes";
 import _ from 'lodash';
+
+import pieColors from './componentSupport/pieColors';
 
 //-------------------------------------------------------------------------------------------------
 
@@ -39,6 +40,10 @@ const defaultOptions = {
   y_range: [-1.0, 1.0],
   colorMap: 'Category20c',
 };
+
+// A little less than 2 pi. Bokeh keeps angles as 32-bit floats, where 2 pi is
+// rounded up; a single slice would then count as empty and show no tooltip.
+const FULL_CIRCLE = 2 * Math.PI * (1 - 1e-6);
 //-------------------------------------------------------------------------------------------------
 
 
@@ -182,38 +187,13 @@ export default class PieChart extends Component {
     if(internalData[dimensions]){
       const sum = Bokeh.LinAlg.sum(internalData[values]);
       const angles = internalData[values].map((v) => {
-        return (v / sum) * 2 * Math.PI;
+        return (v / sum) * FULL_CIRCLE;
       });
 
       const percentage = internalData[values].map((v) => { return ((v / sum) * 100).toFixed(1); });
 
-      let colors = [];
-      var cm = (allPal[(internalOptions.colorMap + angles.length)] != undefined) ? allPal[(internalOptions.colorMap + angles.length)] : allPal[(internalOptions.colorMap + '_' + angles.length)];
-      if(angles.length <= 20){
-        if(cm != undefined){
-          colors = cm.slice(0, angles.length);
-        }
-        else{
-          colors = allPal[(defaultOptions.colorMap + '_' + angles.length)];
-          internalOptions.colorMap = defaultOptions.colorMap;
-        }
-      }
-      else{
-        if(allPal[(internalOptions.colorMap + '256')] != undefined){
-          cm = allPal[(internalOptions.colorMap + '256')];
-        }
-        else{
-          cm = allPal.Magma256;
-          internalOptions.colorMap = 'Magma';
-        }
-        if(angles.length > 20 && angles.length < 256){
-          const step = Math.floor(256/angles.length);
-          for(let i = 0; i < angles.length; i++) {
-            colors.push(cm[i*step]);
-          };
-        }
-        else{ colors = cm; }
-      }
+      const { colors, colorMap } = pieColors(angles.length, internalOptions.colorMap);
+      internalOptions.colorMap = colorMap;
 
       const { indices } = internalData;
       if (indices) {
