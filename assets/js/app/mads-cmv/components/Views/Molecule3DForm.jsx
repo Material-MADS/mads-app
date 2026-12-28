@@ -18,16 +18,22 @@
 //-------------------------------------------------------------------------------------------------
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
-import React, { useState } from 'react';
-import { Field, reduxForm, change } from 'redux-form';
+import React, { useEffect, useRef, useState } from 'react';
+import { useSelector } from 'react-redux';
+import { Field, reduxForm, formValueSelector } from 'redux-form';
 import { Button, Form } from 'semantic-ui-react';
 
 import Input from '../FormFields/Input';
 import inputTrad from '../FormFields/inputTraditional';
 import TextArea from '../FormFields/TextArea';
 
-import _ from 'lodash';
+import lookUpMolecule, { canLookUp, compoundUrl } from './pubChem';
 
+//-------------------------------------------------------------------------------------------------
+
+
+//-------------------------------------------------------------------------------------------------
+const formValue = formValueSelector('Molecule3D');
 //-------------------------------------------------------------------------------------------------
 
 
@@ -48,9 +54,43 @@ const Molecule3DForm = (props) => {
     colorTags,
   } = props;
 
+  const molStr = useSelector((state) => formValue(state, 'molStr'));
+  const fileExt = useSelector((state) => formValue(state, 'fileExt'));
+
+  // The state of the lookup on PubChem: { isBusy }, { cid } or { message }.
+  const [lookup, setLookup] = useState({});
+  // Goes up with each file and lookup, so that a late answer is not used.
+  const turn = useRef(0);
+  useEffect(() => () => { turn.current += 1; }, []);
+
+  const lookUp = async () => {
+    turn.current += 1;
+    const thisTurn = turn.current;
+    setLookup({ isBusy: true });
+    let result;
+    let message = 'PubChem does not know this molecule.';
+    try {
+      result = await lookUpMolecule(molStr);
+    } catch (error) {
+      console.warn('The lookup on PubChem failed:', error);
+      message = 'PubChem did not answer. Please try again later.';
+    }
+    if (thisTurn !== turn.current) return;
+    if (!result) {
+      setLookup({ message });
+      return;
+    }
+    if (result.name) props.change('molName', result.name);
+    props.change('molSmiles', encodeURIComponent(result.smiles));
+    setLookup({ cid: result.cid });
+  };
+
   // input managers
   const fileChange = e => {
     var file = e.target.files[0]; // File object
+    if (!file) return;
+    turn.current += 1;
+    setLookup({});
     props.change('fileExt', e.target.files[0].name.split('.').pop().toLowerCase());
     var reader = new FileReader();
 
@@ -74,56 +114,14 @@ const Molecule3DForm = (props) => {
           var csIdStr = trimmedMolStr.substr((csidPos + 6));
           csIdStr = csIdStr.substring(0, csIdStr.indexOf("$"));
           props.change('molUrl', ("http://www.chemspider.com/Chemical-Structure." + csIdStr + ".html"));
-
-          // Call ChemSpider REST API for common name
-          const url = "https://api.rsc.org/compounds/v1/records/batch";
-          const options = {
-            method: "POST",
-            headers: {
-              "apikey": "xSkGq4YGgRp5Bx2pPfbRhwgCq9rSz9pM",
-              "Accept": "application/json",
-              "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-              "recordIds": [csIdStr],
-              "fields": [
-                "CommonName",
-                "SMILES"
-              ]
-            }),
-          };
-
-          fetch(url, options).then(
-            response => {
-              if (response.ok) {
-                return response.text();
-              }
-              return response.text().then(err => {
-                return Promise.reject({
-                  status: response.status,
-                  statusText: response.statusText,
-                  errorMessage: err,
-                });
-              });
-            })
-            .then(data => {
-              props.change('molName', (JSON.parse(data)).records[0].commonName);
-              props.change('molSmiles', encodeURIComponent((JSON.parse(data)).records[0].smiles));
-            })
-            .catch(err => {
-              console.error(err);
-              props.change('molName', "");
-              document.getElementsByName('molName')[0].placeholder='';
-              props.change('molSmiles', "");
-            });
         }
         else{
           props.change('molUrl', "");
           document.getElementsByName('molUrl')[0].placeholder='';
-          props.change('molName', "");
-          document.getElementsByName('molName')[0].placeholder='';
-          props.change('molSmiles', "");
         }
+        props.change('molName', "");
+        document.getElementsByName('molName')[0].placeholder='';
+        props.change('molSmiles', "");
       }
     };
 
@@ -184,6 +182,27 @@ const Molecule3DForm = (props) => {
           component={Input}
           placeholder="Water"
         />
+        <Button
+          type="button"
+          size="mini"
+          color="blue"
+          loading={!!lookup.isBusy}
+          disabled={!!lookup.isBusy || !canLookUp(molStr, fileExt)}
+          onClick={lookUp}
+        >
+          Look up on PubChem
+        </Button>
+        <small>
+          This sends the structure of the molecule to PubChem (U.S. National Library of Medicine). For MOL files only.
+        </small>
+        <div role="status">
+          {lookup.message}
+          {lookup.cid && (
+            <>
+              Source: <a target="_blank" rel="noopener noreferrer" href={compoundUrl(lookup.cid)}>PubChem CID {lookup.cid}</a>. Please check the name.
+            </>
+          )}
+        </div>
       </Form.Field>
 
       <Form.Field>
