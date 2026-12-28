@@ -20,6 +20,7 @@
 #-------------------------------------------------------------------------------------------------
 from django import forms
 from .models import PretrainedModel
+from analysis.api.utils import limits
 
 from django.contrib.auth.models import Group
 from users.models import User
@@ -114,6 +115,14 @@ class PredictionForm(forms.ModelForm):
                 widget=forms.Textarea,
                 label="Please input items as specified above (one line per item and \"double-quoted values with spaces\")",
             )
+
+    def clean_SMILES(self):
+        text = self.cleaned_data['SMILES']
+        try:
+            limits.check_rows(len(text.splitlines()), limits.MAX_ROWS, 'A prediction')
+        except ValueError as error:
+            raise forms.ValidationError(str(error)) from error
+        return text
 
     class Meta(object):
         model = PretrainedModel

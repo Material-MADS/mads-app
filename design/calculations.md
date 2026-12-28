@@ -35,15 +35,36 @@ the browser sent.
 - A calculation holds a gunicorn worker for its whole run. The app runs
   4 workers with 2 threads (`bin/start-app.sh`), so a few heavy calculations
   make the whole site slow for everybody.
-- gunicorn ends requests after 360 seconds (`-t 360`); longer calculations
-  fail.
+- Nothing ends a long calculation. With `--threads 2`, gunicorn's `-t 360`
+  only restarts a worker that hangs as a whole, not a slow request. nginx
+  stops waiting after its `proxy_read_timeout` (380 seconds in the example),
+  so the page shows an error while the calculation goes on.
 - Nothing limits how many heavy calculations run at once, or how much memory
   they use.
 - The calculation API needs a login, but anyone can sign up. The sizes
-  that come from the request are bounded in `analysis/api/utils/limits.py`
-  (a value out of range gets 400): trees in RandomForest and ExtraTrees
-  1-1000, MLP iterations 1-5000, MLP hidden layers 1-10 with 1-1000 units
-  each, histogram bins 1-1000. The number of rows is not limited.
+  that come from the request are bounded in `analysis/api/utils/limits.py`.
+  A value out of range is refused with 400, not cut down to the limit, and
+  so is saving a model with such a value:
+
+  | What | Allowed |
+  |---|---|
+  | Rows of data, or lines of molecules to predict | up to 20,000 |
+  | Rows for a Gaussian process | up to 2,000 |
+  | Rows for KernelRidge | up to 5,000 |
+  | Trees in RandomForest and ExtraTrees | 1-1000 |
+  | MLP iterations | 1-5000 |
+  | MLP hidden layers, units in each | 1-10, 1-1000 |
+  | KFold splits | 2-100 |
+  | Histogram bins | 1-1000 |
+  | Pie bins (0: one slice per value) | 0-1000 |
+  | Points a Gaussian process predicts | 10-500 |
+  | MonteCat iterations | 50-100 with Random Forest, otherwise 100-1000 |
+  | Optimizer trials, CV splits, CV repeats | 1-100, 2-20, 1-10 |
+  | Descriptor bits | 1-4096 |
+  | Descriptor radius, lower and upper length | 0-10 |
+  | Pixels of an image | up to 25 million |
+
+  Saved views keep their results, so a view made before a limit still shows.
 - A request body can be up to 10 MB: `client_max_body_size` in nginx (413)
   and `DATA_UPLOAD_MAX_MEMORY_SIZE` in Django (400). It holds the data as
   JSON, which is usually larger than the uploaded CSV file.
@@ -51,6 +72,7 @@ the browser sent.
   `limits.py` (CIF, XYZ, ASE trajectory, VASP, PDB, ASE JSON, cube, XSF),
   so a request cannot reach ASE's rarer readers. The temporary file is
   removed after reading.
+- The ASE view writes downloads only in the formats listed there too.
 
 ## Planned: a task queue with Celery
 

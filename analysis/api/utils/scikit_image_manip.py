@@ -26,6 +26,8 @@ import base64
 import scipy
 import skimage
 
+from .limits import ImageTooLarge, open_image
+
 logger = logging.getLogger(__name__)
 #-------------------------------------------------------------------------------------------------
 
@@ -41,7 +43,7 @@ def get_scikit_image_manip(data):
         if imgOpts['skImg']['applyToCurrentEnable'] == True and data['data']['manipVer'] != "":
             imageData = data['data']['manipVer']
         base64_image_string = imageData.split("base64,")[1]
-        image = Image.open(BytesIO(base64.b64decode(base64_image_string)))
+        image = open_image(base64.b64decode(base64_image_string))
         img = np.array(image)
         workingImg = np.copy(img)
         resultImg = None
@@ -119,7 +121,7 @@ def get_scikit_image_manip(data):
             if reference_image_string:
                 try:
                     reference_image_data = reference_image_string.split("base64,")[1]
-                    reference_image = Image.open(BytesIO(base64.b64decode(reference_image_data)))
+                    reference_image = open_image(base64.b64decode(reference_image_data))
                     reference_img = np.array(reference_image)
                     if len(reference_img.shape) == 2:
                         reference_img = skimage.color.gray2rgb(reference_img)
@@ -140,6 +142,8 @@ def get_scikit_image_manip(data):
                         channel_axis=channel_axis
                     )
                     no_of_changes = no_of_changes + 1
+                except ImageTooLarge:
+                    raise
                 except Exception as e:
                     logger.info("Histogram matching failed: %s", e)
             else:

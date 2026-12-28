@@ -32,6 +32,8 @@ from sklearn.gaussian_process.kernels import ConstantKernel, RBF, WhiteKernel, D
 from sklearn.preprocessing import StandardScaler
 from scipy.stats import norm
 
+from . import limits
+
 logger = logging.getLogger(__name__)
 
 #-------------------------------------------------------------------------------------------------
@@ -43,6 +45,7 @@ def get_gaussian_process(data):
     target_column = data['view']['settings']['targetColumn']
     kernel = data['view']['settings']['kernel']
     dataset = data['data']
+    limits.check_rows(limits.count_rows(dataset), limits.MAX_ROWS_GAUSSIAN_PROCESS, 'A Gaussian process')
     #---------------------------------------------------------------------------------------------
     #kernel
     if kernel == 'ConstantKernel() * RBF() + WhiteKernel()':
@@ -81,8 +84,10 @@ def get_gaussian_process(data):
 
         result = {'serverReply': mean_score}
     else:
+        number_of_elements = limits.bounded_int(
+            data['view']['settings']['numberOfElements'], 'numberOfElements', limits.GP_ELEMENTS)
         target_EI = data['view']['settings']['targetEI']
-        elements = math.floor(math.pow(int(data['view']['settings']['numberOfElements']), 1 / len(feature_columns)))
+        elements = math.floor(math.pow(number_of_elements, 1 / len(feature_columns)))
 
         dataset = data['data']
         df = pd.DataFrame(dataset)

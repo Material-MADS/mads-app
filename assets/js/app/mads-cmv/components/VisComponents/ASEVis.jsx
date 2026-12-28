@@ -832,7 +832,7 @@ export default function ASE ({
               <input type="text" style={{width: '65px'}} value={filename} placeholder="example" onChange={(e) => setFilename(e.target.value)} />
               <span> . </span>
               <input type="text" style={{width: '40px'}} value={format} placeholder="traj" onChange={(e) => setFormat(e.target.value)} />
-              <Popup trigger={<span style={{fontSize: "20px", color: "blue"}}>ⓘ</span>} content="Enter the download file name." size='small' />
+              <Popup trigger={<span style={{fontSize: "20px", color: "blue"}}>ⓘ</span>} content="Enter the file name and a format: cif, xyz, extxyz, txt, traj, vasp, poscar, pdb, json, xsf or png." size='small' />
             </div>
           </div>
           <br />

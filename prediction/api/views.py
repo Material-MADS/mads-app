@@ -28,6 +28,7 @@ from rest_framework.generics import (
     ListCreateAPIView,
     RetrieveUpdateDestroyAPIView
 )
+from rest_framework.exceptions import ParseError
 from rest_framework import permissions
 from rest_framework import viewsets
 from rest_framework.decorators import action
@@ -50,6 +51,16 @@ import tempfile
 
 logger = logging.getLogger(__name__)
 
+#-------------------------------------------------------------------------------------------------
+
+
+#-------------------------------------------------------------------------------------------------
+def build_model(data):
+    """Build the model to save, or answer 400 if its settings are refused."""
+    try:
+        return get_model(data)
+    except ValueError as error:
+        raise ParseError(str(error)) from error
 #-------------------------------------------------------------------------------------------------
 
 
@@ -164,7 +175,7 @@ class PretrainedModelAPIViewSet(
             description += ("\n Parameters: " +
                             ', '.join('{}={}'.format(*t) for t in viewSettings['view']['params'].items()))
             pm.description = description
-        model = get_model(arg_get_model)
+        model = build_model(arg_get_model)
         if type(model) is Pipeline:
             if not isinstance(model[0], ComplexFragmentor):
                 metadata['input_spec'] = ["SMILES"]
@@ -234,7 +245,7 @@ class PretrainedModelAPIViewSet(
             description += ("\n Parameters: " +
                             ', '.join('{}={}'.format(*t) for t in viewSettings['view']['params'].items()))
             pm.description = description
-        model = get_model(arg_get_model)
+        model = build_model(arg_get_model)
         if type(model) is Pipeline:
             if not isinstance(model[0], ComplexFragmentor):
                 metadata['input_spec'] = ["SMILES"]

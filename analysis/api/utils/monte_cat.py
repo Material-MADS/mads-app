@@ -31,6 +31,8 @@ from sklearn.linear_model import LinearRegression
 from sklearn.svm import SVR
 from sklearn.ensemble import RandomForestRegressor
 
+from .limits import MONTE_CAT_ITERATIONS, MONTE_CAT_ITERATIONS_FOREST, bounded_int
+
 logger = logging.getLogger(__name__)
 #-------------------------------------------------------------------------------------------------
 
@@ -39,11 +41,13 @@ def get_monte_cat(data):
     #Dataset and General Script Parameters loading-----------------------------------------------
     #comman loading Data Management and Feature Engineering
     temperature = data['view']['settings']['temperature']
-    iterations  = int(data['view']['settings']['iterations']) # Number of steps/iterations
     random_seed = data['view']['settings']['randomSeed'] # For reproducibility
     targetColumn = data['view']['settings']['targetColumn']
     selectedDataSource = data['view']['settings']['selectedDataSource']
     model_to_tested = data['view']['settings']['machineLearningModel']
+    iterations = bounded_int( # Number of steps/iterations
+        data['view']['settings']['iterations'], 'iterations',
+        MONTE_CAT_ITERATIONS_FOREST if model_to_tested == 'Random Forest' else MONTE_CAT_ITERATIONS)
 
     if selectedDataSource == 'Data Management':
         dataset = data['data']

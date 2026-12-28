@@ -43,6 +43,8 @@ from .catalyst_gene import get_catalyst_gene
 from .ase import get_ase
 from .mlp import get_mlp
 
+from .limits import check_request_rows
+
 from .cads_component_template import get_cads_component_template_stuff
 
 
@@ -93,6 +95,7 @@ VIEW_TYPES = frozenset(name for name in processor_map if not name.endswith("_mod
 def process_view(data):
     # logger.info(data['view']['type'])
 
+    check_request_rows(data)
     result = {"status": "error: data is incorrect"}
 
     if data["view"]["type"] in [
@@ -115,6 +118,7 @@ def process_view(data):
 # -------------------------------------------------------------------------------------------------
 def get_model(data):
     # logger.info(data['view']['type'])
+    check_request_rows(data)
     if data["view"]["type"] in ["optimizer", "optimizerClassification"]:
         data["view"]["type"] = "optimizer_model"
     _, model = processor_map[data["view"]["type"]](data)
