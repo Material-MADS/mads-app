@@ -66,11 +66,6 @@ module.exports = {
     'import/resolver': {
       node: { extensions: ['.js', '.jsx'] },
     },
-    // The @vendors alias is set in vite.config.mjs.
-    'import/core-modules': [
-      '@vendors/chem-doodle/ChemDoodleWeb',
-      '@vendors/chem-doodle/ChemDoodleWeb.css',
-    ],
   },
   globals: {
     Urls: false,

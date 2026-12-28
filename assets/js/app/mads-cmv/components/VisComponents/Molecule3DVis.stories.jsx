@@ -10,7 +10,7 @@
 // ------------------------------------------------------------------------------------------------
 // Notes: 'Molecule3D' is a visualization component that displays an interactive 3D molecule in
 //        numerous ways based on a range of available properties, and is rendered with the help of the
-//        Chem-Doodle library.
+//        3Dmol.js library.
 // ------------------------------------------------------------------------------------------------
 // References: React & storybook Libs, 3rd party lodash lib, Molecule3D VizComp
 =================================================================================================*/

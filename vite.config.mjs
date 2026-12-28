@@ -67,7 +67,6 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '@vendors': path.resolve(root, 'assets/vendors'),
       // pandas-js imports Babel 6's runtime under its old name.
       'babel-runtime': '@babel/runtime',
     },

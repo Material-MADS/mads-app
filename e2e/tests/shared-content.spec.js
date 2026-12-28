@@ -285,6 +285,64 @@ test.describe('content of a shared workspace is shown, not run', () => {
   });
 });
 
+// 3Dmol.js looks through a page that has just loaded for elements of this class
+// and runs the code in them. The page is held back until 3Dmol.js is there.
+test('the molecule viewer does not run code from the page', async ({ userPage: page, baseURL }) => {
+  const sources = await (await page.request.get('/datamanagement/api/datasource/')).json();
+  const source = sources.find((s) => s.name.startsWith('E2E data'));
+  const main = await (await page.request.get(`/datamanagement/datasources/${source.id}/content`)).json();
+  const view = (id, type, settings) => ({
+    id, type, name: type, settings, properties: {}, filter: [], deps: [],
+  });
+  const csrf = (await page.context().cookies()).find((c) => c.name === 'csrftoken').value;
+  const created = await page.request.post('/analysis/api/workspaces/', {
+    headers: { 'X-CSRFToken': csrf, Referer: baseURL },
+    data: {
+      name: `E2E viewer ${randomUUID()}`,
+      contents: {
+        colorTags: [],
+        dataSources: { selectedDataSource: source.id },
+        dataset: {
+          main,
+          1: { data: '1\n\nO 0 0 0\n', fileExt: 'xyz', formula: 'O' },
+        },
+        selection: [],
+        views: [
+          view('1', 'molecule3D', { options: { extent, title: 'Oxygen' } }),
+          view('2', 'cadsies', {
+            options: {
+              extent, extentUnit: { width: 'px', height: 'px' }, enableDemoSampleData: true,
+              ws: `<div id="planted" class="viewer_3Dmoljs" data-element="planted"
+                data-type="xyz" data-callback="${report('3Dmol callback')}">1\n\nO 0 0 0\n</div>`,
+            },
+          }),
+        ],
+      },
+    },
+  });
+  expect(created.status(), await created.text()).toBe(201);
+
+  let release;
+  const held = new Promise((resolve) => { release = resolve; });
+  await page.route('**/held.gif', async (route) => {
+    await held;
+    await route.fulfill({ contentType: 'image/gif', body: Buffer.from(GIF.split(',')[1], 'base64') });
+  });
+  await page.addInitScript(() => {
+    document.addEventListener('DOMContentLoaded', () => {
+      document.body.append(Object.assign(new Image(), { src: '/held.gif' }));
+    });
+  });
+  await page.goto(`/analysis/workspace/${(await created.json()).id}/`, { waitUntil: 'commit' });
+  await expect(page.getByText('This molecule contains 1 atoms')).toBeVisible();
+  await expect(page.locator('#planted')).toBeAttached();
+  expect(await page.evaluate(() => document.readyState)).toBe('interactive');
+  release();
+  await page.waitForLoadState('load');
+  await page.waitForTimeout(500);
+  expect(await page.evaluate(() => window.ran ?? []), 'content that ran').toEqual([]);
+});
+
 test('a note keeps its text and formatting while it is edited', async ({ userPage: page }) => {
   const workspace = new WorkspacePage(page);
   await workspace.openNew();
