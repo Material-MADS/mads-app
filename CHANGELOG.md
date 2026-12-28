@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.2](https://github.com/Material-MADS/mads-app/compare/v2.1.1...v2.1.2) (2026-12-28)
+
+
+### Bug fixes
+
+* refuse calculation requests that are too large ([#232](https://github.com/Material-MADS/mads-app/issues/232)) ([5d6dec8](https://github.com/Material-MADS/mads-app/commit/5d6dec8f23aec32cdca78fa71622c7595a74eeab))
+
 ## [2.1.1](https://github.com/Material-MADS/mads-app/compare/v2.1.0...v2.1.1) (2026-12-26)
 
 
