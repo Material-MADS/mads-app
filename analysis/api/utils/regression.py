@@ -30,7 +30,8 @@ from sklearn.kernel_ridge import KernelRidge
 from sklearn.svm import SVR
 from sklearn.model_selection import cross_validate, train_test_split, KFold
 
-from .limits import MAX_ITER, N_ESTIMATORS, bounded_int
+from . import limits
+from .limits import MAX_ITER, N_ESTIMATORS, N_SPLITS, bounded_int, check_rows
 
 logger = logging.getLogger(__name__)
 #-------------------------------------------------------------------------------------------------
@@ -74,6 +75,7 @@ def get_regression(data):
         reg = MLPRegressor(random_state=int(method_args['arg1']), max_iter=bounded_int(method_args['arg2'], 'max_iter', MAX_ITER))
         cv_model = MLPRegressor(random_state=int(method_args['arg1']), max_iter=bounded_int(method_args['arg2'], 'max_iter', MAX_ITER))
     else: # KernelRidge
+        check_rows(len(df), limits.MAX_ROWS_KERNEL_RIDGE, 'KernelRidge')
         reg = KernelRidge(alpha=float(method_args['arg1']))
         cv_model = KernelRidge(alpha=float(method_args['arg1']))
 
@@ -115,7 +117,7 @@ def get_regression(data):
         d2[p_name] = test_x
 
     else: # KFold
-        kf = KFold(shuffle=True, random_state=0, n_splits=int(cvMethod_args))
+        kf = KFold(shuffle=True, random_state=0, n_splits=bounded_int(cvMethod_args, 'n_splits', N_SPLITS))
         reg.fit(X, y)
         y_predict = reg.predict(X)
         scores = cross_validate(cv_model, X, y, cv=kf, scoring=scoring)

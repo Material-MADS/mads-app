@@ -20,6 +20,8 @@
 import logging
 import numpy as np
 
+from .limits import PIE_BINS, bounded_int
+
 logger = logging.getLogger(__name__)
 #-------------------------------------------------------------------------------------------------
 
@@ -29,7 +31,6 @@ def get_pie(data):
     includeNoneVals = False
     if "undefinedIsIncluded" in data['view']['settings']:
         includeNoneVals = data['view']['settings']['undefinedIsIncluded']
-    bins = data['view']['settings']['bins']
     result = {}
     if type(data['data'][0]) is str:
         if(None in data['data']):
@@ -42,6 +43,7 @@ def get_pie(data):
         result['values'] = counts_elements
         result['dimensions'] = [str(ue) for ue in unique_elements]
     else:
+        bins = bounded_int(data['view']['settings']['bins'], 'bins', PIE_BINS)
         if(None in data['data']):
             if includeNoneVals:
                 data['data'] = ['Undefined' if v is None else v for v in data['data']]

@@ -6,9 +6,16 @@ come from the request are bounded (design/calculations.md).
 import base64
 import os
 import tempfile
+from io import BytesIO
+from unittest import mock
 
 from django.urls import reverse
+from PIL import Image
 from rest_framework.test import APIClient
+
+from analysis.api.utils import limits
+from prediction.forms import PredictionForm
+from prediction.models import PretrainedModel
 
 from .test_api import SmokeTestCase
 
@@ -33,7 +40,8 @@ Cl1 Cl 0.5 0.5 0.5
 """
 
 
-class CalculationLimitTests(SmokeTestCase):
+class CalculationTestCase(SmokeTestCase):
+    """Helpers: requests for each kind of calculation."""
 
     def setUp(self):
         super().setUp()
@@ -63,6 +71,45 @@ class CalculationLimitTests(SmokeTestCase):
             },
             'data': {'x': [1, 2, 3, 4], 'y': [0, 1, 0, 1]},
         }
+
+    @staticmethod
+    def pie(values, bins):
+        return {'view': {'type': 'pie', 'settings': {'bins': bins}}, 'data': values}
+
+    @staticmethod
+    def gaussian_process(rows, number=100, **settings):
+        columns = ['x'] if 'route' in settings else [{'column': 'x', 'min': 0, 'max': 3}]
+        return {
+            'view': {'type': 'gaussianProcess', 'settings': {
+                'featureColumns': columns, 'targetColumn': 'y',
+                'kernel': 'ConstantKernel() * RBF() + WhiteKernel()',
+                'targetEI': 'Maximization', 'numberOfElements': number, **settings}},
+            'data': {'x': list(range(rows)), 'y': [i % 2 for i in range(rows)]},
+        }
+
+    @staticmethod
+    def monte_cat(model, iterations):
+        return {
+            'view': {'type': 'monteCat', 'settings': {
+                'temperature': 100, 'iterations': iterations, 'randomSeed': True,
+                'targetColumn': 'y', 'selectedDataSource': 'Data Management',
+                'machineLearningModel': model, 'baseDescriptors': ['a', 'b']}},
+            'data': {'a': list(range(20)), 'b': [i % 3 for i in range(20)],
+                     'y': [2 * i for i in range(20)]},
+        }
+
+    @staticmethod
+    def molecules(view_type, method, arg1, arg2):
+        return {
+            'view': {'type': view_type, 'settings': {
+                'featureColumns': ['smiles'], 'targetColumn': 'y', 'method': method,
+                'methodArguments': {'arg1': arg1, 'arg2': arg2, 'arg3': 'no'},
+                'numericalFeatureColumns': [], 'solventColumn': ''}},
+            'data': {'smiles': ['CCO', 'CCC', 'CCN', 'CCCl'], 'y': [1, 2, 3, 4]},
+        }
+
+
+class CalculationLimitTests(CalculationTestCase):
 
     def test_regression_refuses_too_many_trees(self):
         for method in ('RandomForest', 'ExtraTrees'):
@@ -106,6 +153,238 @@ class CalculationLimitTests(SmokeTestCase):
             'data': {'x': [1, 2, 3, 4]},
         }
         self.assertRefused(self.post(view), 'bins')
+
+    def test_pie_refuses_too_many_bins(self):
+        # The fractions must not be cut to 0 and 1000 first.
+        for bins in (1001, -1, -0.5, 1000.9):
+            with self.subTest(bins=bins):
+                self.assertRefused(self.post(self.pie([1, 2, 3, 4], bins)), 'bins')
+
+    def test_pie_still_takes_zero_and_the_largest_number_of_bins(self):
+        for bins in (0, 1000):
+            with self.subTest(bins=bins):
+                response = self.post(self.pie([1, 2, 3, 4], bins))
+                self.assertEqual(response.status_code, 200, response.content)
+
+    def test_pie_of_text_does_not_use_the_bins(self):
+        response = self.post(self.pie(['a', 'b', 'b'], 5000))
+        self.assertEqual(response.status_code, 200, response.content)
+
+    def test_regression_refuses_folds_out_of_range(self):
+        for folds in (1, 101):
+            with self.subTest(folds=folds):
+                view = self.model_view('regression', 'Linear', 0)
+                view['view']['settings']['cvmethodArg'] = folds
+                self.assertRefused(self.post(view), 'n_splits')
+
+    def test_gaussian_process_refuses_divisions_out_of_range(self):
+        for number in (9, 501):
+            with self.subTest(number=number):
+                self.assertRefused(self.post(self.gaussian_process(4, number)), 'numberOfElements')
+
+    def test_gaussian_process_accepts_the_largest_number_of_divisions(self):
+        response = self.post(self.gaussian_process(4, 500))
+        self.assertEqual(response.status_code, 200, response.content)
+
+    def test_monte_cat_refuses_iterations_the_form_does_not_offer(self):
+        for model, iterations in (
+                ('Random Forest', 49), ('Random Forest', 101),
+                ('Linear', 99), ('Linear', 1001),
+                ('Support Vector Regression', 1001)):
+            with self.subTest(model=model, iterations=iterations):
+                self.assertRefused(self.post(self.monte_cat(model, iterations)), 'iterations')
+
+    def test_monte_cat_accepts_the_fewest_iterations(self):
+        response = self.post(self.monte_cat('Linear', 100))
+        self.assertEqual(response.status_code, 200, response.content)
+
+    def test_optimizer_refuses_too_many_trials_and_folds(self):
+        for name, value in (
+                ('trials', 0), ('trials', 101), ('CVsplits', 1), ('CVsplits', 21),
+                ('CVrepeats', 0), ('CVrepeats', 11)):
+            with self.subTest(name=name, value=value):
+                view = self.molecules('optimizer', 'Morgan_fingerprints', 1024, 2)
+                view['view']['settings'].update(
+                    {'MLmethod': 'SVR', 'trials': 1, 'CVsplits': 2, 'CVrepeats': 1, name: value})
+                # The study itself must not start.
+                with mock.patch('analysis.api.utils.optimizer.launch_study') as study:
+                    self.assertRefused(self.post(view), name)
+                study.assert_not_called()
+
+    def test_descriptors_refuse_sizes_out_of_range(self):
+        for method, arg1, arg2, name in (
+                ('Morgan_fingerprints', 4097, 2, 'nBits'),
+                ('Morgan_fingerprints', 1024, 11, 'radius'),
+                ('Morgan_fingerprints', 1024, -1, 'radius'),
+                ('Avalon', 0, 2, 'nBits'),
+                ('Circus', 0, 11, 'upper'),
+                ('Linear_fragments', 11, 5, 'lower')):
+            with self.subTest(method=method, name=name):
+                self.assertRefused(
+                    self.post(self.molecules('descriptors', method, arg1, arg2)), name)
+
+    def test_descriptors_refuse_lower_above_upper(self):
+        self.assertRefused(self.post(self.molecules('descriptors', 'Circus', 3, 2)), 'Lower')
+
+    def test_descriptors_accept_the_largest_size(self):
+        response = self.post(self.molecules('descriptors', 'Morgan_fingerprints', '4096', '2'))
+        self.assertEqual(response.status_code, 200, response.content)
+
+
+class RowLimitTests(CalculationTestCase):
+    """The number of rows, with small limits so that the tests stay fast."""
+
+    def test_every_shape_of_data_is_counted(self):
+        self.assertEqual(limits.MAX_ROWS, 20000)
+        shapes = {
+            'columns': {'x': [1, 2, 3, 4]},
+            'columns by index': {'x': {'0': 1, '1': 2, '2': 3, '3': 4}},
+            'columns with different indexes': {'x': {'0': 1, '1': 2}, 'y': {'2': 3, '3': 4}},
+            'values': [1, 2, 3, 4],
+            'records': [{'x': 1}, {'x': 2}, {'x': 3}, {'x': 4}],
+            'links': {'linkList': [{'sn': 1, 'tn': i} for i in range(4)]},
+            'whole table': {'main': {'schema': {'fields': []}, 'data': [{'x': i} for i in range(4)]}},
+        }
+        for shape, data in shapes.items():
+            view = {'view': {'type': 'pairwise-correlation', 'settings': {}}, 'data': data}
+            with self.subTest(shape=shape):
+                with mock.patch.object(limits, 'MAX_ROWS', 3):
+                    self.assertRefused(self.post(view), 'rows')
+                with mock.patch.object(limits, 'MAX_ROWS', 4):
+                    limits.check_request_rows(view)  # does not raise
+
+    def test_tables_taken_from_another_view_are_counted(self):
+        table = {'header': ['x', 'y'], 'data': {str(i): [i, i] for i in range(4)}}
+        for view_type, key in (('monteCat', 'featureEngineeringDS'),
+                               ('featureEngineering', 'propertyConversionDS')):
+            view = {'view': {'type': view_type, 'settings': {key: table}}, 'data': {}}
+            with self.subTest(view_type=view_type), mock.patch.object(limits, 'MAX_ROWS', 3):
+                self.assertRefused(self.post(view), 'rows')
+
+    def test_gaussian_process_has_its_own_limit(self):
+        self.assertEqual(limits.MAX_ROWS_GAUSSIAN_PROCESS, 2000)
+        with mock.patch.object(limits, 'MAX_ROWS_GAUSSIAN_PROCESS', 5):
+            self.assertRefused(self.post(self.gaussian_process(6)), 'rows')
+            self.assertRefused(self.post(self.gaussian_process(6, route='x')), 'rows')
+            self.assertEqual(self.post(self.gaussian_process(5)).status_code, 200)
+
+    def test_kernel_ridge_has_its_own_limit(self):
+        self.assertEqual(limits.MAX_ROWS_KERNEL_RIDGE, 5000)
+        with mock.patch.object(limits, 'MAX_ROWS_KERNEL_RIDGE', 3):
+            view = self.model_view('regression', 'KernelRidge', 0)
+            view['view']['settings']['methodArguments']['arg1'] = 1
+            self.assertRefused(self.post(view), 'rows')
+            self.assertEqual(self.post(self.model_view('regression', 'Linear', 0)).status_code, 200)
+
+    def test_saving_a_model_is_refused_the_same_way(self):
+        view = self.model_view('regression', 'Linear', 0)
+        body = {'name': 'm', 'overwrite': False, 'id': None, 'viewSettings': {
+            **view, 'newValues': view['view']['settings']}}
+        url = reverse('prediction:models-api-create-with-param')
+        with mock.patch.object(limits, 'MAX_ROWS', 3):
+            self.assertRefused(self.api.post(url, body, format='json'), 'rows')
+        self.assertEqual(self.api.post(url, body, format='json').status_code, 200)
+
+    def test_saving_an_optimized_model_refuses_too_many_trees(self):
+        view = self.molecules('optimizer', 'Morgan_fingerprints', 1024, 2)
+        view['view']['params'] = {'method': 'RFR', 'scaling': 'not_scaled', 'n_estimators': 1001}
+        body = {'name': 'm', 'overwrite': False, 'id': None, 'viewSettings': {
+            **view, 'newValues': view['view']['settings']}}
+        url = reverse('prediction:models-api-create-with-param')
+        self.assertRefused(self.api.post(url, body, format='json'), 'n_estimators')
+        view['view']['params']['n_estimators'] = 10
+        self.assertEqual(self.api.post(url, body, format='json').status_code, 200)
+
+    def test_prediction_refuses_too_many_molecules(self):
+        model = PretrainedModel(metadata={'input_type': 'SMILES'})
+        with mock.patch.object(limits, 'MAX_ROWS', 3):
+            form = PredictionForm({'SMILES': 'CCO\n' * 4}, instance=model)
+            self.assertFalse(form.is_valid())
+            self.assertIn('rows', str(form.errors['SMILES']))
+            self.assertTrue(PredictionForm({'SMILES': 'CCO\n' * 3}, instance=model).is_valid())
+
+
+class ImageLimitTests(SmokeTestCase):
+
+    # Every edit the view offers, except the one used here.
+    OFF = ('CVSegmentationEnabled', 'circleFrameEnabled', 'colorTintEnabled',
+           'contourFindingEnabled', 'convexHullEnabled', 'denoiseEnabled', 'edgeDetectEnabled',
+           'enhanceContrastEnabled', 'erosionEnabled', 'flipEnabled',
+           'flipHorizontallyEnabled', 'flipVerticallyEnabled', 'florescentColorsEnabled',
+           'gammaChangeEnabled', 'grayscaleEnabled', 'hueSatValEnabled',
+           'objectDetectionEnabled', 'ragThresholdEnabled', 'regionMaxFilterEnabled',
+           'ridgeDetectionEnabled', 'rotateEnabled', 'sharpenEnabled', 'skeletonizeEnabled',
+           'swirlEnabled', 'switchColorEnabled', 'thresholdingEnabled')
+
+    def setUp(self):
+        super().setUp()
+        self.api = APIClient()
+        self.api.force_authenticate(self.owner)
+
+    @staticmethod
+    def image(width, height):
+        out = BytesIO()
+        Image.new('RGB', (width, height), 'red').save(out, 'PNG')
+        return 'data:image/png;base64,' + base64.b64encode(out.getvalue()).decode()
+
+    def edit(self, image, **options):
+        settings = {'isEnabled': True, 'applyToCurrentEnable': False, 'invertEnabled': True,
+                    **dict.fromkeys(self.OFF, False), **options}
+        view = {'view': {'type': 'imageView', 'settings': {'options': {'skImg': settings}}},
+                'data': {'origin': image, 'manipVer': ''}}
+        return self.api.post(reverse(URL), view, format='json')
+
+    def test_large_images_are_refused(self):
+        self.assertEqual(limits.MAX_IMAGE_PIXELS, 25_000_000)
+        with mock.patch.object(limits, 'MAX_IMAGE_PIXELS', 100):
+            response = self.edit(self.image(11, 10))
+            self.assertEqual(response.status_code, 400, response.content)
+            self.assertIn('pixels', str(response.json()['detail']))
+            self.assertEqual(self.edit(self.image(10, 10)).status_code, 200)
+
+    def test_large_reference_images_are_refused(self):
+        with mock.patch.object(limits, 'MAX_IMAGE_PIXELS', 100):
+            response = self.edit(self.image(10, 10), matchHistogramEnabled=True,
+                                 matchHistogramReferenceData=self.image(11, 10))
+        self.assertEqual(response.status_code, 400, response.content)
+        self.assertIn('pixels', str(response.json()['detail']))
+
+    def test_an_image_pillow_itself_refuses_gets_400(self):
+        with mock.patch.object(Image, 'MAX_IMAGE_PIXELS', 10):
+            self.assertEqual(self.edit(self.image(11, 10)).status_code, 400)
+
+
+class AseDownloadTests(SmokeTestCase):
+
+    def setUp(self):
+        super().setUp()
+        self.api = APIClient()
+        self.api.force_authenticate(self.owner)
+
+    def download(self, fmt):
+        view = {'view': {'type': 'ase', 'settings': {'options': {
+            'something': 'download',
+            'download': {'cell': [[5.6, 0, 0], [0, 5.6, 0], [0, 0, 5.6]], 'atoms': [11, 17],
+                         'positions': [[0, 0, 0], [2.8, 2.8, 2.8]], 'pbc': [True] * 3,
+                         'format': fmt},
+        }}}}
+        return self.api.post(reverse(URL), view, format='json')
+
+    def test_the_listed_formats_are_written(self):
+        for fmt in ('cif', 'xyz', 'extxyz', 'txt', 'traj', 'vasp', 'poscar', 'pdb', 'json',
+                    'xsf', 'png', 'CIF'):
+            with self.subTest(fmt=fmt):
+                response = self.download(fmt)
+                self.assertEqual(response.status_code, 200, response.content)
+                self.assertTrue(base64.b64decode(response.json()['file']))
+
+    def test_other_formats_are_refused(self):
+        # ASE can write the first two; the empty one is an unfilled form.
+        for fmt in ('html', 'py', 'cube', '', None):
+            with self.subTest(fmt=fmt):
+                response = self.download(fmt)
+                self.assertEqual(response.status_code, 400, response.content)
+                self.assertIn('format', str(response.json()['detail']))
 
 
 class AseUploadTests(SmokeTestCase):

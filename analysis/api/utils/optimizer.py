@@ -33,6 +33,8 @@ import re
 import multiprocessing as mp
 import time
 
+from .limits import CV_REPEATS, CV_SPLITS, DESCRIPTOR_ARGS, N_ESTIMATORS, TRIALS, bounded_int
+
 logger = logging.getLogger(__name__)
 #-------------------------------------------------------------------------------------------------
 
@@ -87,7 +89,11 @@ def get_descriptors_and_transformer(data, df, df_target):
                                                                             if str(method_args[form_arg]).isdigit() \
                                                                             else str(method_args[form_arg])
 
-    if 'lower' in parameters_dict and 'upper' in parameters_dict and int(method_args['arg1']) > int(method_args['arg1']):
+    for name, allowed in DESCRIPTOR_ARGS.items():
+        if name in parameters_dict:
+            parameters_dict[name] = bounded_int(parameters_dict[name], name, allowed)
+
+    if 'lower' in parameters_dict and parameters_dict['lower'] > parameters_dict['upper']:
         raise ValueError("Lower value is higher than Upper value in Descriptors settings")
 
     mols = pd.DataFrame({x: smiles2mols(df[x].to_list()) for x in data['view']['settings']['featureColumns']})
@@ -161,6 +167,11 @@ def get_model(data):
     if ml_method not in ["SVR", "RFR", "SVC", "RFC"]:  # "XGBR"]:
         raise ValueError("ML method not supported")
 
+    settings = data['view']['settings']
+    cv_splits = bounded_int(settings['CVsplits'], 'CVsplits', CV_SPLITS)
+    cv_repeats = bounded_int(settings['CVrepeats'], 'CVrepeats', CV_REPEATS)
+    trials = bounded_int(settings['trials'], 'trials', TRIALS)
+
     target_column = data['view']['settings']['targetColumn']
     p_name = target_column + '--Predicted'
     p_target = None
@@ -184,11 +195,8 @@ def get_model(data):
     raw_desc, _ = get_descriptors_and_transformer(data, df_train, df_target)
     for_opt = {'desc1': csr_matrix(raw_desc.values)}
 
-    cv_splits = int(data['view']['settings']['CVsplits'])
     if cv_splits > int(len(df_train)):
         raise ValueError("The number of #CV splits is higher than the number of available data")
-    cv_repeats = int(data['view']['settings']['CVrepeats'])
-    trials = int(data['view']['settings']['trials'])
 
     mp.set_start_method("spawn", force=True)
     try:
@@ -274,6 +282,8 @@ def get_model_rebuild(data):
     scaling = params.pop('scaling')
     if 'label encoding' in params:
         params.pop('label encoding')
+    if 'n_estimators' in params:
+        params['n_estimators'] = bounded_int(params['n_estimators'], 'n_estimators', N_ESTIMATORS)
 
     target_column = data['view']['settings']['targetColumn']
     df_train, _ = split_dataset(data)

@@ -115,12 +115,14 @@ const PieForm = (props) => {
       </Form.Field>
 
       <Form.Field>
-        <label>Number of bins (Automatically ALL for text data) (For numerical data, pick 0 for ALL)</label>
+        <label>Number of bins (Automatically ALL for text data) (For numerical data, pick 0 for ALL, or up to 1000)</label>
         <Field
            name="bins"
            component={inputTrad}
            type="number"
            placeholder="bins"
+           min={0}
+           max={1000}
            warn={[ tooBig ]}
            parse={(value) => Number(value)}
         />

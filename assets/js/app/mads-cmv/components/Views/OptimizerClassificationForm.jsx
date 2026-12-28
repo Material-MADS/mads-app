@@ -361,27 +361,33 @@ const OptimizerClassificationForm = (props) => {
 
         <Form.Group widths="equal" style={{paddingTop: "6px"}}>
           <Form.Field>
-            <label>#CV splits</label>
+            <label>#CV splits (2-20)</label>
             <Field
               name="CVsplits"
               component="input"
               type="number"
+              min={2}
+              max={20}
             />
           </Form.Field>
           <Form.Field>
-            <label>#CV repeats</label>
+            <label>#CV repeats (1-10)</label>
             <Field
               name="CVrepeats"
               component="input"
               type="number"
+              min={1}
+              max={10}
             />
           </Form.Field>
           <Form.Field>
-            <label>#Trials</label>
+            <label>#Trials (1-100)</label>
             <Field
               name="trials"
               component="input"
               type="number"
+              min={1}
+              max={100}
             />
           </Form.Field>
         </Form.Group>

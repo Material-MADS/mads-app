@@ -30,7 +30,7 @@ from ase.visualize import view
 from io import BytesIO, StringIO
 from ase.geometry import cellpar_to_cell
 
-from .limits import ase_upload_format
+from .limits import ase_download_format, ase_upload_format
 
 #-------------------------------------------------------------------------------------------------
 
@@ -79,7 +79,7 @@ def get_ase(data):
         atomsdata = download_data['atoms']
         positions = download_data['positions']
         pbc = download_data['pbc']
-        format = download_data['format']
+        format = ase_download_format(download_data['format'])
         cell = Cell(celldata)
         atoms_list = [Atom(symbol=Z,position=pos) for Z,pos in zip(atomsdata, positions)]
         atoms = Atoms(atoms_list,cell = cell,pbc=pbc)
@@ -89,8 +89,6 @@ def get_ase(data):
             file_data = buffer.getvalue()
         else:
             buffer = StringIO()
-            if(format == "txt"):
-                format = "xyz"
             write(buffer, atoms, format = format)
             file_data = buffer.getvalue().encode("utf-8") 
         encoded = base64.b64encode(file_data).decode('ascii')

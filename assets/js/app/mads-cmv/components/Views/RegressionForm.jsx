@@ -123,7 +123,7 @@ const RegressionForm = (props) => {
   const cvMethods = ['TrainTestSplit', 'KFold'];
   const cvMethodsArgs = {
     TrainTestSplit: { name: 'test_size', defVal: 0.2 },
-    KFold: { name: 'n_splits', defVal: 5 },
+    KFold: { name: 'n_splits (2-100)', defVal: 5 },
   };
 
   // input managers
