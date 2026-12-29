@@ -66,6 +66,13 @@ dev = [
     "ruff",
 ]
 
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.format]
+# Released migrations are not changed.
+exclude = ["**/migrations/**"]
+
 [tool.ruff.lint]
 # Likely mistakes (ruff's default rules), the banned imports below, and no
 # blanket noqa that would hide them.

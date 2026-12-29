@@ -1,0 +1,5 @@
+# Commits that only format the code. GitHub skips them in the blame view; for
+# git blame: git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# Format the JavaScript with oxfmt (#247)
+bff36548441fae31535c04f8f3b23ca9ec5e4527
