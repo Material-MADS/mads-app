@@ -3,42 +3,6 @@
 These notices are written by hand. They cover code that is not an npm
 package, and packages that are published without a license file.
 
-## ChemDoodle Web Components - 9.2.0 (GPL-3.0-or-later)
-
-ChemDoodle Web Components 9.2.0
-
-https://web.chemdoodle.com
-
-Copyright 2009-2021 iChemLabs, LLC.  All rights reserved.
-
-The ChemDoodle Web Components library is licensed under version 3
-of the GNU GENERAL PUBLIC LICENSE.
-
-You may redistribute it and/or modify it under the terms of the
-GNU General Public License as published by the Free Software Foundation,
-either version 3 of the License, or (at your option) any later version.
-
-As an exception to the GPL, you may distribute this packed form of
-the code without the copy of the GPL license normally required,
-provided you include this license notice and a URL through which
-recipients can access the corresponding unpacked source code.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-ChemDoodle Web Components employs 3rd party libraries under the MIT
-license. For a full list with links to the original source, go to:
-https://web.chemdoodle.com/installation/download/#libraries
-
-Please contact iChemLabs <https://www.ichemlabs.com/contact-us> for
-alternate licensing options.
-
-Unpacked source code: https://web.chemdoodle.com/installation/download
-
-License: https://www.gnu.org/licenses/gpl-3.0.html
-
 ## Font Awesome Free - 5.0.8 (icons: CC-BY-4.0, fonts: OFL-1.1)
 
 The icon fonts of semantic-ui-css, by @fontawesome, https://fontawesome.com
@@ -65,6 +29,9 @@ under the package "long").
 
 ## Packages under the MIT license
 
+The last four are inside the file that 3dmol publishes. pako contains a port
+of zlib, (C) 1995-2013 Jean-loup Gailly and Mark Adler.
+
 - @fluentui/react-component-ref: Copyright (c) Microsoft Corporation
 - @icons/material: Copyright (c) 2020 Case Sandberg
 - color-normalize: (c) 2017 Dima Yv
@@ -76,6 +43,10 @@ under the package "long").
 - requestanimationframe: Cyril Agosta
 - seedrandom: Copyright 2019 David Bau
 - timezone: Copyright (c) 2011-2016 Alan Gutierrez
+- iobuffer: Copyright (c) 2015 Michaël Zasso
+- netcdfjs: Copyright (c) 2016 cheminfo
+- pako: Copyright (C) 2014-2017 by Vitaly Puzrin and Andrei Tuputcyn
+- upng-js: Copyright (c) 2017 Photopea
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

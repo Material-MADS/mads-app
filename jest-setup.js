@@ -22,3 +22,7 @@ import Adapter from 'enzyme-adapter-react-16';
 enzyme.configure({ adapter: new Adapter() });
 window.MessageChannel = require('worker_threads').MessageChannel;
 //-------------------------------------------------------------------------------------------------
+
+// jsdom lacks these; 3Dmol.js needs them to load.
+import { TextDecoder, TextEncoder } from 'util';
+Object.assign(global, { TextDecoder, TextEncoder });

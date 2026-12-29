@@ -50,6 +50,8 @@ test('the More page links to the licenses of the third-party software', async ({
   const text = await response.text();
   // An npm package, and code that Vite cannot know about.
   expect(text).toMatch(/^## react - .*\(MIT\)$/m);
-  expect(text).toContain('## ChemDoodle Web Components');
-  expect(text).toContain('GNU GENERAL PUBLIC LICENSE');
+  expect(text).toMatch(/^## 3dmol - .*\(BSD-3-Clause\)$/m);
+  expect(text).toContain('## Font Awesome Free');
+  // The licenses of the app's own code and of what it distributes fit together.
+  expect(text).not.toContain('GNU GENERAL PUBLIC LICENSE');
 });

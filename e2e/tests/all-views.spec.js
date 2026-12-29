@@ -4,7 +4,7 @@ import { WorkspacePage } from './workspace-page.js';
 // What seed.py puts in "E2E data".
 const DATA_SOURCE = 'E2E data';
 
-// Every view type loads its own libraries (plotly, bokeh, ChemDoodle, three,
+// Every view type loads its own libraries (plotly, bokeh, 3Dmol, three,
 // tfjs...), so a change to the frontend build can break one view and not the
 // others. Add each view the "Add View" dialog offers and open its settings:
 // the fixture fails the test on any JavaScript or console error.

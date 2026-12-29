@@ -17,6 +17,7 @@
     "build-storybook": "build-storybook -c .storybook"
   },
   "dependencies": {
+    "3dmol": "3.0.0",
     "@babel/runtime": "^7.26.10",
     "@bokeh/bokehjs": "^2.3.2",
     "@tensorflow/tfjs": "^4.14.0",

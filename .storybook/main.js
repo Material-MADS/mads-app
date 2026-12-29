@@ -39,7 +39,6 @@ module.exports = {
   webpackFinal: async (config, { configType }) => {
     config.resolve.alias = {
       'babel-runtime': '@babel/runtime',
-      '@vendors': path.resolve('assets/vendors/'),
     };
 
     config.module.rules.push({
