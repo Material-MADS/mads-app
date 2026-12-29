@@ -3,3 +3,6 @@
 
 # Format the JavaScript with oxfmt (#247)
 bff36548441fae31535c04f8f3b23ca9ec5e4527
+
+# Format the Python code with ruff (#248)
+d043f634345fb79c3ab37aa5d018d133e2477815
