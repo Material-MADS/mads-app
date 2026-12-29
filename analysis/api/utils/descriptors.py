@@ -20,7 +20,7 @@
 #-------------------------------------------------------------------------------------------------
 import logging
 import pandas as pd
-from .optimizer import get_descriptors_and_transformer, split_dataset
+from .optimizer import get_descriptors_and_transformer
 
 logger = logging.getLogger(__name__)
 #-------------------------------------------------------------------------------------------------

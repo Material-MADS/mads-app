@@ -39,7 +39,6 @@ from .permissions import IsOwnerOrReadOnly
 from .utils.processor import VIEW_TYPES, process_view
 from users.serializers import CustomUserDetailsSerializer
 
-import sys
 
 logger = logging.getLogger(__name__)
 
@@ -169,7 +168,7 @@ class WorkspaceAPIViewSet(
     def test_new(self, request, *args, **kwargs):
         logger.info('update the state')
         data = request.session.get('temp_state')
-        if data == None:
+        if data is None:
             return Response({'status': 'error: empty model'}, status=500)
         # workspace = Workspace
         logger.info(data)
@@ -188,7 +187,7 @@ class WorkspaceAPIViewSet(
     def temp_update(self, request, *args, **kwargs):
         logger.info('update the state')
         data = request.session.get('temp_state')
-        if data == None:
+        if data is None:
             return Response({'status': 'error: empty model'}, status=500)
         # workspace = Workspace
         logger.info(data)
@@ -214,7 +213,7 @@ class WorkspaceAPIViewSet(
     def save(self, request, *args, **Kwargs):
         request.session.get('temp_state')
         data = request.session.get('temp_state')
-        if data == None:
+        if data is None:
             return Response({'status': 'error: empty model'}, status=500)
 
         logger.info(data)
@@ -222,7 +221,7 @@ class WorkspaceAPIViewSet(
         result = serializer.is_valid()
         logger.info(result)
         if result:
-            ws = serializer.save()
+            serializer.save()
         else:
             logger.error('error')
             logger.error(serializer.errors)

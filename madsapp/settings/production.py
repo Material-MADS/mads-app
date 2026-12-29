@@ -20,6 +20,7 @@ from decouple import Csv, config
 from dj_database_url import parse as db_url
 
 from .base import *  # noqa: F403
+from .base import MIDDLEWARE, base_dir_join
 
 #-------------------------------------------------------------------------------------------------
 

@@ -92,7 +92,7 @@ def get_feature_assignment(data):
             """
             averaged_array = np.divide(converted_elements.sum(axis = 1), no_elements)
             averaged_array = np.around(averaged_array, decimals = 4)
-        except :
+        except Exception:
             result['status'] = 'error'
             result['detail'] = "Detected elements that cannot be referenced. Please check the input requirements format. Especially, is Element Name of catalyst component correct? If there is no element, assume None. Or there may be rows that are all None in listed."
             return result

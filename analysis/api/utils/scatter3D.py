@@ -18,7 +18,6 @@
 # Import required Libraries
 #-------------------------------------------------------------------------------------------------
 import logging
-import numpy as np
 import pandas as pd
 
 # PCA
@@ -35,13 +34,10 @@ def get_scatter3D(data):
 
     if(data['view']['settings']['method'] == "PCA"):
         feature_columns = data['view']['settings']['featureColumns']
-        target_column = data['view']['settings']['targetColumn']
 
         df = pd.DataFrame(data['data'])
         df_train = df[feature_columns]
         X = df_train.values
-        df_target = df[target_column]
-        y = df_target.values
 
         if "preprocessingEnabled" in data['view']['settings'].keys():
             if "preprocMethod" in data['view']['settings'].keys():
@@ -59,7 +55,7 @@ def get_scatter3D(data):
         X = pca.transform(X)
         evr = pca.explained_variance_ratio_
 
-        pca_x = []; pca_y = []; pca_z = []
+        pca_x, pca_y, pca_z = [], [], []
         for pcaSet in X:
             pca_x.append(pcaSet[0])
             pca_y.append(pcaSet[1])

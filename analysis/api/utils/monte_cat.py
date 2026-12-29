@@ -20,7 +20,6 @@
 # Import required Libraries
 #-------------------------------------------------------------------------------------------------
 import logging
-import time
 import pandas as pd
 import numpy as np
 from statistics import mean
@@ -101,8 +100,6 @@ def get_monte_cat(data):
 
     ##Main script
 
-    s_time = round(time.time(), 5)
-
     reference_dictionary = create_descriptor_reference_dictionary(df_descriptors, base_descriptors)
 
     counter = 1
@@ -137,7 +134,7 @@ def get_monte_cat(data):
         else:
             removal_result = None
 
-        if (addition_result != None) & (removal_result != None): # If both proposals are made, the one with the best Score outcome is selected
+        if addition_result is not None and removal_result is not None: # If both proposals are made, the one with the best Score outcome is selected
             if (addition_result['Score'] > removal_result['Score']) :
                 path_to_take = 'Addition'
                 current_result = addition_result
@@ -146,7 +143,7 @@ def get_monte_cat(data):
                 path_to_take = 'Removal'
                 current_result = removal_result
                 round_score = current_result['Score']
-        elif removal_result == None:       # If there's no Removal proposal, the algorithm proceeds to Addition
+        elif removal_result is None:       # If there's no Removal proposal, the algorithm proceeds to Addition
             path_to_take = 'Addition'
             current_result = addition_result
             round_score = current_result['Score']
@@ -316,7 +313,7 @@ def train_model(descriptors, target, model):
         try:
             model.fit(X_train, y_train.values.ravel())
             placeholder_scores.append(model.score(X_test, y_test))
-        except:
+        except Exception:
             placeholder_scores.append(0)
     model_score = mean(placeholder_scores)
     return model_score

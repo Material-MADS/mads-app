@@ -4,6 +4,7 @@ Expected status codes record the current behaviour (Django 3.2). If an upgrade
 changes one of them, decide whether the change is intended before editing it.
 """
 import json
+import uuid
 import re
 
 from django.conf import settings
@@ -99,6 +100,18 @@ class PageSmokeTests(SmokeTestCase):
         ]:
             with self.subTest(url=url):
                 self.assertEqual(self.client.get(url).status_code, 200)
+
+    def test_a_resource_that_does_not_exist_is_not_found(self):
+        missing = {'id': uuid.uuid4()}
+        for user in (None, self.owner, self.admin):
+            if user:
+                self.client.force_login(user)
+            for name in ('prediction:model-detail', 'prediction:model-update',
+                         'prediction:model-delete', 'analysis:workspace-detail',
+                         'datamanagement:datasource-detail'):
+                with self.subTest(user=user, name=name):
+                    response = self.client.get(reverse(name, kwargs=missing))
+                    self.assertEqual(response.status_code, 404)
 
     def test_api_docs_page_is_gone(self):
         # DRF removed CoreAPI, which built this page, in 3.17 (#202).

@@ -49,14 +49,14 @@ def get_histogram(data):
     x_array = x_replace_na.values
     indices = []
 
-    l = len(bin_edges)
-    for i in range(l - 1):
+    edge_count = len(bin_edges)
+    for i in range(edge_count - 1):
         left = bin_edges[i]
         right = bin_edges[i + 1]
         # logger.info(left)
         # logger.info(right)
         ids = []
-        if i == l - 2:
+        if i == edge_count - 2:
             ids = list(np.where((left <= x_array) & (x_array <= right))[0])
         else:
             ids = list(np.where((left <= x_array) & (x_array < right))[0])
@@ -78,7 +78,6 @@ def get_histograms(data):
     for i in selected_columns:
         for j in selected_columns:
             if i == j:
-                t_df = df[i].dropna()
                 target_data = {"view":{"settings":{}}}
                 target_data["data"] = df[i]
                 target_data["view"]["settings"]["bins"] = data["view"]["settings"]["bins"]

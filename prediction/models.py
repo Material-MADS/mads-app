@@ -29,7 +29,6 @@ from private_storage.fields import PrivateFileField
 from jsonfield import JSONField
 
 import joblib
-import numpy as np
 from csv import reader
 import re
 import pandas as pd
@@ -44,7 +43,6 @@ from doptools.chem.solvents import available_solvents
 from common.models import OwnedResourceModel
 
 import os
-import uuid
 from itertools import zip_longest
 
 import logging
@@ -204,7 +202,7 @@ class PretrainedModel(OwnedResourceModel):
                         mol = smiles(val)
                         try:
                             mol.canonicalize(fix_tautomers=False)
-                        except:
+                        except Exception:
                             mol.canonicalize(fix_tautomers=False)
                         line_dict[col] = mol
                     except IncorrectSmiles:

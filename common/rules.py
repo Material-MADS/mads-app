@@ -20,7 +20,6 @@
 # Import required Libraries
 #-------------------------------------------------------------------------------------------------
 import rules
-from rules import predicates
 from .models import OwnedResourceModel
 
 #-------------------------------------------------------------------------------------------------

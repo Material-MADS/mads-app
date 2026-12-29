@@ -24,17 +24,14 @@ from django.contrib import messages
 from django.db.models import Q
 from django.shortcuts import render
 
-from django.views.generic import CreateView
 from django.views.generic import DetailView
 from django.views.generic import DeleteView
 from django.views.generic import UpdateView
 from django.views.generic.edit import ModelFormMixin
-from django.urls import reverse
 from django.urls import reverse_lazy
 from django.http import HttpResponse
 
 from django_filters.views import FilterView
-from django_tables2.config import RequestConfig
 from django_tables2.views import SingleTableMixin
 from rules.contrib.views import PermissionRequiredMixin
 
@@ -44,7 +41,6 @@ from .forms import PretrainedModelForm
 
 from .models import ModelNotLoadable, PredictionInputError, PretrainedModel
 from .helpers import PretrainedModelTable
-from users.models import User
 
 import pandas as pd
 import logging
@@ -161,13 +157,6 @@ class PretrainedModelDetailView(PermissionRequiredMixin, ModelFormMixin, DetailV
     def get_success_url(self):
         url = reverse_lazy("prediction:model-detail", kwargs={"id": self.object.id})
         return url
-
-    def get_object(self):
-        try:
-            my_object = PretrainedModel.objects.get(id=self.kwargs.get("id"))
-            return my_object
-        except self.model.DoesNotExist:
-            raise Http404("No MyModel matches the given query.")
 
     def get_form_kwargs(self, *args, **kwargs):
         kwargs = super().get_form_kwargs(*args, **kwargs)

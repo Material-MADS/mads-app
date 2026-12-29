@@ -151,12 +151,12 @@ def smiles2mols(smiles_list):
             if mol:
                 try:
                     mol.canonicalize(fix_tautomers=False)
-                except:  # Magic trick of chython
+                except Exception:  # Magic trick of chython
                     mol.canonicalize(fix_tautomers=False)
                 mols.append(mol)
             else:
                 raise ValueError()
-        except:
+        except Exception:
             raise ValueError("The SMILES string " + str(x) + " could not be parsed")
     return mols
 

@@ -69,12 +69,12 @@ def get_pie(data):
 
             x_array = np.array(data['data'])
             indices = []
-            l = len(bin_edges)
-            for i in range(l - 1):
+            edge_count = len(bin_edges)
+            for i in range(edge_count - 1):
                 left = bin_edges[i]
                 right = bin_edges[i + 1]
                 ids = []
-                if i == l - 2:
+                if i == edge_count - 2:
                     ids = list(np.where((left <= x_array) & (x_array <= right))[0])
                 else:
                     ids = list(np.where((left <= x_array) & (x_array < right))[0])

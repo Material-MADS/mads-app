@@ -26,7 +26,6 @@ from django.contrib.auth import get_user_model
 from rest_framework.test import APIClient
 
 from datamanagement.models import DataSource
-from datamanagement.api.views import DataSourceCreateAPIView
 
 #-------------------------------------------------------------------------------------------------
 
@@ -38,7 +37,7 @@ class DataSourceAPITests(TestCase):
     def setUp(self):
         print(User)
 
-        user = User.objects.get_or_create(email='test@example.com', password='xxxyyyzzz', is_superuser=True, is_staff=True)
+        User.objects.get_or_create(email='test@example.com', password='xxxyyyzzz', is_superuser=True, is_staff=True)
         # user.is_superuser=True
         # user.is_staff=True
         # user.save()

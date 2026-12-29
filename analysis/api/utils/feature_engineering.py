@@ -20,8 +20,6 @@
 # Import required Libraries
 #-------------------------------------------------------------------------------------------------
 import logging
-import os
-import time
 import numpy as np
 import pandas as pd
 
@@ -92,7 +90,7 @@ def get_feature_engineering(data):
         #Check if the data is numeric
         try :
             descriptors = descriptors.astype('float')
-        except:
+        except Exception:
             result['status'] = 'error'
             result['detail'] = "could not convert string to float. Data contains strings. Please enter a numerical value."
             return result

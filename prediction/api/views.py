@@ -24,18 +24,11 @@
 from django.db.models import Q
 from django.core.files.uploadedfile import SimpleUploadedFile
 import logging
-from rest_framework.generics import (
-    ListCreateAPIView,
-    RetrieveUpdateDestroyAPIView
-)
 from rest_framework.exceptions import ParseError
 from rest_framework import permissions
 from rest_framework import viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
-from rest_framework.views import APIView
-from rest_framework.parsers import JSONParser
-from rest_framework import status
 import joblib
 import sklearn
 from sklearn.pipeline import Pipeline
@@ -47,7 +40,6 @@ from .serializers import PretrainedModelSimpleSerializer
 from .permissions import IsOwnerOrReadOnly
 from analysis.api.utils.processor import get_model
 
-import sys
 import tempfile
 
 logger = logging.getLogger(__name__)

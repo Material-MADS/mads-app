@@ -20,8 +20,7 @@
 #-------------------------------------------------------------------------------------------------
 # Import required Libraries
 #-------------------------------------------------------------------------------------------------
-from django.utils.html import mark_safe, format_html
-from django import forms
+from django.utils.html import format_html
 
 import django_tables2 as tables
 import django_filters

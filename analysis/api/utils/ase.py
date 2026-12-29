@@ -17,8 +17,6 @@
 #-------------------------------------------------------------------------------------------------
 # Import required Libraries
 #-------------------------------------------------------------------------------------------------
-import logging
-import numpy as np
 import tempfile
 import os
 from ase.io import read ,write
@@ -26,9 +24,7 @@ import base64
 from ase import Atoms 
 from ase.cell import Cell
 from ase.atom import Atom
-from ase.visualize import view
 from io import BytesIO, StringIO
-from ase.geometry import cellpar_to_cell
 
 from .limits import ase_download_format, ase_upload_format
 

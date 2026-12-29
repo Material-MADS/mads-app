@@ -19,7 +19,6 @@
 # Import required Libraries
 #-------------------------------------------------------------------------------------------------
 import logging
-import numpy as np
 import pandas as pd
 from sklearn.cluster import KMeans
 from sklearn.mixture import GaussianMixture
@@ -48,7 +47,6 @@ def get_clusters(data):
     if(vis_type == "Bar Chart"):
         method = data['view']['settings']['method']
 
-        cif = None
         if (method == 'KMeans'):
             clf = KMeans(n_clusters=num_of_clusters)
         else:

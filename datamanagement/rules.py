@@ -21,7 +21,6 @@ import rules
 from rules import predicates
 
 from common import rules as common_rules
-from .models import DataSource
 
 #-------------------------------------------------------------------------------------------------
 
