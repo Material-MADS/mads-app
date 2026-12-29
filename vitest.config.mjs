@@ -6,7 +6,7 @@ export default mergeConfig(
   viteConfig,
   defineConfig({
     test: {
-      include: ["assets/js/**/*.test.{js,jsx}"],
+      include: ["assets/js/**/*.test.{js,jsx}", "*.test.mjs"],
       environment: "jsdom",
       restoreMocks: true,
       coverage: {

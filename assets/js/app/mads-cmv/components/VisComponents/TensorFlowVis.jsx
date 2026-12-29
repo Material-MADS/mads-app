@@ -37,7 +37,6 @@ const defaultOptions = {
 };
 
 let tfFromCDNAlreadyLoaded = false;
-/* global mobilenet -- set by the script that loadMobileNetModelFromCDN adds */
 let mobilenetFromCDNLoaded = false;
 //-------------------------------------------------------------------------------------------------
 
@@ -296,6 +295,7 @@ imgClassify["displayDescription"] = function (predictions) {
 imgClassify["loadMobileNet"] = function () {
   if(mobilenetFromCDNLoaded){
     // Async loading
+    // oxlint-disable-next-line no-undef -- set by the script that loadMobileNetModelFromCDN adds
     mobilenet.load().then(function (m) {
       // Save model
       imgClassify.model = m;

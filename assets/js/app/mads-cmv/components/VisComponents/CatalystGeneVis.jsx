@@ -840,7 +840,7 @@ function GeneTable({
 //----------------------------------------------------------------------------------------------
 //  A function to draw empty graph before configure and after data changed.
 //---------------------------------------------------------------------------------------
-function emptyCatalystGeneVC({data, options}) {
+function EmptyCatalystGeneVC({data, options}) {
   const rootNode = useRef(null);
   useEffect(() => {
     if (!rootNode.current) return;
@@ -875,7 +875,7 @@ function componentSelector(data, dataChanged){
   const columnNumber = (data && data.scaledData) ? Object.keys(data.scaledData).length : 0;
   const visualization = data && data["visualizationMethod"];
   if(dataChanged){
-    return emptyCatalystGeneVC
+    return EmptyCatalystGeneVC
   }else{
     if (columnNumber > 0 && visualization){
       if (visualization === "Hierarchical Clustering"){
@@ -889,7 +889,7 @@ function componentSelector(data, dataChanged){
       }
     }
   }
-  return emptyCatalystGeneVC
+  return EmptyCatalystGeneVC
 }
 export default function CatalystGene({
   actions, 

@@ -1,0 +1,83 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react"],
+  // ESLint's own rules, for the one that oxlint does not have yet. oxlint calls
+  // this way of adding rules alpha; oxlint.test.mjs checks that it works.
+  "jsPlugins": [{ "name": "eslint-js", "specifier": "oxlint-plugin-eslint" }],
+  // Only the rules below; see "pnpm exec oxlint --rules" for more.
+  "categories": { "correctness": "off" },
+  "env": { "browser": true, "es2024": true },
+  "globals": { "Urls": "readonly", "$": "readonly" },
+  "ignorePatterns": ["assets/bundles/**", "assets/vendors/**", "assets/docs/**", "**/testdata/**"],
+  "rules": {
+    // Such a name throws only when its line runs, so nobody notices.
+    "no-undef": "error",
+    // Development and build tools must not end up in the app bundle.
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {"group":["@storybook/*"],"message":"Import Storybook only in *.stories.js files."},
+          {"group":["postcss","postcss-*"],"message":"postcss is a build tool; the app must not import it."}
+        ]
+      }
+    ],
+    // Workspaces and data sources come from other users, so a value put into
+    // HTML must be escaped or sanitized (componentSupport/safeHtml.js).
+    "eslint-js/no-restricted-syntax": [
+      "error",
+      {
+        "selector": "JSXAttribute[name.name='dangerouslySetInnerHTML']",
+        "message": "Show values as text, or use the helpers in componentSupport/safeHtml.js."
+      },
+      {
+        "selector": "AssignmentExpression[left.property.name='innerHTML'][right.type!='Literal']",
+        "message": "Show values as text, or use the helpers in componentSupport/safeHtml.js."
+      },
+      {
+        "selector": "CallExpression[callee.property.name=/^(html|append|prepend|after|before)$/] > TemplateLiteral[expressions.length>0]",
+        "message": "Show values as text, or use the helpers in componentSupport/safeHtml.js."
+      },
+      {
+        "selector": "CallExpression[callee.property.name=/^(html|append|prepend|after|before)$/] > BinaryExpression",
+        "message": "Show values as text, or use the helpers in componentSupport/safeHtml.js."
+      },
+      {
+        "selector": "NewExpression[callee.property.name='HTMLTemplateFormatter'][arguments.length>0]",
+        "message": "Show values as text, or use the helpers in componentSupport/safeHtml.js."
+      },
+      {
+        "selector": "NewExpression[callee.property.name='HoverTool'] Property[key.name='tooltips'] > :matches(Literal, TemplateLiteral, BinaryExpression).value",
+        "message": "Show values as text, or use the helpers in componentSupport/safeHtml.js."
+      }
+    ],
+    "react/display-name": "error",
+    "react/jsx-key": "error",
+    "react/jsx-no-comment-textnodes": "error",
+    "react/jsx-no-duplicate-props": "error",
+    "react/jsx-no-target-blank": "error",
+    "react/jsx-no-undef": "error",
+    "react/no-children-prop": "error",
+    "react/no-danger-with-children": "error",
+    "react/no-direct-mutation-state": "error",
+    "react/no-find-dom-node": "error",
+    "react/no-is-mounted": "error",
+    "react/no-render-return-value": "error",
+    "react/no-string-refs": "error",
+    "react/no-unescaped-entities": "error",
+    "react/no-unknown-property": "error",
+    "react/react-in-jsx-scope": "error",
+    "react/require-render-return": "error",
+    "react/rules-of-hooks": "error",
+    // A warning: adding what it asks for can change when a chart is drawn, or
+    // draw it forever.
+    "react/exhaustive-deps": "warn"
+  },
+  "overrides": [
+    {
+      "files": ["**/*.stories.js", "**/*.stories.jsx"],
+      "globals": { "module": "readonly" },
+      "rules": { "no-restricted-imports": "off" }
+    }
+  ]
+}

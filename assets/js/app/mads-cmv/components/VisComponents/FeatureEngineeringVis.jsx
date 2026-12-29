@@ -67,6 +67,7 @@ export default function FeatureEngineering({
   let internalOptions = {...defaultOptions, ...options};
 
   try {
+    // oxlint-disable-next-line react/rules-of-hooks -- runs at every render; to be moved out of the try
     const availableDataSources = useSelector((state) => state.dataSources);
     if (availableDataSources.selectedDataSource != currentDataSource.id) {
       if(currentDataSource.id != '') {

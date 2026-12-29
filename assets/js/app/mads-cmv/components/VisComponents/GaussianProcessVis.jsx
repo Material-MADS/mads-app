@@ -289,6 +289,7 @@ export default function GaussianProcess({
 
   let currentDataSourceName = "";
   try {
+    // oxlint-disable-next-line react/rules-of-hooks -- runs at every render; to be moved out of the try
     const availableDataSources = useSelector((state) => state.dataSources);
 
     currentDataSourceName = (availableDataSources.items.find(item => availableDataSources.selectedDataSource == item.id)).name;

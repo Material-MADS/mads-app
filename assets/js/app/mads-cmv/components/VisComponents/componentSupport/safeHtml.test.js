@@ -7,7 +7,7 @@ describe('html', () => {
   it('escapes the values for text and for attributes', () => {
     const box = document.createElement('div');
     // The test is about what the browser makes of the string.
-    // eslint-disable-next-line no-restricted-syntax
+    // oxlint-disable-next-line eslint-js/no-restricted-syntax
     box.innerHTML = html`<b title="${ATTACK}">${ATTACK}</b>`;
     expect(box.querySelector('img')).toBeNull();
     expect(box.children).toHaveLength(1);

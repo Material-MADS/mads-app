@@ -684,6 +684,7 @@ const MLP_Component_Form = forwardRef((props, ref) => {
 
   );
 });
+MLP_Component_Form.displayName = 'MLP_Component_Form';
 // ------------------------------------------------------------------------------------------------
 
 
