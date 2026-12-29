@@ -1,5 +1,20 @@
 # Changelog
 
+## [2.2.0](https://github.com/Material-MADS/mads-app/compare/v2.1.2...v2.2.0) (2026-12-29)
+
+
+### Features
+
+* draw molecules with 3Dmol.js instead of ChemDoodle ([#234](https://github.com/Material-MADS/mads-app/issues/234)) ([89e5c4b](https://github.com/Material-MADS/mads-app/commit/89e5c4b86e6fff126955cebd41790ac23e326afa))
+* look up the names of molecules on PubChem ([#236](https://github.com/Material-MADS/mads-app/issues/236)) ([c1b5da2](https://github.com/Material-MADS/mads-app/commit/c1b5da24668cb0f7fe6e3f41c1fc5e9a86e794fe))
+
+
+### Bug fixes
+
+* check saved colors, atom symbols and prediction inputs ([#241](https://github.com/Material-MADS/mads-app/issues/241)) ([06fc51b](https://github.com/Material-MADS/mads-app/commit/06fc51bcebfe753acee9e868f5ef616ce0a23996))
+* record the scikit-learn version of saved models and keep data out of the log ([#238](https://github.com/Material-MADS/mads-app/issues/238)) ([597ece6](https://github.com/Material-MADS/mads-app/commit/597ece6d45ed09ab3190be425f2269834f18e31d))
+* scale the inputs of saved MLP models like in training ([#240](https://github.com/Material-MADS/mads-app/issues/240)) ([fc1a361](https://github.com/Material-MADS/mads-app/commit/fc1a3616329e14f777605502b9da6d6d6e8cf39f))
+
 ## [2.1.2](https://github.com/Material-MADS/mads-app/compare/v2.1.1...v2.1.2) (2026-12-28)
 
 
