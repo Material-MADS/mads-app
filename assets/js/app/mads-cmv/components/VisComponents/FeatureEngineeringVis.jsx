@@ -20,7 +20,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Button, Header, Grid, GridRow, Modal, ModalActions, ModalContent, ModalHeader ,Table, GridColumn, Image, Popup, Loader, Dimmer } from 'semantic-ui-react'
 import PropTypes from "prop-types";
-import { useSelector } from "react-redux";
 
 import $ from "jquery";
 
@@ -62,20 +61,8 @@ export default function FeatureEngineering({
 }) {
   const [disabled, setdisabled] = useState(true);
   const [open, setOpen] = useState(false); //manage Modal of Reault data
-  const [currentDataSource, setCurrentDataSource] = useState({id: '', name: ''}); //manage data souerce change
   // Initiation of the VizComp
   let internalOptions = {...defaultOptions, ...options};
-
-  try {
-    // oxlint-disable-next-line react/rules-of-hooks -- runs at every render; to be moved out of the try
-    const availableDataSources = useSelector((state) => state.dataSources);
-    if (availableDataSources.selectedDataSource != currentDataSource.id) {
-      if(currentDataSource.id != '') {
-        // setdisabled(true);
-      }
-      setCurrentDataSource({id: availableDataSources.selectedDataSource, name: ((availableDataSources.items.find(item => availableDataSources.selectedDataSource == item.id)).name)})
-    }
-  } catch (error) { /*Just ignore and move on*/ }
 
   //Buttun Clicked Funtuion
   const downloadButtonClick = (e, value) => {
