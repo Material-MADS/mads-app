@@ -92,6 +92,14 @@ The platform helps material scientists design new materials with:
   TEST_DATABASE_URL=postgres://postgres:test@127.0.0.1:5433/postgres uv run python manage.py test
   ```
 
+- Run the JavaScript unit tests with Vitest. They are the `*.test.js` and `*.test.jsx` files next
+  to the code, and components are tested with Testing Library:
+  ```shell
+  pnpm install
+  pnpm test              # once; `pnpm test:watch` runs them again after each change
+  pnpm coverage
+  ```
+
 - Run the browser smoke tests. They start an app image with an empty database, click through
   the main features in Chrome (log in, draw a chart, calculate on the server, save a workspace)
   and remove the containers again:

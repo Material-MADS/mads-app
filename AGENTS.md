@@ -13,6 +13,7 @@ Follow [CONTRIBUTING.md](CONTRIBUTING.md). The points that agents miss most:
 - Pull request titles follow Conventional Commits; they become the commit
   message on `master` and the changelog entry.
 - Write the failing test first. Python tests: `uv run python manage.py test`.
+  JavaScript unit tests: `pnpm test`.
   Browser smoke tests: `E2E_IMAGE=<image> e2e/run.sh` (see README).
 - Read the design notes before changing access rules or calculations:
   [design/access-control.md](design/access-control.md) and

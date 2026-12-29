@@ -88,7 +88,7 @@ Use the template. It asks for:
 ## Tests
 
 - Write the failing test first, then the change.
-- CI runs the Python tests, builds the Docker image and runs the browser
+- CI runs the Python and the JavaScript unit tests, builds the Docker image and runs the browser
   smoke tests in `e2e/` on every pull request. Merge only when it passes.
 - Run them locally as described in the README.
 - Use generated or published data in tests and fixtures, never unpublished

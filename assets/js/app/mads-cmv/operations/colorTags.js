@@ -31,7 +31,7 @@ const getUpdatedColorTagState = (state, id, properties) => {
   const oldTag = newState[index];
   const newTag = new ColorTag({
     id,
-    color: oldTag,
+    color: oldTag.color,
     itemIndices: oldTag.itemIndices,
   });
 

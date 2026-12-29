@@ -1,3 +1,4 @@
+import { describe, expect, test } from 'vitest';
 import * as $3Dmol from '3dmol/build/3Dmol.es6-min';
 import readMolecule from './readMolecule';
 

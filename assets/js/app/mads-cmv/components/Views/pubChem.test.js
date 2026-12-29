@@ -1,3 +1,4 @@
+import { describe, expect, test, vi } from 'vitest';
 import lookUpMolecule, { canLookUp } from './pubChem';
 
 const atoms = [
@@ -8,7 +9,7 @@ const atoms = [
 const MOL = ['Secret project', '  Somebody', 'A comment', ...atoms];
 
 const answer = (body, status = 200) =>
-  jest.fn(() =>
+  vi.fn(() =>
     Promise.resolve({
       ok: status < 400,
       status,
@@ -89,7 +90,10 @@ describe('what is sent', () => {
   });
 
   test('the symbols of elements in the usual case', async () => {
-    const atoms = [ATOMS[0].replace(' N  ', ' CL '), ATOMS[1].replace(' C  ', ' D  ')];
+    const atoms = [
+      ATOMS[0].replace(' N  ', ' CL '),
+      ATOMS[1].replace(' C  ', ' D  '),
+    ];
     const text = await sent([...HEADER, COUNTS, ...atoms, BOND, 'M  END']);
     expect(text).toBe(
       molecule([COUNTS, atoms[0].replace('CL', 'Cl'), atoms[1], BOND, 'M  END'])
@@ -150,12 +154,29 @@ describe('what is sent', () => {
     ['no end', [...HEADER, COUNTS, ...ATOMS, BOND]],
     [
       'the end is in the next molecule',
-      [...HEADER, COUNTS, ...ATOMS, BOND, '> <OWNER>', 'Secret', '', '$$$$', ...MOL],
+      [
+        ...HEADER,
+        COUNTS,
+        ...ATOMS,
+        BOND,
+        '> <OWNER>',
+        'Secret',
+        '',
+        '$$$$',
+        ...MOL,
+      ],
     ],
     ['too few atoms', [...HEADER, COUNTS, ATOMS[0], BOND, 'M  END']],
     ...['ABC', 'X42', 'R# ', '*  '].map((symbol) => [
       `${symbol} is not an element`,
-      [...HEADER, COUNTS, ATOMS[0].replace('N  ', symbol), ATOMS[1], BOND, 'M  END'],
+      [
+        ...HEADER,
+        COUNTS,
+        ATOMS[0].replace('N  ', symbol),
+        ATOMS[1],
+        BOND,
+        'M  END',
+      ],
     ]),
     [
       'not an element in V3000',
@@ -169,9 +190,18 @@ describe('what is sent', () => {
         'M  END',
       ],
     ],
-    ['text for an atom', [...HEADER, COUNTS, 'Secret', ATOMS[1], BOND, 'M  END']],
-    ['a line is missing in the header', [...HEADER.slice(1), COUNTS, ...ATOMS, BOND, 'M  END']],
-    ['V3000 without atoms', [...HEADER, '  0  0  0     0  0            999 V3000', 'M  END']],
+    [
+      'text for an atom',
+      [...HEADER, COUNTS, 'Secret', ATOMS[1], BOND, 'M  END'],
+    ],
+    [
+      'a line is missing in the header',
+      [...HEADER.slice(1), COUNTS, ...ATOMS, BOND, 'M  END'],
+    ],
+    [
+      'V3000 without atoms',
+      [...HEADER, '  0  0  0     0  0            999 V3000', 'M  END'],
+    ],
   ])('nothing if the file is not as expected: %s', async (_, lines) => {
     expect(canLookUp(lines.join('\n'), 'mol')).toBe(false);
     const fetch = answer(found(WATER));
