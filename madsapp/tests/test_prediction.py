@@ -17,6 +17,13 @@ from .base import PASSWORD, SmokeTestCase
 REMOVED_MODULE = b'csklearn.ensemble.forest\nRandomForestRegressor\n)\x81.'
 
 
+class AnyMolecule:
+    """Stands for a model of the optimizer."""
+
+    def predict(self, molecules):
+        return [7] * len(molecules)
+
+
 def model_file(model):
     buffer = io.BytesIO()
     joblib.dump(model, buffer)
@@ -56,3 +63,23 @@ class PredictionTests(SmokeTestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'could not be loaded')
+
+    def test_a_value_that_is_not_a_number_is_explained(self):
+        self.use_file(model_file(LinearRegression().fit([[1], [2], [3]], [2, 4, 6])))
+        for value in ('SecretSample', '1,5', 'nan', ''):
+            with self.subTest(value):
+                response = self.client.post(self.url, {'x': value})
+                self.assertEqual(response.status_code, 200)
+                self.assertTrue(response.context['form'].errors['x'])
+
+    def test_text_after_a_molecule_is_explained(self):
+        self.pmodel.metadata = {**self.pmodel.metadata, 'input_type': 'SMILES',
+                                'input_spec': ['SMILES']}
+        self.use_file(model_file(AnyMolecule()))
+
+        response = self.client.post(self.url, {'SMILES': 'CCO 1.5\nCCC SecretSample'})
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Line 2: the experimental value is not a number.')
+
+        response = self.client.post(self.url, {'SMILES': 'CCO 1.5\nCCC'})
+        self.assertEqual(list(response.context['outputs']['value']['Predicted']), [7, 7])

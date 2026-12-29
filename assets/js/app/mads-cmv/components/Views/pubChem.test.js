@@ -73,6 +73,29 @@ describe('what is sent', () => {
     );
   });
 
+  test('no label that looks like a property', async () => {
+    const text = await sent([
+      ...HEADER,
+      COUNTS,
+      ...ATOMS,
+      BOND,
+      'A    1',
+      CHARGE,
+      'G    1  2',
+      'M  RAD  1   1   2',
+      'M  END',
+    ]);
+    expect(text).toBe(molecule([COUNTS, ...ATOMS, BOND, 'M  END']));
+  });
+
+  test('the symbols of elements in the usual case', async () => {
+    const atoms = [ATOMS[0].replace(' N  ', ' CL '), ATOMS[1].replace(' C  ', ' D  ')];
+    const text = await sent([...HEADER, COUNTS, ...atoms, BOND, 'M  END']);
+    expect(text).toBe(
+      molecule([COUNTS, atoms[0].replace('CL', 'Cl'), atoms[1], BOND, 'M  END'])
+    );
+  });
+
   test('no text after the numbers of a line', async () => {
     const text = await sent([
       ...HEADER,
@@ -130,6 +153,22 @@ describe('what is sent', () => {
       [...HEADER, COUNTS, ...ATOMS, BOND, '> <OWNER>', 'Secret', '', '$$$$', ...MOL],
     ],
     ['too few atoms', [...HEADER, COUNTS, ATOMS[0], BOND, 'M  END']],
+    ...['ABC', 'X42', 'R# ', '*  '].map((symbol) => [
+      `${symbol} is not an element`,
+      [...HEADER, COUNTS, ATOMS[0].replace('N  ', symbol), ATOMS[1], BOND, 'M  END'],
+    ]),
+    [
+      'not an element in V3000',
+      [
+        ...HEADER,
+        '  0  0  0     0  0            999 V3000',
+        'M  V30 COUNTS 1 0 0 0 0',
+        'M  V30 BEGIN ATOM',
+        'M  V30 1 ABC 0 0 0 0',
+        'M  V30 END ATOM',
+        'M  END',
+      ],
+    ],
     ['text for an atom', [...HEADER, COUNTS, 'Secret', ATOMS[1], BOND, 'M  END']],
     ['a line is missing in the header', [...HEADER.slice(1), COUNTS, ...ATOMS, BOND, 'M  END']],
     ['V3000 without atoms', [...HEADER, '  0  0  0     0  0            999 V3000', 'M  END']],

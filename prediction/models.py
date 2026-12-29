@@ -100,6 +100,10 @@ class ModelNotLoadable(Exception):
     """A saved model that this server cannot load."""
 
 
+class PredictionInputError(ValueError):
+    """What the user entered cannot be used. The message must not repeat it."""
+
+
 class PretrainedModel(OwnedResourceModel):
     shared_users = models.ManyToManyField(
         'users.User', blank=True,
@@ -187,8 +191,8 @@ class PretrainedModel(OwnedResourceModel):
             nb_mol_fields = len(mol_fields)
             to_pred = []
             real_props = []
-            for items in list(reader([re.sub('\s+', ' ', x) for x in inports["SMILES"].splitlines()],
-                                     delimiter=' ', quotechar='"')):
+            for number, items in enumerate(reader([re.sub('\s+', ' ', x) for x in inports["SMILES"].splitlines()],
+                                                  delimiter=' ', quotechar='"'), start=1):
                 line_dict = {}
                 line_error = False
                 for val, col in zip_longest(items, mol_fields):
@@ -215,7 +219,12 @@ class PretrainedModel(OwnedResourceModel):
                                 break
                 if not line_error:
                     to_pred.append(line_dict)
-                    real_props.append(float(items[-1]) if len(items) > nb_mol_fields else None)
+                    try:
+                        real_props.append(float(items[-1]) if len(items) > nb_mol_fields else None)
+                    except ValueError:
+                        # The error itself has the text in it, and goes to the log.
+                        raise PredictionInputError(
+                            f'Line {number}: the experimental value is not a number.') from None
 
             if not to_pred:
                 return pd.DataFrame.from_records([{"ERROR": "No correct item to predict"}])

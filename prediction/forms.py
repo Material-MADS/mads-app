@@ -107,9 +107,7 @@ class PredictionForm(forms.ModelForm):
         logger.debug(self.instance)
         if 'input_type' not in metadata.keys() or not metadata['input_type'] or metadata['input_type'] == "descriptors_values":
             for inport in metadata['inports']:
-                self.fields[inport['name']] = forms.CharField(
-                    max_length=100, label=inport['name'],
-                )
+                self.fields[inport['name']] = forms.FloatField(label=inport['name'])
         elif metadata['input_type'] == "SMILES":
             self.fields["SMILES"] = forms.CharField(
                 widget=forms.Textarea,

@@ -71,9 +71,13 @@ const atomText = ({ elem }) => {
   return `[Selected: ${elem} - ${name} (Z: ${number}, amu: ${mass}u)]`;
 };
 
+// The colors come from the saved workspace, which may be from a stranger. Only
+// a real color gets into the style: a url() would load a picture from anywhere.
 const gradient = (colors) => {
   const step = 100 / (colors.length - 1);
-  const stops = colors.map((color, i) => `${color} ${Math.round(step * i)}%`);
+  const stops = colors.map(
+    (color, i) => `${getStandarizedColor(color)} ${Math.round(step * i)}%`
+  );
   return `linear-gradient(135deg, ${stops.join(", ")})`;
 };
 
@@ -117,7 +121,9 @@ export default function Molecule3D({ data, options }) {
     parseInt(settings.extent.height, 10) || defaultOptions.extent.height;
 
   const { hasFailed } = info;
-  const background = hasFailed ? defaultOptions.bkgCol : settings.bkgCol;
+  const background = getStandarizedColor(
+    hasFailed ? defaultOptions.bkgCol : settings.bkgCol
+  );
   const textColor = readableColor(
     hasFailed ? defaultOptions.txtCol : settings.txtCol,
     background
