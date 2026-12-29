@@ -20,15 +20,15 @@
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
 import logging
-import pandas as pd
-import numpy as np
-from statistics import mean
 import random
+from statistics import mean
 
-from sklearn.model_selection import train_test_split
-from sklearn.linear_model import LinearRegression
-from sklearn.svm import SVR
+import numpy as np
+import pandas as pd
 from sklearn.ensemble import RandomForestRegressor
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+from sklearn.svm import SVR
 
 from .limits import MONTE_CAT_ITERATIONS, MONTE_CAT_ITERATIONS_FOREST, bounded_int
 

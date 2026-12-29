@@ -1,8 +1,8 @@
 from django.core.management.base import BaseCommand
 from django.db.models import Q
 
-from datamanagement.models import DataSource
 from common.helpers import get_csv_dimensions
+from datamanagement.models import DataSource
 
 
 class Command(BaseCommand):

@@ -18,34 +18,31 @@
 # -------------------------------------------------------------------------------------------------
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
+import logging
+import os
+import re
+from csv import reader
+from itertools import zip_longest
+
+import joblib
+import pandas as pd
+from chython import smiles
+from chython.exceptions import IncorrectSmiles
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
 from django.db import models
 from django.db.models.signals import post_delete
 from django.dispatch import receiver
 from django.urls import reverse
-
-from private_storage.fields import PrivateFileField
+from doptools.chem.coloratom import ColorAtom
+from doptools.chem.solvents import available_solvents
 from jsonfield import JSONField
-
-import joblib
-from csv import reader
-import re
-import pandas as pd
+from private_storage.fields import PrivateFileField
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.neural_network import MLPRegressor
 from sklearn.svm import SVC
-from chython import smiles
-from chython.exceptions import IncorrectSmiles
-from doptools.chem.coloratom import ColorAtom
-from doptools.chem.solvents import available_solvents
 
 from common.models import OwnedResourceModel
-
-import os
-from itertools import zip_longest
-
-import logging
 
 logger = logging.getLogger(__name__)
 

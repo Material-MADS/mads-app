@@ -3,13 +3,11 @@
 import re
 
 from django.urls import reverse
-
 from rest_framework.test import APIClient
 
 from analysis.models import Workspace
 
 from .base import WORKSPACE_CONTENTS, SmokeTestCase
-
 
 # URL names the frontend resolves with django-js-reverse (Urls['...']).
 FRONTEND_URL_NAMES = [

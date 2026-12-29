@@ -21,10 +21,9 @@ from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
 from django.db import models
 from django.urls import reverse
-
-from common.models import OwnedResourceModel
 from jsonfield import JSONField
 
+from common.models import OwnedResourceModel
 
 # -------------------------------------------------------------------------------------------------
 

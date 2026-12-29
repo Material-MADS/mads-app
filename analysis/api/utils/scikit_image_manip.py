@@ -16,13 +16,14 @@
 # -------------------------------------------------------------------------------------------------
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
-import logging
-import numpy as np
-from PIL import Image
-from io import BytesIO
 import base64
+import logging
+from io import BytesIO
+
+import numpy as np
 import scipy
 import skimage
+from PIL import Image
 
 from .limits import ImageTooLarge, open_image
 

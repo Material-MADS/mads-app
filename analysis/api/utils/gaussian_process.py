@@ -20,14 +20,13 @@
 # -------------------------------------------------------------------------------------------------
 import logging
 import math
+
 import numpy as np
 import pandas as pd
-
-# Gaussian Process Regression
-from sklearn.model_selection import train_test_split
-from sklearn.gaussian_process import GaussianProcessRegressor
-from sklearn.gaussian_process.kernels import ConstantKernel, RBF, WhiteKernel, DotProduct
 from scipy.stats import norm
+from sklearn.gaussian_process import GaussianProcessRegressor
+from sklearn.gaussian_process.kernels import RBF, ConstantKernel, DotProduct, WhiteKernel
+from sklearn.model_selection import train_test_split
 
 from . import limits
 

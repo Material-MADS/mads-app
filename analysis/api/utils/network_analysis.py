@@ -18,14 +18,16 @@
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
 import logging
-import pandas as pd
+
 import networkx as nx
 import networkx.algorithms.centrality as nxc
-
-from networkx.algorithms.community import greedy_modularity_communities
-from networkx.algorithms.community import louvain_communities
-from networkx.algorithms.community import girvan_newman
-from networkx.algorithms.community import label_propagation_communities
+import pandas as pd
+from networkx.algorithms.community import (
+    girvan_newman,
+    greedy_modularity_communities,
+    label_propagation_communities,
+    louvain_communities,
+)
 
 logger = logging.getLogger(__name__)
 

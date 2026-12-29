@@ -17,9 +17,10 @@
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
 from django.urls import path, re_path
-from . import views
+
 from datamanagement.api import views as views2
 
+from . import views
 
 # -------------------------------------------------------------------------------------------------
 

@@ -20,18 +20,16 @@
 # -------------------------------------------------------------------------------------------------
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
-from django.utils.html import format_html
+import os
 
-import django_tables2 as tables
 import django_filters
+import django_tables2 as tables
+import pandas as pd
 from crispy_forms.helper import FormHelper
 from crispy_forms.layout import ButtonHolder, Field, Fieldset, Layout, Submit
-
-import pandas as pd
+from django.utils.html import format_html
 
 from .models import OwnedResourceModel
-
-import os
 
 # -------------------------------------------------------------------------------------------------
 

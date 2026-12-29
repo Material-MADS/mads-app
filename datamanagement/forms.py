@@ -18,13 +18,15 @@
 # -------------------------------------------------------------------------------------------------
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
+import logging
+
 import magic
 from django import forms
-from .models import DataSource
 from django.contrib.auth.models import Group
+
 from users.models import User
 
-import logging
+from .models import DataSource
 
 logger = logging.getLogger(__name__)
 

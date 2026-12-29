@@ -19,13 +19,13 @@
 # -------------------------------------------------------------------------------------------------
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
-from rest_framework.generics import ListCreateAPIView, RetrieveUpdateDestroyAPIView
 from rest_framework import permissions
+from rest_framework.generics import ListCreateAPIView, RetrieveUpdateDestroyAPIView
 from rest_framework.views import APIView
 
 from ..models import DataSource
-from .serializers import DataSourceSerializer
 from .permissions import IsOwnerOrReadOnly
+from .serializers import DataSourceSerializer
 
 # -------------------------------------------------------------------------------------------------
 

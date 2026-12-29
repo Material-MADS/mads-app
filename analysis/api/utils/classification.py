@@ -19,15 +19,17 @@
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
 import logging
+
 import pandas as pd
-from sklearn.ensemble import RandomForestClassifier
-from sklearn.ensemble import ExtraTreesClassifier
-from sklearn.ensemble import GradientBoostingClassifier
-from sklearn.svm import SVC
-from sklearn.linear_model import SGDClassifier
-from sklearn.linear_model import RidgeClassifier
+from sklearn.ensemble import (
+    ExtraTreesClassifier,
+    GradientBoostingClassifier,
+    RandomForestClassifier,
+)
+from sklearn.linear_model import RidgeClassifier, SGDClassifier
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.neural_network import MLPClassifier
+from sklearn.svm import SVC
 
 from .limits import MAX_ITER, N_ESTIMATORS, bounded_int
 

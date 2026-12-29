@@ -21,26 +21,25 @@
 # -------------------------------------------------------------------------------------------------
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
-from django.db.models import Q
-from django.core.files.uploadedfile import SimpleUploadedFile
 import logging
-from rest_framework.exceptions import ParseError
-from rest_framework import permissions
-from rest_framework import viewsets
-from rest_framework.decorators import action
-from rest_framework.response import Response
+import tempfile
+
 import joblib
 import sklearn
-from sklearn.pipeline import Pipeline
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.db.models import Q
 from doptools import ComplexFragmentor
+from rest_framework import permissions, viewsets
+from rest_framework.decorators import action
+from rest_framework.exceptions import ParseError
+from rest_framework.response import Response
+from sklearn.pipeline import Pipeline
 
-from ..models import PretrainedModel
-from .serializers import PretrainedModelSerializer
-from .serializers import PretrainedModelSimpleSerializer
-from .permissions import IsOwnerOrReadOnly
 from analysis.api.utils.processor import get_model
 
-import tempfile
+from ..models import PretrainedModel
+from .permissions import IsOwnerOrReadOnly
+from .serializers import PretrainedModelSerializer, PretrainedModelSimpleSerializer
 
 logger = logging.getLogger(__name__)
 

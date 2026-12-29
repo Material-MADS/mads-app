@@ -18,22 +18,20 @@
 # -------------------------------------------------------------------------------------------------
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
+import logging
+import os
+
+from django.conf import settings
+from django.contrib.auth.models import Group
 from django.db import models
 from django.db.models import Q
 from django.db.models.signals import post_delete
 from django.dispatch import receiver
-from django.contrib.auth.models import Group
 from django.urls import reverse
-from django.conf import settings
-
 from private_storage.fields import PrivateFileField
 
-import os
-
-import logging
-
-from common.models import OwnedResourceModel
 from common.helpers import get_csv_dimensions
+from common.models import OwnedResourceModel
 
 logger = logging.getLogger(__name__)
 

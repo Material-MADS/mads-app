@@ -19,8 +19,9 @@
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
 import logging
-from rest_framework import permissions
+
 import rules
+from rest_framework import permissions
 
 logger = logging.getLogger(__name__)
 

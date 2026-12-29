@@ -19,15 +19,14 @@
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
 import logging
+
 import pandas as pd
-from sklearn.linear_model import LinearRegression
-from sklearn.linear_model import Lasso
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.ensemble import ExtraTreesRegressor
-from sklearn.neural_network import MLPRegressor
+from sklearn.ensemble import ExtraTreesRegressor, RandomForestRegressor
 from sklearn.kernel_ridge import KernelRidge
+from sklearn.linear_model import Lasso, LinearRegression
+from sklearn.model_selection import KFold, cross_validate, train_test_split
+from sklearn.neural_network import MLPRegressor
 from sklearn.svm import SVR
-from sklearn.model_selection import cross_validate, train_test_split, KFold
 
 from . import limits
 from .limits import MAX_ITER, N_ESTIMATORS, N_SPLITS, bounded_int, check_rows

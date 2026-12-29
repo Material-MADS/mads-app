@@ -18,36 +18,29 @@
 # -------------------------------------------------------------------------------------------------
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
-from django import forms
-from django.contrib import messages
-from django.urls import reverse_lazy
-from django.views.generic import CreateView
-from django.views.generic import DeleteView
-from django.views.generic import DetailView
-from django.views.generic import UpdateView
-
-from decouple import config
-
-from django.http import HttpResponse
-from django.http import HttpResponseForbidden
-from django.http import HttpResponseNotFound
-from django.http import HttpResponseServerError
-
-from django_filters.views import FilterView
-from django_tables2.views import SingleTableMixin
-from rules.contrib.views import PermissionRequiredMixin
-from rules.contrib.views import LoginRequiredMixin
-
-from common.helpers import get_contents_from_file
-from .forms import DataSourceForm
-from .models import DataSource
-from .helpers import DataSourceTable
-from .helpers import DataSourceFilter
-from .helpers import DataSourceFilterHelper
+from logging import getLogger
 
 import rules
+from decouple import config
+from django import forms
+from django.contrib import messages
+from django.http import (
+    HttpResponse,
+    HttpResponseForbidden,
+    HttpResponseNotFound,
+    HttpResponseServerError,
+)
+from django.urls import reverse_lazy
+from django.views.generic import CreateView, DeleteView, DetailView, UpdateView
+from django_filters.views import FilterView
+from django_tables2.views import SingleTableMixin
+from rules.contrib.views import LoginRequiredMixin, PermissionRequiredMixin
 
-from logging import getLogger
+from common.helpers import get_contents_from_file
+
+from .forms import DataSourceForm
+from .helpers import DataSourceFilter, DataSourceFilterHelper, DataSourceTable
+from .models import DataSource
 
 logger = getLogger(__name__)
 
