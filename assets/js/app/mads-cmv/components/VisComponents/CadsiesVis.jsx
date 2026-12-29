@@ -389,10 +389,7 @@ function openSettingsForm(event, rootNode, id) {
       let inputType = 'text';
       contentsStr += `<div class="form-row">`;
       if (key.toLowerCase().includes('color')) {
-        contentsStr += html`<div
-          class="color-display"
-          style="${cssKey}: ${cssVal};"
-        ></div>`;
+        contentsStr += html`<div class="color-display" style="${cssKey}: ${cssVal};"></div>`;
         inputType = 'color';
         cssVal = rgbToHex(cssVal);
       }
@@ -426,8 +423,10 @@ function openSettingsForm(event, rootNode, id) {
     const modal = $(html`
       <div class="modal">
         <h2>${objectId}</h2>
-        <hr />
-        <div class="form-grid">${trusted(contentsStr)}</div>
+        <hr>
+        <div class="form-grid">
+          ${trusted(contentsStr)}
+        </div>
         <div class="button-container">
           <button id="cancelSettingsButton_${id}">Cancel</button>
           <button id="submitSettingsButton_${id}">Submit</button>
@@ -481,8 +480,7 @@ function submitSettings(rootNode, objectId, id, templateId) {
     const newVal = $('#' + cssKey + '_' + id + '_' + objectId).val();
     if (key.toLowerCase().includes('text')) {
       thisObj.html(
-        html`<span class="tooltiptext">${objectId}</span
-          >${trusted(sanitizeHtml(newVal))}`
+        html`<span class="tooltiptext">${objectId}</span>${trusted(sanitizeHtml(newVal))}`
       );
     } else {
       thisObj.css(cssKey, newVal);
@@ -608,15 +606,7 @@ export default function Cadsies({
         }
       }
 
-      elemObjectsStr += html`<div
-        id="cadsiesTemplate${i}"
-        style="${styleStr}"
-        class="draggable"
-        data-template-id="${i}"
-        data-cp="${dataStr}"
-      >
-        ${trusted(sanitizeHtml(txtStr))}
-      </div>`;
+      elemObjectsStr += html`<div id='cadsiesTemplate${i}' style='${styleStr}' class='draggable' data-template-id='${i}' data-cp='${dataStr}'>${trusted(sanitizeHtml(txtStr))}</div>`;
     }
 
     let wsMemory = '';
@@ -629,23 +619,13 @@ export default function Cadsies({
     }
 
     $(rootNode.current).append(
-      html` <div
-        class="cadsiesBody"
-        style="width: ${internalOptions.extent.width}${internalOptions.extentUnit.width}; height: ${internalOptions.extent.height}${internalOptions.extentUnit.height};"
-      >
+      html`
+      <div class="cadsiesBody" style="width: ${internalOptions.extent.width}${internalOptions.extentUnit.width}; height: ${internalOptions.extent.height}${internalOptions.extentUnit.height};">
         <div id="container_${id}" style="display: flex; height: 100%;">
-          <div
-            id="smallerArea_${id}"
-            style="border: 1px solid #ccc; overflow-y: auto; flex: 0 0 auto;"
-          >
+          <div id="smallerArea_${id}" style="border: 1px solid #ccc; overflow-y: auto; flex: 0 0 auto;">
             ${trusted(elemObjectsStr)}
           </div>
-          <div
-            id="largerArea_${id}"
-            style="border: 1px solid #ccc; flex: 1; position: relative;"
-          >
-            ${trusted(sanitizeHtml(wsMemory))}
-          </div>
+          <div id="largerArea_${id}" style="border: 1px solid #ccc; flex: 1; position: relative;">${trusted(sanitizeHtml(wsMemory))}</div>
           <div id="contextMenu_${id}" class="context-menu">
             <div data-action="delete">Delete</div>
             <div data-action="openSettings">Open Settings</div>

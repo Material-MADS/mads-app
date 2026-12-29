@@ -85,34 +85,25 @@ export default function ASE({ data, options, id, actions }) {
   const createChart = async () => {
     $(rootNode.current).empty();
     $(rootNode.current).append(
-      html` <div class="compBody">
-          <div
-            className="main"
-            id="outputContainer${id}"
-            style="
+      html`
+      <div class="compBody">
+        <div className="main" id="outputContainer${id}" style="
           position: relative;
           border: solid black 1px;
           padding: 10px;
           font-weight: bold;
           font-size: 20px;
           width: 500px;
-        "
-          ></div>
+        ">
         </div>
-        <div
-          name="instCont"
-          style="width: 560px; text-align: left; margin-top: -20px; line-height: 1.4; cursor: pointer;"
-        >
-          <span
-            name="molViewInstrHdr"
-            style="font-size: 14px; font-weight: bold;"
-          >
-            Click to show Full Instructions:<br />
-          </span>
-          <section
-            aria-labelledby="fi-title"
-            name="instr"
-            style="font-weight: normal; display: none; 
+      </div>
+      <div name="instCont" 
+          style="width: 560px; text-align: left; margin-top: -20px; line-height: 1.4; cursor: pointer;">
+        <span name="molViewInstrHdr" style="font-size: 14px; font-weight: bold;">
+          Click to show Full Instructions:<br/>
+        </span>
+        <section aria-labelledby="fi-title" name="instr" 
+                style="font-weight: normal; display: none; 
                         max-height: 120px;
                         overflow-y: auto; 
                         overflow-x: hidden;
@@ -120,83 +111,43 @@ export default function ASE({ data, options, id, actions }) {
                         white-space: normal; 
                         padding-right: 5px;
                         box-sizing: border-box;
-                        text-align: left;"
-          >
-            <p>
-              This component provides an interactive environment for visualizing
-              and editing atomic structures. You can select atoms, measure
-              geometrical properties, manipulate the view, and manage structure
-              files.
-            </p>
-            <section aria-labelledby="fi-viewcontrol">
-              <h3 id="fi-viewcontrol" style="margin: 0">
-                Controlling the View
-              </h3>
-              <ul
-                style="margin-top: 0; padding-left: 18px; max-width: 100%; word-break: break-word;"
-              >
-                <li>
-                  <strong>Rotate view:</strong> Right-click and drag to rotate
-                  the camera around the model.
-                </li>
-                <li>
-                  <strong>Pan view:</strong> Hold the <kbd>Ctrl</kbd> key while
-                  right-clicking and dragging to move the camera parallel to the
-                  viewing plane.
-                </li>
-              </ul>
-            </section>
-            <section aria-labelledby="fi-selecting">
-              <h3 id="fi-selecting" style="margin: 0">Selecting Atoms</h3>
-              <ul
-                style="margin-top: 0; padding-left: 18px; max-width: 100%; word-break: break-word;"
-              >
-                <li>
-                  <strong>Single selection:</strong> Left-click on an atom to
-                  select it.
-                </li>
-                <li>
-                  <strong>Multiple selection:</strong> Click and drag with the
-                  left mouse button to draw a rectangle and select multiple
-                  atoms.
-                </li>
-                <li>
-                  <strong>Add to selection:</strong> Hold the
-                  <kbd>Ctrl</kbd> key while left-clicking to keep the current
-                  selection and add additional atoms.
-                </li>
-              </ul>
-            </section>
-            <section aria-labelledby="fi-geometry">
-              <h3 id="fi-geometry" style="margin: 0">Measuring Geometry</h3>
-              <ul
-                style="margin-top: 0; padding-left: 18px; max-width: 100%; word-break: break-word;"
-              >
-                <li>
-                  <strong>One atom selected:</strong> Its 3D coordinates are
-                  displayed.
-                </li>
-                <li>
-                  <strong>Two atoms selected:</strong> The distance between them
-                  is shown.
-                </li>
-                <li>
-                  <strong>Three atoms selected:</strong> The angle defined by
-                  the triangle is calculated.
-                </li>
-              </ul>
-            </section>
-            <section aria-labelledby="fi-files">
-              <h3 id="fi-files" style="margin: 0">
-                Working with Structure Files
-              </h3>
-              <p style="margin: 0; max-width: 100%; word-break: break-word;">
-                Upload an atomic structure file to begin editing.<br />
-                To upload, click the <strong>Configure</strong> button.
-              </p>
-            </section>
+                        text-align: left;">
+          <p>
+            This component provides an interactive environment for visualizing and editing atomic structures.
+            You can select atoms, measure geometrical properties, manipulate the view, and manage structure files.
+          </p>
+          <section aria-labelledby="fi-viewcontrol">
+            <h3 id="fi-viewcontrol" style="margin: 0">Controlling the View</h3>
+            <ul style="margin-top: 0; padding-left: 18px; max-width: 100%; word-break: break-word;">
+              <li><strong>Rotate view:</strong> Right-click and drag to rotate the camera around the model.</li>
+              <li><strong>Pan view:</strong> Hold the <kbd>Ctrl</kbd> key while right-clicking and dragging to move the camera parallel to the viewing plane.</li>
+            </ul>
           </section>
-        </div>`
+          <section aria-labelledby="fi-selecting">
+            <h3 id="fi-selecting" style="margin: 0">Selecting Atoms</h3>
+            <ul style="margin-top: 0; padding-left: 18px; max-width: 100%; word-break: break-word;">
+              <li><strong>Single selection:</strong> Left-click on an atom to select it.</li>
+              <li><strong>Multiple selection:</strong> Click and drag with the left mouse button to draw a rectangle and select multiple atoms.</li>
+              <li><strong>Add to selection:</strong> Hold the <kbd>Ctrl</kbd> key while left-clicking to keep the current selection and add additional atoms.</li>
+            </ul>
+          </section> 
+          <section aria-labelledby="fi-geometry">
+            <h3 id="fi-geometry" style="margin: 0">Measuring Geometry</h3>
+            <ul style="margin-top: 0; padding-left: 18px; max-width: 100%; word-break: break-word;">
+              <li><strong>One atom selected:</strong> Its 3D coordinates are displayed.</li>
+              <li><strong>Two atoms selected:</strong> The distance between them is shown.</li>
+              <li><strong>Three atoms selected:</strong> The angle defined by the triangle is calculated.</li>
+            </ul>
+          </section>
+          <section aria-labelledby="fi-files">
+            <h3 id="fi-files" style="margin: 0">Working with Structure Files</h3>
+            <p style="margin: 0; max-width: 100%; word-break: break-word;">
+              Upload an atomic structure file to begin editing.<br/>
+              To upload, click the <strong>Configure</strong> button.
+            </p>
+          </section>
+        </section>
+      </div>`
     );
 
     var outputContainer = $(rootNode.current).find('#outputContainer' + id);
@@ -204,21 +155,15 @@ export default function ASE({ data, options, id, actions }) {
     outputContainer.html(html`
       <div>
         <h1 class="compH1Style">3D Viewer</h1>
-        <div
-          ref=${containerRef}
-          id="three-container${id}"
-          style="width: 100%; height: 500px;"
-        ></div>
-        <p
-          id="viewer-text-${id}"
-          style="
+        <div ref=${containerRef} id="three-container${id}" style="width: 100%; height: 500px;"></div>
+          <p id="viewer-text-${id}" style="
           position: absolute;
           bottom: 10px;
           left: 10px;
           background: rgba(255,255,255,0.8);
           padding: 4px;
-        "
-        ></p>
+        ">
+        </p>
       </div>
     `);
     viewerRef.current = renderAtoms3D(
