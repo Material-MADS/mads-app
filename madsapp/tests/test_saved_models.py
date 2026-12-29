@@ -12,6 +12,7 @@ import sklearn
 from django.urls import reverse
 from rest_framework.test import APIClient
 from sklearn.linear_model import LinearRegression
+from sklearn.neural_network import MLPRegressor
 
 from prediction.models import PretrainedModel
 
@@ -126,3 +127,54 @@ class LogTests(SavedModelTestCase):
         self.assertEqual(response.status_code, 200, response.content)
         self.assertIn(SECRET, response.json()['clusters'])
         self.assertNotIn(SECRET, output.getvalue())
+
+
+class MLPModelTests(SavedModelTestCase):
+    """The MLP view can scale its inputs; the saved model has to do the same."""
+
+    @staticmethod
+    def mlp(**settings):
+        x = [1000 + 5 * i for i in range(200)]
+        settings = {'featureColumns': ['x'], 'targetColumn': 'y', 'metric': 'True vs Predict',
+                    'n_layers': 1, 'layer_1': 20, 'max_iter': 200, 'learning_rate_init': 0.01,
+                    **settings}
+        return {'view': {'type': 'mlp', 'settings': settings},
+                'data': {'x': x, 'y': [(value - 1500) / 100 for value in x]},
+                'newValues': settings}
+
+    def predict(self, model, value):
+        self.client.login(email='owner@example.com', password=PASSWORD)
+        return self.client.post(
+            reverse('prediction:model-detail', kwargs={'id': model.id}), {'x': value})
+
+    def test_a_model_with_preprocessing_predicts_from_the_original_values(self):
+        for settings in ({}, {'metric': 'R2', 'early_stopping': True},
+                         {'metric': 'Loss', 'splitMode': 'Train-Val-Test Split'}):
+            with self.subTest(**settings):
+                model = self.save(self.mlp(preprocessing=True, **settings))
+                self.assertEqual(model.metadata['input_type'], 'descriptors_values')
+                self.assertNotIn('input_spec', model.metadata)
+                for value, expected in ((1100, -4), (1500, 0), (1900, 4)):
+                    response = self.predict(model, value)
+                    self.assertAlmostEqual(
+                        response.context['outputs']['value'], expected, delta=0.7)
+                    self.assertNotContains(response, 'MLP view')
+                model.delete()
+
+    def test_a_model_without_preprocessing_is_saved_as_it_is(self):
+        model = self.save(self.mlp(preprocessing=False))
+        self.assertIsInstance(model.load(), MLPRegressor)
+        self.assertNotContains(self.predict(model, 1500), 'MLP view')
+
+    def test_an_mlp_model_from_before_the_fix_comes_with_a_warning(self):
+        # Models without a version are from before the scaler was saved.
+        self.pmodel.file = model_file(MLPRegressor(max_iter=5).fit([[1], [2], [3]], [2, 4, 6]))
+        self.pmodel.save()
+        response = self.predict(self.pmodel, 2)
+        self.assertContains(response, 'MLP view')
+        self.assertContains(response, 'save it again')
+
+    def test_other_models_from_before_the_fix_come_without_the_warning(self):
+        self.pmodel.file = model_file(LinearRegression().fit([[1], [2], [3]], [2, 4, 6]))
+        self.pmodel.save()
+        self.assertNotContains(self.predict(self.pmodel, 2), 'MLP view')

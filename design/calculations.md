@@ -24,7 +24,9 @@ the browser sent.
   calculation again on the server and stores the fitted estimator with
   joblib in a private file of the owner. The scikit-learn version is kept in
   the model's metadata (`versions`), because only that version reads the file
-  for sure.
+  for sure. An estimator that was trained on scaled inputs is saved together
+  with its scaler, as a pipeline: the prediction page passes the values as
+  they were typed.
 - Prediction (`prediction.views`, the detail view's `post`) loads that file
   with `joblib.load` and predicts from the form inputs. The result can also
   be downloaded as CSV.

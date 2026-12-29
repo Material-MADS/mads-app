@@ -180,7 +180,7 @@ class PretrainedModelAPIViewSet(
                             ', '.join('{}={}'.format(*t) for t in viewSettings['view']['params'].items()))
             pm.description = description
         model = build_model(arg_get_model)
-        if type(model) is Pipeline:
+        if metadata['input_type'] == 'SMILES' and type(model) is Pipeline:
             if not isinstance(model[0], ComplexFragmentor):
                 metadata['input_spec'] = ["SMILES"]
             else:
@@ -237,7 +237,7 @@ class PretrainedModelAPIViewSet(
                             ', '.join('{}={}'.format(*t) for t in viewSettings['view']['params'].items()))
             pm.description = description
         model = build_model(arg_get_model)
-        if type(model) is Pipeline:
+        if metadata['input_type'] == 'SMILES' and type(model) is Pipeline:
             if not isinstance(model[0], ComplexFragmentor):
                 metadata['input_spec'] = ["SMILES"]
             else:
