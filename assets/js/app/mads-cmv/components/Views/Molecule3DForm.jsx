@@ -18,7 +18,7 @@
 //-------------------------------------------------------------------------------------------------
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { Field, reduxForm, formValueSelector } from 'redux-form';
 import { Button, Form } from 'semantic-ui-react';
@@ -56,8 +56,11 @@ const Molecule3DForm = (props) => {
 
   const molStr = useSelector((state) => formValue(state, 'molStr'));
   const fileExt = useSelector((state) => formValue(state, 'fileExt'));
+  const molUrl = useSelector((state) => formValue(state, 'molUrl'));
 
-  // The state of the lookup on PubChem: { isBusy }, { cid } or { message }.
+  const isLookable = useMemo(() => canLookUp(molStr, fileExt), [molStr, fileExt]);
+
+  // The state of the lookup on PubChem: { isBusy }, { cid, hasName } or { message }.
   const [lookup, setLookup] = useState({});
   // Goes up with each file and lookup, so that a late answer is not used.
   const turn = useRef(0);
@@ -73,7 +76,9 @@ const Molecule3DForm = (props) => {
       result = await lookUpMolecule(molStr);
     } catch (error) {
       console.warn('The lookup on PubChem failed:', error);
-      message = 'PubChem did not answer. Please try again later.';
+      message = error.status === 400
+        ? 'PubChem could not read this structure.'
+        : 'PubChem did not answer. Please try again later.';
     }
     if (thisTurn !== turn.current) return;
     if (!result) {
@@ -82,20 +87,22 @@ const Molecule3DForm = (props) => {
     }
     if (result.name) props.change('molName', result.name);
     props.change('molSmiles', encodeURIComponent(result.smiles));
-    setLookup({ cid: result.cid });
+    // Keep the source with the view, unless there is a link already.
+    if (!molUrl) props.change('molUrl', compoundUrl(result.cid));
+    setLookup({ cid: result.cid, hasName: !!result.name });
   };
 
   // input managers
   const fileChange = e => {
     var file = e.target.files[0]; // File object
     if (!file) return;
-    turn.current += 1;
-    setLookup({});
     props.change('fileExt', e.target.files[0].name.split('.').pop().toLowerCase());
     var reader = new FileReader();
 
     reader.onloadend = function(evt) {
       if (evt.target.readyState == FileReader.DONE) { // DONE == 2
+        turn.current += 1;
+        setLookup({});
         props.change('molStr', evt.target.result);
         var trimmedMolStr = evt.target.result.toString().replace(/\s/g, '').toLowerCase();
         var formulaPos = trimmedMolStr.indexOf("<formula>");
@@ -187,19 +194,19 @@ const Molecule3DForm = (props) => {
           size="mini"
           color="blue"
           loading={!!lookup.isBusy}
-          disabled={!!lookup.isBusy || !canLookUp(molStr, fileExt)}
+          disabled={!!lookup.isBusy || !isLookable}
           onClick={lookUp}
         >
           Look up on PubChem
         </Button>
         <small>
-          This sends the structure of the molecule to PubChem (U.S. National Library of Medicine). For MOL files only.
+          This sends the atoms and bonds of the molecule to PubChem (U.S. National Library of Medicine). For MOL files only.
         </small>
         <div role="status">
           {lookup.message}
           {lookup.cid && (
             <>
-              Source: <a target="_blank" rel="noopener noreferrer" href={compoundUrl(lookup.cid)}>PubChem CID {lookup.cid}</a>. Please check the name.
+              Source: <a target="_blank" rel="noopener noreferrer" href={compoundUrl(lookup.cid)}>PubChem CID {lookup.cid}</a>. {lookup.hasName ? 'Please check the name.' : 'It has no name there.'}
             </>
           )}
         </div>

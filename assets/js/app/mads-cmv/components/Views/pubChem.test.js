@@ -36,6 +36,111 @@ describe('canLookUp', () => {
   });
 });
 
+describe('what is sent', () => {
+  const sent = async (lines) => {
+    const fetch = answer(found(WATER));
+    await lookUpMolecule(lines.join('\n'), fetch);
+    return fetch.mock.calls[0][1].body.get('sdf');
+  };
+  const molecule = (lines) => ['', '', '', ...lines, '$$$$', ''].join('\n');
+  const HEADER = ['Secret V2000', '  Secret V3000', 'Secret V2000'];
+  const COUNTS = '  2  1  0  0  1  0  0  0  0  0999 V2000';
+  const ATOMS = [
+    '    0.0000    0.0000    0.0000 N   0  3  0  0  0  0  0  0  0  0  0  0',
+    '  -10.0000  -10.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0',
+  ];
+  const BOND = '  1  2  1  0  0  0  0';
+  const CHARGE = 'M  CHG  1   1   1';
+
+  test('no text from the header or the properties', async () => {
+    const text = await sent([
+      ...HEADER,
+      COUNTS,
+      ...ATOMS,
+      BOND,
+      'A    1',
+      'Secret alias',
+      'V    1 Secret value',
+      CHARGE,
+      'M  ISO  1   2  13',
+      'M  STY  1   1 DAT',
+      'M  SED   1 Secret batch',
+      'M  CHG Secret',
+      'M  END',
+    ]);
+    expect(text).toBe(
+      molecule([COUNTS, ...ATOMS, BOND, CHARGE, 'M  ISO  1   2  13', 'M  END'])
+    );
+  });
+
+  test('no text after the numbers of a line', async () => {
+    const text = await sent([
+      ...HEADER,
+      '  2  1  0  0  1  Secret      0999 V2000',
+      `${ATOMS[0]} Secret`,
+      ATOMS[1],
+      `${BOND} Secret`,
+      'M  END',
+    ]);
+    expect(text).toBe(molecule([COUNTS, ...ATOMS, BOND, 'M  END']));
+  });
+
+  test('no text from a V3000 file', async () => {
+    const text = await sent([
+      ...HEADER,
+      '  0  0  0     0  0            999 V3000',
+      'M  V30 BEGIN CTAB',
+      'M  V30 COUNTS 2 1 1 0 0 REGNO=1234',
+      'M  V30 BEGIN ATOM',
+      'M  V30 1 N 0 0 0 0 CHG=1 CLASS=Secret',
+      'M  V30 2 C -1.5 0.25 0 0 -',
+      'M  V30 MASS=13',
+      'M  V30 END ATOM',
+      'M  V30 BEGIN BOND',
+      'M  V30 1 1 1 2 CFG=1 DISP=Secret',
+      'M  V30 END BOND',
+      'M  V30 BEGIN SGROUP',
+      'M  V30 1 DAT 0 ATOMS=(1 1) FIELDDATA="Secret"',
+      'M  V30 END SGROUP',
+      'M  V30 END CTAB',
+      'M  END',
+    ]);
+    expect(text).toBe(
+      molecule([
+        '  0  0  0  0  0  0  0  0  0  0999 V3000',
+        'M  V30 BEGIN CTAB',
+        'M  V30 COUNTS 2 1 0 0 0',
+        'M  V30 BEGIN ATOM',
+        'M  V30 1 N 0 0 0 0 CHG=1',
+        'M  V30 2 C -1.5 0.25 0 0 MASS=13',
+        'M  V30 END ATOM',
+        'M  V30 BEGIN BOND',
+        'M  V30 1 1 1 2 CFG=1',
+        'M  V30 END BOND',
+        'M  V30 END CTAB',
+        'M  END',
+      ])
+    );
+  });
+
+  test.each([
+    ['no end', [...HEADER, COUNTS, ...ATOMS, BOND]],
+    [
+      'the end is in the next molecule',
+      [...HEADER, COUNTS, ...ATOMS, BOND, '> <OWNER>', 'Secret', '', '$$$$', ...MOL],
+    ],
+    ['too few atoms', [...HEADER, COUNTS, ATOMS[0], BOND, 'M  END']],
+    ['text for an atom', [...HEADER, COUNTS, 'Secret', ATOMS[1], BOND, 'M  END']],
+    ['a line is missing in the header', [...HEADER.slice(1), COUNTS, ...ATOMS, BOND, 'M  END']],
+    ['V3000 without atoms', [...HEADER, '  0  0  0     0  0            999 V3000', 'M  END']],
+  ])('nothing if the file is not as expected: %s', async (_, lines) => {
+    expect(canLookUp(lines.join('\n'), 'mol')).toBe(false);
+    const fetch = answer(found(WATER));
+    await expect(lookUpMolecule(lines.join('\n'), fetch)).rejects.toThrow();
+    expect(fetch).not.toHaveBeenCalled();
+  });
+});
+
 describe('lookUpMolecule', () => {
   test('returns the compound', async () => {
     const fetch = answer(found(WATER));
@@ -80,6 +185,12 @@ describe('lookUpMolecule', () => {
   test.each([400, 503])('fails on status %s', async (status) => {
     await expect(
       lookUpMolecule(MOL.join('\n'), answer({}, status))
-    ).rejects.toThrow(`${status}`);
+    ).rejects.toMatchObject({ status });
+  });
+
+  test('gives up after a while', async () => {
+    const fetch = answer(found(WATER));
+    await lookUpMolecule(MOL.join('\n'), fetch);
+    expect(fetch.mock.calls[0][1].signal).toBeInstanceOf(AbortSignal);
   });
 });
