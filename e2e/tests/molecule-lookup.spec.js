@@ -145,3 +145,37 @@ test('an answer for the previous file is not used', async ({ userPage: page }) =
   await page.waitForTimeout(300);
   await expect(name).toHaveValue('');
 });
+
+test('nothing is looked up while a file is read', async ({ userPage: page }) => {
+  let requests = 0;
+  await page.route(PUBCHEM, (route) => {
+    requests += 1;
+    return route.fulfill({ json: WATER });
+  });
+  const { button, name, load, dialog } = await openForm(page);
+  const text = dialog.locator('[name="molStr"]');
+  await load('water.mol', MOL);
+  await expect(button).toBeEnabled();
+
+  // Hold the next files back, like large ones.
+  await page.evaluate(() => {
+    const read = FileReader.prototype.readAsBinaryString;
+    window.held = [];
+    FileReader.prototype.readAsBinaryString = function hold(file) {
+      window.held.push(() => read.call(this, file));
+    };
+  });
+  await load('first.mol', MOL.replace('Secret project', 'First'));
+  await expect(button).toBeDisabled();
+  await load('second.mol', MOL.replace('Secret project', 'Second'));
+  await page.evaluate(() => window.held[1]());
+  await expect(text).toHaveValue(/^Second/);
+  await expect(button).toBeEnabled();
+
+  // The first file comes last, but it is not the chosen one any more.
+  await page.evaluate(() => window.held[0]());
+  await page.waitForTimeout(300);
+  await expect(text).toHaveValue(/^Second/);
+  await expect(name).toHaveValue('');
+  expect(requests).toBe(0);
+});

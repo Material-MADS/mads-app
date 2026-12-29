@@ -62,7 +62,7 @@ const Molecule3DForm = (props) => {
 
   // The state of the lookup on PubChem: { isBusy }, { cid, hasName } or { message }.
   const [lookup, setLookup] = useState({});
-  // Goes up with each file and lookup, so that a late answer is not used.
+  // Goes up with each file and lookup, so that a late answer or file is not used.
   const turn = useRef(0);
   useEffect(() => () => { turn.current += 1; }, []);
 
@@ -96,13 +96,21 @@ const Molecule3DForm = (props) => {
   const fileChange = e => {
     var file = e.target.files[0]; // File object
     if (!file) return;
-    props.change('fileExt', e.target.files[0].name.split('.').pop().toLowerCase());
+    // No lookup until the file is read: it would send the previous one.
+    turn.current += 1;
+    const thisTurn = turn.current;
+    setLookup({ isBusy: true });
     var reader = new FileReader();
 
     reader.onloadend = function(evt) {
+      if (thisTurn !== turn.current) return; // another file was chosen
+      if (evt.target.error) {
+        setLookup({ message: 'The file could not be read.' });
+        return;
+      }
       if (evt.target.readyState == FileReader.DONE) { // DONE == 2
-        turn.current += 1;
         setLookup({});
+        props.change('fileExt', file.name.split('.').pop().toLowerCase());
         props.change('molStr', evt.target.result);
         var trimmedMolStr = evt.target.result.toString().replace(/\s/g, '').toLowerCase();
         var formulaPos = trimmedMolStr.indexOf("<formula>");

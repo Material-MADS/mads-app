@@ -330,3 +330,52 @@ test('a saved molecule opens with its settings', async ({ userPage: page }) => {
     /linear-gradient\(135deg, rgb\(255, 255, 255\) 0%, rgb\(255, 0, 0\) 100%\)/
   );
 });
+
+test('a saved color cannot load a picture from another site', async ({ userPage: page }) => {
+  const outside = 'https://pictures.example.com';
+  const requests = [];
+  await page.route(`${outside}/**`, (route) => {
+    requests.push(route.request().url());
+    return route.abort();
+  });
+  const sources = await (await page.request.get('/datamanagement/api/datasource/')).json();
+  const main = await (await page.request.get(`/datamanagement/datasources/${sources[0].id}/content`)).json();
+  const { value: token } = (await page.context().cookies()).find(({ name }) => name === 'csrftoken');
+  const picture = (name) => `url(${outside}/${name}.png)`;
+  const view = (id, options) => ({
+    id,
+    type: 'molecule3D',
+    name: 'Molecule3D',
+    properties: {},
+    filter: [],
+    deps: [],
+    settings: { options: { extent: { width: 300, height: 200 }, ...options } },
+  });
+  const data = { data: WATER, fileExt: 'mol', name: 'Water' };
+  const created = await page.request.post('/analysis/api/workspaces/', {
+    headers: { 'X-CSRFToken': token },
+    data: {
+      name: `E2E colors ${randomUUID()}`,
+      accessibility: 'pri',
+      contents: {
+        colorTags: [],
+        dataSources: { selectedDataSource: sources[0].id },
+        dataset: { main, 1: data, 2: data },
+        selection: [],
+        views: [
+          view('1', { bkgCol: picture('solid') }),
+          view('2', {
+            bkgGradientEnabled: true,
+            bkgGradientCols: ['white', `red), ${picture('gradient')}, linear-gradient(red`, 'blue'],
+          }),
+        ],
+      },
+    },
+  });
+  expect(created.status(), await created.text()).toBe(201);
+  await page.goto(`/analysis/workspace/${(await created.json()).id}/`);
+  const views = page.locator('.view-container');
+  await expect(views.getByText(/contains 3 atoms/)).toHaveCount(2);
+  await page.waitForTimeout(500);
+  expect(requests).toEqual([]);
+});
