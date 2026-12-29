@@ -22,7 +22,9 @@ the browser sent.
 
 - Saving a model (`prediction.api.views`, `create_with_param`) runs the
   calculation again on the server and stores the fitted estimator with
-  joblib in a private file of the owner.
+  joblib in a private file of the owner. The scikit-learn version is kept in
+  the model's metadata (`versions`), because only that version reads the file
+  for sure.
 - Prediction (`prediction.views`, the detail view's `post`) loads that file
   with `joblib.load` and predicts from the form inputs. The result can also
   be downloaded as CSV.

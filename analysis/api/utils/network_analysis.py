@@ -150,7 +150,5 @@ def get_network_analysis(data):
 
     result = data['data']
 
-    logger.info(result)
-        
     return result
 #-------------------------------------------------------------------------------------------------

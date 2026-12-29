@@ -36,8 +36,6 @@ def get_cads_component_template_stuff(data):
         result["content"] = "No"
 
 
-    logger.info(result)
-
     return result
 #-------------------------------------------------------------------------------------------------
 
