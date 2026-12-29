@@ -15,6 +15,7 @@ Follow [CONTRIBUTING.md](CONTRIBUTING.md). The points that agents miss most:
 - Write the failing test first. Python tests: `uv run python manage.py test`.
   JavaScript unit tests: `pnpm test`.
   Browser smoke tests: `E2E_IMAGE=<image> e2e/run.sh` (see README).
+- Run `make fix` before a commit and `make check` before a push.
 - Read the design notes before changing access rules or calculations:
   [design/access-control.md](design/access-control.md) and
   [design/calculations.md](design/calculations.md). Update them with the

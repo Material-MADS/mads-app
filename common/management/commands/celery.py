@@ -1,4 +1,3 @@
-# pylint: skip-file
 
 # =================================================================================================
 # Project: CADS/MADS - An Integrated Web-based Visual Platform for Materials Informatics
