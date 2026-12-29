@@ -130,9 +130,7 @@ def get_mlp(data):
     # split mode: Train-Val-Test Split => split the training set into training and validation sets
     if splitMode == "Train-Val-Test Split":
         val_size = float(test_size)
-        val_split_ratio = val_size / (
-            1 - val_size
-        )  # Calculate the ratio for validation split
+        val_split_ratio = val_size / (1 - val_size)  # Calculate the ratio for validation split
         X_train, X_val, y_train, y_val = train_test_split(
             X_train, y_train, test_size=val_split_ratio, random_state=int(random_state)
         )

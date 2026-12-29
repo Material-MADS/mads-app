@@ -1,4 +1,4 @@
-#=================================================================================================
+# =================================================================================================
 # Project: CADS/MADS - An Integrated Web-based Visual Platform for Materials Informatics
 #          Hokkaido University (2018)
 #          Last Update: Q2 2025
@@ -14,11 +14,11 @@
 # ------------------------------------------------------------------------------------------------
 # References: Django platform libraries, logging libs and 'prediction'-folder's 'forms', 'models',
 #             'helpers' and 'users'-folder's 'models'
-#=================================================================================================
+# =================================================================================================
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 # Import required Libraries
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 from django import forms
 from django.contrib import messages
 from django.db.models import Q
@@ -46,19 +46,22 @@ import pandas as pd
 import logging
 
 logger = logging.getLogger(__name__)
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 
-#-------------
+# -------------
 # views below.
-#-------------
+# -------------
 
-#-------------------------------------------------------------------------------------------------
+
+# -------------------------------------------------------------------------------------------------
 def index(request):
     return render(request, "prediction/index.html")
-#-------------------------------------------------------------------------------------------------
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------------------------
 class PModelActionMixin:
     @property
     def success_msg(self):
@@ -92,10 +95,12 @@ class PModelActionMixin:
 
         messages.info(self.request, self.success_msg)
         return response
-#-------------------------------------------------------------------------------------------------
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------------------------
 class FilteredPModelListView(SingleTableMixin, FilterView):
     model = PretrainedModel
     table_class = PretrainedModelTable
@@ -113,9 +118,7 @@ class FilteredPModelListView(SingleTableMixin, FilterView):
         g = list(u.groups.all())
 
         if u.is_anonymous:
-            return queryset.filter(
-                accessibility=PretrainedModel.ACCESSIBILITY_PUBLIC
-            )
+            return queryset.filter(accessibility=PretrainedModel.ACCESSIBILITY_PUBLIC)
 
         queryset = queryset.filter(
             Q(owner=u)
@@ -141,10 +144,12 @@ class FilteredPModelListView(SingleTableMixin, FilterView):
         context["num_of_shared"] = num_of_all - num_of_owned
 
         return context
-#-------------------------------------------------------------------------------------------------
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------------------------
 class PretrainedModelDetailView(PermissionRequiredMixin, ModelFormMixin, DetailView):
     model = PretrainedModel
     pk_url_kwarg = "id"
@@ -169,8 +174,16 @@ class PretrainedModelDetailView(PermissionRequiredMixin, ModelFormMixin, DetailV
         context["metadata"] = context["object"].metadata
 
         context["outputs"] = {"name": context["metadata"]["outports"][0]["name"]}
-        context["input_type"] = context["metadata"]['input_type'] if 'input_type' in context["metadata"].keys() else str()
-        context["input_spec"] = context["metadata"]['input_spec'] if 'input_spec' in context["metadata"].keys() else str()
+        context["input_type"] = (
+            context["metadata"]["input_type"]
+            if "input_type" in context["metadata"].keys()
+            else str()
+        )
+        context["input_spec"] = (
+            context["metadata"]["input_spec"]
+            if "input_spec" in context["metadata"].keys()
+            else str()
+        )
 
         if self.inputs:
             context["inputs"] = self.inputs
@@ -183,8 +196,8 @@ class PretrainedModelDetailView(PermissionRequiredMixin, ModelFormMixin, DetailV
         self.object = self.get_object()
         form = self.get_form()
         if form.is_valid():
-            as_csv = True if 'predict_save' in request.POST else False
-            coloratom = True if 'predict_coloratom' in request.POST else False
+            as_csv = True if "predict_save" in request.POST else False
+            coloratom = True if "predict_coloratom" in request.POST else False
             return self.form_valid(form, as_csv, coloratom)
         else:
             return self.form_invalid(form)
@@ -197,7 +210,7 @@ class PretrainedModelDetailView(PermissionRequiredMixin, ModelFormMixin, DetailV
         context = self.get_context_data(form=form)
 
         try:
-            if 'input_type' in context["metadata"].keys():  # doptools optimizer
+            if "input_type" in context["metadata"].keys():  # doptools optimizer
                 out = self.object.predict(form.cleaned_data, coloratom)
             else:
                 out = self.object.predict(form.cleaned_data)
@@ -207,8 +220,8 @@ class PretrainedModelDetailView(PermissionRequiredMixin, ModelFormMixin, DetailV
         self.inputs = form.cleaned_data
         self.outputs = out
         if as_csv and not coloratom and type(out) is pd.DataFrame:
-            response = HttpResponse(content_type='text/csv')
-            response['Content-Disposition'] = 'attachment; filename=predictions.csv'
+            response = HttpResponse(content_type="text/csv")
+            response["Content-Disposition"] = "attachment; filename=predictions.csv"
             out.to_csv(path_or_buf=response)
             return response
 
@@ -222,10 +235,12 @@ class PretrainedModelDetailView(PermissionRequiredMixin, ModelFormMixin, DetailV
     def form_invalid(self, form):
         # put logic here
         return super().form_invalid(form)
-#-------------------------------------------------------------------------------------------------
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------------------------
 class PretrainedModelUpdateView(PermissionRequiredMixin, PModelActionMixin, UpdateView):
     model = PretrainedModel
     form_class = PretrainedModelForm
@@ -233,10 +248,12 @@ class PretrainedModelUpdateView(PermissionRequiredMixin, PModelActionMixin, Upda
     template_name = "prediction/model_update.html"
     success_msg = "The pretrained model is updated."
     permission_required = "prediction.change_model"
-#-------------------------------------------------------------------------------------------------
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------------------------
 class PretrainedModelDeleteView(PermissionRequiredMixin, DeleteView):
     model = PretrainedModel
     pk_url_kwarg = "id"
@@ -248,4 +265,6 @@ class PretrainedModelDeleteView(PermissionRequiredMixin, DeleteView):
         result = super().form_valid(form)
         messages.success(self.request, "The pretrained model is deleted.")
         return result
-#-------------------------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------------------------

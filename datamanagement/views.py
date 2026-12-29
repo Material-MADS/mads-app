@@ -1,4 +1,4 @@
-#=================================================================================================
+# =================================================================================================
 # Project: CADS/MADS - An Integrated Web-based Visual Platform for Materials Informatics
 #          Hokkaido University (2018)
 #          Last Update: Q3 2023
@@ -13,11 +13,11 @@
 # ------------------------------------------------------------------------------------------------
 # References: Django platform libraries, logging libs and 'datamanagement'-folder's 'forms',
 #             'models', 'helpers' and 'users'-folder's 'models'
-#=================================================================================================
+# =================================================================================================
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 # Import required Libraries
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 from django import forms
 from django.contrib import messages
 from django.urls import reverse_lazy
@@ -51,10 +51,10 @@ from logging import getLogger
 
 logger = getLogger(__name__)
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 class DataSourceActionMixin:
     @property
     def success_msg(self):
@@ -68,9 +68,7 @@ class DataSourceActionMixin:
         return context
 
     def get_success_url(self):
-        url = reverse_lazy(
-            "datamanagement:datasource-detail", kwargs={"id": self.object.id}
-        )
+        url = reverse_lazy("datamanagement:datasource-detail", kwargs={"id": self.object.id})
         return url
 
     def get_form_kwargs(self, *args, **kwargs):
@@ -90,10 +88,12 @@ class DataSourceActionMixin:
 
         messages.info(self.request, self.success_msg)
         return response
-#-------------------------------------------------------------------------------------------------
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------------------------
 class FilteredDataSourceListView(SingleTableMixin, FilterView):
     table_class = DataSourceTable
     model = DataSource
@@ -119,7 +119,9 @@ class FilteredDataSourceListView(SingleTableMixin, FilterView):
             num_of_private_owned = 0
         else:
             num_of_owned = qs.filter(owner=self.request.user).count()
-            num_of_private_owned = qs.filter(owner=self.request.user, accessibility=DataSource.ACCESSIBILITY_PRIVATE).count()
+            num_of_private_owned = qs.filter(
+                owner=self.request.user, accessibility=DataSource.ACCESSIBILITY_PRIVATE
+            ).count()
 
         num_of_all = qs.count()
         context["num_of_owned"] = num_of_owned
@@ -133,10 +135,12 @@ class FilteredDataSourceListView(SingleTableMixin, FilterView):
         context["object_list"] = qs
         context["datasource_list"] = qs
         return context
-#-------------------------------------------------------------------------------------------------
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------------------------
 class DataSourceDetailView(PermissionRequiredMixin, DetailView):
     # model = Book
     model = DataSource
@@ -144,9 +148,7 @@ class DataSourceDetailView(PermissionRequiredMixin, DetailView):
     permission_required = "datamanagement.read_datasource"
 
     def get_success_url(self):
-        url = reverse_lazy(
-            "datamanagement:datasource-detail", kwargs={"id": self.object.id}
-        )
+        url = reverse_lazy("datamanagement:datasource-detail", kwargs={"id": self.object.id})
         return url
 
     def get_form_kwargs(self, *args, **kwargs):
@@ -166,10 +168,12 @@ class DataSourceDetailView(PermissionRequiredMixin, DetailView):
         context["columns"] = columns
 
         return context
-#-------------------------------------------------------------------------------------------------
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------------------------
 class DataSourceCreateView(LoginRequiredMixin, DataSourceActionMixin, CreateView):
     model = DataSource
     form_class = DataSourceForm
@@ -184,10 +188,12 @@ class DataSourceCreateView(LoginRequiredMixin, DataSourceActionMixin, CreateView
         context["owner"] = self.request.user
 
         return context
-#-------------------------------------------------------------------------------------------------
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------------------------
 class DataSourceUpdateView(PermissionRequiredMixin, DataSourceActionMixin, UpdateView):
     model = DataSource
     form_class = DataSourceForm
@@ -195,10 +201,12 @@ class DataSourceUpdateView(PermissionRequiredMixin, DataSourceActionMixin, Updat
     template_name = "datamanagement/datasource_update.html"
     success_msg = "The data source is updated."
     permission_required = "datamanagement.change_datasource"
-#-------------------------------------------------------------------------------------------------
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------------------------
 class DataSourceDeleteView(PermissionRequiredMixin, DeleteView):
     model = DataSource
     pk_url_kwarg = "id"
@@ -210,10 +218,12 @@ class DataSourceDeleteView(PermissionRequiredMixin, DeleteView):
         result = super().form_valid(form)
         messages.success(self.request, "The data source is deleted.")
         return result
-#-------------------------------------------------------------------------------------------------
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------------------------
 def get_data(request, id):
 
     target = DataSource.objects.filter(id=id).first()
@@ -234,4 +244,6 @@ def get_data(request, id):
         return HttpResponse(contents, content_type="application/json")
 
     return HttpResponseServerError("The file type is not supported.")
-#-------------------------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------------------------

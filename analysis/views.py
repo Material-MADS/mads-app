@@ -1,4 +1,4 @@
-#=================================================================================================
+# =================================================================================================
 # Project: CADS/MADS - An Integrated Web-based Visual Platform for Materials Informatics
 #          Hokkaido University (2018)
 #          Last Update: Q3 2023
@@ -13,11 +13,11 @@
 # ------------------------------------------------------------------------------------------------
 # References: Django platform libraries, logging libs and 'datamanagement'-folder's 'forms',
 #             'models', 'helpers' and 'users'-folder's 'models'
-#=================================================================================================
+# =================================================================================================
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 # Import required Libraries
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 from django import forms
 from django.contrib import messages
 from django.db.models import Q
@@ -40,16 +40,18 @@ from .forms import WorkspaceForm
 from .models import Workspace
 from .helpers import WorkspaceTable
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 def index(request):
     return render(request, "analysis/index.html")
-#-------------------------------------------------------------------------------------------------
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------------------------
 class WorkspaceActionMixin:
     @property
     def success_msg(self):
@@ -83,10 +85,12 @@ class WorkspaceActionMixin:
 
         messages.info(self.request, self.success_msg)
         return response
-#-------------------------------------------------------------------------------------------------
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------------------------
 class FilteredWorkspaceListView(SingleTableMixin, FilterView):
     model = Workspace
     table_class = WorkspaceTable
@@ -104,9 +108,7 @@ class FilteredWorkspaceListView(SingleTableMixin, FilterView):
         g = list(u.groups.all())
 
         if u.is_anonymous:
-            return queryset.filter(
-                accessibility=Workspace.ACCESSIBILITY_PUBLIC
-            )
+            return queryset.filter(accessibility=Workspace.ACCESSIBILITY_PUBLIC)
 
         queryset = queryset.filter(
             Q(owner=u)
@@ -132,10 +134,12 @@ class FilteredWorkspaceListView(SingleTableMixin, FilterView):
         context["num_of_shared"] = num_of_all - num_of_owned
 
         return context
-#-------------------------------------------------------------------------------------------------
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------------------------
 class WorkspaceCreateView(PermissionRequiredMixin, WorkspaceActionMixin, CreateView):
     model = Workspace
     form_class = WorkspaceForm
@@ -151,10 +155,12 @@ class WorkspaceCreateView(PermissionRequiredMixin, WorkspaceActionMixin, CreateV
         context["form"] = form
 
         return context
-#-------------------------------------------------------------------------------------------------
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------------------------
 class WorkspaceDetailView(PermissionRequiredMixin, DetailView):
     # model = Book
     model = Workspace
@@ -173,10 +179,12 @@ class WorkspaceDetailView(PermissionRequiredMixin, DetailView):
         context = super().get_context_data(**kwargs)
 
         return context
-#-------------------------------------------------------------------------------------------------
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------------------------
 class WorkspaceUpdateView(PermissionRequiredMixin, WorkspaceActionMixin, UpdateView):
     model = Workspace
     form_class = WorkspaceForm
@@ -187,10 +195,12 @@ class WorkspaceUpdateView(PermissionRequiredMixin, WorkspaceActionMixin, UpdateV
 
     # fields = ('name', 'description', 'file', 'accessibility',
     #           'shared_users', 'shared_groups', 'users_hidden', 'groups_hidden', )
-#-------------------------------------------------------------------------------------------------
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------------------------
 class WorkspaceDeleteView(PermissionRequiredMixin, DeleteView):
     model = Workspace
     pk_url_kwarg = "id"
@@ -202,10 +212,12 @@ class WorkspaceDeleteView(PermissionRequiredMixin, DeleteView):
         result = super().form_valid(form)
         messages.success(self.request, "The workspace is deleted.")
         return result
-#-------------------------------------------------------------------------------------------------
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------------------------
 class WorkspaceNewView(PermissionRequiredMixin, WorkspaceActionMixin, TemplateView):
     template_name = "analysis/workspace_default.html"
     permission_required = "analysis.add_workspace"
@@ -214,6 +226,6 @@ class WorkspaceNewView(PermissionRequiredMixin, WorkspaceActionMixin, TemplateVi
         context = {}
 
         return context
-#-------------------------------------------------------------------------------------------------
 
 
+# -------------------------------------------------------------------------------------------------

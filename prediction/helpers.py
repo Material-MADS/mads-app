@@ -1,4 +1,4 @@
-#=================================================================================================
+# =================================================================================================
 # Project: CADS/MADS - An Integrated Web-based Visual Platform for Materials Informatics
 #          Hokkaido University (2018)
 #          Last Update: Q3 2023
@@ -13,11 +13,11 @@
 # ------------------------------------------------------------------------------------------------
 # References: Django platform libraries, tables, filters, layout, pandas, logging libs and
 #             'prediction'-folder's 'models'
-#=================================================================================================
+# =================================================================================================
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 # Import required Libraries
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 from django.utils.html import format_html
 
 import django_tables2 as tables
@@ -30,39 +30,43 @@ from .models import PretrainedModel
 
 
 import logging
+
 logger = logging.getLogger(__name__)
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 class PretrainedModelFilterHelper(FormHelper):
-    form_method = 'GET'
+    form_method = "GET"
     layout = Layout(
-        Fieldset(
-            Field('name', autocomplete='off')
-        ),
+        Fieldset(Field("name", autocomplete="off")),
         ButtonHolder(
-            Submit('submit', 'Apply Filter'),
-        )
+            Submit("submit", "Apply Filter"),
+        ),
     )
-#-------------------------------------------------------------------------------------------------
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------------------------
 class PretrainedModelTable(tables.Table):
-
-    owned = tables.Column(accessor=tables.A('owner'), verbose_name='Owned')
+    owned = tables.Column(accessor=tables.A("owner"), verbose_name="Owned")
 
     def render_name(self, value, record):
         url = record.get_absolute_url()
-        return format_html("<a href='{}'>{}</a>", url, record, )
+        return format_html(
+            "<a href='{}'>{}</a>",
+            url,
+            record,
+        )
         # return mark_safe('<a href="%s">%s</a>' % (url, record))
 
     def render_description(self, value):
 
         if len(value) > 50:
-            return value[:50] + ' ...'
+            return value[:50] + " ..."
 
         return value
 
@@ -71,13 +75,21 @@ class PretrainedModelTable(tables.Table):
         user = current_request.user
 
         if user == value:
-            return 'yes'
+            return "yes"
 
-        return 'no'
+        return "no"
 
     class Meta:
         model = PretrainedModel
-        template_name='django_tables2/bootstrap.html'
-        fields = ('name', 'owned', 'accessibility', 'modified', 'description',)
+        template_name = "django_tables2/bootstrap.html"
+        fields = (
+            "name",
+            "owned",
+            "accessibility",
+            "modified",
+            "description",
+        )
         empty_text = "There are no data source matching the search criteria..."
-#-------------------------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------------------------

@@ -17,9 +17,7 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         queryset = DataSource.objects.filter(
-            Q(file_size__isnull=True)
-            | Q(num_of_rows__isnull=True)
-            | Q(num_of_columns__isnull=True)
+            Q(file_size__isnull=True) | Q(num_of_rows__isnull=True) | Q(num_of_columns__isnull=True)
         )
         total = queryset.count()
         updated = 0

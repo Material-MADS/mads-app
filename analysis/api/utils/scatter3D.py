@@ -1,4 +1,4 @@
-#=================================================================================================
+# =================================================================================================
 # Project: CADS/MADS - An Integrated Web-based Visual Platform for Materials Informatics
 #          Hokkaido University (2018)
 #          Last Update: Q3 2023
@@ -12,11 +12,11 @@
 #         allows serverside work for the 'scatter3D' component.
 # ------------------------------------------------------------------------------------------------
 # References: logging, numpy, pandas and sklearn libs
-#=================================================================================================
+# =================================================================================================
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 # Import required Libraries
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 import logging
 import pandas as pd
 
@@ -26,27 +26,27 @@ from sklearn import preprocessing as preproc
 
 logger = logging.getLogger(__name__)
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 def get_scatter3D(data):
 
-    if(data['view']['settings']['method'] == "PCA"):
-        feature_columns = data['view']['settings']['featureColumns']
+    if data["view"]["settings"]["method"] == "PCA":
+        feature_columns = data["view"]["settings"]["featureColumns"]
 
-        df = pd.DataFrame(data['data'])
+        df = pd.DataFrame(data["data"])
         df_train = df[feature_columns]
         X = df_train.values
 
-        if "preprocessingEnabled" in data['view']['settings'].keys():
-            if "preprocMethod" in data['view']['settings'].keys():
-                if(data['view']['settings']['preprocessingEnabled'] == True):
-                    if(data['view']['settings']['preprocMethod'] == "StandardScaling"):
+        if "preprocessingEnabled" in data["view"]["settings"].keys():
+            if "preprocMethod" in data["view"]["settings"].keys():
+                if data["view"]["settings"]["preprocessingEnabled"] == True:
+                    if data["view"]["settings"]["preprocMethod"] == "StandardScaling":
                         scaler = preproc.StandardScaler()
                         scaler.fit(X)
                         X = scaler.transform(X)
-                    elif(data['view']['settings']['preprocMethod'] == "Normalization"):
+                    elif data["view"]["settings"]["preprocMethod"] == "Normalization":
                         normalizer = preproc.Normalizer().fit(X)
                         X = normalizer.transform(X)
 
@@ -61,11 +61,13 @@ def get_scatter3D(data):
             pca_y.append(pcaSet[1])
             pca_z.append(pcaSet[2])
 
-        data['data']['x'] = pca_x
-        data['data']['y'] = pca_y
-        data['data']['z'] = pca_z
-        data['data']['evr'] = evr
-        data['data']['noOfFeat'] = len(feature_columns)
+        data["data"]["x"] = pca_x
+        data["data"]["y"] = pca_y
+        data["data"]["z"] = pca_z
+        data["data"]["evr"] = evr
+        data["data"]["noOfFeat"] = len(feature_columns)
 
-    return data['data']
-#-------------------------------------------------------------------------------------------------
+    return data["data"]
+
+
+# -------------------------------------------------------------------------------------------------

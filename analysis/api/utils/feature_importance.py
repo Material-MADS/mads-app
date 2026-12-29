@@ -1,4 +1,4 @@
-#=================================================================================================
+# =================================================================================================
 # Project: CADS/MADS - An Integrated Web-based Visual Platform for Materials Informatics
 #          Hokkaido University (2018)
 #          Last Update: Q3 2023
@@ -13,11 +13,11 @@
 #         allows serverside work for the 'feature importance' component.
 # ------------------------------------------------------------------------------------------------
 # References: logging, numpy, pandas and sklearn libs
-#=================================================================================================
+# =================================================================================================
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 # Import required Libraries
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 import logging
 import numpy as np
 import pandas as pd
@@ -27,15 +27,15 @@ from sklearn.model_selection import train_test_split
 
 logger = logging.getLogger(__name__)
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 def get_feature_importance(data):
-    train_columns = data['view']['settings']['featureColumns']
-    target_columns = data['view']['settings']['targetColumn']
+    train_columns = data["view"]["settings"]["featureColumns"]
+    target_columns = data["view"]["settings"]["targetColumn"]
 
-    dataset = data['data']
+    dataset = data["data"]
     df = pd.DataFrame(dataset)
 
     # logger.info(df)
@@ -66,10 +66,12 @@ def get_feature_importance(data):
         features.append(feat)
         importance.append(fti[i])
 
-    result['features'] = features
-    result['importance'] = importance
+    result["features"] = features
+    result["importance"] = importance
 
     # logger.info(result)
 
     return result
-#-------------------------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------------------------

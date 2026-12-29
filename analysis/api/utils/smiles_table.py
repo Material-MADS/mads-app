@@ -1,4 +1,4 @@
-#=================================================================================================
+# =================================================================================================
 # Project: CADS/MADS - An Integrated Web-based Visual Platform for Materials Informatics
 #          Hokkaido University (2018)
 #          Last Update: Q2 2025
@@ -13,7 +13,7 @@
 #         allows serverside work for the 'smiles_table' component.
 # ------------------------------------------------------------------------------------------------
 # References: logging, pandas and chython libs
-#=================================================================================================
+# =================================================================================================
 
 import logging
 from chython import smiles
@@ -25,9 +25,9 @@ logger = logging.getLogger(__name__)
 def get_mol_svg(data):
     DEPICT.depict_settings(aam=False)
     svg_strings = {}
-    for col in data['view']['settings']['smiles_columns']:
+    for col in data["view"]["settings"]["smiles_columns"]:
         svg_strings[col] = []
-        for line in data['data']:
+        for line in data["data"]:
             if col in line.keys():
                 try:
                     mol = smiles(line[col])
@@ -41,6 +41,6 @@ def get_mol_svg(data):
                     else:
                         raise Exception()
                 except Exception:
-                    line[col] = "Not parsable "+str(line[col])
+                    line[col] = "Not parsable " + str(line[col])
 
-    return {'data': data}
+    return {"data": data}

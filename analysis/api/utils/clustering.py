@@ -1,4 +1,4 @@
-#=================================================================================================
+# =================================================================================================
 # Project: CADS/MADS - An Integrated Web-based Visual Platform for Materials Informatics
 #          Hokkaido University (2018)
 #          Last Update: Q3 2023
@@ -13,41 +13,41 @@
 #         allows serverside work for the 'clustering' component.
 # ------------------------------------------------------------------------------------------------
 # References: logging, numpy, pandas and sklearn libs
-#=================================================================================================
+# =================================================================================================
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 # Import required Libraries
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 import logging
 import pandas as pd
 from sklearn.cluster import KMeans
 from sklearn.mixture import GaussianMixture
 
 logger = logging.getLogger(__name__)
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 def get_clusters(data):
-    vis_type = data['view']['settings']['visType']
+    vis_type = data["view"]["settings"]["visType"]
 
     result = {}
-    result['vis_type'] = vis_type
+    result["vis_type"] = vis_type
 
-    feature_columns = data['view']['settings']['featureColumns']
-    num_of_clusters = int(data['view']['settings']['numberOfClusters'])
+    feature_columns = data["view"]["settings"]["featureColumns"]
+    num_of_clusters = int(data["view"]["settings"]["numberOfClusters"])
     if num_of_clusters > 10:
         num_of_clusters = 10
 
-    dataset = data['data']
+    dataset = data["data"]
     df = pd.DataFrame(dataset)
     df_target = df[feature_columns]
     X = df_target.values
 
-    if(vis_type == "Bar Chart"):
-        method = data['view']['settings']['method']
+    if vis_type == "Bar Chart":
+        method = data["view"]["settings"]["method"]
 
-        if (method == 'KMeans'):
+        if method == "KMeans":
             clf = KMeans(n_clusters=num_of_clusters)
         else:
             clf = GaussianMixture(n_components=num_of_clusters)
@@ -55,15 +55,16 @@ def get_clusters(data):
         clf.fit(X)
         y = clf.predict(X)
 
-        result['cluster'] = y
+        result["cluster"] = y
     else:
         kmean = KMeans(n_clusters=num_of_clusters)
         kmean.fit(X)
         y = kmean.predict(X)
 
-        result['cluster'] = y
-        result['data'] = data['data']
-
+        result["cluster"] = y
+        result["data"] = data["data"]
 
     return result
-#-------------------------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------------------------

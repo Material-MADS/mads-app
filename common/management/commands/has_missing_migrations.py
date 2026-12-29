@@ -1,4 +1,4 @@
-#=================================================================================================
+# =================================================================================================
 # Project: CADS/MADS - An Integrated Web-based Visual Platform for Materials Informatics
 #          Hokkaido University (2018)
 #          Last Update: Q3 2023
@@ -14,11 +14,11 @@
 #        that is needed for the different pages Django provides
 # ------------------------------------------------------------------------------------------------
 # References: Django platform libraries and sys libs
-#=================================================================================================
+# =================================================================================================
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 # Import required Libraries
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 import sys
 from django.apps import apps
 from django.conf import settings
@@ -29,27 +29,29 @@ from django.db.migrations.executor import MigrationExecutor
 from django.db.migrations.state import ProjectState
 from django.db.utils import OperationalError
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 class Command(BaseCommand):
     """
     Detect if any apps have missing migration files
     (not necessaily applied though)
     Based on: https://gist.github.com/nealtodd/a8f87b0d95e73eb482c5
     """
+
     help = "Detect if any apps have missing migration files"
 
     def add_arguments(self, parser):
         parser.add_argument(
-            '--ignore',
-            action='store',
-            nargs='+',
-            dest='ignore',
+            "--ignore",
+            action="store",
+            nargs="+",
+            dest="ignore",
             default=[],
             help="Comma separated list of apps to ignore missing migration files. "
-            "Useful for specifying third-party ones here.")
+            "Useful for specifying third-party ones here.",
+        )
 
     def handle(self, *args, **options):
         changed = set()
@@ -67,13 +69,15 @@ class Command(BaseCommand):
             )
             changed.update(autodetector.changes(graph=executor.loader.graph).keys())
 
-        changed -= set(options['ignore'])
+        changed -= set(options["ignore"])
 
         if changed:
             sys.exit(
-                "Apps with model changes but no corresponding migration file: %(changed)s\n" % {
-                    'changed': list(changed)
-                })
+                "Apps with model changes but no corresponding migration file: %(changed)s\n"
+                % {"changed": list(changed)}
+            )
         else:
             sys.stdout.write("All migration files present\n")
-#-------------------------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------------------------

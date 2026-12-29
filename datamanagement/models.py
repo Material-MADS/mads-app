@@ -1,4 +1,4 @@
-#=================================================================================================
+# =================================================================================================
 # Project: CADS/MADS - An Integrated Web-based Visual Platform for Materials Informatics
 #          Hokkaido University (2018)
 #          Last Update: Q3 2023
@@ -13,11 +13,11 @@
 # ------------------------------------------------------------------------------------------------
 # References: Django platform libraries, private-storage, uuid, common.modelsm logging, uuid libs
 #             and 'User'-folder's 'models'
-#=================================================================================================
+# =================================================================================================
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 # Import required Libraries
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 from django.db import models
 from django.db.models import Q
 from django.db.models.signals import post_delete
@@ -37,17 +37,19 @@ from common.helpers import get_csv_dimensions
 
 logger = logging.getLogger(__name__)
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 def get_encoded_filepath(instance, filename):
     filename, file_extension = os.path.splitext(filename)
     return os.path.join(str(instance.owner.uuid), str(instance.id) + file_extension)
-#-------------------------------------------------------------------------------------------------
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------------------------
 def allow_custom_users(private_file):
     request = private_file.request
 
@@ -63,20 +65,23 @@ def allow_custom_users(private_file):
     if len(entries) == 0:
         return False  # no record for this file
 
-    if (entries[0].allows_access_to(request.user)):
+    if entries[0].allows_access_to(request.user):
         return True
 
     return False
-#-------------------------------------------------------------------------------------------------
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------------------------
 def delete_previous_file(function):
     """The decorator for deleting unnecessary file.
 
     :param function: main function
     :return: wrapper
     """
+
     def wrapper(*args, **kwargs):
         """Wrapper function.
 
@@ -100,25 +105,30 @@ def delete_previous_file(function):
             logger.info(str(previous.file))
             previous.file.delete(False)
         return result
+
     return wrapper
-#-------------------------------------------------------------------------------------------------
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------------------------
 class DataSource(OwnedResourceModel):
-
     # file = PrivateFileField(upload_to=get_encoded_filepath, max_file_size=4194304, content_types="text/csv")
-    file = PrivateFileField(upload_to=get_encoded_filepath, max_file_size=int(settings.MAX_FILE_SIZE), content_types="text/csv")
+    file = PrivateFileField(
+        upload_to=get_encoded_filepath,
+        max_file_size=int(settings.MAX_FILE_SIZE),
+        content_types="text/csv",
+    )
     file_size = models.BigIntegerField(null=True, blank=True)
     num_of_rows = models.BigIntegerField(null=True, blank=True)
     num_of_columns = models.PositiveIntegerField(null=True, blank=True)
 
     shared_users = models.ManyToManyField(
-        'users.User', blank=True,
-        related_name='datasource_shared_users'
+        "users.User", blank=True, related_name="datasource_shared_users"
     )
     shared_groups = models.ManyToManyField(
-        Group, blank=True, related_name='datasource_shared_groups'
+        Group, blank=True, related_name="datasource_shared_groups"
     )
 
     objects = models.Manager()
@@ -151,14 +161,14 @@ class DataSource(OwnedResourceModel):
             return "No file"
 
         size = self.file.size
-        for unit in ['B', 'KB', 'MB', 'GB']:
+        for unit in ["B", "KB", "MB", "GB"]:
             if size < 1024.0:
                 return f"{size:.2f} {unit}"
             size /= 1024.0
         return f"{size:.2f} TB"
 
     def get_absolute_url(self):
-        return reverse('datamanagement:datasource-detail', kwargs={'id': self.id})
+        return reverse("datamanagement:datasource-detail", kwargs={"id": self.id})
 
     def get_full_path(self):
         return self.file.full_path
@@ -193,12 +203,16 @@ class DataSource(OwnedResourceModel):
     @delete_previous_file
     def delete(self, using=None, keep_parents=False):
         super(DataSource, self).delete()
-#-------------------------------------------------------------------------------------------------
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------------------------
 # when deleting model the file is removed
 @receiver(post_delete, sender=DataSource)
 def delete_file(sender, instance, **kwargs):
     instance.file.delete(False)
-#-------------------------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------------------------

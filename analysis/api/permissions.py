@@ -1,4 +1,4 @@
-#=================================================================================================
+# =================================================================================================
 # Project: CADS/MADS - An Integrated Web-based Visual Platform for Materials Informatics
 #          Hokkaido University (2018)
 #          Last Update: Q3 2023
@@ -13,21 +13,21 @@
 #         interact with the 'analysis' interface of the website. (DB and server Python methods)
 # ------------------------------------------------------------------------------------------------
 # References: rest framework, logging libs and 'analysis' folder's 'rules'
-#=================================================================================================
+# =================================================================================================
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 # Import required Libraries
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 import logging
 from rest_framework import permissions
 import rules
 
 logger = logging.getLogger(__name__)
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 class IsOwnerOrReadOnly(permissions.BasePermission):
     """
     Custom permission to only allow owners of an object to edit it.
@@ -42,8 +42,10 @@ class IsOwnerOrReadOnly(permissions.BasePermission):
         # Read permissions are allowed following rule 'can_read_datasource',
 
         if request.method in permissions.SAFE_METHODS:
-            return rules.test_rule('can_read_workspace', request.user, obj)
+            return rules.test_rule("can_read_workspace", request.user, obj)
 
         # Write permissions are only allowed to the owner of the snippet.
         return obj.owner == request.user
-#-------------------------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------------------------

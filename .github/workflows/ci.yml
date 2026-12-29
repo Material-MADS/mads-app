@@ -30,6 +30,8 @@ jobs:
       - run: uv sync --locked
       - name: Lint
         run: uv run ruff check .
+      - name: Format
+        run: uv run ruff format --check .
       - name: Check for missing migrations
         run: uv run python manage.py has_missing_migrations
         env:
