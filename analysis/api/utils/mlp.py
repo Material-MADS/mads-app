@@ -23,6 +23,7 @@ import copy
 
 from sklearn.neural_network import MLPRegressor
 from sklearn.model_selection import train_test_split, cross_validate
+from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import mean_squared_error
 
@@ -316,6 +317,9 @@ def get_mlp(data):
     if best_mlp is not None:
         mlp = best_mlp
 
+    # A saved model gets the original values, so it has to scale them itself.
+    model = make_pipeline(scaler, mlp) if preprocessing == True else mlp
+
     cv_score = cross_validate(cv_mlp, X_train, y_train, scoring=scoring)
 
     cv_score["test_mse"] *= -1
@@ -325,7 +329,7 @@ def get_mlp(data):
     data["d2"] = d2
     data["scores"] = cv_score
 
-    return data, mlp
+    return data, model
 
 
 # -------------------------------------------------------------------------------------------------

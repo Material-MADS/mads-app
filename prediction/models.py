@@ -34,6 +34,7 @@ from csv import reader
 import re
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.neural_network import MLPRegressor
 from sklearn.svm import SVC
 from chython import smiles
 from chython.exceptions import IncorrectSmiles
@@ -116,6 +117,8 @@ class PretrainedModel(OwnedResourceModel):
     )
     metadata = JSONField(blank=True, null=True)
 
+    prediction_warning = None  # set by predict()
+
     objects = models.Manager()
 
     def get_filename(self):
@@ -150,10 +153,25 @@ class PretrainedModel(OwnedResourceModel):
                 'Train and save the model again.'
             ) from error
 
+    def warning_for(self, model):
+        """Tell if the predictions of a loaded model may be wrong.
+
+        Up to v2.1.2, the MLP view saved a model without the scaling of its
+        inputs. Such a model cannot be told from one of the Regression view,
+        but it has no version in its metadata.
+        """
+        if isinstance(model, MLPRegressor) and not self.metadata.get('versions'):
+            return (
+                'If this model was saved from the MLP view with preprocessing turned '
+                'on, this prediction is wrong. Train the model and save it again.'
+            )
+        return None
+
     def predict(self, inports, coloratom:bool = False):
         outport = {}
         inputs = []
         model = self.load()
+        self.prediction_warning = self.warning_for(model)
 
         # Model without DOPtools
         if 'input_type' not in self.metadata.keys() or not self.metadata['input_type'] or self.metadata['input_type'] == "descriptors_values":
