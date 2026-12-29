@@ -29,19 +29,20 @@ import NetworkAnalysisForm from './NetworkAnalysisForm';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The View Class for this Visualization Component
 //-------------------------------------------------------------------------------------------------
-export default class NetworkAnalysisView extends withCommandInterface(NetworkAnalysis, NetworkAnalysisForm) {
-
+export default class NetworkAnalysisView extends withCommandInterface(
+  NetworkAnalysis,
+  NetworkAnalysisForm
+) {
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, view, updateView, colorTags, actions, dataset } = this.props;
     let newValues = { ...values };
 
-    console.log('newValues')
-    console.log(newValues)
+    console.log('newValues');
+    console.log(newValues);
 
     // filter out non-existing columns & colorTags
     if (values.filter) {
@@ -54,30 +55,49 @@ export default class NetworkAnalysisView extends withCommandInterface(NetworkAna
 
     // extract data
     let internalData = dataset.main.data;
-    let linklists = internalData.map( (v) => {
+    let linklists = internalData.map((v) => {
       var newDataObj = {};
-      newDataObj['sn'] = v[newValues.sourceNodeColumn] == null ? "NULL" : String(v[newValues.sourceNodeColumn]);
-      newDataObj['tn'] = v[newValues.targetNodeColumn] == null ? "NULL" : String(v[newValues.targetNodeColumn]);
-      newDataObj['lw'] = v[newValues.linkWeightColumn] == undefined ? '1' : (v[newValues.linkWeightColumn]);
+      newDataObj['sn'] =
+        v[newValues.sourceNodeColumn] == null
+          ? 'NULL'
+          : String(v[newValues.sourceNodeColumn]);
+      newDataObj['tn'] =
+        v[newValues.targetNodeColumn] == null
+          ? 'NULL'
+          : String(v[newValues.targetNodeColumn]);
+      newDataObj['lw'] =
+        v[newValues.linkWeightColumn] == undefined
+          ? '1'
+          : v[newValues.linkWeightColumn];
 
-      return newDataObj
-    })
+      return newDataObj;
+    });
 
     // console.log(data)
     // console.log(view)
     // console.log(newValues)
-    if(newValues.centrality == 'Not Applicable') {newValues.centrality = ''}
-    if(newValues.graphLayout == undefined) {newValues.graphLayout = 'Force-Directed Layouts'}
-    if(newValues.clusteringMethod == undefined) {newValues.clusteringMethod = 'Greedy'}
-    if(newValues.nodeGradient == undefined) {newValues.nodeGradient = 'RtB'}
-    if(newValues.linkGradient == undefined) {newValues.linkGradient = 'BtG'}
-    let remainNodes = (newValues.remainLonelyNodes ? true : false)
-    let deleteNetworks = (newValues.deleteIsolatedNetworks ? true : false)
-    let clustering = (newValues.clusteringEnabled ? true : false)
-    let makeUndirectedGraph = (newValues.makeUndirectedGraph ? true : false)
-    let makePetriNet = (newValues.makePetriNet ? true : false)
+    if (newValues.centrality == 'Not Applicable') {
+      newValues.centrality = '';
+    }
+    if (newValues.graphLayout == undefined) {
+      newValues.graphLayout = 'Force-Directed Layouts';
+    }
+    if (newValues.clusteringMethod == undefined) {
+      newValues.clusteringMethod = 'Greedy';
+    }
+    if (newValues.nodeGradient == undefined) {
+      newValues.nodeGradient = 'RtB';
+    }
+    if (newValues.linkGradient == undefined) {
+      newValues.linkGradient = 'BtG';
+    }
+    let remainNodes = newValues.remainLonelyNodes ? true : false;
+    let deleteNetworks = newValues.deleteIsolatedNetworks ? true : false;
+    let clustering = newValues.clusteringEnabled ? true : false;
+    let makeUndirectedGraph = newValues.makeUndirectedGraph ? true : false;
+    let makePetriNet = newValues.makePetriNet ? true : false;
 
-    console.log(newValues.options.gradient)
+    console.log(newValues.options.gradient);
     let data = {
       linkList: linklists,
       centralityType: newValues.centrality,
@@ -92,7 +112,7 @@ export default class NetworkAnalysisView extends withCommandInterface(NetworkAna
       makeUndirected: makeUndirectedGraph,
       isPetriNet: makePetriNet,
       clusteringForce: newValues.clusterForce,
-      nodeAttraction: newValues.nodeAttraction
+      nodeAttraction: newValues.nodeAttraction,
     };
     newValues = convertExtentValues(newValues);
     actions.sendRequestViewUpdate(view, newValues, data);
@@ -109,7 +129,7 @@ export default class NetworkAnalysisView extends withCommandInterface(NetworkAna
     }
     // console.log("data in map")
     // console.log(data)
-    
+
     return data;
   };
 }

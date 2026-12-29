@@ -27,6 +27,8 @@ test('points can be selected on the MLP chart', async ({ userPage: page }) => {
   const box = await mlp.locator('canvas').first().boundingBox();
   await page.mouse.move(box.x + 5, box.y + 5);
   await page.mouse.down();
-  await page.mouse.move(box.x + box.width - 5, box.y + box.height - 5, { steps: 10 });
+  await page.mouse.move(box.x + box.width - 5, box.y + box.height - 5, {
+    steps: 10,
+  });
   await page.mouse.up();
 });

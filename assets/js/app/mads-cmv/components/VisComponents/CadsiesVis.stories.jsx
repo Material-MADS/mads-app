@@ -23,28 +23,34 @@ import Cadsies from './CadsiesVis';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Available VizComp setups/configs for this specific VizComp to be displayed inside storybook
 // environment.
 //-------------------------------------------------------------------------------------------------
-const data = {data: [
-  {
+const data = {
+  data: [
+    {
       index: 0,
-      elemParam: '{"backgroundColor": "red", "width": "50px", "height": "50px", "text": ""}',
-      objParam: '{"numericalValue": 42, "boolValue": false, "stringValue":"Welcome Dr. Falken"}'
-  },
-  {
+      elemParam:
+        '{"backgroundColor": "red", "width": "50px", "height": "50px", "text": ""}',
+      objParam:
+        '{"numericalValue": 42, "boolValue": false, "stringValue":"Welcome Dr. Falken"}',
+    },
+    {
       index: 1,
-      elemParam: '{"backgroundColor": "blue", "width": "50px", "height": "50px", "fontSize": "11px", "text": "SECRET", "color": "yellow"}',
-      objParam: '{}'
-  },
-  {
+      elemParam:
+        '{"backgroundColor": "blue", "width": "50px", "height": "50px", "fontSize": "11px", "text": "SECRET", "color": "yellow"}',
+      objParam: '{}',
+    },
+    {
       index: 2,
-      elemParam: '{"backgroundColor": "purple", "width": "50px", "height": "50px", "text": ""}',
-      objParam: '{"numericalValue": 19, "boolValue": true, "stringValue":"Hoora!"}'
-  },
-]};
+      elemParam:
+        '{"backgroundColor": "purple", "width": "50px", "height": "50px", "text": ""}',
+      objParam:
+        '{"numericalValue": 19, "boolValue": true, "stringValue":"Hoora!"}',
+    },
+  ],
+};
 
 const options = {
   extent: {
@@ -55,7 +61,7 @@ const options = {
     width: 'vw',
     height: 'vh',
   },
-}
+};
 
 const options2 = {
   extent: {
@@ -67,9 +73,8 @@ const options2 = {
     height: 'vh',
   },
   enableDemoSampleData: true,
-}
+};
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Adding the various stories configured above to the storybook environment.
@@ -77,15 +82,6 @@ const options2 = {
 const stories = storiesOf('Cadsies', module);
 stories
   .add('...Empty', () => <Cadsies />)
-  .add('...With a few Cadsies', () => (
-    <Cadsies
-      data = { data }
-      options = { options }
-    />
-  ))
-  .add('...With demo data', () => (
-    <Cadsies
-      options = { options2 }
-    />
-  ));
-  //-------------------------------------------------------------------------------------------------
+  .add('...With a few Cadsies', () => <Cadsies data={data} options={options} />)
+  .add('...With demo data', () => <Cadsies options={options2} />);
+//-------------------------------------------------------------------------------------------------

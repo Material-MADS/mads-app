@@ -18,21 +18,18 @@
 //-------------------------------------------------------------------------------------------------
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
-import React, { useEffect, useRef } from "react";
-import { useSelector } from 'react-redux'
-import PropTypes from "prop-types";
+import React, { useEffect, useRef } from 'react';
+import { useSelector } from 'react-redux';
+import PropTypes from 'prop-types';
 
 import _ from 'lodash';
-import $ from "jquery";
+import $ from 'jquery';
 import Plotly from 'plotly.js/lib/core';
 import PlotlyScatter from 'plotly.js/lib/scatter';
 
-Plotly.register([
-  PlotlyScatter,
-]);
+Plotly.register([PlotlyScatter]);
 
-import * as allPal from "@bokeh/bokehjs/build/js/lib/api/palettes";
-
+import * as allPal from '@bokeh/bokehjs/build/js/lib/api/palettes';
 
 import * as loadingActions from '../../actions/loading';
 
@@ -43,14 +40,13 @@ import gmData from './testdata/gapMinderSubData';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Default Options / Settings
 //-------------------------------------------------------------------------------------------------
 const defaultOptions = {
-  title: "GapMinder",
+  title: 'GapMinder',
   extent: { width: 900, height: 600 },
-  modebar: { orientation: 'h'},
+  modebar: { orientation: 'h' },
   displayModeBar: 'hover',
   modeBarButtonsToRemove: [], //[toImage, zoom3d, pan3d, orbitRotation, tableRotation, resetCameraDefault3d, resetCameraLastSave3d, hoverClosest3d]
   displaylogo: true,
@@ -58,31 +54,31 @@ const defaultOptions = {
 };
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Get Chart Data
 // Support Method that extracts and prepare the provided data for the VisComp
 //-------------------------------------------------------------------------------------------------
 function getChartData(data, options, selectedIndices, colorTags) {
-  const params = Object.assign({}, defaultOptions, options,);
+  const params = Object.assign({}, defaultOptions, options);
 
   var traces = [];
   var frames = [];
   var sliderSteps = [];
 
-  if(_.isEmpty(data)){
-    traces = [{
-      y: [],
-      x: [],
-      opacity: 0.0,
-    },];
-  }
-  else{
+  if (_.isEmpty(data)) {
+    traces = [
+      {
+        y: [],
+        x: [],
+        opacity: 0.0,
+      },
+    ];
+  } else {
     // Create a lookup table to sort and regroup the columns of theData, first by year, then by continent:
     var lookup = {};
     function getData(year, continent) {
       var byYear, trace;
-      if (!(byYear = lookup[year])) {;
+      if (!(byYear = lookup[year])) {
         byYear = lookup[year] = {};
       }
       // If a container for this year + continent doesn't exist yet, then create one:
@@ -92,7 +88,7 @@ function getChartData(data, options, selectedIndices, colorTags) {
           y: [],
           id: [],
           text: [],
-          marker: {size: []}
+          marker: { size: [] },
         };
       }
       return trace;
@@ -119,8 +115,8 @@ function getChartData(data, options, selectedIndices, colorTags) {
 
     for (i = 0; i < continents.length; i++) {
       var grSubData = firstYear[continents[i]];
-    // One small note. We're creating a single trace here, to which the frames will pass grSubData for the different years. It's subtle, but to avoid grSubData reference problems, we'll slice
-    // the arrays to ensure we never write any new grSubData into our lookup table:
+      // One small note. We're creating a single trace here, to which the frames will pass grSubData for the different years. It's subtle, but to avoid grSubData reference problems, we'll slice
+      // the arrays to ensure we never write any new grSubData into our lookup table:
       traces.push({
         name: continents[i],
         x: grSubData.x.slice(),
@@ -131,8 +127,8 @@ function getChartData(data, options, selectedIndices, colorTags) {
         marker: {
           size: grSubData.marker.size.slice(),
           sizemode: 'area',
-          sizeref: 200000
-        }
+          sizeref: 200000,
+        },
       });
     }
 
@@ -142,8 +138,8 @@ function getChartData(data, options, selectedIndices, colorTags) {
         name: years[i],
         data: continents.map(function (continent) {
           return getData(years[i], continent);
-        })
-      })
+        }),
+      });
     }
 
     // Now create slider steps, one for each frame. The slider executes a plotly.js API command (here, Plotly.animate). In this example, we'll animate to one of the named frames created in the above loop.
@@ -152,19 +148,21 @@ function getChartData(data, options, selectedIndices, colorTags) {
       sliderSteps.push({
         method: 'animate',
         label: years[i],
-        args: [[years[i]], {
-          mode: 'immediate',
-          transition: {duration: 300},
-          frame: {duration: 300, redraw: false},
-        }]
+        args: [
+          [years[i]],
+          {
+            mode: 'immediate',
+            transition: { duration: 300 },
+            frame: { duration: 300, redraw: false },
+          },
+        ],
       });
     }
   }
 
-  return {traces: traces, frames: frames, sliderSteps: sliderSteps};
+  return { traces: traces, frames: frames, sliderSteps: sliderSteps };
 }
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Get Chart Layout
@@ -174,7 +172,7 @@ function getChartLayout(data, options, sliderSteps) {
   const params = Object.assign({}, defaultOptions, options);
   var cLayout = {};
 
-  if(_.isEmpty(data)){
+  if (_.isEmpty(data)) {
     cLayout = {
       xaxis: {
         title: 'Empty',
@@ -188,16 +186,15 @@ function getChartLayout(data, options, sliderSteps) {
       width: params.extent.width,
       height: params.extent.height,
     };
-  }
-  else{
+  } else {
     cLayout = {
       xaxis: {
         title: 'Life Expectancy',
-        range: [30, 85]
+        range: [30, 85],
       },
       yaxis: {
         title: 'GDP per Capita',
-        type: 'log'
+        type: 'log',
       },
       title: {
         text: params.title,
@@ -209,52 +206,64 @@ function getChartLayout(data, options, sliderSteps) {
       // The play button works by passing `null`, which indicates that Plotly should animate all frames.
       // The pause button works by passing `[null]`, which indicates we'd like to interrupt any currently running animations with a new list of frames.
       // Here the new list of frames is empty, so it halts the animation.
-      updatemenus: [{
-        x: 0,
-        y: 0,
-        yanchor: 'top',
-        xanchor: 'left',
-        showactive: false,
-        direction: 'left',
-        type: 'buttons',
-        pad: {t: 87, r: 10},
-        buttons: [{
-          method: 'animate',
-          args: [null, {
-            mode: 'immediate',
-            fromcurrent: true,
-            transition: {duration: 300},
-            frame: {duration: 500, redraw: false}
-          }],
-          label: 'Play'
-        }, {
-          method: 'animate',
-          args: [[null], {
-            mode: 'immediate',
-            transition: {duration: 0},
-            frame: {duration: 0, redraw: false}
-          }],
-          label: 'Pause'
-        }]
-      }],
-      // Finally, add the slider and use `pad` to position it nicely next to the buttons.
-      sliders: [{
-        pad: {l: 130, t: 55},
-        currentvalue: {
-          visible: true,
-          prefix: 'Year:',
-          xanchor: 'right',
-          font: {size: 20, color: '#666'}
+      updatemenus: [
+        {
+          x: 0,
+          y: 0,
+          yanchor: 'top',
+          xanchor: 'left',
+          showactive: false,
+          direction: 'left',
+          type: 'buttons',
+          pad: { t: 87, r: 10 },
+          buttons: [
+            {
+              method: 'animate',
+              args: [
+                null,
+                {
+                  mode: 'immediate',
+                  fromcurrent: true,
+                  transition: { duration: 300 },
+                  frame: { duration: 500, redraw: false },
+                },
+              ],
+              label: 'Play',
+            },
+            {
+              method: 'animate',
+              args: [
+                [null],
+                {
+                  mode: 'immediate',
+                  transition: { duration: 0 },
+                  frame: { duration: 0, redraw: false },
+                },
+              ],
+              label: 'Pause',
+            },
+          ],
         },
-        steps: sliderSteps
-      }]
+      ],
+      // Finally, add the slider and use `pad` to position it nicely next to the buttons.
+      sliders: [
+        {
+          pad: { l: 130, t: 55 },
+          currentvalue: {
+            visible: true,
+            prefix: 'Year:',
+            xanchor: 'right',
+            font: { size: 20, color: '#666' },
+          },
+          steps: sliderSteps,
+        },
+      ],
     };
   }
 
   return cLayout;
 }
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Get Chart Configuration
@@ -274,7 +283,6 @@ function getChartConfig(options) {
 }
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component Creation Method
 //-------------------------------------------------------------------------------------------------
@@ -286,7 +294,6 @@ export default function Gapminder({
   isPropSheetOpen,
   actions,
 }) {
-
   // Initiation of the VizComp
   const rootNode = useRef(null);
   let internalOptions = options;
@@ -295,42 +302,63 @@ export default function Gapminder({
   const createChart = async () => {
     var theData = data.data;
 
-    if(_.isEmpty(theData)){
+    if (_.isEmpty(theData)) {
       theData = gmData.data;
     }
 
-    internalOptions.colorMap = internalOptions.colorMap || defaultOptions.colorMap;
-    let sData = getChartData(theData, internalOptions, selectedIndices, colorTags);
+    internalOptions.colorMap =
+      internalOptions.colorMap || defaultOptions.colorMap;
+    let sData = getChartData(
+      theData,
+      internalOptions,
+      selectedIndices,
+      colorTags
+    );
     let layout = getChartLayout(theData, internalOptions, sData.sliderSteps);
     let config = getChartConfig(internalOptions);
 
     loadingActions.setLoadingState(true);
-    $(function(){
-      Plotly.react(rootNode.current, { data: sData.traces, layout: layout, frames: sData.frames, config: config, }).then(function() {
+    $(function () {
+      Plotly.react(rootNode.current, {
+        data: sData.traces,
+        layout: layout,
+        frames: sData.frames,
+        config: config,
       })
-      .finally(function() {
-        if(actions){ actions.setLoadingState(false); }
-      });
+        .then(function () {})
+        .finally(function () {
+          if (actions) {
+            actions.setLoadingState(false);
+          }
+        });
     });
   };
 
   // Clear away the VizComp
-  const clearChart = () => { /* Called when component is deleted */ };
+  const clearChart = () => {
+    /* Called when component is deleted */
+  };
 
   // Only called at init and set our final exit function
   useEffect(() => {
-    return () => { clearChart(); };
+    return () => {
+      clearChart();
+    };
   }, []);
 
   // Recreate the chart if the data and settings change
   useEffect(() => {
-    if(isPropSheetOpen){ return; }
+    if (isPropSheetOpen) {
+      return;
+    }
 
     createChart();
   }, [data, options]);
 
   useEffect(() => {
-    if(isPropSheetOpen){ return; }
+    if (isPropSheetOpen) {
+      return;
+    }
     createChart();
   }, [selectedIndices, colorTags]);
 
@@ -343,12 +371,11 @@ export default function Gapminder({
 }
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component's Allowed and expected Property Types
 //-------------------------------------------------------------------------------------------------
 Gapminder.propTypes = {
-  data: PropTypes.shape({ }),
+  data: PropTypes.shape({}),
   options: PropTypes.shape({
     title: PropTypes.string,
     extent: PropTypes.shape({
@@ -359,7 +386,6 @@ Gapminder.propTypes = {
   colorTags: PropTypes.arrayOf(PropTypes.object),
 };
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component's default initial start Property Values

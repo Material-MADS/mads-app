@@ -21,19 +21,17 @@ import operations from '../operations/views';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The Reducer method for this module/feature
 //-------------------------------------------------------------------------------------------------
 function views(state = [], action) {
   switch (action.type) {
     case ADD_VIEW:
-      if(!isNaN(action.index)){
+      if (!isNaN(action.index)) {
         const newViewsList = [...state];
         newViewsList.splice(action.index, 0, action.view);
         return newViewsList;
-      }
-      else{
+      } else {
         return [...state, action.view];
       }
     case REMOVE_VIEW:

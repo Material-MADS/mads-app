@@ -27,12 +27,13 @@ import Molecule3DForm from './Molecule3DForm';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The View Class for this Visualization Component
 //-------------------------------------------------------------------------------------------------
-export default class Molecule3DView extends withCommandInterface(Molecule3D, Molecule3DForm) {
-
+export default class Molecule3DView extends withCommandInterface(
+  Molecule3D,
+  Molecule3DForm
+) {
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, view, updateView, colorTags, actions, dataset } = this.props;
@@ -56,7 +57,7 @@ export default class Molecule3DView extends withCommandInterface(Molecule3D, Mol
       data: newValues.molStr,
       fileExt: newValues.fileExt,
     };
-    newValues["data"] = data;
+    newValues['data'] = data;
 
     newValues = convertExtentValues(newValues);
     updateView(id, newValues);

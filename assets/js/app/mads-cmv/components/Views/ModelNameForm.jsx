@@ -25,7 +25,6 @@ import SemanticInput from '../FormFields/Input';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Form Support Methods that manages various individual form fields that requires some form of
 // attention to its content
@@ -42,12 +41,10 @@ const validate = (values) => {
 //=======================
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The ReduxForm Module for this specific view and Visualisation Component
 //-------------------------------------------------------------------------------------------------
 const ModelNameForm = (props) => {
-
   // parameters and such
   const { handleSubmit, pristine, reset, submitting } = props;
 
@@ -66,7 +63,6 @@ const ModelNameForm = (props) => {
   );
 };
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Exporting and sharing this ReduxForm Module

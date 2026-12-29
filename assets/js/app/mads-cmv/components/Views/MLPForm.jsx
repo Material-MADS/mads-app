@@ -19,11 +19,25 @@
 //-------------------------------------------------------------------------------------------------
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
-import React, { useState, useRef, useEffect, forwardRef, useImperativeHandle } from 'react';
+import React, {
+  useState,
+  useRef,
+  useEffect,
+  forwardRef,
+  useImperativeHandle,
+} from 'react';
 import { Field, reduxForm, change, formValueSelector } from 'redux-form';
 import { useSelector } from 'react-redux';
 
-import { Button, Form, Popup, Modal, Confirm, List, ListItem } from 'semantic-ui-react';
+import {
+  Button,
+  Form,
+  Popup,
+  Modal,
+  Confirm,
+  List,
+  ListItem,
+} from 'semantic-ui-react';
 
 import SemanticDropdown from '../FormFields/Dropdown';
 import Input from '../FormFields/Input';
@@ -40,7 +54,6 @@ import api from '../../api';
 import { event } from 'jquery';
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Form Support Methods and Variables that manages various individual form fields that requires
 // some form of attention to its content
@@ -48,16 +61,18 @@ import { event } from 'jquery';
 
 //=======================
 const metrics = ['Loss', 'R2', 'True vs Predict'];
-const splitMode = ['Train-Val Split', 'Train-Val-Test Split']
+const splitMode = ['Train-Val Split', 'Train-Val-Test Split'];
 //=======================
 let confirmResolve = null;
 //=======================
 const setSubmitButtonDisable = (disableState) => {
-  if (disableState) { $(".ui.positive.button").prop('disabled', true); }
-  else { $(".ui.positive.button").prop('disabled', false); }
-}
+  if (disableState) {
+    $('.ui.positive.button').prop('disabled', true);
+  } else {
+    $('.ui.positive.button').prop('disabled', false);
+  }
+};
 //=======================
-
 
 //set errors
 //=======================
@@ -85,18 +100,18 @@ const validate = (values) => {
     errors.targetColumn = 'Required';
   }
 
-  setSubmitButtonDisable(errors.featureColumns || errors.targetColumn || errors.metric);
+  setSubmitButtonDisable(
+    errors.featureColumns || errors.targetColumn || errors.metric
+  );
 
   return errors;
 };
 //=======================
 
-
 //-------------------------------------------------------------------------------------------------
 // The ReduxForm Module for this specific view and Visualisation Component
 // -------------------------------------------------------------------------------------------------
 const MLP_Component_Form = forwardRef((props, ref) => {
-
   // parameters and such
   const {
     handleSubmit,
@@ -115,9 +130,8 @@ const MLP_Component_Form = forwardRef((props, ref) => {
     targetId,
   } = props;
 
-
   useImperativeHandle(ref, () => ({
-    submit: () => props.handleSubmit() // call handleSubmit(redux-form)
+    submit: () => props.handleSubmit(), // call handleSubmit(redux-form)
   }));
 
   const cTags = colorTags.map((c) => ({
@@ -126,12 +140,10 @@ const MLP_Component_Form = forwardRef((props, ref) => {
     props: { style: '' },
   }));
 
-
   const [saveDialogOpen, setSaveDialogOpen] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const formElement = useRef(null);
   const saveForm = useRef(null);
-
 
   //----------------------------------------------------------------------------------------------------------------------------
   // save button
@@ -149,10 +161,9 @@ const MLP_Component_Form = forwardRef((props, ref) => {
     showSaveDialog();
   };
 
-
   const confirm = () => {
     const promise = new Promise((resolve, reject) => {
-      setConfirmOpen(true);                  // A model with the same name is existing. Do you want to overwrite it? dialog OPEN
+      setConfirmOpen(true); // A model with the same name is existing. Do you want to overwrite it? dialog OPEN
       confirmResolve = resolve;
     });
 
@@ -201,7 +212,6 @@ const MLP_Component_Form = forwardRef((props, ref) => {
     return true;
   };
 
-
   const onSaveClick = async () => {
     const result = await saveForm.current.submit();
     if (result) {
@@ -226,11 +236,9 @@ const MLP_Component_Form = forwardRef((props, ref) => {
       props.change('options.extent.width', 600);
       props.change('options.extent.height', 400);
     }
-  }
+  };
 
-  const [currentSplit, setCurrentSplit] = useState(
-    initialValues.splitMode
-  );
+  const [currentSplit, setCurrentSplit] = useState(initialValues.splitMode);
 
   const handleSplit = (event) => {
     if (!event) return;
@@ -238,15 +246,17 @@ const MLP_Component_Form = forwardRef((props, ref) => {
     applyDefaults(event);
   };
 
-
   const selector = formValueSelector('MLP_Component');
-  const nLayersValue = useSelector(state => selector(state, 'n_layers'));
-  const formValues = useSelector(state => state.form.MLP_Component?.values || {});
-  const earlyStoppingValue = useSelector(state => selector(state, 'early_stopping'));
-
+  const nLayersValue = useSelector((state) => selector(state, 'n_layers'));
+  const formValues = useSelector(
+    (state) => state.form.MLP_Component?.values || {}
+  );
+  const earlyStoppingValue = useSelector((state) =>
+    selector(state, 'early_stopping')
+  );
 
   // hidden layers
-  const layerChange = Math.max(0, parseInt(nLayersValue, 10) || 0);  // set the number of layers
+  const layerChange = Math.max(0, parseInt(nLayersValue, 10) || 0); // set the number of layers
   const [layerCount, setLayerCount] = useState(0);
 
   useEffect(() => {
@@ -266,7 +276,6 @@ const MLP_Component_Form = forwardRef((props, ref) => {
     if (!value) return value;
     return Math.trunc(Math.min(Math.max(1, Number(value)), 5));
   };
-
 
   // normalize hidden layers unit
   const normalizeUnits = (value) => {
@@ -297,7 +306,6 @@ const MLP_Component_Form = forwardRef((props, ref) => {
   };
   // -------------------------------------------------------------------------------------------------------
 
-
   const applyDefaults = (event) => {
     if (event) {
       if (!dirty) {
@@ -322,7 +330,7 @@ const MLP_Component_Form = forwardRef((props, ref) => {
 
         Object.entries(defVals).forEach(([name, value]) => {
           props.change(name, value);
-        })
+        });
 
         const initCount = defVals.n_layers;
         setLayerCount(initCount);
@@ -336,21 +344,21 @@ const MLP_Component_Form = forwardRef((props, ref) => {
 
   // The form itself, as being displayed in the DOM
   return (
-
     <>
       <Form onSubmit={handleSubmit} ref={formElement}>
-
         <Form.Field>
-          <label>Metric
+          <label>
+            Metric
             <span style={{ marginLeft: '5px' }}>
               <Popup
-                trigger={<span style={{ fontSize: "13px", color: "blue" }}>ⓘ</span>}
-                content='Select the evaluation plot to display: training progression (Loss/R2) or prediction accuracy (True vs Predict).'
-                position='top left'
-                size='small'
+                trigger={
+                  <span style={{ fontSize: '13px', color: 'blue' }}>ⓘ</span>
+                }
+                content="Select the evaluation plot to display: training progression (Loss/R2) or prediction accuracy (True vs Predict)."
+                position="top left"
+                size="small"
               />
             </span>
-
           </label>
           <Field
             name="metric"
@@ -362,33 +370,38 @@ const MLP_Component_Form = forwardRef((props, ref) => {
           />
         </Form.Field>
 
-        {currentMetricVal != 'True vs Predict' && <Form.Field>
-          <label>Split Mode
-            {currentSplit && <span style={{ marginLeft: '5px' }}>
-              <Popup
-                trigger={<span style={{ fontSize: "13px", color: "blue" }}>ⓘ</span>}
-                content={currentSplit != 'Train-Val Split'
-                  ? 'Split the data into training, validation, and testing sets.(3 split mode)'
-                  : 'Split the data into training and validation sets.(2 split mode)'}
-                position='top left'
-                size='small'
-              />
-            </span>}
-          </label>
+        {currentMetricVal != 'True vs Predict' && (
+          <Form.Field>
+            <label>
+              Split Mode
+              {currentSplit && (
+                <span style={{ marginLeft: '5px' }}>
+                  <Popup
+                    trigger={
+                      <span style={{ fontSize: '13px', color: 'blue' }}>ⓘ</span>
+                    }
+                    content={
+                      currentSplit != 'Train-Val Split'
+                        ? 'Split the data into training, validation, and testing sets.(3 split mode)'
+                        : 'Split the data into training and validation sets.(2 split mode)'
+                    }
+                    position="top left"
+                    size="small"
+                  />
+                </span>
+              )}
+            </label>
 
-
-          <Field
-            name="splitMode"
-            placeholder="Split Mode"
-            options={getDropdownOptions(splitMode)}
-            component={SemanticDropdown}
-            onChange={handleSplit}
-            search
-          >
-
-          </Field>
-        </Form.Field>
-        }
+            <Field
+              name="splitMode"
+              placeholder="Split Mode"
+              options={getDropdownOptions(splitMode)}
+              component={SemanticDropdown}
+              onChange={handleSplit}
+              search
+            ></Field>
+          </Form.Field>
+        )}
 
         <hr />
 
@@ -396,7 +409,7 @@ const MLP_Component_Form = forwardRef((props, ref) => {
           <label>Feature columns</label>
           <Field
             name="featureColumns"
-            placeholder='columns'
+            placeholder="columns"
             options={columns}
             component={MultiSelectDropdown}
             search
@@ -407,7 +420,7 @@ const MLP_Component_Form = forwardRef((props, ref) => {
           <label>Target column</label>
           <Field
             name="targetColumn"
-            placeholder='columns'
+            placeholder="columns"
             component={SemanticDropdown}
             options={columns}
             search
@@ -416,81 +429,103 @@ const MLP_Component_Form = forwardRef((props, ref) => {
 
         <hr />
 
-        <Form.Group width='equal' style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+        <Form.Group
+          width="equal"
+          style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}
+        >
           <Form.Field>
-            <label>Data Preprocessing:<span style={{ marginLeft: '5px' }}>
-              <Popup
-                trigger={<span style={{ fontSize: "13px", color: "blue" }}>ⓘ</span>}
-                content='if Data Preprocessing is enabled, StandardScaler will be applied to standardize the dataset.'
-                position='top left'
-                size='small'
-              />
-            </span>
-            </label>
-            <Field
-              name="preprocessing"
-              component={SemCheckbox}
-              type='checkbox'
-              toggle
-            />
-          </Form.Field>
-
-          {currentMetricVal != 'True vs Predict' && <span style={{ marginLeft: "5px" }}>
-            <Form.Field>
-              <label>Early Stopping:
-                <span style={{ marginLeft: '5px' }}>
-                  <Popup
-                    trigger={<span style={{ fontSize: "13px", color: "blue" }}>ⓘ</span>}
-                    content="If Early stopping is enabled, training will automatically stop when the validation score stops improving."
-                    position='top left'
-                    size='small'
-                  />
-                </span>
-              </label>
-              <Field
-                name="early_stopping"
-                component={SemCheckbox}
-                type='checkbox'
-                toggle
-              />
-            </Form.Field>
-          </span>}
-
-          {earlyStoppingValue && <Form.Field>
-            <label>Patience:
+            <label>
+              Data Preprocessing:
               <span style={{ marginLeft: '5px' }}>
                 <Popup
-                  trigger={<span style={{ fontSize: "13px", color: "blue" }}>ⓘ</span>}
-                  content='Number of epochs with no improvement after which training will be stopped.'
-                  position='top left'
-                  size='small'
+                  trigger={
+                    <span style={{ fontSize: '13px', color: 'blue' }}>ⓘ</span>
+                  }
+                  content="if Data Preprocessing is enabled, StandardScaler will be applied to standardize the dataset."
+                  position="top left"
+                  size="small"
                 />
               </span>
             </label>
             <Field
-              name="patience"
-              placeholder='patience'
-              component={Input}
-              options={input}
-              type='number'
-              normalize={normalizeIteration}
+              name="preprocessing"
+              component={SemCheckbox}
+              type="checkbox"
+              toggle
             />
-          </Form.Field>}
+          </Form.Field>
 
+          {currentMetricVal != 'True vs Predict' && (
+            <span style={{ marginLeft: '5px' }}>
+              <Form.Field>
+                <label>
+                  Early Stopping:
+                  <span style={{ marginLeft: '5px' }}>
+                    <Popup
+                      trigger={
+                        <span style={{ fontSize: '13px', color: 'blue' }}>
+                          ⓘ
+                        </span>
+                      }
+                      content="If Early stopping is enabled, training will automatically stop when the validation score stops improving."
+                      position="top left"
+                      size="small"
+                    />
+                  </span>
+                </label>
+                <Field
+                  name="early_stopping"
+                  component={SemCheckbox}
+                  type="checkbox"
+                  toggle
+                />
+              </Form.Field>
+            </span>
+          )}
+
+          {earlyStoppingValue && (
+            <Form.Field>
+              <label>
+                Patience:
+                <span style={{ marginLeft: '5px' }}>
+                  <Popup
+                    trigger={
+                      <span style={{ fontSize: '13px', color: 'blue' }}>ⓘ</span>
+                    }
+                    content="Number of epochs with no improvement after which training will be stopped."
+                    position="top left"
+                    size="small"
+                  />
+                </span>
+              </label>
+              <Field
+                name="patience"
+                placeholder="patience"
+                component={Input}
+                options={input}
+                type="number"
+                normalize={normalizeIteration}
+              />
+            </Form.Field>
+          )}
         </Form.Group>
 
+        <label style={{ fontWeight: 'bold', textDecoration: 'underline' }}>
+          Parameters:{' '}
+        </label>
 
-        <label style={{ fontWeight: "bold", textDecoration: "underline" }}>Parameters: </label>
-
-        <Form.Group width="equal" style={{ paddingTop: "6px", paddingLeft: "10px" }}>
+        <Form.Group
+          width="equal"
+          style={{ paddingTop: '6px', paddingLeft: '10px' }}
+        >
           <Form.Field>
             <label>Alpha:</label>
             <Field
               name="alpha"
-              placeholder='Alpha'
+              placeholder="Alpha"
               component={Input}
               // options={input}
-              type='number'
+              type="number"
               step="0.0001"
               normalize={preventZero}
             />
@@ -500,86 +535,103 @@ const MLP_Component_Form = forwardRef((props, ref) => {
             <label>Random state:</label>
             <Field
               name="random_state"
-              placeholder='Random state'
+              placeholder="Random state"
               component={Input}
               options={input}
-              type='number'
+              type="number"
               normalize={normalizeRandomState}
             />
           </Form.Field>
 
-
           <Form.Field>
-            <label>Max iter:
+            <label>
+              Max iter:
               <span style={{ marginLeft: '5px' }}>
                 <Popup
-                  trigger={<span style={{ fontSize: "13px", color: "blue" }}>ⓘ</span>}
-                  content={<List>
-                    <ListItem>Max iter is the Maximum number of iterations over the training data.</ListItem>
-                    {!earlyStoppingValue && <ListItem>Early stopping disabled: Max iter is the same as the number of epochs.</ListItem>}
-                    {earlyStoppingValue && <ListItem>Early stopping enabled: Max iter is the same as the maximum number of epochs.</ListItem>}
-                  </List>}
+                  trigger={
+                    <span style={{ fontSize: '13px', color: 'blue' }}>ⓘ</span>
+                  }
+                  content={
+                    <List>
+                      <ListItem>
+                        Max iter is the Maximum number of iterations over the
+                        training data.
+                      </ListItem>
+                      {!earlyStoppingValue && (
+                        <ListItem>
+                          Early stopping disabled: Max iter is the same as the
+                          number of epochs.
+                        </ListItem>
+                      )}
+                      {earlyStoppingValue && (
+                        <ListItem>
+                          Early stopping enabled: Max iter is the same as the
+                          maximum number of epochs.
+                        </ListItem>
+                      )}
+                    </List>
+                  }
 
-                  position='top left'
-                  size='small'
+                  position="top left"
+                  size="small"
                 />
               </span>
             </label>
             <Field
               name="max_iter"
-              placeholder='max_iter'
+              placeholder="max_iter"
               component={Input}
               options={input}
-              type='number'
+              type="number"
               normalize={normalizeIteration}
             />
           </Form.Field>
-
         </Form.Group>
 
-        <Form.Group width="equal" style={{ paddingTop: "6px", paddingLeft: "10px" }}>
+        <Form.Group
+          width="equal"
+          style={{ paddingTop: '6px', paddingLeft: '10px' }}
+        >
           <Form.Field>
             <label>test_size:</label>
             <Field
               name="test_size"
-              placeholder='test_size'
+              placeholder="test_size"
               component={Input}
               options={input}
-              type='number'
+              type="number"
               normalize={normalizeTestSize}
               step="0.1"
             />
           </Form.Field>
-
 
           <Form.Field>
             <label>
               Learning rate init:
               <span style={{ marginLeft: '5px' }}>
                 <Popup
-                  trigger={<span style={{ fontSize: "13px", color: "blue" }}>ⓘ</span>}
-                  content='Learning rate init controls the step size at each iteration while moving toward a minimum of a loss function.'
-                  position='top left'
-                  size='small'
+                  trigger={
+                    <span style={{ fontSize: '13px', color: 'blue' }}>ⓘ</span>
+                  }
+                  content="Learning rate init controls the step size at each iteration while moving toward a minimum of a loss function."
+                  position="top left"
+                  size="small"
                 />
               </span>
             </label>
             <Field
               name="learning_rate_init"
-              placeholder='Learning rate init'
+              placeholder="Learning rate init"
               component={Input}
               options={input}
-              type='number'
+              type="number"
               normalize={normalizeTestSize}
               step="0.001"
             />
-
           </Form.Field>
-
         </Form.Group>
 
         <hr />
-
 
         <Form.Field>
           <label>Number of hidden layers:</label>
@@ -587,21 +639,27 @@ const MLP_Component_Form = forwardRef((props, ref) => {
             name="n_layers"
             component={Input}
             options={input}
-            type='number'
+            type="number"
             normalize={normalizeLayerRange}
           />
         </Form.Field>
 
-        <Form.Group width='equal' style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+        <Form.Group
+          width="equal"
+          style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}
+        >
           {[...Array(layerChange)].map((_, index) => (
             <Form.Field key={index} style={{ flex: '0 0 auto' }}>
-              <label>Layer {index + 1}
+              <label>
+                Layer {index + 1}
                 <span style={{ marginLeft: '5px' }}>
                   <Popup
-                    trigger={<span style={{ fontSize: "13px", color: "blue" }}>ⓘ</span>}
-                    content='default: 4'
-                    position='top left'
-                    size='small'
+                    trigger={
+                      <span style={{ fontSize: '13px', color: 'blue' }}>ⓘ</span>
+                    }
+                    content="default: 4"
+                    position="top left"
+                    size="small"
                   />
                 </span>
               </label>
@@ -609,20 +667,17 @@ const MLP_Component_Form = forwardRef((props, ref) => {
                 name={`layer_${index + 1}`}
                 placeholder={`No. ${index + 1}`}
                 component={Input}
-                type='number'
+                type="number"
                 normalize={normalizeUnits}
               />
             </Form.Field>
           ))}
         </Form.Group>
 
-
         <hr />
 
         <label>Extent:</label>
         <Form.Group widths="equal">
-
-
           <Field
             fluid
             name="options.extent.width"
@@ -650,20 +705,17 @@ const MLP_Component_Form = forwardRef((props, ref) => {
             Save model
           </Button>
           {!isModelReady && (
-            <p>Model regression should be run once before being able to be saved.</p>
+            <p>
+              Model regression should be run once before being able to be saved.
+            </p>
           )}
         </div>
-
-
       </Form>
 
       <Modal open={saveDialogOpen} onClose={closeSaveDialog}>
         <Modal.Header>Save Model</Modal.Header>
         <Modal.Content>
-          <ModelNameForm
-            ref={saveForm}
-            onSubmit={handleSaveFormSubmit}
-          />
+          <ModelNameForm ref={saveForm} onSubmit={handleSaveFormSubmit} />
         </Modal.Content>
         <Modal.Actions>
           <Button negative onClick={() => closeSaveDialog()}>
@@ -680,13 +732,10 @@ const MLP_Component_Form = forwardRef((props, ref) => {
         content="A model with the same name is existing. Do you want to overwrite it?"
       />
     </>
-
-
   );
 });
 MLP_Component_Form.displayName = 'MLP_Component_Form';
 // ------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Exporting and sharing this ReduxForm Module
@@ -702,5 +751,3 @@ const mapDispatchToProps = (dispatch) => ({
 
 export default MLPFormWrapped;
 //-------------------------------------------------------------------------------------------------
-
-

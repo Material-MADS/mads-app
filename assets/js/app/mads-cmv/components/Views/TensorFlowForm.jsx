@@ -33,7 +33,6 @@ import { getDropdownOptions } from './FormUtils';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Form Support Methods and Variables that manages various individual form fields that requires
 // some form of attention to its content
@@ -41,28 +40,25 @@ import { getDropdownOptions } from './FormUtils';
 
 //=======================
 const tensorFlowUsageOpts = ['WebCam Object Detection', 'Image Classification'];
-const modeArgs = [
-  [
-    { name: 'Number of Object Classes', defVal: 2 },
-  ],
-];
+const modeArgs = [[{ name: 'Number of Object Classes', defVal: 2 }]];
 
 //=======================
-
 
 //=======================
 const setSubmitButtonDisable = (disableState) => {
-  if (disableState) { $(".ui.positive.button").prop('disabled', true); }
-  else{ $(".ui.positive.button").prop('disabled', false); }
-}
+  if (disableState) {
+    $('.ui.positive.button').prop('disabled', true);
+  } else {
+    $('.ui.positive.button').prop('disabled', false);
+  }
+};
 //=======================
-
 
 //=======================
 const validate = (values) => {
   const errors = {};
 
-  setSubmitButtonDisable( errors.mappings.measures || errors.mappings.dimension );
+  setSubmitButtonDisable(errors.mappings.measures || errors.mappings.dimension);
 
   return errors;
 };
@@ -70,13 +66,10 @@ const validate = (values) => {
 
 //-------------------------------------------------------------------------------------------------
 
-
-
 //-------------------------------------------------------------------------------------------------
 // The ReduxForm Module for this specific view and Visualisation Component
 //-------------------------------------------------------------------------------------------------
 const TensorFlowForm = (props) => {
-
   // parameters and such
   const {
     handleSubmit,
@@ -88,29 +81,30 @@ const TensorFlowForm = (props) => {
     colorTags,
   } = props;
 
-  initialValues.options = {...defaultOptions, ...(initialValues.options) };
+  initialValues.options = { ...defaultOptions, ...initialValues.options };
 
-  const [currentModeVal, setValue] = useState(
-    initialValues.options.tfMode
-  );
+  const [currentModeVal, setValue] = useState(initialValues.options.tfMode);
 
   const onModeChange = (event) => {
     setValue(event);
-    if(event == tensorFlowUsageOpts[0]){
+    if (event == tensorFlowUsageOpts[0]) {
       props.change('options.modeArgs.arg1', modeArgs[0][0].defVal);
-    }
-    else if(event == tensorFlowUsageOpts[1]){
-
+    } else if (event == tensorFlowUsageOpts[1]) {
     }
   };
-
 
   // The form itself, as being displayed in the DOM
   return (
     <Form onSubmit={handleSubmit}>
-
       <Form.Field>
-        <label>TensorFlow Mode<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}>ⓘ</span>} content='Currently Available Tensorflow Modes and Usage Areas for this CADS component. Pick the one you want to use.' size='small' /></label>
+        <label>
+          TensorFlow Mode
+          <Popup
+            trigger={<span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>}
+            content="Currently Available Tensorflow Modes and Usage Areas for this CADS component. Pick the one you want to use."
+            size="small"
+          />
+        </label>
         <Field
           name="options.tfMode"
           placeholder="Select TensorFlow Usage Mode"
@@ -120,22 +114,26 @@ const TensorFlowForm = (props) => {
         />
       </Form.Field>
 
-      {(currentModeVal == tensorFlowUsageOpts[0]) && <div>
-        <label style={{fontWeight: "bold", textDecoration: "underline"}}>{currentModeVal} Parameters:</label>
-        <Form.Group widths="equal" style={{paddingTop: "6px"}}>
-          <Form.Field>
-            <label>{modeArgs[0][0].name}:</label>
-            <Field
-              name="options.modeArgs.arg1"
-              component={inputTrad}
-              type="number"
-              step={1}
-              min={2}
-              max={10}
-            />
-          </Form.Field>
-        </Form.Group>
-      </div>}
+      {currentModeVal == tensorFlowUsageOpts[0] && (
+        <div>
+          <label style={{ fontWeight: 'bold', textDecoration: 'underline' }}>
+            {currentModeVal} Parameters:
+          </label>
+          <Form.Group widths="equal" style={{ paddingTop: '6px' }}>
+            <Form.Field>
+              <label>{modeArgs[0][0].name}:</label>
+              <Field
+                name="options.modeArgs.arg1"
+                component={inputTrad}
+                type="number"
+                step={1}
+                min={2}
+                max={10}
+              />
+            </Form.Field>
+          </Form.Group>
+        </div>
+      )}
 
       <hr />
 
@@ -154,12 +152,10 @@ const TensorFlowForm = (props) => {
           placeholder="Height"
         />
       </Form.Group>
-
     </Form>
   );
 };
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Exporting and sharing this ReduxForm Module

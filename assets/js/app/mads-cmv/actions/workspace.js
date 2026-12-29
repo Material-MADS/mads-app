@@ -26,7 +26,6 @@ import * as loadingActions from './loading';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Export constants and methods
 //-------------------------------------------------------------------------------------------------
@@ -76,8 +75,7 @@ const fetchCurrentWorkspaceInfo = () => (dispatch) => {
       .fetchWorkspaceInfo(window.workspaceId)
       .then((res) => {
         const workspace = res.data;
-        const sourceId =
-          workspace.contents?.dataSources?.selectedDataSource;
+        const sourceId = workspace.contents?.dataSources?.selectedDataSource;
         const savedDataset = workspace.contents?.dataset?.main;
 
         dispatch(loadingActions.setLoadingState(true));
@@ -102,27 +100,30 @@ const fetchCurrentWorkspaceInfo = () => (dispatch) => {
 
             return response.json();
           })
-          .then((currentDataset) => {
-            if (!isEqual(savedDataset, currentDataset)) {
+          .then(
+            (currentDataset) => {
+              if (!isEqual(savedDataset, currentDataset)) {
+                dispatch(
+                  messageActions.showMessage({
+                    header: 'Data source changed',
+                    content:
+                      'The data source used in this workspace has changed. Would you like to load the updated data? If you do, save the workspace to keep the change.',
+                    type: 'workspace-data-changed',
+                  })
+                );
+              }
+            },
+            () => {
               dispatch(
                 messageActions.showMessage({
-                  header: 'Data source changed',
+                  header: 'Unable to compare data',
                   content:
-                    'The data source used in this workspace has changed. Would you like to load the updated data? If you do, save the workspace to keep the change.',
-                  type: 'workspace-data-changed',
+                    'Could not check whether the data source used in this workspace has changed.',
+                  type: 'warning',
                 })
               );
             }
-          }, () => {
-            dispatch(
-              messageActions.showMessage({
-                header: 'Unable to compare data',
-                content:
-                  'Could not check whether the data source used in this workspace has changed.',
-                type: 'warning',
-              })
-            );
-          });
+          );
       })
       .catch((err) => {
         dispatch(getWorkspaceInfoFailure(err));
@@ -206,24 +207,36 @@ const updateWorkspace = async (id, workspace) => {
 //-------------------------------------------------------------------------------------------------
 
 //-------------------------------------------------------------------------------------------------
-export const saveWorkspace = (name, overwrite, id) => async (
-  dispatch,
-  getState
-) => {
-  const state = getState();
-  const workspace = new Workspace({ name });
-  const contents = {
-    colorTags: state.colorTags,
-    dataSources: state.dataSources,
-    dataset: state.dataset,
-    selection: state.selection,
-    views: state.views,
-  };
-  workspace.contents = contents;
+export const saveWorkspace =
+  (name, overwrite, id) => async (dispatch, getState) => {
+    const state = getState();
+    const workspace = new Workspace({ name });
+    const contents = {
+      colorTags: state.colorTags,
+      dataSources: state.dataSources,
+      dataset: state.dataset,
+      selection: state.selection,
+      views: state.views,
+    };
+    workspace.contents = contents;
 
-  if (overwrite) {
-    const updatedWorkspace = await updateWorkspace(id, { contents });
-    dispatch(receiveWorkspaceInfo(updatedWorkspace));
+    if (overwrite) {
+      const updatedWorkspace = await updateWorkspace(id, { contents });
+      dispatch(receiveWorkspaceInfo(updatedWorkspace));
+      dispatch(
+        messageActions.setMessage({
+          header: 'Info',
+          content: 'The workspace is stored.',
+          type: 'info',
+        })
+      );
+      dispatch(messageActions.setMessageOpen(true));
+      return;
+    }
+
+    // create new workspace
+    const createdWorkspace = await createNewWorkspace(workspace);
+    dispatch(receiveWorkspaceInfo(createdWorkspace));
     dispatch(
       messageActions.setMessage({
         header: 'Info',
@@ -232,19 +245,5 @@ export const saveWorkspace = (name, overwrite, id) => async (
       })
     );
     dispatch(messageActions.setMessageOpen(true));
-    return;
-  }
-
-  // create new workspace
-  const createdWorkspace = await createNewWorkspace(workspace);
-  dispatch(receiveWorkspaceInfo(createdWorkspace));
-  dispatch(
-    messageActions.setMessage({
-      header: 'Info',
-      content: 'The workspace is stored.',
-      type: 'info',
-    })
-  );
-  dispatch(messageActions.setMessageOpen(true));
-};
+  };
 //-------------------------------------------------------------------------------------------------

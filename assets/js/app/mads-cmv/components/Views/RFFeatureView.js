@@ -28,7 +28,6 @@ import RFFeatureForm from './RFFeatureForm';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Custom Settings to pass to the VisComp
 //-------------------------------------------------------------------------------------------------
@@ -43,15 +42,16 @@ const settings = {
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The View Class for this Visualization Component
 //-------------------------------------------------------------------------------------------------
-export default class RFFeatureView extends withCommandInterface( BarChart, RFFeatureForm, settings ) {
-
+export default class RFFeatureView extends withCommandInterface(
+  BarChart,
+  RFFeatureForm,
+  settings
+) {
   // Manages data selection changes in the view
-  handleSelectionChange = (indices) => {
-  };
+  handleSelectionChange = (indices) => {};
 
   getSelection = (selection) => {
     // do nothing

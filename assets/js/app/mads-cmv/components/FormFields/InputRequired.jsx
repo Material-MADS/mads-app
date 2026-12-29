@@ -24,7 +24,6 @@ import { Form, Input } from 'semantic-ui-react';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The FormField Component
 //-------------------------------------------------------------------------------------------------
@@ -35,27 +34,32 @@ const InputRequired = ({
   placeholder,
   meta: { touched, error, warning },
   ...props
-}) =>{
+}) => {
   return (
-  <Form.Field>
-    <Input
-      {...input}
-      {...props}
-      type={type}
-      onBlur={() => input.onBlur()}
-      value={input.value}
-      onChange={(param, data) => input.onChange(data.value)}
-      error={touched && error && true}
-      label={label}
-      placeholder={placeholder}
-    />
     <Form.Field>
-      {true &&
-        ((error && <i style={{ color: '#9f3a38', fontWeight: 'bold' }}>{error}</i>) ||
-          (warning && <i style={{ color: '#e07407', fontWeight: 'bold' }}>{warning}</i>))}
+      <Input
+        {...input}
+        {...props}
+        type={type}
+        onBlur={() => input.onBlur()}
+        value={input.value}
+        onChange={(param, data) => input.onChange(data.value)}
+        error={touched && error && true}
+        label={label}
+        placeholder={placeholder}
+      />
+      <Form.Field>
+        {true &&
+          ((error && (
+            <i style={{ color: '#9f3a38', fontWeight: 'bold' }}>{error}</i>
+          )) ||
+            (warning && (
+              <i style={{ color: '#e07407', fontWeight: 'bold' }}>{warning}</i>
+            )))}
+      </Form.Field>
     </Form.Field>
-  </Form.Field>
-)};
+  );
+};
 //-------------------------------------------------------------------------------------------------
 
 export default InputRequired;

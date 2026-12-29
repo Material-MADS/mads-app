@@ -32,11 +32,13 @@ import _, { find } from 'lodash';
 import gPalette from 'google-palette';
 import { Category10 } from '@bokeh/bokehjs/build/js/lib/api/palettes';
 import { Greys9 } from '@bokeh/bokehjs/build/js/lib/api/palettes';
-import { createCellFormatter, createTableColumn } from './componentSupport/bokehSupport';
+import {
+  createCellFormatter,
+  createTableColumn,
+} from './componentSupport/bokehSupport';
 const Category10_10 = Category10.Category10_10;
 
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Default Options / Settings
@@ -50,13 +52,14 @@ const defaultOptions = {
 };
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Creates an empty basic default Visualization Component of the specific type
 //-------------------------------------------------------------------------------------------------
 function createEmptyChart(options, dataIsEmpty, isThisOld) {
   const params = Object.assign({}, defaultOptions, options);
-  if(isThisOld){ params.title = "Out of date. Old Settings! Replace with New!" }
+  if (isThisOld) {
+    params.title = 'Out of date. Old Settings! Replace with New!';
+  }
 
   const tools = 'pan,crosshair,wheel_zoom,box_zoom,box_select,reset,save';
   const fig = Bokeh.Plotting.figure({
@@ -68,13 +71,12 @@ function createEmptyChart(options, dataIsEmpty, isThisOld) {
   });
 
   fig.title.text = params.title; //title object must be set separately or it will become a string (bokeh bug)
-  if(isThisOld){
-    fig.title.text_color = "red";
-    fig.title.text_font_size = "15px";
-  }
-  else{
-    fig.title.text_color = "#303030";
-    fig.title.text_font_size = "13px";
+  if (isThisOld) {
+    fig.title.text_color = 'red';
+    fig.title.text_font_size = '15px';
+  } else {
+    fig.title.text_color = '#303030';
+    fig.title.text_font_size = '13px';
   }
   //fig.title.text_font_size = "40px";
   //fig.title.text_font = "Times New Roman";
@@ -87,17 +89,19 @@ function createEmptyChart(options, dataIsEmpty, isThisOld) {
 // Save predictions to the local computer
 //-------------------------------------------------------------------------------------------------
 function downloadCSV(csvStr, fileName) {
-  const link = document.createElement("a");
-  link.setAttribute("href", 'data:text/csv;charset=utf-8,' + encodeURIComponent(csvStr));
-  link.setAttribute("target", "_blank");
-  link.setAttribute("download", fileName);
+  const link = document.createElement('a');
+  link.setAttribute(
+    'href',
+    'data:text/csv;charset=utf-8,' + encodeURIComponent(csvStr)
+  );
+  link.setAttribute('target', '_blank');
+  link.setAttribute('download', fileName);
   link.click();
   try {
-    document.body.removeChild(link)
+    document.body.removeChild(link);
   } catch (error) {}
 }
 //-------------------------------------------------------------------------------------------------
-
 
 export default class DescriptorsVis extends Component {
   // Initiation of the VizComp
@@ -107,7 +111,8 @@ export default class DescriptorsVis extends Component {
     this.rootNode = React.createRef();
     this.clearChart = this.clearChart.bind(this);
     this.createDescTable = this.createDescTable.bind(this);
-    this.handleSelectedIndicesChange = this.handleSelectedIndicesChange.bind( this );
+    this.handleSelectedIndicesChange =
+      this.handleSelectedIndicesChange.bind(this);
   }
 
   componentDidMount() {
@@ -221,8 +226,13 @@ export default class DescriptorsVis extends Component {
     } = this.props;
 
     let colNamesInProperOrder = [];
-    if(columns.length > 0){ colNamesInProperOrder = [...columns]; }
-    else{ if(data.data_desc.length > 0){ colNamesInProperOrder = Object.keys(data.data_desc[0]); } }
+    if (columns.length > 0) {
+      colNamesInProperOrder = [...columns];
+    } else {
+      if (data.data_desc.length > 0) {
+        colNamesInProperOrder = Object.keys(data.data_desc[0]);
+      }
+    }
 
     const df = new DataFrame(data.data_desc);
     const tmpData = {};
@@ -234,15 +244,21 @@ export default class DescriptorsVis extends Component {
 
     const formatter = createCellFormatter(colorTags);
 
-    let displayColumns = colNamesInProperOrder.map((v) => createTableColumn(v, { formatter }));
+    let displayColumns = colNamesInProperOrder.map((v) =>
+      createTableColumn(v, { formatter })
+    );
 
     // Custom Download CSV button
-    var tableDataString = "empty";
-    const viewWrapperCustomButton_DLCSV = $(this.rootNode.current).parent().parent().find('#saveCSVData' + id);
+    var tableDataString = 'empty';
+    const viewWrapperCustomButton_DLCSV = $(this.rootNode.current)
+      .parent()
+      .parent()
+      .find('#saveCSVData' + id);
     viewWrapperCustomButton_DLCSV.off('click');
-    viewWrapperCustomButton_DLCSV.on("click", function () { downloadCSV(tableDataString, 'descriptors.csv'); });
+    viewWrapperCustomButton_DLCSV.on('click', function () {
+      downloadCSV(tableDataString, 'descriptors.csv');
+    });
     tableDataString = df.to_csv('tmp.csv');
-
 
     // selection
     if (selectedIndices.length > 0) {
@@ -256,10 +272,10 @@ export default class DescriptorsVis extends Component {
 
     const params = Object.assign({}, defaultOptions, options);
     const dataTable = new Bokeh.Tables.DataTable({
-      name: "Descriptors",
+      name: 'Descriptors',
       source: this.cds,
       columns: displayColumns,
-      width: params.extent.width || defaultOptions.extent.width,//INITIAL_WIDTH,
+      width: params.extent.width || defaultOptions.extent.width, //INITIAL_WIDTH,
       height: params.extent.height || defaultOptions.extent.height,
       selection_color: 'red',
     });
@@ -297,7 +313,6 @@ export default class DescriptorsVis extends Component {
 }
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component's Allowed and expected Property Types
 //-------------------------------------------------------------------------------------------------
@@ -320,12 +335,11 @@ DescriptorsVis.propTypes = {
 };
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component's default initial start Property Values
 //-------------------------------------------------------------------------------------------------
 DescriptorsVis.defaultProps = {
-  data: {data: [], data_desc: [], },
+  data: { data: [], data_desc: [] },
   descriptors: [],
   columns: [],
   colorTags: [],

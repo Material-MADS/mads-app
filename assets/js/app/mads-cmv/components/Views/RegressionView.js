@@ -1,4 +1,3 @@
-
 /*=================================================================================================
 // Project: CADS/MADS - An Integrated Web-based Visual Platform for Materials Informatics
 //          Hokkaido University (2018)
@@ -32,7 +31,6 @@ import RegressionForm from './RegressionForm';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Custom Settings to pass to the VisComp
 //-------------------------------------------------------------------------------------------------
@@ -41,12 +39,14 @@ const settings = {
 };
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The View Class for this Visualization Component
 //-------------------------------------------------------------------------------------------------
-export default class RegressionView extends withCommandInterface( RegressionVis, RegressionForm, settings ) {
-
+export default class RegressionView extends withCommandInterface(
+  RegressionVis,
+  RegressionForm,
+  settings
+) {
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, view, colorTags, actions, dataset, updateView } = this.props;
@@ -108,7 +108,7 @@ export default class RegressionView extends withCommandInterface( RegressionVis,
   // Manages data changes in the view
   mapData = (dataset) => {
     const { id, view, actions } = this.props;
-    const data = {d1: {data: []}, d2: {data: []}};
+    const data = { d1: { data: [] }, d2: { data: [] } };
 
     if (dataset[id]) {
       const targetName = view.settings.targetColumn;
@@ -116,21 +116,25 @@ export default class RegressionView extends withCommandInterface( RegressionVis,
       let xx, yy, xx2, yy2;
 
       // Make sure backwards compability is implemented so old regression components will still work
-      if(dataset[id]['d1']){
+      if (dataset[id]['d1']) {
         xx = dataset[id]['d1'][targetName];
         yy = dataset[id]['d1'][pName];
         xx2 = dataset[id]['d2'][targetName];
         yy2 = dataset[id]['d2'][pName];
-      }
-      else if(dataset[id][targetName]){
+      } else if (dataset[id][targetName]) {
         xx = dataset[id][targetName];
         yy = dataset[id][pName];
         xx2 = [];
         yy2 = [];
       }
 
-      if (xx == undefined || !Array.isArray(xx) || yy == undefined || !Array.isArray(yy)) {
-        return  {};
+      if (
+        xx == undefined ||
+        !Array.isArray(xx) ||
+        yy == undefined ||
+        !Array.isArray(yy)
+      ) {
+        return {};
       }
 
       xx.forEach((x, i) => {
@@ -147,15 +151,19 @@ export default class RegressionView extends withCommandInterface( RegressionVis,
         data.d2.data.push(item);
       });
 
-      if (!(dataset.main.schema.fields.some(e => e.name === this.props.view.settings.targetColumn))) {
-        data.d1 = {data: []};
-        data.d2 = {data: []};
-        data["resetRequest"] = true;
-        data["resetTitle"] = "Regression";
+      if (
+        !dataset.main.schema.fields.some(
+          (e) => e.name === this.props.view.settings.targetColumn
+        )
+      ) {
+        data.d1 = { data: [] };
+        data.d2 = { data: [] };
+        data['resetRequest'] = true;
+        data['resetTitle'] = 'Regression';
       }
 
       if (dataset[id].scores) {
-        data["scores"] = dataset[id].scores;
+        data['scores'] = dataset[id].scores;
       }
     }
 

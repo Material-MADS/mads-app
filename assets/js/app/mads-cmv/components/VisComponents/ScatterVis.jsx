@@ -34,7 +34,6 @@ const Category10_10 = Category10.Category10_10;
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Default Options / Settings
 //-------------------------------------------------------------------------------------------------
@@ -45,7 +44,6 @@ const defaultOptions = {
   extent: { width: 400, height: 400 },
 };
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Creates an empty basic default Visualization Component of the specific type
@@ -68,7 +66,6 @@ function createEmptyChart(options, dataIsEmpty) {
 }
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component Class
 //-------------------------------------------------------------------------------------------------
@@ -82,7 +79,8 @@ export default class BokehScatter extends Component {
 
     this.clearChart = this.clearChart.bind(this);
     this.createChart = this.createChart.bind(this);
-    this.handleSelectedIndicesChange = this.handleSelectedIndicesChange.bind(this);
+    this.handleSelectedIndicesChange =
+      this.handleSelectedIndicesChange.bind(this);
     this.lastSelections = [];
     this.selecting = false;
   }
@@ -171,7 +169,10 @@ export default class BokehScatter extends Component {
 
     const cols = df.columns;
 
-    this.mainFigure = createEmptyChart(options, !(xName && yName && cols.includes(xName) && cols.includes(yName)));
+    this.mainFigure = createEmptyChart(
+      options,
+      !(xName && yName && cols.includes(xName) && cols.includes(yName))
+    );
 
     if (xName && yName && cols.includes(xName) && cols.includes(yName)) {
       x = df.get(xName).to_json({ orient: 'records' });
@@ -300,7 +301,10 @@ export default class BokehScatter extends Component {
       }
     }
 
-    const views = await Bokeh.Plotting.show(this.mainFigure, this.rootNode.current);
+    const views = await Bokeh.Plotting.show(
+      this.mainFigure,
+      this.rootNode.current
+    );
 
     if (this.views) {
       this.clearChart();
@@ -319,7 +323,6 @@ export default class BokehScatter extends Component {
   }
 }
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component's Allowed and expected Property Types
@@ -347,7 +350,6 @@ BokehScatter.propTypes = {
   showMessage: PropTypes.func,
 };
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component's default initial start Property Values

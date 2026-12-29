@@ -31,7 +31,6 @@ import ClassificationForm from './ClassificationForm';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Custom Settings to pass to the VisComp
 //-------------------------------------------------------------------------------------------------
@@ -40,12 +39,14 @@ const settings = {
 };
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The View Class for this Visualization Component
 //-------------------------------------------------------------------------------------------------
-export default class ClassificationView extends withCommandInterface( ClassificationVis, ClassificationForm, settings ) {
-
+export default class ClassificationView extends withCommandInterface(
+  ClassificationVis,
+  ClassificationForm,
+  settings
+) {
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, view, colorTags, actions, dataset, updateView } = this.props;
@@ -122,12 +123,14 @@ export default class ClassificationView extends withCommandInterface( Classifica
       });
     }
 
-    var dataFields = this.props.dataset.main.schema ? this.props.dataset.main.schema.fields.map(a => a.name) : [];
+    var dataFields = this.props.dataset.main.schema
+      ? this.props.dataset.main.schema.fields.map((a) => a.name)
+      : [];
     var currUsedField = view.settings.targetColumn;
 
-    if (dataFields.length > 0 && !dataFields.some(e => e === currUsedField)) {
-      if(this.props.view.settings){
-        this.props.view.settings["appMsg"] = {resetRequest: true};
+    if (dataFields.length > 0 && !dataFields.some((e) => e === currUsedField)) {
+      if (this.props.view.settings) {
+        this.props.view.settings['appMsg'] = { resetRequest: true };
       }
     }
 

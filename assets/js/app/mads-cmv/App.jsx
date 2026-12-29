@@ -18,7 +18,14 @@
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Button, Menu, Dimmer, Loader, Image, Segment, } from 'semantic-ui-react';
+import {
+  Button,
+  Menu,
+  Dimmer,
+  Loader,
+  Image,
+  Segment,
+} from 'semantic-ui-react';
 import DataSourceSelector from './containers/DataSourceSelector';
 import CmvBase from './containers/CmvBase';
 import ActionPanel from './containers/ActionPanel';
@@ -28,15 +35,13 @@ import AdvisorStandalone from './containers/AdvisorStandalone';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 class App extends React.Component {
   static defaultProps = {
     dataSources: [],
   };
 
-  componentDidUpdate(prevProps, prevStates) {
-  }
+  componentDidUpdate(prevProps, prevStates) {}
 
   render() {
     const { isLoading } = this.props;
@@ -69,7 +74,6 @@ class App extends React.Component {
   }
 }
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 App.propTypes = {

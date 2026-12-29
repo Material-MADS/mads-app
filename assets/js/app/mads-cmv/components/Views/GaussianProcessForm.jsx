@@ -20,24 +20,29 @@
 //-------------------------------------------------------------------------------------------------
 import React, { useRef, useState } from 'react';
 import { connect } from 'react-redux';
-import { Field, reduxForm, FieldArray, getFormValues, getFormInitialValues } from 'redux-form';
+import {
+  Field,
+  reduxForm,
+  FieldArray,
+  getFormValues,
+  getFormInitialValues,
+} from 'redux-form';
 import { Form, Button, Modal, Popup, Grid } from 'semantic-ui-react';
 
 import SemanticDropdown from '../FormFields/Dropdown';
 import Input from '../FormFields/Input';
 
-import { DataFrame } from 'pandas-js'
+import { DataFrame } from 'pandas-js';
 import _, { forEach } from 'lodash';
 import inputTrad from '../FormFields/inputTraditional';
-import $ from 'jquery'
+import $ from 'jquery';
 
 import api from '../../api';
 import { count, html } from 'd3';
 
-
 //-------------------------------------------------------------------------------------------------
 
-var datasetInfo = {}
+var datasetInfo = {};
 var datasetInfoPack = [];
 
 //-------------------------------------------------------------------------------------------------
@@ -46,44 +51,52 @@ var datasetInfoPack = [];
 //-------------------------------------------------------------------------------------------------
 
 //=======================
-const getDropdownOptions = (list) => list.map((i) => ({ key: i, text: i, value: i }));
+const getDropdownOptions = (list) =>
+  list.map((i) => ({ key: i, text: i, value: i }));
 
 //=======================
 
 //=======================
 const setSubmitButtonDisable = (disableState) => {
-  if (disableState) { $(".ui.positive.button").prop('disabled', true); }
-  else{ $(".ui.positive.button").prop('disabled', false); }
-}
+  if (disableState) {
+    $('.ui.positive.button').prop('disabled', true);
+  } else {
+    $('.ui.positive.button').prop('disabled', false);
+  }
+};
 //=======================
-
 
 //=======================
 const validate = (values, props) => {
   const errors = {};
   if (!values.information) {
-    errors.information = 'Required'
+    errors.information = 'Required';
   }
 
   if (!values.targetColumn) {
-    errors.targetColumn = 'Required'
+    errors.targetColumn = 'Required';
   }
 
   if (!values.targetEI) {
-    errors.targetEI = 'Required'
+    errors.targetEI = 'Required';
   }
 
   if (!values.kernel) {
-    errors.kernel = 'Required'
+    errors.kernel = 'Required';
   }
 
-  if (!values.numberOfElements || (values.numberOfElements < 10 || values.numberOfElements > 500)) {
-    errors.numberOfElements = 'The value must be between 10 and 500, inclusive'
+  if (
+    !values.numberOfElements ||
+    values.numberOfElements < 10 ||
+    values.numberOfElements > 500
+  ) {
+    errors.numberOfElements = 'The value must be between 10 and 500, inclusive';
   }
-
 
   if (!values.featureColumns || !values.featureColumns.length) {
-    errors.featureColumns = { _error: 'At least one feature columns must be entered'}
+    errors.featureColumns = {
+      _error: 'At least one feature columns must be entered',
+    };
   } else {
     const featureArrayErrors = [];
     values.featureColumns.forEach((feature, featureIndex) => {
@@ -100,23 +113,32 @@ const validate = (values, props) => {
         featureErrors.max = 'Required';
         featureArrayErrors[featureIndex] = featureErrors;
       }
-    })
-    if(featureArrayErrors.length) {
-      errors.featureColumns = featureArrayErrors
+    });
+    if (featureArrayErrors.length) {
+      errors.featureColumns = featureArrayErrors;
     }
-
   }
-  setSubmitButtonDisable(errors.information || errors.targetColumn || errors.featureColumns || errors.kernel || errors.numberOfElements)
-  return errors
-}
+  setSubmitButtonDisable(
+    errors.information ||
+      errors.targetColumn ||
+      errors.featureColumns ||
+      errors.kernel ||
+      errors.numberOfElements
+  );
+  return errors;
+};
 
 //=======================
 //-------------------------------------------------------------------------------------------------
 
-
-const renderFeature = ({ fields, meta: { touched, error, warning }, column, handleFeatureName}) => (
+const renderFeature = ({
+  fields,
+  meta: { touched, error, warning },
+  column,
+  handleFeatureName,
+}) => (
   <>
-    {fields.map((feature, index) =>
+    {fields.map((feature, index) => (
       <Form.Group widths="equal" key={index}>
         <Field
           name={`${feature}.column`}
@@ -125,28 +147,33 @@ const renderFeature = ({ fields, meta: { touched, error, warning }, column, hand
           options={column}
           onChange={(e, data) => handleFeatureName(index, data)}
         />
-        <Popup style={{whiteSpace: 'pre-wrap', fontSize: "10px"}} trigger={<span style={{fontSize: "20px", color: "blue"}}>ⓘ</span>} content={
-            <>Min and Max represent the range in which the user wants the machine to make predictions. <br />----------------------------------<br />
-            {/* {datasetInfo} */}
-            <Grid centered divided columns={3}>
-              <Grid.Column textAlign='left'>
-                <p>
-                  {datasetInfoPack[0]}
-                </p>
-              </Grid.Column>
-              <Grid.Column textAlign='left'>
-                <p>
-                {datasetInfoPack[1]}
-                </p>
-              </Grid.Column>
-              <Grid.Column textAlign='left'>
-                <p>
-                {datasetInfoPack[2]}
-                </p>
-              </Grid.Column>
-            </Grid>
+        <Popup
+          style={{ whiteSpace: 'pre-wrap', fontSize: '10px' }}
+          trigger={<span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>}
+          content={
+            <>
+              Min and Max represent the range in which the user wants the
+              machine to make predictions. <br />
+              ----------------------------------
+              <br />
+              {/* {datasetInfo} */}
+              <Grid centered divided columns={3}>
+                <Grid.Column textAlign="left">
+                  <p>{datasetInfoPack[0]}</p>
+                </Grid.Column>
+                <Grid.Column textAlign="left">
+                  <p>{datasetInfoPack[1]}</p>
+                </Grid.Column>
+                <Grid.Column textAlign="left">
+                  <p>{datasetInfoPack[2]}</p>
+                </Grid.Column>
+              </Grid>
             </>
-          } size='small' wide='very' position='bottom center' />
+          }
+          size="small"
+          wide="very"
+          position="bottom center"
+        />
         <Field
           fluid
           name={`${feature}.min`}
@@ -172,18 +199,25 @@ const renderFeature = ({ fields, meta: { touched, error, warning }, column, hand
           placeholder="step"
           label="step"
         /> */}
-
       </Form.Group>
-    )}
+    ))}
     <Form.Field>
-      <Button type="button" onClick={() => fields.push()}>Add Feature</Button>
-      <Button type="button" onClick={() => fields.pop()}>Remove Feature</Button>
+      <Button type="button" onClick={() => fields.push()}>
+        Add Feature
+      </Button>
+      <Button type="button" onClick={() => fields.pop()}>
+        Remove Feature
+      </Button>
     </Form.Field>
-      {true &&
-        ((error && <i style={{ color: '#9f3a38', fontWeight: 'bold' }}>{error}</i>) ||
-          (warning && <i style={{ color: '#e07407', fontWeight: 'bold' }}>{warning}</i>))}
+    {true &&
+      ((error && (
+        <i style={{ color: '#9f3a38', fontWeight: 'bold' }}>{error}</i>
+      )) ||
+        (warning && (
+          <i style={{ color: '#e07407', fontWeight: 'bold' }}>{warning}</i>
+        )))}
   </>
-)
+);
 //-------------------------------------------------------------------------------------------------
 // The ReduxForm Module for this specific view and Visualisation Component
 //-------------------------------------------------------------------------------------------------
@@ -200,7 +234,7 @@ const GaussianProcessForm = (props) => {
     colorTags,
     invalid,
     isLoggedIn,
-    dataset
+    dataset,
   } = props;
   const cTags = colorTags.map((c) => ({
     text: c.color,
@@ -208,46 +242,60 @@ const GaussianProcessForm = (props) => {
     props: { style: '' },
   }));
 
-
-  datasetInfo = "";
+  datasetInfo = '';
   datasetInfoPack = [3];
-  var amountOfDataColsPerGridCol = parseInt(Math.ceil(columns.length/3));
+  var amountOfDataColsPerGridCol = parseInt(Math.ceil(columns.length / 3));
   var counter = 1;
   const df = new DataFrame(dataset.main.data);
-  for(var i = 0; i < columns.length; i++){
+  for (var i = 0; i < columns.length; i++) {
     const pandaCol = df.get(columns[i].key);
     const jsCol = pandaCol.values.toArray();
-    datasetInfo += columns[i].key + ":   Min = " + Math.min(...jsCol) + ",   Max = " + Math.max(...jsCol) + "\n";
-    if((i+1) > (amountOfDataColsPerGridCol * counter)){
-      datasetInfoPack[counter-1] = datasetInfo;
-      datasetInfo = "";
+    datasetInfo +=
+      columns[i].key +
+      ':   Min = ' +
+      Math.min(...jsCol) +
+      ',   Max = ' +
+      Math.max(...jsCol) +
+      '\n';
+    if (i + 1 > amountOfDataColsPerGridCol * counter) {
+      datasetInfoPack[counter - 1] = datasetInfo;
+      datasetInfo = '';
       counter = counter + 1;
     }
   }
   datasetInfoPack[2] = datasetInfo;
 
-  if(!initialValues.numberOfElements){ initialValues.numberOfElements = 100 };
+  if (!initialValues.numberOfElements) {
+    initialValues.numberOfElements = 100;
+  }
 
-  const informaion = ['Prediction', 'Standard Deviation', 'Expected Improvement', 'Proposed experimental conditions'];
-  const targetEI = ['Maximization', 'Minimization']
+  const informaion = [
+    'Prediction',
+    'Standard Deviation',
+    'Expected Improvement',
+    'Proposed experimental conditions',
+  ];
+  const targetEI = ['Maximization', 'Minimization'];
   const kernels = [
-               'ConstantKernel() * RBF() + WhiteKernel()',
-               'ConstantKernel() * DotProduct() + WhiteKernel()',
-               'ConstantKernel() * RBF() + WhiteKernel() + ConstantKernel() * DotProduct()',
-               'ConstantKernel() * RBF(np.ones()) + WhiteKernel()',
-               'ConstantKernel() * RBF(np.ones()) + WhiteKernel() + ConstantKernel() * DotProduct()',
-              //  ConstantKernel() * Matern(nu=1.5) + WhiteKernel(),
-              //  ConstantKernel() * Matern(nu=1.5) + WhiteKernel() + ConstantKernel() * DotProduct(),
-              //  ConstantKernel() * Matern(nu=0.5) + WhiteKernel(),
-              //  ConstantKernel() * Matern(nu=0.5) + WhiteKernel() + ConstantKernel() * DotProduct(),
-              //  ConstantKernel() * Matern(nu=2.5) + WhiteKernel(),
-              //  ConstantKernel() * Matern(nu=2.5) + WhiteKernel() + ConstantKernel() * DotProduct()
-             ];
+    'ConstantKernel() * RBF() + WhiteKernel()',
+    'ConstantKernel() * DotProduct() + WhiteKernel()',
+    'ConstantKernel() * RBF() + WhiteKernel() + ConstantKernel() * DotProduct()',
+    'ConstantKernel() * RBF(np.ones()) + WhiteKernel()',
+    'ConstantKernel() * RBF(np.ones()) + WhiteKernel() + ConstantKernel() * DotProduct()',
+    //  ConstantKernel() * Matern(nu=1.5) + WhiteKernel(),
+    //  ConstantKernel() * Matern(nu=1.5) + WhiteKernel() + ConstantKernel() * DotProduct(),
+    //  ConstantKernel() * Matern(nu=0.5) + WhiteKernel(),
+    //  ConstantKernel() * Matern(nu=0.5) + WhiteKernel() + ConstantKernel() * DotProduct(),
+    //  ConstantKernel() * Matern(nu=2.5) + WhiteKernel(),
+    //  ConstantKernel() * Matern(nu=2.5) + WhiteKernel() + ConstantKernel() * DotProduct()
+  ];
 
-  const [currentServerInfo, setServerInfo] = useState("No Info");
-  const [featureName, setFeatureName] = useState( initialValues.featureColumns.map((i) => i.column));
-  const [targetName, setTargetName] = useState( initialValues.targetColumn );
-  const [kernelType, setKernelType] = useState( initialValues.kernel );
+  const [currentServerInfo, setServerInfo] = useState('No Info');
+  const [featureName, setFeatureName] = useState(
+    initialValues.featureColumns.map((i) => i.column)
+  );
+  const [targetName, setTargetName] = useState(initialValues.targetColumn);
+  const [kernelType, setKernelType] = useState(initialValues.kernel);
 
   const handleFeatureName = (index, value) => {
     const updatedFeatureName = [...featureName];
@@ -255,9 +303,16 @@ const GaussianProcessForm = (props) => {
     setFeatureName(updatedFeatureName);
   };
   const onGetServerInfoClick = async (e, value) => {
-    setServerInfo("Score: Stand by, being calculated (might take some time) ...");
+    setServerInfo(
+      'Score: Stand by, being calculated (might take some time) ...'
+    );
     const data = {};
-    const settings = {route: "query", featureColumns: featureName, targetColumn: targetName, kernel: kernelType}
+    const settings = {
+      route: 'query',
+      featureColumns: featureName,
+      targetColumn: targetName,
+      kernel: kernelType,
+    };
     const df = new DataFrame(value.value.main.data);
     const tc = df.get(targetName);
     data[targetName] = tc.values.toArray();
@@ -267,25 +322,35 @@ const GaussianProcessForm = (props) => {
       data[c] = fc.values.toArray();
     });
 
-    const res = await api.views.sendRequestViewUpdate({settings: settings, id: null,
-    type: 'gaussianProcess'}, data);
+    const res = await api.views.sendRequestViewUpdate(
+      { settings: settings, id: null, type: 'gaussianProcess' },
+      data
+    );
     const retres = res.data;
 
     // console.log(retres);
-    setServerInfo("Score: " + retres.serverReply);
+    setServerInfo('Score: ' + retres.serverReply);
 
     return true;
-  }
-
+  };
 
   // The form itself, as being displayed in the DOM
   return (
-    <Form onSubmit={handleSubmit} >
-
+    <Form onSubmit={handleSubmit}>
       <Form.Field>
         <label>Feature Columns:</label>
         <Form.Field width={7}>
-          <label>Number of divisions <Popup trigger={<span style={{fontSize: "20px", color: "blue"}}>ⓘ</span>} content='This represents how many divisions the machine divides that range into, thereby allowing the user to control how detailed or accurate the predictions may be. Maximum value is 500.' size='small' />:</label>
+          <label>
+            Number of divisions{' '}
+            <Popup
+              trigger={
+                <span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>
+              }
+              content="This represents how many divisions the machine divides that range into, thereby allowing the user to control how detailed or accurate the predictions may be. Maximum value is 500."
+              size="small"
+            />
+            :
+          </label>
           <Field
             name="numberOfElements"
             component={Input}
@@ -317,7 +382,15 @@ const GaussianProcessForm = (props) => {
         />
       </Form.Field>
       <Form.Field>
-      <label>Target EI <Popup trigger={<span style={{fontSize: "20px", color: "blue"}}>ⓘ</span>} content='To maximize or minimize depends on how the acquisition function is defined. If using Expected Improvement acquisition function, then you should maximize.' size='small' />:</label>
+        <label>
+          Target EI{' '}
+          <Popup
+            trigger={<span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>}
+            content="To maximize or minimize depends on how the acquisition function is defined. If using Expected Improvement acquisition function, then you should maximize."
+            size="small"
+          />
+          :
+        </label>
         <Field
           name="targetEI"
           component={SemanticDropdown}
@@ -329,7 +402,15 @@ const GaussianProcessForm = (props) => {
       <hr />
 
       <Form.Field>
-        <label>Kernel <Popup trigger={<span style={{fontSize: "20px", color: "blue"}}>ⓘ</span>} content='The kernel function essentially tells the model how similar two data points (xₙ, xₘ) are. Several kernel functions are available for use with different types of data.' size='small' />:</label>
+        <label>
+          Kernel{' '}
+          <Popup
+            trigger={<span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>}
+            content="The kernel function essentially tells the model how similar two data points (xₙ, xₘ) are. Several kernel functions are available for use with different types of data."
+            size="small"
+          />
+          :
+        </label>
         <Field
           name="kernel"
           component={SemanticDropdown}
@@ -340,25 +421,44 @@ const GaussianProcessForm = (props) => {
       </Form.Field>
       <Form.Field>
         <Button
-        color="blue"
-        onClick={onGetServerInfoClick}
-        value={dataset}
-        disabled={!(featureName.length && targetName && kernelType) }
+          color="blue"
+          onClick={onGetServerInfoClick}
+          value={dataset}
+          disabled={!(featureName.length && targetName && kernelType)}
         >
           Get Score
         </Button>
-        <Popup style={{whiteSpace: 'pre-wrap'}} trigger={<span style={{fontSize: "20px", color: "blue"}}>ⓘ</span>} content={
-            <>Returns R² score from cross validation, where data set is randomly split to 20% test and 80% train data. <br />(This calculations might take more then a minute with a large data set.)</>
-          } size='small' wide />
+        <Popup
+          style={{ whiteSpace: 'pre-wrap' }}
+          trigger={<span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>}
+          content={
+            <>
+              Returns R² score from cross validation, where data set is randomly
+              split to 20% test and 80% train data. <br />
+              (This calculations might take more then a minute with a large data
+              set.)
+            </>
+          }
+          size="small"
+          wide
+        />
 
         <br></br>
         <label>{currentServerInfo}</label>
       </Form.Field>
 
-      <hr/>
+      <hr />
 
       <Form.Field>
-        <label>Information <Popup trigger={<span style={{fontSize: "20px", color: "blue"}}>ⓘ</span>} content='Select what you want to visualize.' size='small' />:</label>
+        <label>
+          Information{' '}
+          <Popup
+            trigger={<span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>}
+            content="Select what you want to visualize."
+            size="small"
+          />
+          :
+        </label>
         <Field
           name="information"
           component={SemanticDropdown}
@@ -386,15 +486,11 @@ const GaussianProcessForm = (props) => {
         />
       </Form.Group>
 
-      <input
-        type="hidden"
-        name="options.camera"
-      />
+      <input type="hidden" name="options.camera" />
     </Form>
   );
 };
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Exporting and sharing this ReduxForm Module
@@ -404,5 +500,3 @@ export default reduxForm({
   validate,
 })(GaussianProcessForm);
 //-------------------------------------------------------------------------------------------------
-
-

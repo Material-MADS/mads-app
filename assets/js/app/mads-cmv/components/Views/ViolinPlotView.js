@@ -28,12 +28,13 @@ import ViolinPlotForm from './ViolinPlotForm';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The View Class for this Visualization Component
 //-------------------------------------------------------------------------------------------------
-export default class ViolinPlotView extends withCommandInterface(ViolinPlotVis, ViolinPlotForm) {
-
+export default class ViolinPlotView extends withCommandInterface(
+  ViolinPlotVis,
+  ViolinPlotForm
+) {
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, view, updateView, colorTags, actions, dataset } = this.props;
@@ -43,7 +44,7 @@ export default class ViolinPlotView extends withCommandInterface(ViolinPlotVis, 
     let theData = dataset.main.data;
 
     newValues = convertExtentValues(newValues);
-    newValues.data = {data: theData};
+    newValues.data = { data: theData };
 
     updateView(id, newValues);
   };
@@ -52,11 +53,17 @@ export default class ViolinPlotView extends withCommandInterface(ViolinPlotVis, 
   mapData = (dataset) => {
     let data = {};
 
-    var dataFields = this.props.dataset.main.schema ? this.props.dataset.main.schema.fields.map(a => a.name) : [];
+    var dataFields = this.props.dataset.main.schema
+      ? this.props.dataset.main.schema.fields.map((a) => a.name)
+      : [];
     var currUsedField = this.props.view.settings.options.numDataAxis;
 
-    if (dataFields.length > 0 && currUsedField != undefined && !dataFields.some(e => e === currUsedField)) {
-      if(this.props.view.settings){
+    if (
+      dataFields.length > 0 &&
+      currUsedField != undefined &&
+      !dataFields.some((e) => e === currUsedField)
+    ) {
+      if (this.props.view.settings) {
         this.props.view.settings.data = {};
         this.props.view.settings.options = {};
       }

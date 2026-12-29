@@ -25,7 +25,6 @@ import { selection } from 'd3';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The FormField Component
 //-------------------------------------------------------------------------------------------------
@@ -38,30 +37,35 @@ const SemanticDropdown = ({
   styleMaker = () => ({}),
   meta: { touched, error, warning },
   ...props
-}) =>{
+}) => {
   return (
-  <Form.Field>
-    <Dropdown
-      style={styleMaker(input.value)}
-      fluid
-      selection
-      {...input}
-      {...props}
-      onBlur={() => input.onBlur()}
-      value={input.value}
-      onChange={(param, data) => input.onChange(data.value)}
-      error={true && error && warning}
-      label={label}
-      placeholder={placeholder}
-    />
-    {warning && <div>{JSON.stringify(error)}</div>}
     <Form.Field>
-      {true &&
-        ((error && <i style={{ color: '#9f3a38', fontWeight: 'bold' }}>{error}</i>) ||
-          (warning && <i style={{ color: '#e07407', fontWeight: 'bold' }}>{warning}</i>))}
+      <Dropdown
+        style={styleMaker(input.value)}
+        fluid
+        selection
+        {...input}
+        {...props}
+        onBlur={() => input.onBlur()}
+        value={input.value}
+        onChange={(param, data) => input.onChange(data.value)}
+        error={true && error && warning}
+        label={label}
+        placeholder={placeholder}
+      />
+      {warning && <div>{JSON.stringify(error)}</div>}
+      <Form.Field>
+        {true &&
+          ((error && (
+            <i style={{ color: '#9f3a38', fontWeight: 'bold' }}>{error}</i>
+          )) ||
+            (warning && (
+              <i style={{ color: '#e07407', fontWeight: 'bold' }}>{warning}</i>
+            )))}
+      </Form.Field>
     </Form.Field>
-  </Form.Field>
-)};
+  );
+};
 //-------------------------------------------------------------------------------------------------
 
 export default SemanticDropdown;

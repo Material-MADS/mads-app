@@ -10,11 +10,15 @@ export class WorkspacePage {
 
   async openNew() {
     await this.page.goto('/analysis/workspace-new/');
-    await expect(this.page.getByRole('button', { name: 'Add View' })).toBeVisible();
+    await expect(
+      this.page.getByRole('button', { name: 'Add View' })
+    ).toBeVisible();
   }
 
   async selectDataSource(name) {
-    const loaded = this.page.waitForResponse('**/datamanagement/datasources/*/content');
+    const loaded = this.page.waitForResponse(
+      '**/datamanagement/datasources/*/content'
+    );
     await this.page.locator('#dataSourceSelector').click();
     await this.page.getByRole('option', { name, exact: true }).click();
     expect((await loaded).status()).toBe(200);
@@ -32,7 +36,9 @@ export class WorkspacePage {
 
   async openSettings(view) {
     await view.locator('button:has(i.configure)').click();
-    await expect(this.dialog.getByRole('button', { name: 'Submit' })).toBeVisible();
+    await expect(
+      this.dialog.getByRole('button', { name: 'Submit' })
+    ).toBeVisible();
   }
 
   async chooseColumns(field, columns) {
@@ -58,7 +64,9 @@ export class WorkspacePage {
     // The name dialog opens on top of the settings dialog.
     const nameDialog = this.page.locator('.ui.modal.visible').last();
     await nameDialog.getByPlaceholder('Enter Model name...').fill(name);
-    const saved = this.page.waitForResponse('**/prediction/api/models/create_with_param/');
+    const saved = this.page.waitForResponse(
+      '**/prediction/api/models/create_with_param/'
+    );
     await nameDialog.getByRole('button', { name: 'Save', exact: true }).click();
     expect((await saved).status()).toBe(200);
     const info = this.page.locator('.ui.modal.visible').last();
@@ -85,11 +93,14 @@ export const coloredPixels = (view) =>
   view.locator('canvas').evaluateAll((canvases) =>
     canvases.reduce((sum, canvas) => {
       if (!canvas.width || !canvas.height) return sum;
-      const { data } = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);
+      const { data } = canvas
+        .getContext('2d')
+        .getImageData(0, 0, canvas.width, canvas.height);
       let count = 0;
       for (let i = 0; i < data.length; i += 4) {
         const rgb = [data[i], data[i + 1], data[i + 2]];
-        if (data[i + 3] > 0 && Math.max(...rgb) - Math.min(...rgb) > 40) count += 1;
+        if (data[i + 3] > 0 && Math.max(...rgb) - Math.min(...rgb) > 40)
+          count += 1;
       }
       return sum + count;
     }, 0)

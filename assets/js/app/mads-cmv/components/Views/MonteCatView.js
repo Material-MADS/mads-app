@@ -28,12 +28,13 @@ import { DataFrame } from 'pandas-js';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The View Class for this Visualization Component
 //-------------------------------------------------------------------------------------------------
-export default class MonteCatView extends withCommandInterface(MonteCat, MonteCatForm) {
-
+export default class MonteCatView extends withCommandInterface(
+  MonteCat,
+  MonteCatForm
+) {
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, view, updateView, colorTags, actions, dataset } = this.props;
@@ -43,24 +44,24 @@ export default class MonteCatView extends withCommandInterface(MonteCat, MonteCa
     if (values.targetColumn == '') {
       throw new Error('The Error for Blank Duplicate');
     }
-    
+
     const data = {};
     //Selected Data Surce is Data Management
     if (newValues.selectedDataSource === 'Data Management') {
       const columns = this.getColumnOptionArray();
-  
+
       const df = new DataFrame(dataset.main.data);
-  
+
       //extract descriptor and target columns
       if (newValues.targetColumn) {
         const datasetColumns = columns.filter((column) => column !== 'index');
         datasetColumns.forEach((c) => {
           const dc = df.get(c);
           data[c] = dc.values.toArray();
-        })
+        });
       }
     }
-    
+
     newValues = convertExtentValues(newValues);
     actions.sendRequestViewUpdate(view, newValues, data);
   };

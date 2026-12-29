@@ -16,23 +16,22 @@
 //-------------------------------------------------------------------------------------------------
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
-import React, { useState, useEffect, useRef } from "react";
-import PropTypes from "prop-types";
+import React, { useState, useEffect, useRef } from 'react';
+import PropTypes from 'prop-types';
 
 import './TensorFlowVisStyles.css';
 
 import * as tf from '@tensorflow/tfjs';
-import $ from "jquery";
+import $ from 'jquery';
 import { html, trusted } from './componentSupport/safeHtml';
 
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Default Options / Settings
 //-------------------------------------------------------------------------------------------------
 const defaultOptions = {
-  title: "Empty TensorFlow Component",
+  title: 'Empty TensorFlow Component',
   extent: { width: undefined, height: undefined },
 };
 
@@ -40,104 +39,126 @@ let tfFromCDNAlreadyLoaded = false;
 let mobilenetFromCDNLoaded = false;
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // TensorFlow Mode Options / Settings
 //-------------------------------------------------------------------------------------------------
 
 // === WEB CAM OBJECT DETECTION ===
 const camObjDetect = {};
-camObjDetect["STATUS"] = undefined;
-camObjDetect["VIDEO"] = undefined;
-camObjDetect["ENABLE_CAM_BUTTON"] = undefined;
-camObjDetect["RESET_BUTTON"] = undefined;
-camObjDetect["TRAIN_BUTTON"] = undefined;
-camObjDetect["tfError"] = undefined;
-camObjDetect["MOBILE_NET_INPUT_WIDTH"] = 224;
-camObjDetect["MOBILE_NET_INPUT_HEIGHT"] = 224;
-camObjDetect["STOP_DATA_GATHER"] = -1;
-camObjDetect["CLASS_NAMES"] = [];
-camObjDetect["mobilenet"] = undefined;
-camObjDetect["gatherDataState"] = camObjDetect.STOP_DATA_GATHER;
-camObjDetect["videoPlaying"] = false;
-camObjDetect["trainingDataInputs"] = [];
-camObjDetect["trainingDataOutputs"] = [];
-camObjDetect["examplesCount"] = [];
-camObjDetect["predict"] = false;
-camObjDetect["model"] = undefined;
+camObjDetect['STATUS'] = undefined;
+camObjDetect['VIDEO'] = undefined;
+camObjDetect['ENABLE_CAM_BUTTON'] = undefined;
+camObjDetect['RESET_BUTTON'] = undefined;
+camObjDetect['TRAIN_BUTTON'] = undefined;
+camObjDetect['tfError'] = undefined;
+camObjDetect['MOBILE_NET_INPUT_WIDTH'] = 224;
+camObjDetect['MOBILE_NET_INPUT_HEIGHT'] = 224;
+camObjDetect['STOP_DATA_GATHER'] = -1;
+camObjDetect['CLASS_NAMES'] = [];
+camObjDetect['mobilenet'] = undefined;
+camObjDetect['gatherDataState'] = camObjDetect.STOP_DATA_GATHER;
+camObjDetect['videoPlaying'] = false;
+camObjDetect['trainingDataInputs'] = [];
+camObjDetect['trainingDataOutputs'] = [];
+camObjDetect['examplesCount'] = [];
+camObjDetect['predict'] = false;
+camObjDetect['model'] = undefined;
 
 // Loads the MobileNet model and warms it up so ready for use.
-camObjDetect["loadMobileNetFeatureModel"] = async function () {
-  const URL = 'https://tfhub.dev/google/tfjs-model/imagenet/mobilenet_v3_small_100_224/feature_vector/5/default/1';
-  camObjDetect.mobilenet = await tf.loadGraphModel(URL, {fromTFHub: true});
+camObjDetect['loadMobileNetFeatureModel'] = async function () {
+  const URL =
+    'https://tfhub.dev/google/tfjs-model/imagenet/mobilenet_v3_small_100_224/feature_vector/5/default/1';
+  camObjDetect.mobilenet = await tf.loadGraphModel(URL, { fromTFHub: true });
   camObjDetect.STATUS.innerText = 'MobileNet v3 loaded successfully!';
 
   // Warm up the model by passing zeros through it once.
   tf.tidy(function () {
-    let answer = camObjDetect.mobilenet.predict(tf.zeros([1, camObjDetect.MOBILE_NET_INPUT_HEIGHT, camObjDetect.MOBILE_NET_INPUT_WIDTH, 3]));
+    let answer = camObjDetect.mobilenet.predict(
+      tf.zeros([
+        1,
+        camObjDetect.MOBILE_NET_INPUT_HEIGHT,
+        camObjDetect.MOBILE_NET_INPUT_WIDTH,
+        3,
+      ])
+    );
     console.log(answer.shape);
   });
 };
 
 // Check if getUserMedia is supported for webcam access.
-camObjDetect["hasGetUserMedia"] = function () {
+camObjDetect['hasGetUserMedia'] = function () {
   return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
 };
 
 // Enable the webcam with video constraints applied.
-camObjDetect["enableCam"] = function () {
+camObjDetect['enableCam'] = function () {
   if (camObjDetect.hasGetUserMedia()) {
     // getUsermedia parameters.
     const constraints = {
       video: true,
       width: 640,
-      height: 480
+      height: 480,
     };
 
     // Activate the webcam stream.
-    navigator.mediaDevices.getUserMedia(constraints).then(function(stream) {
-      camObjDetect.VIDEO.srcObject = stream;
-      camObjDetect.VIDEO.addEventListener('loadeddata', function() {
-        camObjDetect.videoPlaying = true;
-        camObjDetect.ENABLE_CAM_BUTTON.classList.add('removed');
-      });
-      camObjDetect.tfError.innerText = "";
-    })
-    .catch(error => camObjDetect.tfError.innerText = "No Webcam Connected" );
+    navigator.mediaDevices
+      .getUserMedia(constraints)
+      .then(function (stream) {
+        camObjDetect.VIDEO.srcObject = stream;
+        camObjDetect.VIDEO.addEventListener('loadeddata', function () {
+          camObjDetect.videoPlaying = true;
+          camObjDetect.ENABLE_CAM_BUTTON.classList.add('removed');
+        });
+        camObjDetect.tfError.innerText = '';
+      })
+      .catch(
+        (error) => (camObjDetect.tfError.innerText = 'No Webcam Connected')
+      );
   } else {
     console.warn('getUserMedia() is not supported by your browser');
   }
 };
 
 // Handle Data Gather for button mouseup/mousedown.
-camObjDetect["gatherDataForClass"] = function () {
+camObjDetect['gatherDataForClass'] = function () {
   let classNumber = parseInt(this.getAttribute('data-1hot'));
-  camObjDetect.gatherDataState = (camObjDetect.gatherDataState === camObjDetect.STOP_DATA_GATHER) ? classNumber : camObjDetect.STOP_DATA_GATHER;
+  camObjDetect.gatherDataState =
+    camObjDetect.gatherDataState === camObjDetect.STOP_DATA_GATHER
+      ? classNumber
+      : camObjDetect.STOP_DATA_GATHER;
   camObjDetect.dataGatherLoop();
 };
 
 // Calculate Features on current frame
-camObjDetect["calculateFeaturesOnCurrentFrame"] = function () {
-  return tf.tidy(function() {
+camObjDetect['calculateFeaturesOnCurrentFrame'] = function () {
+  return tf.tidy(function () {
     // Grab pixels from current VIDEO frame.
     let videoFrameAsTensor = tf.browser.fromPixels(camObjDetect.VIDEO);
     // Resize video frame tensor to be 224 x 224 pixels which is needed by MobileNet for input.
     let resizedTensorFrame = tf.image.resizeBilinear(
-        videoFrameAsTensor,
-        [camObjDetect.MOBILE_NET_INPUT_HEIGHT, camObjDetect.MOBILE_NET_INPUT_WIDTH],
-        true
+      videoFrameAsTensor,
+      [
+        camObjDetect.MOBILE_NET_INPUT_HEIGHT,
+        camObjDetect.MOBILE_NET_INPUT_WIDTH,
+      ],
+      true
     );
 
     let normalizedTensorFrame = resizedTensorFrame.div(255);
 
-    return camObjDetect.mobilenet.predict(normalizedTensorFrame.expandDims()).squeeze();
+    return camObjDetect.mobilenet
+      .predict(normalizedTensorFrame.expandDims())
+      .squeeze();
   });
 };
 
 // When a button used to gather data is pressed, record feature vectors along with class type to arrays.
-camObjDetect["dataGatherLoop"] = function () {
+camObjDetect['dataGatherLoop'] = function () {
   // Only gather data if webcam is on and a relevent button is pressed.
-  if (camObjDetect.videoPlaying && camObjDetect.gatherDataState !== camObjDetect.STOP_DATA_GATHER) {
+  if (
+    camObjDetect.videoPlaying &&
+    camObjDetect.gatherDataState !== camObjDetect.STOP_DATA_GATHER
+  ) {
     // Ensure tensors are cleaned up.
     let imageFeatures = camObjDetect.calculateFeaturesOnCurrentFrame();
 
@@ -145,7 +166,9 @@ camObjDetect["dataGatherLoop"] = function () {
     camObjDetect.trainingDataOutputs.push(camObjDetect.gatherDataState);
 
     // Intialize array index element if currently undefined.
-    if (camObjDetect.examplesCount[camObjDetect.gatherDataState] === undefined) {
+    if (
+      camObjDetect.examplesCount[camObjDetect.gatherDataState] === undefined
+    ) {
       camObjDetect.examplesCount[camObjDetect.gatherDataState] = 0;
     }
     // Increment counts of examples for user interface to show.
@@ -153,7 +176,12 @@ camObjDetect["dataGatherLoop"] = function () {
 
     camObjDetect.STATUS.innerText = '';
     for (let n = 0; n < camObjDetect.CLASS_NAMES.length; n++) {
-      camObjDetect.STATUS.innerText += ' ' + camObjDetect.CLASS_NAMES[n] + ' data count: ' + camObjDetect.examplesCount[n] + '. ';
+      camObjDetect.STATUS.innerText +=
+        ' ' +
+        camObjDetect.CLASS_NAMES[n] +
+        ' data count: ' +
+        camObjDetect.examplesCount[n] +
+        '. ';
     }
 
     window.requestAnimationFrame(camObjDetect.dataGatherLoop);
@@ -161,20 +189,26 @@ camObjDetect["dataGatherLoop"] = function () {
 };
 
 // Once data collected actually perform the transfer learning.
-camObjDetect["trainAndPredict"] = async function () {
+camObjDetect['trainAndPredict'] = async function () {
   camObjDetect.predict = false;
-  tf.util.shuffleCombo(camObjDetect.trainingDataInputs, camObjDetect.trainingDataOutputs);
-  camObjDetect.STATUS.innerText += " TRAINING & LEARNING...";
+  tf.util.shuffleCombo(
+    camObjDetect.trainingDataInputs,
+    camObjDetect.trainingDataOutputs
+  );
+  camObjDetect.STATUS.innerText += ' TRAINING & LEARNING...';
 
   let outputsAsTensor = tf.tensor1d(camObjDetect.trainingDataOutputs, 'int32');
-  let oneHotOutputs = tf.oneHot(outputsAsTensor, camObjDetect.CLASS_NAMES.length);
+  let oneHotOutputs = tf.oneHot(
+    outputsAsTensor,
+    camObjDetect.CLASS_NAMES.length
+  );
   let inputsAsTensor = tf.stack(camObjDetect.trainingDataInputs);
 
   let results = await camObjDetect.model.fit(inputsAsTensor, oneHotOutputs, {
     shuffle: true,
     batchSize: 5,
     epochs: 10,
-    callbacks: {onEpochEnd: camObjDetect.logProgress}
+    callbacks: { onEpochEnd: camObjDetect.logProgress },
   });
 
   outputsAsTensor.dispose();
@@ -186,20 +220,27 @@ camObjDetect["trainAndPredict"] = async function () {
 };
 
 // Log training progress.
-camObjDetect["logProgress"] = function (epoch, logs) {
+camObjDetect['logProgress'] = function (epoch, logs) {
   console.log('Data for epoch ' + epoch, logs);
-  camObjDetect.STATUS.innerText += "..";
+  camObjDetect.STATUS.innerText += '..';
 };
 
 // Make live predictions from webcam once trained.
-camObjDetect["predictLoop"] = function () {
+camObjDetect['predictLoop'] = function () {
   if (camObjDetect.predict) {
-    tf.tidy(function() {
+    tf.tidy(function () {
       let imageFeatures = camObjDetect.calculateFeaturesOnCurrentFrame();
-      let prediction = camObjDetect.model.predict(imageFeatures.expandDims()).squeeze();
+      let prediction = camObjDetect.model
+        .predict(imageFeatures.expandDims())
+        .squeeze();
       let highestIndex = prediction.argMax().arraySync();
       let predictionArray = prediction.arraySync();
-      camObjDetect.STATUS.innerText = 'Prediction: ' + camObjDetect.CLASS_NAMES[highestIndex] + ' with ' + Math.floor(predictionArray[highestIndex] * 100) + '% confidence';
+      camObjDetect.STATUS.innerText =
+        'Prediction: ' +
+        camObjDetect.CLASS_NAMES[highestIndex] +
+        ' with ' +
+        Math.floor(predictionArray[highestIndex] * 100) +
+        '% confidence';
     });
 
     window.requestAnimationFrame(camObjDetect.predictLoop);
@@ -207,7 +248,7 @@ camObjDetect["predictLoop"] = function () {
 };
 
 // Purge data and start over. Note this does not dispose of the loaded MobileNet model and MLP head tensors as you will need to reuse them to train a new model.
-camObjDetect["reset"] = function () {
+camObjDetect['reset'] = function () {
   camObjDetect.predict = false;
   camObjDetect.examplesCount.splice(0);
   for (let i = 0; i < camObjDetect.trainingDataInputs.length; i++) {
@@ -216,7 +257,7 @@ camObjDetect["reset"] = function () {
   camObjDetect.trainingDataInputs.splice(0);
   camObjDetect.trainingDataOutputs.splice(0);
   camObjDetect.STATUS.innerText = 'No data collected';
-  camObjDetect.tfError.innerText = "";
+  camObjDetect.tfError.innerText = '';
 
   console.log('Tensors in memory: ' + tf.memory().numTensors);
 };
@@ -224,20 +265,19 @@ camObjDetect["reset"] = function () {
 
 // === IMAGE CLASSIFICATION ===
 const imgClassify = {};
-imgClassify["fileInput"] = undefined;
-imgClassify["image"] = undefined;
-imgClassify["description"] = undefined;
-imgClassify["sections"] = undefined;
-imgClassify["loader"] = undefined;
-imgClassify["model"] = undefined;
+imgClassify['fileInput'] = undefined;
+imgClassify['image'] = undefined;
+imgClassify['description'] = undefined;
+imgClassify['sections'] = undefined;
+imgClassify['loader'] = undefined;
+imgClassify['model'] = undefined;
 
 // Get the image from file input and display on page
-imgClassify["getImage"] = async function () {
-
+imgClassify['getImage'] = async function () {
   console.log(imgClassify.fileInput.files[0]);
 
   // Check if an image has been found in the input
-  if (!imgClassify.fileInput.files[0]) throw new Error("Image not found");
+  if (!imgClassify.fileInput.files[0]) throw new Error('Image not found');
   const file = imgClassify.fileInput.files[0];
 
   // Get the data url form the image
@@ -255,9 +295,9 @@ imgClassify["getImage"] = async function () {
     // When image object is loaded
     imageElement.onload = function () {
       // Set <img /> attributes
-      imgClassify.image.setAttribute("src", this.src);
-      imgClassify.image.setAttribute("width", this.width);
-      imgClassify.image.style.maxWidth = "50%";
+      imgClassify.image.setAttribute('src', this.src);
+      imgClassify.image.setAttribute('width', this.width);
+      imgClassify.image.style.maxWidth = '50%';
 
       // Classify image
       imgClassify.classifyImage();
@@ -268,15 +308,15 @@ imgClassify["getImage"] = async function () {
   reader.readAsDataURL(file);
 };
 
-imgClassify["classifyImage"] = function () {
+imgClassify['classifyImage'] = function () {
   imgClassify.model.classify(imgClassify.image).then(function (predictions) {
-    console.log("Predictions: ");
+    console.log('Predictions: ');
     console.log(predictions);
     imgClassify.displayDescription(predictions);
   });
 };
 
-imgClassify["displayDescription"] = function (predictions) {
+imgClassify['displayDescription'] = function (predictions) {
   const result = predictions.sort((a, b) => a > b)[0];
 
   if (result.probability > 0.2) {
@@ -284,16 +324,17 @@ imgClassify["displayDescription"] = function (predictions) {
 
     // Display result
     imgClassify.description.innerText = `${probability}% sure this is a ${result.className.replace(
-      ",",
-      " or"
+      ',',
+      ' or'
     )} ❤️`;
   } else {
-    imgClassify.description.innerText = "I am not sure what I should recognize 😢";
+    imgClassify.description.innerText =
+      'I am not sure what I should recognize 😢';
   }
 };
 
-imgClassify["loadMobileNet"] = function () {
-  if(mobilenetFromCDNLoaded){
+imgClassify['loadMobileNet'] = function () {
+  if (mobilenetFromCDNLoaded) {
     // Async loading
     // oxlint-disable-next-line no-undef -- set by the script that loadMobileNetModelFromCDN adds
     mobilenet.load().then(function (m) {
@@ -305,58 +346,58 @@ imgClassify["loadMobileNet"] = function () {
       imgClassify.loader.hide();
 
       // When user uploads a new image, display the new image on the webpage
-      imgClassify.fileInput.addEventListener("change", imgClassify.getImage);
+      imgClassify.fileInput.addEventListener('change', imgClassify.getImage);
     });
-  }
-  else{
+  } else {
     setTimeout(() => {
       imgClassify.loadMobileNet();
     }, 500);
   }
 };
 
-imgClassify["loadMobileNetModelFromCDN"] = function (FILE_URL, async = true) {
-  let scriptEle = document.createElement("script");
+imgClassify['loadMobileNetModelFromCDN'] = function (FILE_URL, async = true) {
+  let scriptEle = document.createElement('script');
 
-  scriptEle.setAttribute("src", FILE_URL);
-  scriptEle.setAttribute("type", "text/javascript");
-  scriptEle.setAttribute("async", async);
+  scriptEle.setAttribute('src', FILE_URL);
+  scriptEle.setAttribute('type', 'text/javascript');
+  scriptEle.setAttribute('async', async);
 
   document.body.appendChild(scriptEle);
 
   // success event
-  scriptEle.addEventListener("load", (loadedFile) => {
+  scriptEle.addEventListener('load', (loadedFile) => {
     mobilenetFromCDNLoaded = true;
   });
-   // error event
-  scriptEle.addEventListener("error", (ev) => {
-    console.log("Error on loading file", ev);
+  // error event
+  scriptEle.addEventListener('error', (ev) => {
+    console.log('Error on loading file', ev);
   });
-}
+};
 
-imgClassify["loadTFFromCDN"] = function (FILE_URL, async = true) {
-  let scriptEle = document.createElement("script");
+imgClassify['loadTFFromCDN'] = function (FILE_URL, async = true) {
+  let scriptEle = document.createElement('script');
 
-  scriptEle.setAttribute("src", FILE_URL);
-  scriptEle.setAttribute("type", "text/javascript");
-  scriptEle.setAttribute("async", async);
+  scriptEle.setAttribute('src', FILE_URL);
+  scriptEle.setAttribute('type', 'text/javascript');
+  scriptEle.setAttribute('async', async);
 
   document.body.appendChild(scriptEle);
 
   // success event
-  scriptEle.addEventListener("load", (loadedModel) => {
+  scriptEle.addEventListener('load', (loadedModel) => {
     tfFromCDNAlreadyLoaded = true;
-    imgClassify.loadMobileNetModelFromCDN("https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet", true);
+    imgClassify.loadMobileNetModelFromCDN(
+      'https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet',
+      true
+    );
   });
-   // error event
-  scriptEle.addEventListener("error", (ev) => {
-    console.log("Error on loading file", ev);
+  // error event
+  scriptEle.addEventListener('error', (ev) => {
+    console.log('Error on loading file', ev);
   });
-}
+};
 // ===================================
 //-------------------------------------------------------------------------------------------------
-
-
 
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component Creation Method
@@ -371,11 +412,14 @@ export default function TensorFlow({
 }) {
   // Initiation of the VizComp
   const rootNode = useRef(null);
-  const uid = "id"+id;
-  let internalOptions = {...defaultOptions, ...options};
+  const uid = 'id' + id;
+  let internalOptions = { ...defaultOptions, ...options };
 
-  if(!tfFromCDNAlreadyLoaded){
-    imgClassify.loadTFFromCDN("https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.14.0/dist/tf.min.js", true);
+  if (!tfFromCDNAlreadyLoaded) {
+    imgClassify.loadTFFromCDN(
+      'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.14.0/dist/tf.min.js',
+      true
+    );
   }
 
   // Create the VizComp based on the incomming parameters
@@ -383,28 +427,39 @@ export default function TensorFlow({
     $(rootNode.current).empty();
     camObjDetect.CLASS_NAMES = [];
 
-    $(rootNode.current).append(html`
-      <div class="tfBody">
-        <div className="main" id="outputContainer${id}" style="
+    $(rootNode.current).append(
+      html` <div class="tfBody">
+        <div
+          className="main"
+          id="outputContainer${id}"
+          style="
           position: relative;
           border: solid black 1px;
           padding: 10px;
           font-weight: bold;
           font-size: 20px;
           width: ${internalOptions.extent.width};
-        ">
-        </div>
+        "
+        ></div>
       </div>`
     );
 
-    var outputContainer = $(rootNode.current).find("#outputContainer" + id);
-    const whatTFMode = internalOptions.tfMode || "Not Selected";
+    var outputContainer = $(rootNode.current).find('#outputContainer' + id);
+    const whatTFMode = internalOptions.tfMode || 'Not Selected';
 
-    if(whatTFMode == 'WebCam Object Detection'){
-      const TFModeArgs_NoOfClasses = parseInt(internalOptions.modeArgs.arg1) || 2;
-      let classButtonsHtmlStr = "";
-      for(var i = 0; i < TFModeArgs_NoOfClasses; i++){
-        classButtonsHtmlStr += '<button class="tfbutton dataCollector" data-1hot="' + i + '" data-name="Class ' + (i+1) + '">Gather Class ' + (i+1) + ' Data</button>';
+    if (whatTFMode == 'WebCam Object Detection') {
+      const TFModeArgs_NoOfClasses =
+        parseInt(internalOptions.modeArgs.arg1) || 2;
+      let classButtonsHtmlStr = '';
+      for (var i = 0; i < TFModeArgs_NoOfClasses; i++) {
+        classButtonsHtmlStr +=
+          '<button class="tfbutton dataCollector" data-1hot="' +
+          i +
+          '" data-name="Class ' +
+          (i + 1) +
+          '">Gather Class ' +
+          (i + 1) +
+          ' Data</button>';
       }
 
       outputContainer.html(html`
@@ -413,7 +468,8 @@ export default function TensorFlow({
         <video class="tfvideo" id="webcam${id}" autoplay></video>
 
         <div>
-          <button class="tfbutton" id="enableCam${id}">Enable Webcam</button>${trusted(classButtonsHtmlStr)}
+          <button class="tfbutton" id="enableCam${id}">Enable Webcam</button
+          >${trusted(classButtonsHtmlStr)}
           <button class="tfbutton" id="train${id}">Train &amp; Predict!</button>
           <button class="tfbutton" id="reset${id}">Reset</button>
         </div>
@@ -422,41 +478,81 @@ export default function TensorFlow({
 
         <ol class="tfol">
           <li>First enable webcam and allow access when asked.</li>
-          <li>Now find an object, point cam at it, click and hold gather class 1 data button to gather at least 30 samples.</li>
-          <li>Repeat for class 2 with a different object of interest. Get similar number of samples.</li>
-          <li>Click train and predict and wait while the model is trained live in your browser. No data is sent to server.</li>
-          <li>Once trained you will see live predictions appear above the video for what it thinks it sees.</li>
+          <li>
+            Now find an object, point cam at it, click and hold gather class 1
+            data button to gather at least 30 samples.
+          </li>
+          <li>
+            Repeat for class 2 with a different object of interest. Get similar
+            number of samples.
+          </li>
+          <li>
+            Click train and predict and wait while the model is trained live in
+            your browser. No data is sent to server.
+          </li>
+          <li>
+            Once trained you will see live predictions appear above the video
+            for what it thinks it sees.
+          </li>
         </ol>
       `);
 
       camObjDetect.STATUS = $(rootNode.current).find('#status' + id)[0];
       camObjDetect.VIDEO = $(rootNode.current).find('#webcam' + id)[0];
-      camObjDetect.ENABLE_CAM_BUTTON = $(rootNode.current).find('#enableCam' + id)[0];
+      camObjDetect.ENABLE_CAM_BUTTON = $(rootNode.current).find(
+        '#enableCam' + id
+      )[0];
       camObjDetect.RESET_BUTTON = $(rootNode.current).find('#reset' + id)[0];
       camObjDetect.TRAIN_BUTTON = $(rootNode.current).find('#train' + id)[0];
       camObjDetect.tfError = $(rootNode.current).find('#tfError' + id)[0];
 
-      camObjDetect.ENABLE_CAM_BUTTON.addEventListener('click', camObjDetect.enableCam);
-      camObjDetect.TRAIN_BUTTON.addEventListener('click', camObjDetect.trainAndPredict);
+      camObjDetect.ENABLE_CAM_BUTTON.addEventListener(
+        'click',
+        camObjDetect.enableCam
+      );
+      camObjDetect.TRAIN_BUTTON.addEventListener(
+        'click',
+        camObjDetect.trainAndPredict
+      );
       camObjDetect.RESET_BUTTON.addEventListener('click', camObjDetect.reset);
 
       // Just add more buttons in HTML to allow classification of more classes of data!
-      let dataCollectorButtons = document.querySelectorAll('button.dataCollector');
+      let dataCollectorButtons = document.querySelectorAll(
+        'button.dataCollector'
+      );
       for (let i = 0; i < dataCollectorButtons.length; i++) {
-        dataCollectorButtons[i].addEventListener('mousedown', camObjDetect.gatherDataForClass);
-        dataCollectorButtons[i].addEventListener('mouseup', camObjDetect.gatherDataForClass);
+        dataCollectorButtons[i].addEventListener(
+          'mousedown',
+          camObjDetect.gatherDataForClass
+        );
+        dataCollectorButtons[i].addEventListener(
+          'mouseup',
+          camObjDetect.gatherDataForClass
+        );
         // For mobile.
-        dataCollectorButtons[i].addEventListener('touchend', camObjDetect.gatherDataForClass);
+        dataCollectorButtons[i].addEventListener(
+          'touchend',
+          camObjDetect.gatherDataForClass
+        );
 
         // Populate the human readable names for classes.
-        camObjDetect.CLASS_NAMES.push(dataCollectorButtons[i].getAttribute('data-name'));
+        camObjDetect.CLASS_NAMES.push(
+          dataCollectorButtons[i].getAttribute('data-name')
+        );
       }
 
       camObjDetect.loadMobileNetFeatureModel();
 
       camObjDetect.model = tf.sequential();
-      camObjDetect.model.add(tf.layers.dense({inputShape: [1024], units: 128, activation: 'relu'}));
-      camObjDetect.model.add(tf.layers.dense({units: camObjDetect.CLASS_NAMES.length, activation: 'softmax'}));
+      camObjDetect.model.add(
+        tf.layers.dense({ inputShape: [1024], units: 128, activation: 'relu' })
+      );
+      camObjDetect.model.add(
+        tf.layers.dense({
+          units: camObjDetect.CLASS_NAMES.length,
+          activation: 'softmax',
+        })
+      );
 
       camObjDetect.model.summary();
 
@@ -465,13 +561,14 @@ export default function TensorFlow({
         // Adam changes the learning rate over time which is useful.
         optimizer: 'adam',
         // Use the correct loss function. If 2 classes of data, must use binaryCrossentropy. Else categoricalCrossentropy is used if more than 2 classes.
-        loss: (camObjDetect.CLASS_NAMES.length === 2) ? 'binaryCrossentropy': 'categoricalCrossentropy',
+        loss:
+          camObjDetect.CLASS_NAMES.length === 2
+            ? 'binaryCrossentropy'
+            : 'categoricalCrossentropy',
         // As this is a classification problem you can record accuracy in the logs too!
-        metrics: ['accuracy']
+        metrics: ['accuracy'],
       });
-    }
-
-    else if(whatTFMode == 'Image Classification'){
+    } else if (whatTFMode == 'Image Classification') {
       outputContainer.html(html`
         <h1 class="tfh1">Mode: ${whatTFMode}</h1>
         <main class="tfmain">
@@ -490,7 +587,6 @@ export default function TensorFlow({
             <img src="" id="tfimage${id}" />
             <div id="prediction${id}" class="image-prediction"></div>
           </section>
-
         </main>
       `);
 
@@ -506,24 +602,22 @@ export default function TensorFlow({
       imgClassify.loader.show();
 
       imgClassify.loadMobileNet();
-    }
-
-    else{
-      outputContainer.html(html`
-        <h1 class="tfh1">TensorFlow</h1>
-      `);
+    } else {
+      outputContainer.html(html` <h1 class="tfh1">TensorFlow</h1> `);
     }
   };
 
-   // Clear away the VizComp
-   const clearChart = () => {
+  // Clear away the VizComp
+  const clearChart = () => {
     /* Called when component is deleted */
     // delete annotationMemory[uid];
   };
 
   // Only called at init and set our final exit function
   useEffect(() => {
-    return () => { clearChart(); };
+    return () => {
+      clearChart();
+    };
   }, []);
 
   // Recreate the chart if the data and settings change
@@ -540,12 +634,11 @@ export default function TensorFlow({
 }
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component's Allowed and expected Property Types
 //-------------------------------------------------------------------------------------------------
 TensorFlow.propTypes = {
-  data: PropTypes.shape({ }),
+  data: PropTypes.shape({}),
   mappings: PropTypes.shape({}),
   options: PropTypes.shape({
     title: PropTypes.string,
@@ -561,7 +654,6 @@ TensorFlow.propTypes = {
   }),
 };
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component's default initial start Property Values

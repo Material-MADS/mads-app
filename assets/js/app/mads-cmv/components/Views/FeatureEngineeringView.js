@@ -29,12 +29,13 @@ import FeatureEngineeringForm from './FeatureEngineeringForm';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The View Class for this Visualization Component
 //-------------------------------------------------------------------------------------------------
-export default class FeatureEngineeringView extends withCommandInterface(FeatureEngineering, FeatureEngineeringForm) {
-
+export default class FeatureEngineeringView extends withCommandInterface(
+  FeatureEngineering,
+  FeatureEngineeringForm
+) {
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, view, updateView, colorTags, actions, dataset } = this.props;
@@ -45,14 +46,14 @@ export default class FeatureEngineeringView extends withCommandInterface(Feature
 
     // // extract data
     const data = {};
-    if (newValues.selectedDataSource === "Data Management") {
+    if (newValues.selectedDataSource === 'Data Management') {
       const df = new DataFrame(dataset.main.data);
-  
+
       newValues.targetColumns.forEach((c) => {
         const tc = df.get(c);
         data[c] = tc.values.toArray();
-      })
-  
+      });
+
       newValues.descriptorColumns.forEach((c) => {
         const dc = df.get(c);
         data[c] = dc.values.toArray();

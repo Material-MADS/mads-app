@@ -29,12 +29,13 @@ import GaussianProcessForm from './GaussianProcessForm';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The View Class for this Visualization Component
 //-------------------------------------------------------------------------------------------------
-export default class GaussianProcessView extends withCommandInterface(GaussianProcess, GaussianProcessForm) {
-
+export default class GaussianProcessView extends withCommandInterface(
+  GaussianProcess,
+  GaussianProcessForm
+) {
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, view, updateView, colorTags, actions, dataset } = this.props;
@@ -78,12 +79,14 @@ export default class GaussianProcessView extends withCommandInterface(GaussianPr
     let data = {};
 
     if (dataset[id]) {
-
-      if (dataset.main.schema.fields.some(e => e.name === this.props.view.settings.targetColumn)) {
+      if (
+        dataset.main.schema.fields.some(
+          (e) => e.name === this.props.view.settings.targetColumn
+        )
+      ) {
         data = dataset[id];
-      }
-      else{
-         data["resetRequest"] = true;
+      } else {
+        data['resetRequest'] = true;
       }
     }
 

@@ -34,7 +34,6 @@ import { getDropdownOptions } from './FormUtils';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Form Support Methods and Variables that manages various individual form fields that requires
 // some form of attention to its content
@@ -45,20 +44,21 @@ const extentOpts = ['px', 'vw', 'vh', 'em', 'rem'];
 
 //=======================
 
-
 //=======================
 const setSubmitButtonDisable = (disableState) => {
-  if (disableState) { $(".ui.positive.button").prop('disabled', true); }
-  else{ $(".ui.positive.button").prop('disabled', false); }
-}
+  if (disableState) {
+    $('.ui.positive.button').prop('disabled', true);
+  } else {
+    $('.ui.positive.button').prop('disabled', false);
+  }
+};
 //=======================
-
 
 //=======================
 const validate = (values) => {
   const errors = {};
 
-  setSubmitButtonDisable( errors.mappings.measures || errors.mappings.dimension );
+  setSubmitButtonDisable(errors.mappings.measures || errors.mappings.dimension);
 
   return errors;
 };
@@ -66,13 +66,10 @@ const validate = (values) => {
 
 //-------------------------------------------------------------------------------------------------
 
-
-
 //-------------------------------------------------------------------------------------------------
 // The ReduxForm Module for this specific view and Visualisation Component
 //-------------------------------------------------------------------------------------------------
 const CadsiesForm = (props) => {
-
   // parameters and such
   const {
     handleSubmit,
@@ -84,12 +81,11 @@ const CadsiesForm = (props) => {
     colorTags,
   } = props;
 
-  initialValues.options = {...defaultOptions, ...(initialValues.options) };
+  initialValues.options = { ...defaultOptions, ...initialValues.options };
 
   // The form itself, as being displayed in the DOM
   return (
     <Form onSubmit={handleSubmit}>
-
       <Form.Field>
         <label>Enable Demo Sample Data:</label>
         <Field
@@ -136,12 +132,10 @@ const CadsiesForm = (props) => {
           />
         </Form.Field>
       </Form.Group>
-
     </Form>
   );
 };
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Exporting and sharing this ReduxForm Module

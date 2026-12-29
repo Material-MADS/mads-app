@@ -26,7 +26,6 @@ import GaussianProcess from './GaussianProcessVis';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Available VizComp setups/configs for this specific VizComp to be displayed inside storybook
 // environment.
@@ -123,11 +122,9 @@ import GaussianProcess from './GaussianProcessVis';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Adding the various stories configured above to the storybook environment.
 //-------------------------------------------------------------------------------------------------
 const stories = storiesOf('GaussianProcess', module);
-stories
-  .add('...empty', () => <GaussianProcess />);
+stories.add('...empty', () => <GaussianProcess />);
 //-------------------------------------------------------------------------------------------------

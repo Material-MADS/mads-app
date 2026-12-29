@@ -26,12 +26,10 @@ import MultiSelectDropdown from '../FormFields/MultiSelectDropdown';
 import Input from '../FormFields/Input';
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The ReduxForm Module for this specific view and Visualisation Component
 //-------------------------------------------------------------------------------------------------
 const ParCoordsForm = (props) => {
-
   // parameters and such
   const {
     handleSubmit,
@@ -49,7 +47,6 @@ const ParCoordsForm = (props) => {
     value: c.id,
     props: { style: '' },
   }));
-
 
   // console.log(initialValues);
   // if(!initialValues.axes){ initialValues.axes = [] };
@@ -100,7 +97,6 @@ const ParCoordsForm = (props) => {
   );
 };
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Exporting and sharing this ReduxForm Module

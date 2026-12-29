@@ -12,7 +12,10 @@ const DATA_SOURCE = 'E2E data';
 const PARTS = 4;
 
 for (let part = 1; part <= PARTS; part += 1) {
-  test(`every view type can be added and configured (${part}/${PARTS})`, async ({ userPage: page, baseURL }) => {
+  test(`every view type can be added and configured (${part}/${PARTS})`, async ({
+    userPage: page,
+    baseURL,
+  }) => {
     test.setTimeout(10 * 60 * 1000);
     const workspace = new WorkspacePage(page);
     await workspace.openNew();
@@ -38,9 +41,12 @@ for (let part = 1; part <= PARTS; part += 1) {
     // Name the view in each error, so a failure says which view broke.
     let current = '';
     const problems = [];
-    page.on('pageerror', (error) => problems.push(`${current}: page error: ${error.message}`));
+    page.on('pageerror', (error) =>
+      problems.push(`${current}: page error: ${error.message}`)
+    );
     page.on('console', (message) => {
-      if (message.type() !== 'error' || isExternalLoadFailure(message, baseURL)) return;
+      if (message.type() !== 'error' || isExternalLoadFailure(message, baseURL))
+        return;
       problems.push(`${current}: console error: ${message.text()}`);
     });
 
@@ -49,13 +55,18 @@ for (let part = 1; part <= PARTS; part += 1) {
       await test.step(name, async () => {
         const view = await workspace.addView(name);
         // Views still under development show a notice first.
-        const notice = workspace.dialog.getByRole('button', { name: 'Dismiss' });
-        if (await notice.isVisible({ timeout: 2000 }).catch(() => false)) await notice.click();
+        const notice = workspace.dialog.getByRole('button', {
+          name: 'Dismiss',
+        });
+        if (await notice.isVisible({ timeout: 2000 }).catch(() => false))
+          await notice.click();
         await expect(workspace.dialog).toBeHidden();
         // A few views (Periodic Table) have no settings.
         if (await view.locator('button:has(i.configure)').isVisible()) {
           await workspace.openSettings(view);
-          await workspace.dialog.getByRole('button', { name: 'Cancel' }).click();
+          await workspace.dialog
+            .getByRole('button', { name: 'Cancel' })
+            .click();
           await expect(workspace.dialog).toBeHidden();
         }
       });
@@ -65,7 +76,9 @@ for (let part = 1; part <= PARTS; part += 1) {
   });
 }
 
-test('the sidebar menu opens on a narrow screen', async ({ userPage: page }) => {
+test('the sidebar menu opens on a narrow screen', async ({
+  userPage: page,
+}) => {
   await page.setViewportSize({ width: 600, height: 900 });
   await page.goto('/datamanagement/');
   await page.locator('.toc.item').first().click();

@@ -23,15 +23,12 @@ import Cads_Component_Template from './Cads_Component_TemplateVis';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Available VizComp setups/configs for this specific VizComp to be displayed inside storybook
 // environment.
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Adding the various stories configured above to the storybook environment.
@@ -41,11 +38,11 @@ stories
   .add('...Empty', () => <Cads_Component_Template />)
   .add('...With Something', () => (
     <Cads_Component_Template
-      data = { {} }
-      options = { {
-        something: "Something",
-        anotherThing: 7
-      } }
+      data={{}}
+      options={{
+        something: 'Something',
+        anotherThing: 7,
+      }}
     />
   ));
-  //-------------------------------------------------------------------------------------------------
+//-------------------------------------------------------------------------------------------------

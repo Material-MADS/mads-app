@@ -26,18 +26,19 @@ import Cads_Component_TemplateForm from './Cads_Component_TemplateForm';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The View Class for this Visualization Component
 //-------------------------------------------------------------------------------------------------
-export default class Cads_Component_TemplateView extends withCommandInterface(Cads_Component_Template, Cads_Component_TemplateForm) {
-
+export default class Cads_Component_TemplateView extends withCommandInterface(
+  Cads_Component_Template,
+  Cads_Component_TemplateForm
+) {
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, view, updateView, colorTags, actions, dataset } = this.props;
     let newValues = { ...values };
 
-    let data = { content: "No" };
+    let data = { content: 'No' };
 
     newValues = convertExtentValues(newValues);
 
@@ -55,7 +56,7 @@ export default class Cads_Component_TemplateView extends withCommandInterface(Ca
 
     if (dataset[id]) {
       data = dataset[id];
-      data["theAnswer"] = 42;
+      data['theAnswer'] = 42;
     }
 
     return data;

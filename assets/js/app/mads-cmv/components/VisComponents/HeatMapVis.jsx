@@ -18,24 +18,23 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React, { Component } from 'react';
-import PropTypes from "prop-types";
+import PropTypes from 'prop-types';
 
 import deepEqual from 'deep-equal';
-import * as Bokeh from "@bokeh/bokehjs";
+import * as Bokeh from '@bokeh/bokehjs';
 
-import * as allPal from "@bokeh/bokehjs/build/js/lib/api/palettes";
+import * as allPal from '@bokeh/bokehjs/build/js/lib/api/palettes';
 import { cmMax } from '../Views/FormUtils';
 import _ from 'lodash';
 import { tooltipField, tooltipText } from './componentSupport/bokehSupport';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Default Options / Settings
 //-------------------------------------------------------------------------------------------------
 const defaultOptions = {
-  title: "Heat Map",
+  title: 'Heat Map',
   extent: { width: 500, height: 400 },
   x_range: [-1.0, 1.0],
   y_range: [-1.0, 1.0],
@@ -43,21 +42,20 @@ const defaultOptions = {
   x_axis_location: 'above',
   toolTipTitles: ['XY Cross', 'HeatValue'],
   heatValUnit: '',
-  fontSize: '7px'
+  fontSize: '7px',
 };
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Creates an empty basic default Visualization Component of the specific type
 //-------------------------------------------------------------------------------------------------
 function createEmptyChart(options) {
   const params = Object.assign({}, defaultOptions, options);
-  const tools = "save,pan,tap,box_select,box_zoom,reset,wheel_zoom";
+  const tools = 'save,pan,tap,box_select,box_zoom,reset,wheel_zoom';
 
   const fig = Bokeh.Plotting.figure({
     tools,
-    toolbar_location: "right",
+    toolbar_location: 'right',
     width: params.extent.width || defaultOptions.extent.width,
     height: params.extent.height || defaultOptions.extent.height,
     x_range: params.x_range || defaultOptions.x_range,
@@ -74,7 +72,6 @@ function createEmptyChart(options) {
 }
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Reset Key Props
 //-------------------------------------------------------------------------------------------------
@@ -85,7 +82,6 @@ function resetKeyProps(compProps) {
   delete compProps.data.xData;
 }
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component Class
@@ -99,7 +95,8 @@ export default class HeatMap extends Component {
     this.rootNode = React.createRef();
     this.clearChart = this.clearChart.bind(this);
     this.createChart = this.createChart.bind(this);
-    this.handleSelectedIndicesChange = this.handleSelectedIndicesChange.bind(this);
+    this.handleSelectedIndicesChange =
+      this.handleSelectedIndicesChange.bind(this);
     this.lastSelections = [];
     this.selecting = false;
   }
@@ -162,7 +159,7 @@ export default class HeatMap extends Component {
         v.remove();
       }
     }
-    if(this.props.appMsg && this.props.appMsg.resetRequest){
+    if (this.props.appMsg && this.props.appMsg.resetRequest) {
       resetKeyProps(this.props);
       delete this.props.appMsg.resetRequest;
     }
@@ -188,17 +185,30 @@ export default class HeatMap extends Component {
     // Create the VizComp based on the incomming parameters
     this.mainFigure = createEmptyChart(internalOptions);
 
-    internalOptions.colorMap = internalOptions.colorMap || defaultOptions.colorMap;
+    internalOptions.colorMap =
+      internalOptions.colorMap || defaultOptions.colorMap;
     const { xData, yData, heatVal } = mappings;
 
-    if(internalData[xData]){
+    if (internalData[xData]) {
       let colors = internalOptions.colors;
-      if(!colors){
-        colors = (cmMax[internalOptions.colorMap] != undefined) ? allPal[internalOptions.colorMap+cmMax[internalOptions.colorMap]] : allPal[defaultOptions.colorMap+cmMax[defaultOptions.colorMap]];
+      if (!colors) {
+        colors =
+          cmMax[internalOptions.colorMap] != undefined
+            ? allPal[internalOptions.colorMap + cmMax[internalOptions.colorMap]]
+            : allPal[defaultOptions.colorMap + cmMax[defaultOptions.colorMap]];
       }
 
-      const colMapMinMax = internalOptions.colorMapperMinMax ? internalOptions.colorMapperMinMax : [Math.min(...(internalData[heatVal])), Math.max(...(internalData[heatVal]))];
-      var mapper = new Bokeh.LinearColorMapper({palette: colors, low: colMapMinMax[0], high: colMapMinMax[1]});
+      const colMapMinMax = internalOptions.colorMapperMinMax
+        ? internalOptions.colorMapperMinMax
+        : [
+            Math.min(...internalData[heatVal]),
+            Math.max(...internalData[heatVal]),
+          ];
+      var mapper = new Bokeh.LinearColorMapper({
+        palette: colors,
+        low: colMapMinMax[0],
+        high: colMapMinMax[1],
+      });
 
       const { indices } = internalData;
       if (indices) {
@@ -230,14 +240,16 @@ export default class HeatMap extends Component {
       this.mainFigure.yaxis[0].axis_line_color = null;
       this.mainFigure.xaxis[0].major_tick_line_color = null;
       this.mainFigure.yaxis[0].major_tick_line_color = null;
-      this.mainFigure.xaxis[0].major_label_text_font_size = internalOptions.fontSize || defaultOptions.fontSize;
-      this.mainFigure.yaxis[0].major_label_text_font_size = internalOptions.fontSize || defaultOptions.fontSize;
+      this.mainFigure.xaxis[0].major_label_text_font_size =
+        internalOptions.fontSize || defaultOptions.fontSize;
+      this.mainFigure.yaxis[0].major_label_text_font_size =
+        internalOptions.fontSize || defaultOptions.fontSize;
       this.mainFigure.xaxis[0].major_label_standoff = 0;
       this.mainFigure.yaxis[0].major_label_standoff = 0;
       this.mainFigure.xaxis[0].major_label_orientation = Math.PI / 3;
       this.mainFigure.yaxis[0].major_label_orientation = Math.PI / 3;
 
-      const bData = new Bokeh.ColumnDataSource({ data: { ...internalData,}, });
+      const bData = new Bokeh.ColumnDataSource({ data: { ...internalData } });
       this.cds = bData;
 
       const renderer = this.mainFigure.rect({
@@ -248,40 +260,63 @@ export default class HeatMap extends Component {
         source: bData,
         fill_color: {
           field: heatVal,
-          transform: mapper
+          transform: mapper,
         },
         line_color: null,
       });
 
-      var activeToolTipTitles = internalOptions.toolTipTitles || defaultOptions.toolTipTitles;
-      var activeHeatValUnit = (internalOptions.heatValUnit || defaultOptions.heatValUnit);
-      if(activeHeatValUnit == "%%"){ activeHeatValUnit = "%" }
-      const tooltip = activeToolTipTitles.length == 2 ?
-      [
-        [activeToolTipTitles[0], tooltipField(xData)+' '+tooltipField(yData)],
-        [activeToolTipTitles[1], tooltipField(heatVal)+' '+tooltipText(activeHeatValUnit)],
-      ] :
-      [
-        [activeToolTipTitles[0], tooltipField(xData)],
-        [activeToolTipTitles[1], tooltipField(yData)],
-        [activeToolTipTitles[2], tooltipField(heatVal)+' '+tooltipText(activeHeatValUnit)],
-      ];
+      var activeToolTipTitles =
+        internalOptions.toolTipTitles || defaultOptions.toolTipTitles;
+      var activeHeatValUnit =
+        internalOptions.heatValUnit || defaultOptions.heatValUnit;
+      if (activeHeatValUnit == '%%') {
+        activeHeatValUnit = '%';
+      }
+      const tooltip =
+        activeToolTipTitles.length == 2
+          ? [
+              [
+                activeToolTipTitles[0],
+                tooltipField(xData) + ' ' + tooltipField(yData),
+              ],
+              [
+                activeToolTipTitles[1],
+                tooltipField(heatVal) + ' ' + tooltipText(activeHeatValUnit),
+              ],
+            ]
+          : [
+              [activeToolTipTitles[0], tooltipField(xData)],
+              [activeToolTipTitles[1], tooltipField(yData)],
+              [
+                activeToolTipTitles[2],
+                tooltipField(heatVal) + ' ' + tooltipText(activeHeatValUnit),
+              ],
+            ];
 
-      this.mainFigure.add_tools(new Bokeh.HoverTool({ tooltips: tooltip, renderers: [renderer] }));
+      this.mainFigure.add_tools(
+        new Bokeh.HoverTool({ tooltips: tooltip, renderers: [renderer] })
+      );
 
       const color_bar = new Bokeh.ColorBar({
         color_mapper: mapper,
-        major_label_text_font_size: internalOptions.fontSize || defaultOptions.fontSize,
-        ticker: new Bokeh.BasicTicker({desired_num_ticks: colors.length}),
-        formatter: new Bokeh.PrintfTickFormatter({format: "%f"+(internalOptions.heatValUnit || defaultOptions.heatValUnit)}),
+        major_label_text_font_size:
+          internalOptions.fontSize || defaultOptions.fontSize,
+        ticker: new Bokeh.BasicTicker({ desired_num_ticks: colors.length }),
+        formatter: new Bokeh.PrintfTickFormatter({
+          format:
+            '%f' + (internalOptions.heatValUnit || defaultOptions.heatValUnit),
+        }),
         label_standoff: 6,
-        border_line_color: null
+        border_line_color: null,
       });
 
       this.mainFigure.add_layout(color_bar, 'right');
     }
 
-    const views = await Bokeh.Plotting.show(this.mainFigure, this.rootNode.current);
+    const views = await Bokeh.Plotting.show(
+      this.mainFigure,
+      this.rootNode.current
+    );
 
     if (this.views) {
       this.clearChart();
@@ -301,7 +336,6 @@ export default class HeatMap extends Component {
 }
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component's Allowed and expected Property Types
 //-------------------------------------------------------------------------------------------------
@@ -316,14 +350,12 @@ HeatMap.propTypes = {
   options: PropTypes.shape({
     title: PropTypes.string,
     colorMap: PropTypes.string,
-    x_range: PropTypes.arrayOf(PropTypes.oneOfType([
-      PropTypes.string,
-      PropTypes.number
-    ])),
-    y_range: PropTypes.arrayOf(PropTypes.oneOfType([
-      PropTypes.string,
-      PropTypes.number
-    ])),
+    x_range: PropTypes.arrayOf(
+      PropTypes.oneOfType([PropTypes.string, PropTypes.number])
+    ),
+    y_range: PropTypes.arrayOf(
+      PropTypes.oneOfType([PropTypes.string, PropTypes.number])
+    ),
     extent: PropTypes.shape({
       width: PropTypes.number,
       height: PropTypes.number.isRequired,
@@ -334,7 +366,6 @@ HeatMap.propTypes = {
   onSelectedIndicesChange: PropTypes.func,
 };
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component's default initial start Property Values

@@ -25,14 +25,17 @@ import convertExtentValues from './FormUtils';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The View Class for this Visualization Component
 //-------------------------------------------------------------------------------------------------
-export default class StatisticsView extends withCommandInterface(StatisticsVis, StatisticsForm) {
-
+export default class StatisticsView extends withCommandInterface(
+  StatisticsVis,
+  StatisticsForm
+) {
   handleSubmit = (values) => {
-    if(values.featureColumns.length == 0){ throw "No data to work with" }
+    if (values.featureColumns.length == 0) {
+      throw 'No data to work with';
+    }
 
     const { id, view, colorTags, actions, dataset } = this.props;
 

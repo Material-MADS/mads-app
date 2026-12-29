@@ -29,7 +29,6 @@ import DescriptorsForm from './DescriptorsForm';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Custom Settings to pass to the VisComp
 //-------------------------------------------------------------------------------------------------
@@ -38,12 +37,14 @@ const settings = {
 };
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The View Class for this Visualization Component
 //-------------------------------------------------------------------------------------------------
-export default class DescriptorsView extends withCommandInterface( DescriptorsVis, DescriptorsForm, settings ) {
-
+export default class DescriptorsView extends withCommandInterface(
+  DescriptorsVis,
+  DescriptorsForm,
+  settings
+) {
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, view, colorTags, actions, dataset, updateView } = this.props;
@@ -68,7 +69,10 @@ export default class DescriptorsView extends withCommandInterface( DescriptorsVi
     }
 
     // filter out numericalFeatureColumns
-    if (values.numericalFeatureColumns && values.numericalFeatureColumns.length > 0) {
+    if (
+      values.numericalFeatureColumns &&
+      values.numericalFeatureColumns.length > 0
+    ) {
       const filteredColumns2 = values.numericalFeatureColumns.filter((f) =>
         columns.includes(f)
       );
@@ -85,17 +89,20 @@ export default class DescriptorsView extends withCommandInterface( DescriptorsVi
       const fc = df.get(c);
       data[c] = fc.values.toArray();
     });
-    if(values.numericalFeatureColumns && values.numericalFeatureColumns.length > 0) {
+    if (
+      values.numericalFeatureColumns &&
+      values.numericalFeatureColumns.length > 0
+    ) {
       const nfc = df.get(newValues.numericalFeatureColumns);
       newValues.numericalFeatureColumns.forEach((c) => {
         const nfc = df.get(c);
         data[c] = nfc.values.toArray();
       });
-    };
-    if(values.solventColumn) {
+    }
+    if (values.solventColumn) {
       const sc = df.get(newValues.solventColumn);
       data[newValues.solventColumn] = sc.values.toArray();
-    };
+    }
 
     // set mapping
     newValues.mappings = {
@@ -112,14 +119,14 @@ export default class DescriptorsView extends withCommandInterface( DescriptorsVi
   // Manages data changes in the view
   mapData = (dataset) => {
     const { id, view, actions } = this.props;
-    const data = {data: [], data_desc: []};
+    const data = { data: [], data_desc: [] };
 
     if (dataset[id]) {
       if (dataset[id].data_desc == undefined) {
-        return  {};
+        return {};
       }
       if (dataset[id].data_desc) {
-        data.data_desc = dataset[id].data_desc
+        data.data_desc = dataset[id].data_desc;
       }
     }
     return data;

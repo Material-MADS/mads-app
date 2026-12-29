@@ -27,12 +27,13 @@ import FeatureAssignmentForm from './FeatureAssignmentForm';
 import { DataFrame } from 'pandas-js';
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The View Class for this Visualization Component
 //-------------------------------------------------------------------------------------------------
-export default class FeatureAssignmentView extends withCommandInterface(FeatureAssignment, FeatureAssignmentForm) {
-
+export default class FeatureAssignmentView extends withCommandInterface(
+  FeatureAssignment,
+  FeatureAssignmentForm
+) {
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, view, updateView, colorTags, actions, dataset } = this.props;
@@ -45,26 +46,28 @@ export default class FeatureAssignmentView extends withCommandInterface(FeatureA
     const data = {};
     const df = new DataFrame(dataset.main.data);
 
-    newValues.catalyst.forEach(c => {
+    newValues.catalyst.forEach((c) => {
       const dc = df.get(c);
       data[c] = dc.values.toArray();
-
     });
-    
+
     //if user select target columns
-    if (newValues.targetColumns.length !== 0 ) {
-      newValues.targetColumns.forEach(c => {
+    if (newValues.targetColumns.length !== 0) {
+      newValues.targetColumns.forEach((c) => {
         const tc = df.get(c);
         data[c] = tc.values.toArray();
-      })
+      });
     }
 
     //if user select weighted average(format B)
-    if (newValues.compositionColumns.length !== 0 && newValues.conversionMethod === "Weighted Average (Format B)") {
+    if (
+      newValues.compositionColumns.length !== 0 &&
+      newValues.conversionMethod === 'Weighted Average (Format B)'
+    ) {
       newValues.compositionColumns.forEach((c) => {
         const cc = df.get(c);
         data[c] = cc.values.toArray();
-      })
+      });
     }
 
     newValues = convertExtentValues(newValues);
@@ -79,8 +82,7 @@ export default class FeatureAssignmentView extends withCommandInterface(FeatureA
     let data = {};
 
     if (dataset[id]) {
-
-      data = dataset[id]
+      data = dataset[id];
     }
 
     return data;

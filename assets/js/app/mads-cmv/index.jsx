@@ -25,12 +25,11 @@ import { createLogger } from 'redux-logger';
 import * as workspaceActions from './actions/workspace';
 import App from './containers/MadsApp';
 import * as reducers from './reducers';
-import generalSettings from '../../configSettings'
+import generalSettings from '../../configSettings';
 import advisorApi from './advisorApi';
 import $ from 'jquery';
 
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 const middleware = [thunk];
@@ -43,7 +42,6 @@ const composeEnhancers = window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose;
 
 const appReducer = combineReducers(reducers);
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 const rootReducer = (state, action) => {
@@ -66,16 +64,14 @@ const rootReducer = (state, action) => {
 };
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 const store = createStore(
   rootReducer,
-  composeEnhancers(applyMiddleware(...middleware)),
+  composeEnhancers(applyMiddleware(...middleware))
 );
 
 advisorApi.configureStore(store);
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 $(() => {

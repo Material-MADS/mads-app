@@ -27,16 +27,16 @@ import deepEqual from 'deep-equal';
 import _ from 'lodash';
 import * as Bokeh from '@bokeh/bokehjs';
 
-
 import api from '../../api';
-import { createCellFormatter, createTableColumn } from './componentSupport/bokehSupport';
-
+import {
+  createCellFormatter,
+  createTableColumn,
+} from './componentSupport/bokehSupport';
 
 //To Surpress unwanted warnings
-Bokeh.logger.set_level("error");
+Bokeh.logger.set_level('error');
 
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Initiation Consts and Vars
@@ -46,7 +46,6 @@ const defaultOptions = {
   extent: { width: 800, height: 400 },
 };
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component Class
@@ -59,7 +58,8 @@ class BokehTable extends Component {
     this.rootNode = React.createRef();
     this.clearChart = this.clearChart.bind(this);
     this.createChart = this.createChart.bind(this);
-    this.handleSelectedIndicesChange = this.handleSelectedIndicesChange.bind( this );
+    this.handleSelectedIndicesChange =
+      this.handleSelectedIndicesChange.bind(this);
   }
 
   componentDidMount() {
@@ -172,8 +172,13 @@ class BokehTable extends Component {
     } = this.props;
 
     let colNamesInProperOrder = [];
-    if(columns.length > 0){ colNamesInProperOrder = [...columns]; }
-    else{ if(data.length > 0){ colNamesInProperOrder = Object.keys(data[0]); } }
+    if (columns.length > 0) {
+      colNamesInProperOrder = [...columns];
+    } else {
+      if (data.length > 0) {
+        colNamesInProperOrder = Object.keys(data[0]);
+      }
+    }
 
     const df = new DataFrame(data);
     const tmpData = {};
@@ -185,7 +190,9 @@ class BokehTable extends Component {
 
     const formatter = createCellFormatter(colorTags);
 
-    let displayColumns = colNamesInProperOrder.map((v) => createTableColumn(v, { formatter }));
+    let displayColumns = colNamesInProperOrder.map((v) =>
+      createTableColumn(v, { formatter })
+    );
 
     // selection
     if (selectedIndices.length > 0) {
@@ -200,7 +207,7 @@ class BokehTable extends Component {
     const dataTable = new Bokeh.Tables.DataTable({
       source: this.cds,
       columns: displayColumns,
-      width: options.extent.width || defaultOptions.extent.width,//INITIAL_WIDTH,
+      width: options.extent.width || defaultOptions.extent.width, //INITIAL_WIDTH,
       height: options.extent.height || defaultOptions.extent.height,
       selection_color: 'red',
     });
@@ -238,7 +245,6 @@ class BokehTable extends Component {
 }
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component's Allowed and expected Property Types
 //-------------------------------------------------------------------------------------------------
@@ -257,7 +263,6 @@ BokehTable.propTypes = {
   onSelectedIndicesChange: PropTypes.func,
 };
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component's default initial start Property Values

@@ -16,7 +16,6 @@
 //             Internal PieChart & PieForm libs,
 =================================================================================================*/
 
-
 //-------------------------------------------------------------------------------------------------
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
@@ -30,12 +29,13 @@ import ClusteringForm from './ClusteringForm';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The View Class for this Visualization Component
 //-------------------------------------------------------------------------------------------------
-export default class ClusteringView extends withCommandInterface( ClusteringVis, ClusteringForm ) {
-
+export default class ClusteringView extends withCommandInterface(
+  ClusteringVis,
+  ClusteringForm
+) {
   // Manages data selection changes in the view
   handleSelectionChange = (indices) => {
     if (indices.length === 0) {
@@ -72,7 +72,7 @@ export default class ClusteringView extends withCommandInterface( ClusteringVis,
     }
 
     var data = {};
-    if(newValues.visType == "Bar Chart"){
+    if (newValues.visType == 'Bar Chart') {
       // filter out featureColumns
       const columns = this.getColumnOptionArray();
       if (values.featureColumns) {
@@ -88,9 +88,10 @@ export default class ClusteringView extends withCommandInterface( ClusteringVis,
         const fc = df.get(c);
         data[c] = fc.values.toArray();
       });
-    }
-    else{
-      if (!values.colorAssignmentEnabled) { newValues.mappings.color = ''; }
+    } else {
+      if (!values.colorAssignmentEnabled) {
+        newValues.mappings.color = '';
+      }
       data = [...dataset.main.data];
     }
 
@@ -106,11 +107,11 @@ export default class ClusteringView extends withCommandInterface( ClusteringVis,
     const counts = [];
 
     if (dataset[id]) {
-      var testValue = this.props.view.settings.featureColumns[0]
-      if (dataset.main.schema.fields.some(e => e.name === testValue)) {
-        data.visType = dataset[id].vis_type
+      var testValue = this.props.view.settings.featureColumns[0];
+      if (dataset.main.schema.fields.some((e) => e.name === testValue)) {
+        data.visType = dataset[id].vis_type;
 
-        if(data.visType == "Bar Chart"){
+        if (data.visType == 'Bar Chart') {
           const cids = dataset[id].cluster;
           const cidsStr = [];
           const noc = view.settings.numberOfClusters;
@@ -122,14 +123,12 @@ export default class ClusteringView extends withCommandInterface( ClusteringVis,
 
           data.cids = cidsStr;
           data.counts = counts;
-        }
-        else{
+        } else {
           data.cluster = dataset[id].cluster;
           data.data = dataset[id].data;
         }
-      }
-      else{
-        data["resetRequest"] = true;
+      } else {
+        data['resetRequest'] = true;
       }
     }
 

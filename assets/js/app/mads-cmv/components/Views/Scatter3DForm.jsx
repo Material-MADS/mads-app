@@ -27,12 +27,11 @@ import SemCheckbox from '../FormFields/Checkbox';
 import Input from '../FormFields/Input';
 
 import _ from 'lodash';
-import * as allPal from "@bokeh/bokehjs/build/js/lib/api/palettes";
+import * as allPal from '@bokeh/bokehjs/build/js/lib/api/palettes';
 
 import { cmMax, colorMapOptions } from './FormUtils';
 
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Form Support Methods that manages various individual form fields that requires some form of
@@ -40,14 +39,18 @@ import { cmMax, colorMapOptions } from './FormUtils';
 //-------------------------------------------------------------------------------------------------
 
 //=======================
-const getDropdownOptions = (list) => list.map((i) => ({ key: i, text: i, value: i }));
+const getDropdownOptions = (list) =>
+  list.map((i) => ({ key: i, text: i, value: i }));
 //=======================
 
 //=======================
 const setSubmitButtonDisable = (disableState) => {
-  if (disableState) { $(".ui.positive.button").prop('disabled', true); }
-  else{ $(".ui.positive.button").prop('disabled', false); }
-}
+  if (disableState) {
+    $('.ui.positive.button').prop('disabled', true);
+  } else {
+    $('.ui.positive.button').prop('disabled', false);
+  }
+};
 //=======================
 
 //=======================
@@ -56,51 +59,88 @@ const errorValidate = (value, values, props, fieldName) => {
   let error = undefined;
 
   // Clean away possible leftover from a previous PCA render
-  if(values.options && values.options.axisTitles && values.options.axisTitles[0] == "PC 1"){
+  if (
+    values.options &&
+    values.options.axisTitles &&
+    values.options.axisTitles[0] == 'PC 1'
+  ) {
     values.options.axisTitles = [];
   }
 
   // Make sure the correct dataset is loaded
-  const testColumn = values.targetColumn || (values.options?(values.options.axisTitles?values.options.axisTitles[0]:undefined):undefined)
-  if(testColumn && !props.columns.some(e => e.value === testColumn)){
-    if(values.featureColumns){ values.featureColumns = undefined; }
-    if(values.targetColumn){ values.targetColumn = undefined; }
-    if(values.options && values.options.axisTitles){ values.options.axisTitles = []; }
-    if (fieldName.toLowerCase().includes("column") || fieldName.toLowerCase().includes("axistitles")){     value = undefined; }
-    if(values.mappings && values.mappings.color){ values.mappings.color = undefined; }
-    if(values.mappings && values.mappings.size){ values.mappings.size = undefined; }
+  const testColumn =
+    values.targetColumn ||
+    (values.options
+      ? values.options.axisTitles
+        ? values.options.axisTitles[0]
+        : undefined
+      : undefined);
+  if (testColumn && !props.columns.some((e) => e.value === testColumn)) {
+    if (values.featureColumns) {
+      values.featureColumns = undefined;
+    }
+    if (values.targetColumn) {
+      values.targetColumn = undefined;
+    }
+    if (values.options && values.options.axisTitles) {
+      values.options.axisTitles = [];
+    }
+    if (
+      fieldName.toLowerCase().includes('column') ||
+      fieldName.toLowerCase().includes('axistitles')
+    ) {
+      value = undefined;
+    }
+    if (values.mappings && values.mappings.color) {
+      values.mappings.color = undefined;
+    }
+    if (values.mappings && values.mappings.size) {
+      values.mappings.size = undefined;
+    }
   }
 
   //Is required
-  if ((values.method && ((values.method == "PCA" && fieldName.toLowerCase().includes("column")) || (values.method == "Manual" && fieldName.toLowerCase().includes("axistitles")))) ||
-      ((values.colorAssignmentEnabled && fieldName == "mappings.color") || (values.sizeAssignmentEnabled && fieldName == "mappings.size"))){
-    if(!value || _.isEmpty(value)){
+  if (
+    (values.method &&
+      ((values.method == 'PCA' && fieldName.toLowerCase().includes('column')) ||
+        (values.method == 'Manual' &&
+          fieldName.toLowerCase().includes('axistitles')))) ||
+    (values.colorAssignmentEnabled && fieldName == 'mappings.color') ||
+    (values.sizeAssignmentEnabled && fieldName == 'mappings.size')
+  ) {
+    if (!value || _.isEmpty(value)) {
       error = 'Required';
+    } else {
+      errors[fieldName] = false;
     }
-    else { errors[fieldName] = false; }
   }
 
   //Must be at least 3
-  if(values.method && values.method == "PCA" && fieldName == "featureColumns"){
-    if(value && value.length < 3){
-      error = 'At least three(3) featured columns have to be selected for 3D PCA to work';
+  if (
+    values.method &&
+    values.method == 'PCA' &&
+    fieldName == 'featureColumns'
+  ) {
+    if (value && value.length < 3) {
+      error =
+        'At least three(3) featured columns have to be selected for 3D PCA to work';
     }
   }
 
-  errors[fieldName] = (error != undefined);
-  setSubmitButtonDisable(!value || error || (Object.values(errors)).includes(true));
+  errors[fieldName] = error != undefined;
+  setSubmitButtonDisable(
+    !value || error || Object.values(errors).includes(true)
+  );
 
   return error;
-}
+};
 //=======================
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // The ReduxForm Module for this specific view and Visualisation Component
 //-------------------------------------------------------------------------------------------------
 const Scatter3DForm = (props) => {
-
   // parameters and such
   const {
     handleSubmit,
@@ -138,9 +178,7 @@ const Scatter3DForm = (props) => {
     !initialValues.preprocessingEnabled
   );
 
-  const [currentCMVal, setValue] = useState(
-    initialValues.options.colorMap
-  );
+  const [currentCMVal, setValue] = useState(initialValues.options.colorMap);
 
   const onCMChange = (event) => {
     setValue(event);
@@ -149,7 +187,6 @@ const Scatter3DForm = (props) => {
   // The form itself, as being displayed in the DOM
   return (
     <Form onSubmit={handleSubmit}>
-
       <Form.Field>
         <label>Method:</label>
         <Field
@@ -164,87 +201,93 @@ const Scatter3DForm = (props) => {
       </Form.Field>
 
       {/* These Form Fields are for the PCA method */}
-      {!fieldsAreShowing && <div>
-        <Form.Field>
-          <label>Feature columns</label>
-          <Field
-            name="featureColumns"
-            component={MultiSelectDropdown}
-            placeholder="Columns"
-            options={columns}
-            validate={[ errorValidate ]}
-          />
-        </Form.Field>
-
-        <Form.Field>
-          <label>Target column</label>
-          <Field
-            name="targetColumn"
-            component={SemanticDropdown}
-            placeholder="Column"
-            validate={[ errorValidate ]}
-            options={columns}
-          />
-        </Form.Field>
-
-        <Form.Field>
-          <label>Apply Data Preprocessing:</label>
-          <Field
-            name="preprocessingEnabled"
-            component={SemCheckbox}
-            toggle
-            onChange={(e, data) => {
-              setPreprocDisabled(!data);
-            }}
-          />
-        </Form.Field>
-
-        {!preprocDisabled && <div>
+      {!fieldsAreShowing && (
+        <div>
           <Form.Field>
-            <label>Preprocessing Method:</label>
+            <label>Feature columns</label>
             <Field
-              name="preprocMethod"
-              component={SemanticDropdown}
-              placeholder="Preprocessing Method"
-              options={getDropdownOptions(preprocMethods)}
-              disabled={preprocDisabled}
+              name="featureColumns"
+              component={MultiSelectDropdown}
+              placeholder="Columns"
+              options={columns}
+              validate={[errorValidate]}
             />
           </Form.Field>
-        </div>}
-      </div>}
 
-      {fieldsAreShowing && <div>
-        <Form.Field>
-          <label>X:</label>
-          <Field
-            name="options.axisTitles[0]"
-            component={SemanticDropdown}
-            placeholder="X"
-            options={columns}
-            validate={[ errorValidate ]}
-          />
-        </Form.Field>
-        <Form.Field>
-          <label>Y:</label>
-          <Field
-            name="options.axisTitles[1]"
-            component={SemanticDropdown}
-            placeholder="Y"
-            options={columns}
-            validate={[ errorValidate ]}
-          />
-        </Form.Field>
-        <Form.Field>
-          <label>Z:</label>
-          <Field
-            name="options.axisTitles[2]"
-            component={SemanticDropdown}
-            placeholder="Z"
-            options={columns}
-            validate={[ errorValidate ]}
-          />
-        </Form.Field>
-      </div>}
+          <Form.Field>
+            <label>Target column</label>
+            <Field
+              name="targetColumn"
+              component={SemanticDropdown}
+              placeholder="Column"
+              validate={[errorValidate]}
+              options={columns}
+            />
+          </Form.Field>
+
+          <Form.Field>
+            <label>Apply Data Preprocessing:</label>
+            <Field
+              name="preprocessingEnabled"
+              component={SemCheckbox}
+              toggle
+              onChange={(e, data) => {
+                setPreprocDisabled(!data);
+              }}
+            />
+          </Form.Field>
+
+          {!preprocDisabled && (
+            <div>
+              <Form.Field>
+                <label>Preprocessing Method:</label>
+                <Field
+                  name="preprocMethod"
+                  component={SemanticDropdown}
+                  placeholder="Preprocessing Method"
+                  options={getDropdownOptions(preprocMethods)}
+                  disabled={preprocDisabled}
+                />
+              </Form.Field>
+            </div>
+          )}
+        </div>
+      )}
+
+      {fieldsAreShowing && (
+        <div>
+          <Form.Field>
+            <label>X:</label>
+            <Field
+              name="options.axisTitles[0]"
+              component={SemanticDropdown}
+              placeholder="X"
+              options={columns}
+              validate={[errorValidate]}
+            />
+          </Form.Field>
+          <Form.Field>
+            <label>Y:</label>
+            <Field
+              name="options.axisTitles[1]"
+              component={SemanticDropdown}
+              placeholder="Y"
+              options={columns}
+              validate={[errorValidate]}
+            />
+          </Form.Field>
+          <Form.Field>
+            <label>Z:</label>
+            <Field
+              name="options.axisTitles[2]"
+              component={SemanticDropdown}
+              placeholder="Z"
+              options={columns}
+              validate={[errorValidate]}
+            />
+          </Form.Field>
+        </div>
+      )}
 
       <hr />
       <Form.Field>
@@ -259,38 +302,68 @@ const Scatter3DForm = (props) => {
         />
       </Form.Field>
 
-      {!colorDisabled && <div>
-        <Form.Field>
-          <label>Color Mapping Column:</label>
-          <Field
-            name="mappings.color"
-            component={SemanticDropdown}
-            placeholder="Color Mapping Column"
-            options={columns}
-            disabled={colorDisabled}
-            validate={[ errorValidate ]}
-          />
-        </Form.Field>
-
-        <Form.Field>
-          <label>Color Palette</label>
-          <Field
-            name="options.colorMap"
-            component={SemanticDropdown}
-            placeholder="Color Map"
-            options={colorMapOptions}
-            onChange={onCMChange}
-          />
-        </Form.Field>
+      {!colorDisabled && (
         <div>
-          {(cmMax[currentCMVal] == "256") ? allPal[currentCMVal+cmMax[currentCMVal]].map((color, index) => (
-            <span key={color.toString()+"_"+index} style={{display: 'inline-block', width: '2px', height: '20px', backgroundColor: ("#"+color.toString(16).slice(0, -2).padStart(6, '0'))}}></span>
-          )) : allPal[currentCMVal+cmMax[currentCMVal]].map((color, index) => (
-            <div key={color.toString()+"_"+index} style={{display: 'inline-block', width: '20px', height: '20px', backgroundColor: ("#"+color.toString(16).slice(0, -2).padStart(6, '0'))}}></div>
-          ))}
-          <div style={{padingLeft: 10}}>(Max Colors: {cmMax[currentCMVal].replace(/[^0-9a-z]/gi, '')})</div>
+          <Form.Field>
+            <label>Color Mapping Column:</label>
+            <Field
+              name="mappings.color"
+              component={SemanticDropdown}
+              placeholder="Color Mapping Column"
+              options={columns}
+              disabled={colorDisabled}
+              validate={[errorValidate]}
+            />
+          </Form.Field>
+
+          <Form.Field>
+            <label>Color Palette</label>
+            <Field
+              name="options.colorMap"
+              component={SemanticDropdown}
+              placeholder="Color Map"
+              options={colorMapOptions}
+              onChange={onCMChange}
+            />
+          </Form.Field>
+          <div>
+            {cmMax[currentCMVal] == '256'
+              ? allPal[currentCMVal + cmMax[currentCMVal]].map(
+                  (color, index) => (
+                    <span
+                      key={color.toString() + '_' + index}
+                      style={{
+                        display: 'inline-block',
+                        width: '2px',
+                        height: '20px',
+                        backgroundColor:
+                          '#' +
+                          color.toString(16).slice(0, -2).padStart(6, '0'),
+                      }}
+                    ></span>
+                  )
+                )
+              : allPal[currentCMVal + cmMax[currentCMVal]].map(
+                  (color, index) => (
+                    <div
+                      key={color.toString() + '_' + index}
+                      style={{
+                        display: 'inline-block',
+                        width: '20px',
+                        height: '20px',
+                        backgroundColor:
+                          '#' +
+                          color.toString(16).slice(0, -2).padStart(6, '0'),
+                      }}
+                    ></div>
+                  )
+                )}
+            <div style={{ padingLeft: 10 }}>
+              (Max Colors: {cmMax[currentCMVal].replace(/[^0-9a-z]/gi, '')})
+            </div>
+          </div>
         </div>
-      </div>}
+      )}
 
       <hr />
       <Form.Field>
@@ -305,24 +378,27 @@ const Scatter3DForm = (props) => {
         />
       </Form.Field>
 
-      {!sizeDisabled && <div>
-        <Form.Field>
-          <label>Size Mapping Column:</label>
-          <Field
-            name="mappings.size"
-            component={SemanticDropdown}
-            placeholder="Size Mapping Column"
-            options={columns}
-            disabled={sizeDisabled}
-            validate={[ errorValidate ]}
-          />
-        </Form.Field>
-      </div>}
+      {!sizeDisabled && (
+        <div>
+          <Form.Field>
+            <label>Size Mapping Column:</label>
+            <Field
+              name="mappings.size"
+              component={SemanticDropdown}
+              placeholder="Size Mapping Column"
+              options={columns}
+              disabled={sizeDisabled}
+              validate={[errorValidate]}
+            />
+          </Form.Field>
+        </div>
+      )}
 
       <hr />
       <Form.Group widths="equal">
         <label>Marker:</label>
-        {colorDisabled && <Form.Field>
+        {colorDisabled && (
+          <Form.Field>
             <label>Color:</label>
             <Field
               fluid
@@ -330,16 +406,19 @@ const Scatter3DForm = (props) => {
               component={Input}
               placeholder="Marker Color"
             />
-          </Form.Field> }
-          {sizeDisabled && <Form.Field>
-          <label>Size:</label>
-          <Field
-            fluid
-            name="options.marker.size"
-            component={Input}
-            placeholder="Marker Size"
-          />
-        </Form.Field> }
+          </Form.Field>
+        )}
+        {sizeDisabled && (
+          <Form.Field>
+            <label>Size:</label>
+            <Field
+              fluid
+              name="options.marker.size"
+              component={Input}
+              placeholder="Marker Size"
+            />
+          </Form.Field>
+        )}
         <Form.Field>
           <label>Opacity:</label>
           <Field
@@ -369,16 +448,11 @@ const Scatter3DForm = (props) => {
         />
       </Form.Group>
 
-      <input
-        type="hidden"
-        name="options.camera"
-      />
-
+      <input type="hidden" name="options.camera" />
     </Form>
   );
 };
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Exporting and sharing this ReduxForm Module

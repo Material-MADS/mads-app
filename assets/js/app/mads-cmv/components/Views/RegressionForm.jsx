@@ -33,7 +33,6 @@ import api from '../../api';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Form Support Methods that manages various individual form fields that requires some form of
 // attention to its content
@@ -47,9 +46,12 @@ const getDropdownOptions = (list) =>
 
 //=======================
 const setSubmitButtonDisable = (disableState) => {
-  if (disableState) { $(".ui.positive.button").prop('disabled', true); }
-  else{ $(".ui.positive.button").prop('disabled', false); }
-}
+  if (disableState) {
+    $('.ui.positive.button').prop('disabled', true);
+  } else {
+    $('.ui.positive.button').prop('disabled', false);
+  }
+};
 //=======================
 
 //=======================
@@ -65,7 +67,7 @@ const validate = (values) => {
     errors.targetColumn = 'Required';
   }
 
-  setSubmitButtonDisable( errors.featureColumns || errors.targetColumn );
+  setSubmitButtonDisable(errors.featureColumns || errors.targetColumn);
 
   return errors;
 };
@@ -95,29 +97,35 @@ const RegressionForm = (props) => {
     props: { style: '' },
   }));
 
-  const methods = ['Linear', 'Lasso', 'SVR', 'RandomForest', 'ExtraTrees', 'MLP', 'KernelRidge'];
+  const methods = [
+    'Linear',
+    'Lasso',
+    'SVR',
+    'RandomForest',
+    'ExtraTrees',
+    'MLP',
+    'KernelRidge',
+  ];
   const methodsArgs = {
     Linear: [],
     Lasso: [],
     SVR: [
       { name: 'C', defVal: 1.0 },
-      { name: 'gamma', defVal: 0.1 }
+      { name: 'gamma', defVal: 0.1 },
     ],
     RandomForest: [
       { name: 'random_state', defVal: 0 },
-      { name: 'n_estimators', defVal: 100 }
+      { name: 'n_estimators', defVal: 100 },
     ],
     ExtraTrees: [
       { name: 'random_state', defVal: 0 },
-      { name: 'n_estimators', defVal: 100 }
+      { name: 'n_estimators', defVal: 100 },
     ],
     MLP: [
       { name: 'random_state', defVal: 1 },
-      { name: 'max_iter', defVal: 500 }
+      { name: 'max_iter', defVal: 500 },
     ],
-    KernelRidge: [
-      { name: 'alpha', defVal: 1.0 },
-    ],
+    KernelRidge: [{ name: 'alpha', defVal: 1.0 }],
   };
 
   const cvMethods = ['TrainTestSplit', 'KFold'];
@@ -204,42 +212,37 @@ const RegressionForm = (props) => {
     }
   };
 
-  const [currentMethodVal, setValue] = useState(
-    initialValues.method
-  );
+  const [currentMethodVal, setValue] = useState(initialValues.method);
 
   const onMethodChange = (event) => {
     setValue(event);
-    if(event != "Linear" && event != "Lasso"){
+    if (event != 'Linear' && event != 'Lasso') {
       props.change('methodArguments.arg1', methodsArgs[event][0].defVal);
-      if(event != "KernelRidge"){
+      if (event != 'KernelRidge') {
         props.change('methodArguments.arg2', methodsArgs[event][1].defVal);
+      } else {
+        props.change(
+          'methodArguments.arg2',
+          initialValues.methodArguments.arg2
+        );
       }
-      else{
-        props.change('methodArguments.arg2', initialValues.methodArguments.arg2);
-      }
-    }
-    else{
+    } else {
       props.change('methodArguments.arg1', initialValues.methodArguments.arg1);
       props.change('methodArguments.arg2', initialValues.methodArguments.arg2);
     }
   };
 
-  const [currentCVMethodVal, setCVValue] = useState(
-    initialValues.cvmethod
-  );
+  const [currentCVMethodVal, setCVValue] = useState(initialValues.cvmethod);
 
   const onCVMethodChange = (event) => {
     setCVValue(event);
     props.change('cvmethodArg', cvMethodsArgs[event].defVal);
-    if(event == "TrainTestSplit" || event == "KFold"){
+    if (event == 'TrainTestSplit' || event == 'KFold') {
       props.change('cvmethodArg', cvMethodsArgs[event].defVal);
-    }
-    else{
+    } else {
       props.change('cvmethodArg', initialValues.cvmethodArg);
     }
   };
-
 
   // The form itself, as being displayed in the DOM
   return (
@@ -279,27 +282,33 @@ const RegressionForm = (props) => {
           />
         </Form.Field>
 
-        {(currentMethodVal != 'Linear' && currentMethodVal != 'Lasso') && <div>
-          <label style={{fontWeight: "bold", textDecoration: "underline"}}>{currentMethodVal} Parameters:</label>
-          <Form.Group widths="equal" style={{paddingTop: "6px"}}>
-            <Form.Field>
-              <label>{methodsArgs[currentMethodVal][0].name}:</label>
-              <Field
-                name="methodArguments.arg1"
-                component="input"
-                type="number"
-              />
-            </Form.Field>
-            {(currentMethodVal != 'KernelRidge') && <Form.Field>
-            <label>{methodsArgs[currentMethodVal][1].name}:</label>
-              <Field
-                name="methodArguments.arg2"
-                component="input"
-                type="number"
-              />
-            </Form.Field>}
-          </Form.Group>
-        </div>}
+        {currentMethodVal != 'Linear' && currentMethodVal != 'Lasso' && (
+          <div>
+            <label style={{ fontWeight: 'bold', textDecoration: 'underline' }}>
+              {currentMethodVal} Parameters:
+            </label>
+            <Form.Group widths="equal" style={{ paddingTop: '6px' }}>
+              <Form.Field>
+                <label>{methodsArgs[currentMethodVal][0].name}:</label>
+                <Field
+                  name="methodArguments.arg1"
+                  component="input"
+                  type="number"
+                />
+              </Form.Field>
+              {currentMethodVal != 'KernelRidge' && (
+                <Form.Field>
+                  <label>{methodsArgs[currentMethodVal][1].name}:</label>
+                  <Field
+                    name="methodArguments.arg2"
+                    component="input"
+                    type="number"
+                  />
+                </Form.Field>
+              )}
+            </Form.Group>
+          </div>
+        )}
 
         <hr></hr>
 
@@ -317,12 +326,13 @@ const RegressionForm = (props) => {
         </Form.Field>
 
         <Form.Field>
-          <label>{cvMethodsArgs[currentCVMethodVal]?cvMethodsArgs[currentCVMethodVal].name:'0.2'}:</label>
-          <Field
-            name="cvmethodArg"
-            component="input"
-            type="number"
-          />
+          <label>
+            {cvMethodsArgs[currentCVMethodVal]
+              ? cvMethodsArgs[currentCVMethodVal].name
+              : '0.2'}
+            :
+          </label>
+          <Field name="cvmethodArg" component="input" type="number" />
         </Form.Field>
 
         <hr />
@@ -355,10 +365,7 @@ const RegressionForm = (props) => {
       <Modal open={saveDialogOpen} onClose={closeSaveDialog}>
         <Modal.Header>Save Model</Modal.Header>
         <Modal.Content>
-          <ModelNameForm
-            ref={saveForm}
-            onSubmit={handleSaveFormSubmit}
-          />
+          <ModelNameForm ref={saveForm} onSubmit={handleSaveFormSubmit} />
         </Modal.Content>
         <Modal.Actions>
           <Button negative onClick={() => closeSaveDialog()}>
@@ -378,7 +385,6 @@ const RegressionForm = (props) => {
   );
 };
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Exporting and sharing this ReduxForm Module

@@ -5,8 +5,7 @@
 
 import elements from '../VisComponents/data/elements';
 
-const ATOM =
-  /^((?:\s*-?\d*\.\d+){3}\s+)([A-Za-z]{1,3})(?=\s|$)((?:\s+-?\d+)*)/;
+const ATOM = /^((?:\s*-?\d*\.\d+){3}\s+)([A-Za-z]{1,3})(?=\s|$)((?:\s+-?\d+)*)/;
 const BOND = /^(?:[ \d]{3}){3,7}/;
 const PROPERTY = /^M {2}(?:CHG|ISO|RAD)(?:\s+-?\d+)+\s*$/;
 
@@ -116,5 +115,7 @@ export default function molStructure(text) {
   if (!version) return undefined;
   const read = version === 'V2000' ? readV2000 : readV3000;
   const structure = read(lines.slice(0, end));
-  return structure && ['', '', '', ...structure, 'M  END', '$$$$', ''].join('\n');
+  return (
+    structure && ['', '', '', ...structure, 'M  END', '$$$$', ''].join('\n')
+  );
 }

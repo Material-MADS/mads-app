@@ -19,26 +19,20 @@
 //-------------------------------------------------------------------------------------------------
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef } from 'react';
 import useDataSourceName from './componentSupport/useDataSourceName';
 import { Card } from 'semantic-ui-react';
-import PropTypes from "prop-types";
+import PropTypes from 'prop-types';
 
 import _ from 'lodash';
-import $ from "jquery";
+import $ from 'jquery';
 import Plotly from 'plotly.js/lib/core';
 import PlotlyTable from 'plotly.js/lib/table';
 import PlotlyScatter from 'plotly.js/lib/scatter';
 import PlotlySurface from 'plotly.js/lib/surface';
 import PlotlyParcoords from 'plotly.js/lib/parcoords';
 
-Plotly.register([
-  PlotlyTable,
-  PlotlyScatter,
-  PlotlySurface,
-  PlotlyParcoords,
-]);
-
+Plotly.register([PlotlyTable, PlotlyScatter, PlotlySurface, PlotlyParcoords]);
 
 import * as loadingActions from '../../actions/loading';
 
@@ -52,15 +46,15 @@ window.Plotly = Plotly;
 //-------------------------------------------------------------------------------------------------
 
 const defaultOptions = {
-  title: "Gaussian Process",
+  title: 'Gaussian Process',
   extent: { width: 450, height: 450 },
   camera: {
-    eye: {x: 1.25, y: 1.25, z: 1.25},
-    up: {x: 0, y: 0, z: 1},
-    center: {x: 0, y: 0, z: 0},
+    eye: { x: 1.25, y: 1.25, z: 1.25 },
+    up: { x: 0, y: 0, z: 1 },
+    center: { x: 0, y: 0, z: 0 },
   },
   margin: { l: 10, r: 10, b: 10, t: 30, pad: 2 },
-  modebar: { orientation: 'h'},
+  modebar: { orientation: 'h' },
   displayModeBar: 'hover',
   modeBarButtonsToRemove: [], //[toImage, zoom3d, pan3d, orbitRotation, tableRotation, resetCameraDefault3d, resetCameraLastSave3d, hoverClosest3d]
   displaylogo: true,
@@ -69,69 +63,84 @@ const defaultOptions = {
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Get Chart Data
 // Support Method that extracts and prepare the provided data for the VisComp
 //-------------------------------------------------------------------------------------------------
-function getChartData(data, options, information, featureColumns, targetColumn) {
+function getChartData(
+  data,
+  options,
+  information,
+  featureColumns,
+  targetColumn
+) {
   //The number of feature columns is two
   if (_.isEmpty(data)) {
-    var cData = [{
-      type: 'surface',
-      x: [[0.1, 0.2]],
-      y: [[0.1, 0.2]],
-      z: [[0.1, 0.2]],
-    },];
+    var cData = [
+      {
+        type: 'surface',
+        x: [[0.1, 0.2]],
+        y: [[0.1, 0.2]],
+        z: [[0.1, 0.2]],
+      },
+    ];
   } else {
     if (information === 'Proposed experimental conditions') {
-      var cData = [{
-        type: 'table',
-        header: {
-          values: data.bayesian_optimization.header_values,
-          align: "center",
-          line: {width: 1, color: 'black'},
-          fill: {color: "grey"},
-          font: {family: "Arial", size: 13, color: "white"}
+      var cData = [
+        {
+          type: 'table',
+          header: {
+            values: data.bayesian_optimization.header_values,
+            align: 'center',
+            line: { width: 1, color: 'black' },
+            fill: { color: 'grey' },
+            font: { family: 'Arial', size: 13, color: 'white' },
+          },
+          cells: {
+            values: data.bayesian_optimization.values,
+            align: 'center',
+            line: { color: 'black', width: 1 },
+            font: { family: 'Arial', size: 12, color: ['black'] },
+          },
         },
-        cells: {
-          values: data.bayesian_optimization.values,
-          align: "center",
-          line: {color: "black", width: 1},
-          font: {family: "Arial", size: 12, color: ["black"]},
-
-        }
-      }]
+      ];
     } else {
       if (featureColumns.length === 1) {
         const x = featureColumns[0].column;
-        var cData = [{
-          type: 'scatter',
-          x: data.feature_columns[x],
-          y: data[targetColumn][information],
-          mode: 'lines'
-        }]
-      }
-      else if (featureColumns.length === 2){
+        var cData = [
+          {
+            type: 'scatter',
+            x: data.feature_columns[x],
+            y: data[targetColumn][information],
+            mode: 'lines',
+          },
+        ];
+      } else if (featureColumns.length === 2) {
         const x = featureColumns[0].column;
         const y = featureColumns[1].column;
-        var cData = [{
-          type: 'surface',
-          x: data.feature_columns[x],
-          y: data.feature_columns[y],
-          z: data[targetColumn][information],
-        }]
-      }
-      else {
+        var cData = [
+          {
+            type: 'surface',
+            x: data.feature_columns[x],
+            y: data.feature_columns[y],
+            z: data[targetColumn][information],
+          },
+        ];
+      } else {
         let dimensions = [];
-        Object.keys(data.feature_columns).forEach(key => {
-          dimensions.push({label: key, values: data.feature_columns[key]});
-        })
-        dimensions.push({label: information, values: data[targetColumn][information]});
-        var cData = [{
-          type: 'parcoords',
-          dimensions: dimensions,
-        }];
+        Object.keys(data.feature_columns).forEach((key) => {
+          dimensions.push({ label: key, values: data.feature_columns[key] });
+        });
+        dimensions.push({
+          label: information,
+          values: data[targetColumn][information],
+        });
+        var cData = [
+          {
+            type: 'parcoords',
+            dimensions: dimensions,
+          },
+        ];
       }
     }
   }
@@ -139,12 +148,18 @@ function getChartData(data, options, information, featureColumns, targetColumn) 
 }
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Get Chart Layout
 // Support Method that extracts and prepare the provided layout settings for the VisComp
 //-------------------------------------------------------------------------------------------------
-function getChartLayout(data, options, currentDataSourceName, information, featureColumns, targetColumn) {
+function getChartLayout(
+  data,
+  options,
+  currentDataSourceName,
+  information,
+  featureColumns,
+  targetColumn
+) {
   const params = Object.assign({}, defaultOptions, options);
   const margin = {
     l: params.margin.l,
@@ -152,10 +167,10 @@ function getChartLayout(data, options, currentDataSourceName, information, featu
     b: params.margin.b,
     t: params.margin.t,
     pad: params.margin.pad,
-  }
+  };
   const modebar = {
     orientation: params.modebar.orientation,
-  }
+  };
 
   if (_.isEmpty(data)) {
     var cLayout = {
@@ -166,18 +181,17 @@ function getChartLayout(data, options, currentDataSourceName, information, featu
       },
       modebar: modebar,
       margin: margin,
-    }
+    };
   } else {
     if (information === 'Proposed experimental conditions') {
       var cLayout = {
         autosize: true,
-        title: "The top 10% percentile of Expected Improvement",
+        title: 'The top 10% percentile of Expected Improvement',
         width: params.extent.width,
         height: params.extent.height,
         modebar: modebar,
         margin: margin,
-
-      }
+      };
     } else {
       if (featureColumns.length === 1) {
         var cLayout = {
@@ -185,25 +199,25 @@ function getChartLayout(data, options, currentDataSourceName, information, featu
           width: params.extent.width,
           height: params.extent.height,
           title: {
-            text: params.title + " <br> " + information,
+            text: params.title + ' <br> ' + information,
           },
           xaxis: {
             title: featureColumns[0].column,
-            nticks: 10
+            nticks: 10,
           },
           yaxis: {
             title: targetColumn,
             nticks: 10,
           },
           modebar: modebar,
-        }
+        };
       } else if (featureColumns.length === 2) {
         var cLayout = {
           autosize: true,
           width: params.extent.width,
           height: params.extent.height,
           title: {
-            text: params.title + " <br> " + information,
+            text: params.title + ' <br> ' + information,
           },
           scene: {
             xaxis: {
@@ -233,12 +247,11 @@ function getChartLayout(data, options, currentDataSourceName, information, featu
           width: params.extent.width,
           height: params.extent.height,
           title: {
-            text: params.title + " <br> " + targetColumn,
+            text: params.title + ' <br> ' + targetColumn,
           },
           modebar: modebar,
         };
       }
-
     }
   }
 
@@ -263,7 +276,6 @@ function getChartConfig(options) {
 }
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component Creation Method
 //-------------------------------------------------------------------------------------------------
@@ -278,10 +290,9 @@ export default function GaussianProcess({
   isPropSheetOpen,
   actions,
 }) {
-
   // Initiation of the VizComp
   const rootNode = useRef(null);
-  let internalData = data
+  let internalData = data;
   let internalOptions = options;
   let internalInformation = information;
   let internalFeatureColumns = featureColumns;
@@ -291,59 +302,85 @@ export default function GaussianProcess({
 
   // Create the VizComp based on the incoming parameters
   const createChart = async () => {
-    if(actions){ actions.setLoadingState(true); }
-    let sData = getChartData(internalData, internalOptions, internalInformation, internalFeatureColumns, internalTargetColumn);
-    let layout = getChartLayout(internalData, internalOptions, currentDataSourceName, internalInformation, internalFeatureColumns, internalTargetColumn);
-    let config = getChartConfig(internalOptions)
+    if (actions) {
+      actions.setLoadingState(true);
+    }
+    let sData = getChartData(
+      internalData,
+      internalOptions,
+      internalInformation,
+      internalFeatureColumns,
+      internalTargetColumn
+    );
+    let layout = getChartLayout(
+      internalData,
+      internalOptions,
+      currentDataSourceName,
+      internalInformation,
+      internalFeatureColumns,
+      internalTargetColumn
+    );
+    let config = getChartConfig(internalOptions);
 
     loadingActions.setLoadingState(true);
-    $(function(){
-      Plotly.react(rootNode.current, sData, layout, config).then(function() {
-        // Save camera if needed
-        if (featureColumns == 2) {internalOptions["camera"] = (rootNode.current).layout.scene.camera;}
-      })
-      .finally(function() {
-        if(actions){ actions.setLoadingState(false); }
+    $(function () {
+      Plotly.react(rootNode.current, sData, layout, config)
+        .then(function () {
+          // Save camera if needed
+          if (featureColumns == 2) {
+            internalOptions['camera'] = rootNode.current.layout.scene.camera;
+          }
+        })
+        .finally(function () {
+          if (actions) {
+            actions.setLoadingState(false);
+          }
 
-        // 🧠 Delay canvas styling until after DOM paint
-        requestAnimationFrame(() => {
-          document.querySelectorAll('.js-plotly-plot canvas').forEach(c => {
-            c.style.position = 'relative';
-            c.style.zIndex = '9999';
-            // c.style.border = '4px solid red';
-            c.style.opacity = '1';
-            c.style.visibility = 'visible';
+          // 🧠 Delay canvas styling until after DOM paint
+          requestAnimationFrame(() => {
+            document.querySelectorAll('.js-plotly-plot canvas').forEach((c) => {
+              c.style.position = 'relative';
+              c.style.zIndex = '9999';
+              // c.style.border = '4px solid red';
+              c.style.opacity = '1';
+              c.style.visibility = 'visible';
+            });
           });
         });
-      });
     });
-    };
+  };
 
   // Clear away the VizComp
-  const clearChart = () => { /* Called when component is deleted */ };
+  const clearChart = () => {
+    /* Called when component is deleted */
+  };
 
   // Only called at init and set our final exit function
   useEffect(() => {
-    return () => { clearChart(); };
+    return () => {
+      clearChart();
+    };
   }, []);
 
   // Recreate the chart if the data and settings change
   useEffect(() => {
-    if(isPropSheetOpen){ return; }
+    if (isPropSheetOpen) {
+      return;
+    }
 
     // Clear away all data if requested
-    if(data.resetRequest){
-      internalOptions.title = "";
+    if (data.resetRequest) {
+      internalOptions.title = '';
       if (featureColumns == 1) {
-        internalFeatureColumns[0].column = "x";
-        internalTargetColumn = "y";
+        internalFeatureColumns[0].column = 'x';
+        internalTargetColumn = 'y';
       } else if (featureColumns == 2) {
-        internalFeatureColumns[0].column = "x";
-        internalFeatureColumns[1].column = "y";
-        internalTargetColumn = "z"
+        internalFeatureColumns[0].column = 'x';
+        internalFeatureColumns[1].column = 'y';
+        internalTargetColumn = 'z';
       } else {
-        internalFeatureColumns = []
-        internalTargetColumn = ''
+        internalFeatureColumns = [];
+        internalTargetColumn = '';
       }
       delete data.resetRequest;
     }
@@ -352,23 +389,22 @@ export default function GaussianProcess({
   }, [data, options]);
 
   useEffect(() => {
-    if(isPropSheetOpen){ return; }
+    if (isPropSheetOpen) {
+      return;
+    }
     createChart();
   }, [selectedIndices, colorTags]);
 
   // Add the VizComp to the DOM
-  return (
-    <div ref={rootNode} />
-  );
+  return <div ref={rootNode} />;
 }
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component's Allowed and expected Property Types
 //-------------------------------------------------------------------------------------------------
 GaussianProcess.propTypes = {
-  data: PropTypes.shape({ }),
+  data: PropTypes.shape({}),
   information: PropTypes.string,
   featureColumns: PropTypes.array,
   targetColumn: PropTypes.string,
@@ -384,7 +420,6 @@ GaussianProcess.propTypes = {
   }),
 };
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component's default initial start Property Values

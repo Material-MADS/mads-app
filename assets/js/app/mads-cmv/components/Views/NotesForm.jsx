@@ -35,14 +35,7 @@ const quillModules = {
   ],
 };
 
-const quillFormats = [
-  'bold',
-  'italic',
-  'underline',
-  'list',
-  'bullet',
-  'link',
-];
+const quillFormats = ['bold', 'italic', 'underline', 'list', 'bullet', 'link'];
 
 const getCurrentTimestamp = () => {
   return new Date().toLocaleString();
@@ -99,17 +92,15 @@ const ensureDefaultOptions = (initialValues, defaultOptions) => {
 };
 
 const NotesForm = (props) => {
-  const {
-    handleSubmit,
-    initialValues,
-    defaultOptions,
-    change,
-  } = props;
+  const { handleSubmit, initialValues, defaultOptions, change } = props;
 
   ensureDefaultOptions(initialValues, defaultOptions);
 
-  const created = initialValues.options.created || 'Automatically set when note is created';
-  const modified = initialValues.options.modified || 'Automatically updated when note content changes';
+  const created =
+    initialValues.options.created || 'Automatically set when note is created';
+  const modified =
+    initialValues.options.modified ||
+    'Automatically updated when note content changes';
 
   const updateModified = () => {
     change('options.modified', getCurrentTimestamp());
@@ -117,7 +108,6 @@ const NotesForm = (props) => {
 
   return (
     <Form onSubmit={handleSubmit}>
-
       <Form.Field>
         <label>
           Title{' '}
@@ -161,20 +151,12 @@ const NotesForm = (props) => {
             size="small"
           />
         </label>
-        <Field
-          name="options.noteColor"
-          component={inputTrad}
-          type="color"
-        />
+        <Field name="options.noteColor" component={inputTrad} type="color" />
       </Form.Field>
 
       <Form.Field>
         <label>Text Color</label>
-        <Field
-          name="options.textColor"
-          component={inputTrad}
-          type="color"
-        />
+        <Field name="options.textColor" component={inputTrad} type="color" />
       </Form.Field>
 
       <Form.Field>
@@ -220,10 +202,19 @@ const NotesForm = (props) => {
 
       <Form.Group widths="equal">
         <label>Extent:</label>
-        <Field fluid name="options.extent.width" component={Input} placeholder="Width" />
-        <Field fluid name="options.extent.height" component={Input} placeholder="Height" />
+        <Field
+          fluid
+          name="options.extent.width"
+          component={Input}
+          placeholder="Width"
+        />
+        <Field
+          fluid
+          name="options.extent.height"
+          component={Input}
+          placeholder="Height"
+        />
       </Form.Group>
-
     </Form>
   );
 };

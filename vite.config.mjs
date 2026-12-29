@@ -29,7 +29,10 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 // the "More" page links to. Add the notices that Vite cannot find, and stop
 // the build when a package without a license text is not among them.
 const licenseFile = 'third-party-licenses.txt';
-const handWrittenLicenses = path.join(root, 'assets/vendors/third-party-licenses.md');
+const handWrittenLicenses = path.join(
+  root,
+  'assets/vendors/third-party-licenses.md'
+);
 const completeLicenses = () => ({
   name: 'complete-licenses',
   enforce: 'post',
@@ -39,12 +42,20 @@ const completeLicenses = () => ({
       const asset = bundle[licenseFile];
       if (!asset) this.error(`Vite did not write ${licenseFile}`);
       const notices = readFileSync(handWrittenLicenses, 'utf8');
-      const listed = new Set([...notices.matchAll(/^- ([^\s:]+)/gm)].map(([, name]) => name));
-      const missing = [...String(asset.source).matchAll(/^## (\S+) - \d.*\n+(?=## \S+ - \d|$(?![^]))/gm)]
+      const listed = new Set(
+        [...notices.matchAll(/^- ([^\s:]+)/gm)].map(([, name]) => name)
+      );
+      const missing = [
+        ...String(asset.source).matchAll(
+          /^## (\S+) - \d.*\n+(?=## \S+ - \d|$(?![^]))/gm
+        ),
+      ]
         .map(([, name]) => name)
         .filter((name) => !listed.has(name));
       if (missing.length) {
-        this.error(`No license text for ${missing.join(', ')}: add it to ${handWrittenLicenses}`);
+        this.error(
+          `No license text for ${missing.join(', ')}: add it to ${handWrittenLicenses}`
+        );
       }
       asset.source = `${asset.source}\n${notices}`;
     },
@@ -52,7 +63,9 @@ const completeLicenses = () => ({
 });
 
 // Read from .env as Django does (madsapp/settings/local_base.py).
-const devServerPort = Number(loadEnv('', root, 'DEV_SERVER_').DEV_SERVER_PORT || 3000);
+const devServerPort = Number(
+  loadEnv('', root, 'DEV_SERVER_').DEV_SERVER_PORT || 3000
+);
 
 // Django serves the build from assets/bundles (STATICFILES_DIRS is assets)
 // and finds the files through the manifest (django-vite). The dev server

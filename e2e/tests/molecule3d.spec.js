@@ -77,30 +77,33 @@ const picture = async (view) => {
       height: box.height - top - 2,
     },
   });
-  return page.evaluate(async (source) => {
-    const image = new Image();
-    image.src = source;
-    await image.decode();
-    const canvas = document.createElement('canvas');
-    canvas.width = image.width;
-    canvas.height = image.height;
-    const context = canvas.getContext('2d');
-    context.drawImage(image, 0, 0);
-    const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
-    const out = { drawn: 0, purple: 0, green: 0, orange: 0, sum: 0 };
-    for (let i = 0; i < data.length; i += 4) {
-      const [r, g, b] = data.slice(i, i + 3);
-      if (Math.min(r, g, b) < 235) {
-        out.drawn += 1;
-        if (r > 60 && b > 60 && g < 0.4 * r && g < 0.4 * b) out.purple += 1;
-        if (g > 80 && r < 0.6 * g && b < 0.6 * g) out.green += 1;
-        if (r > 120 && g > 0.45 * r && g < 0.9 * r && b < 0.5 * r)
-          out.orange += 1;
-        out.sum = (out.sum * 31 + i + r + g + b) % 1e9;
+  return page.evaluate(
+    async (source) => {
+      const image = new Image();
+      image.src = source;
+      await image.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = image.width;
+      canvas.height = image.height;
+      const context = canvas.getContext('2d');
+      context.drawImage(image, 0, 0);
+      const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
+      const out = { drawn: 0, purple: 0, green: 0, orange: 0, sum: 0 };
+      for (let i = 0; i < data.length; i += 4) {
+        const [r, g, b] = data.slice(i, i + 3);
+        if (Math.min(r, g, b) < 235) {
+          out.drawn += 1;
+          if (r > 60 && b > 60 && g < 0.4 * r && g < 0.4 * b) out.purple += 1;
+          if (g > 80 && r < 0.6 * g && b < 0.6 * g) out.green += 1;
+          if (r > 120 && g > 0.45 * r && g < 0.9 * r && b < 0.5 * r)
+            out.orange += 1;
+          out.sum = (out.sum * 31 + i + r + g + b) % 1e9;
+        }
       }
-    }
-    return out;
-  }, `data:image/png;base64,${png.toString('base64')}`);
+      return out;
+    },
+    `data:image/png;base64,${png.toString('base64')}`
+  );
 };
 
 const load = async (page, name, text) => {
@@ -331,16 +334,26 @@ test('a saved molecule opens with its settings', async ({ userPage: page }) => {
   );
 });
 
-test('a saved color cannot load a picture from another site', async ({ userPage: page }) => {
+test('a saved color cannot load a picture from another site', async ({
+  userPage: page,
+}) => {
   const outside = 'https://pictures.example.com';
   const requests = [];
   await page.route(`${outside}/**`, (route) => {
     requests.push(route.request().url());
     return route.abort();
   });
-  const sources = await (await page.request.get('/datamanagement/api/datasource/')).json();
-  const main = await (await page.request.get(`/datamanagement/datasources/${sources[0].id}/content`)).json();
-  const { value: token } = (await page.context().cookies()).find(({ name }) => name === 'csrftoken');
+  const sources = await (
+    await page.request.get('/datamanagement/api/datasource/')
+  ).json();
+  const main = await (
+    await page.request.get(
+      `/datamanagement/datasources/${sources[0].id}/content`
+    )
+  ).json();
+  const { value: token } = (await page.context().cookies()).find(
+    ({ name }) => name === 'csrftoken'
+  );
   const picture = (name) => `url(${outside}/${name}.png)`;
   const view = (id, options) => ({
     id,
@@ -366,7 +379,11 @@ test('a saved color cannot load a picture from another site', async ({ userPage:
           view('1', { bkgCol: picture('solid') }),
           view('2', {
             bkgGradientEnabled: true,
-            bkgGradientCols: ['white', `red), ${picture('gradient')}, linear-gradient(red`, 'blue'],
+            bkgGradientCols: [
+              'white',
+              `red), ${picture('gradient')}, linear-gradient(red`,
+              'blue',
+            ],
           }),
         ],
       },

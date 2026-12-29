@@ -28,12 +28,13 @@ import GapMinderForm from './GapMinderForm';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The View Class for this Visualization Component
 //-------------------------------------------------------------------------------------------------
-export default class GapMinderView extends withCommandInterface(GapMinder, GapMinderForm) {
-
+export default class GapMinderView extends withCommandInterface(
+  GapMinder,
+  GapMinderForm
+) {
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, view, updateView, colorTags, actions, dataset } = this.props;
@@ -43,7 +44,7 @@ export default class GapMinderView extends withCommandInterface(GapMinder, GapMi
     let theData = dataset.main.data;
 
     newValues = convertExtentValues(newValues);
-    newValues.data = {data: theData};
+    newValues.data = { data: theData };
 
     updateView(id, newValues);
   };
@@ -52,11 +53,17 @@ export default class GapMinderView extends withCommandInterface(GapMinder, GapMi
   mapData = (dataset) => {
     let data = {};
 
-    var dataFields = this.props.dataset.main.schema ? this.props.dataset.main.schema.fields.map(a => a.name) : [];
+    var dataFields = this.props.dataset.main.schema
+      ? this.props.dataset.main.schema.fields.map((a) => a.name)
+      : [];
     var currUsedField = this.props.view.settings.options.requiredFields;
 
-    if (dataFields.length > 0 && currUsedField != undefined && !dataFields.some(e => e === currUsedField[0])) {
-      if(this.props.view.settings){
+    if (
+      dataFields.length > 0 &&
+      currUsedField != undefined &&
+      !dataFields.some((e) => e === currUsedField[0])
+    ) {
+      if (this.props.view.settings) {
         this.props.view.settings.data = {};
         this.props.view.settings.options = {};
       }

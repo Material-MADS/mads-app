@@ -23,19 +23,18 @@ import { config } from './ViewCatalog';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Create View
 // Method that creates a instance of the 'View' Class and returns it
 //-------------------------------------------------------------------------------------------------
 const createView = (type, id, duplicateSettings) => {
-  const viewSettings = {...(config.find((v) => v.type === type))};
+  const viewSettings = { ...config.find((v) => v.type === type) };
   if (id) {
     viewSettings.id = id;
   }
 
   if (duplicateSettings) {
-    viewSettings.settings = {...duplicateSettings}
+    viewSettings.settings = { ...duplicateSettings };
   }
   const v = new View(viewSettings);
   return v;

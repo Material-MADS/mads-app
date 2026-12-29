@@ -25,7 +25,9 @@ test('a table shows the rows of the data source', async ({ userPage }) => {
   await expect(table).toContainText('700');
 });
 
-test('a histogram is calculated on the server, saved and restored', async ({ userPage }) => {
+test('a histogram is calculated on the server, saved and restored', async ({
+  userPage,
+}) => {
   const workspace = new WorkspacePage(userPage);
   await workspace.openNew();
   await workspace.selectDataSource(DATA_SOURCE);
@@ -53,24 +55,32 @@ test('a histogram is calculated on the server, saved and restored', async ({ use
 
   await test.step('open it again from the list', async () => {
     await userPage.goto('/analysis/');
-    const compared = userPage.waitForResponse('**/datamanagement/datasources/*/content');
+    const compared = userPage.waitForResponse(
+      '**/datamanagement/datasources/*/content'
+    );
     await userPage.getByRole('link', { name }).first().click();
     await (await compared).finished();
     await expect(workspace.views).toHaveCount(1);
-    await expect.poll(() => coloredPixels(workspace.views)).toBeGreaterThan(1000);
+    await expect
+      .poll(() => coloredPixels(workspace.views))
+      .toBeGreaterThan(1000);
     // No "Data source changed" message: the saved data still matches.
     await expect(workspace.dialog).toBeHidden();
 
     await workspace.openSettings(workspace.views);
     await expect(workspace.dialog.locator('[name="bins"]')).toHaveValue('4');
-    await expect(workspace.dialog.locator('[name="targetColumns"] a.label')).toHaveText('temperature');
+    await expect(
+      workspace.dialog.locator('[name="targetColumns"] a.label')
+    ).toHaveText('temperature');
   });
 });
 
 // Workspaces saved before the views could be moved, and views that were
 // never moved, have no position ("rgl"). Such a workspace once opened as an
 // empty page: sorting the views by position read rgl.y of undefined.
-test('a workspace whose views have no saved position opens', async ({ userPage }) => {
+test('a workspace whose views have no saved position opens', async ({
+  userPage,
+}) => {
   const workspace = new WorkspacePage(userPage);
   const errors = [];
   userPage.on('pageerror', (error) => errors.push(error.message));
@@ -82,17 +92,35 @@ test('a workspace whose views have no saved position opens', async ({ userPage }
   await workspace.save(name);
   const url = userPage.url();
 
-  execFileSync('docker', ['compose', 'exec', '-T', '-u', 'app', 'app', 'python', 'manage.py', 'shell', '-c', [
-    'from analysis.models import Workspace',
-    `w = Workspace.objects.get(name=${JSON.stringify(name)})`,
-    'views = w.contents["views"]',
-    'assert len(views) == 2, views',
-    '[v.pop("rgl", None) for v in views]',
-    'w.save()',
-  ].join('\n')], { cwd: e2eDir });
+  execFileSync(
+    'docker',
+    [
+      'compose',
+      'exec',
+      '-T',
+      '-u',
+      'app',
+      'app',
+      'python',
+      'manage.py',
+      'shell',
+      '-c',
+      [
+        'from analysis.models import Workspace',
+        `w = Workspace.objects.get(name=${JSON.stringify(name)})`,
+        'views = w.contents["views"]',
+        'assert len(views) == 2, views',
+        '[v.pop("rgl", None) for v in views]',
+        'w.save()',
+      ].join('\n'),
+    ],
+    { cwd: e2eDir }
+  );
 
   await userPage.goto(url);
   await expect(workspace.views).toHaveCount(2);
-  await expect(userPage.getByRole('button', { name: 'Add View' })).toBeVisible();
+  await expect(
+    userPage.getByRole('button', { name: 'Add View' })
+  ).toBeVisible();
   expect(errors).toEqual([]);
 });

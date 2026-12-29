@@ -17,9 +17,9 @@
 .nodeLabel {
   position: absolute;
   color: rgb(88, 12, 12);
-  font-size: 1.0em;
+  font-size: 1em;
   font-weight: bold;
-  text-shadow: 1px 1px rgba(0,0,0,0.5);
+  text-shadow: 1px 1px rgba(0, 0, 0, 0.5);
   pointer-events: none;
 }
 /*-----------------------------------------------------------------------------------------------*/
@@ -30,7 +30,7 @@
   color: rgb(35, 12, 88);
   font-size: 0.6em;
   font-weight: bold;
-  text-shadow: 1px 1px rgba(0,0,0,0.5);
+  text-shadow: 1px 1px rgba(0, 0, 0, 0.5);
   pointer-events: none;
 }
 /*-----------------------------------------------------------------------------------------------*/

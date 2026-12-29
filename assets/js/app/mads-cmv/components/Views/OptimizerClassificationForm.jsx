@@ -25,14 +25,13 @@ import { Button, Confirm, Form, Modal } from 'semantic-ui-react';
 import MultiSelectDropdown from '../FormFields/MultiSelectDropdown';
 import SemanticDropdown from '../FormFields/Dropdown';
 import Input from '../FormFields/Input';
-import InputRequired from '../FormFields/InputRequired'
+import InputRequired from '../FormFields/InputRequired';
 import Checkbox from '../FormFields/Checkbox';
 import ModelNameForm from './ModelNameForm';
 
 import api from '../../api';
 
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Form Support Methods that manages various individual form fields that requires some form of
@@ -47,25 +46,30 @@ const getDropdownOptions = (list) =>
 
 //=======================
 const setSubmitButtonDisable = (disableState) => {
-  if (disableState) { $(".ui.positive.button").prop('disabled', true); }
-  else{ $(".ui.positive.button").prop('disabled', false); }
-}
+  if (disableState) {
+    $('.ui.positive.button').prop('disabled', true);
+  } else {
+    $('.ui.positive.button').prop('disabled', false);
+  }
+};
 //=======================
 
 //=======================
 const validate = (values) => {
   const errors = {};
-  if (!values.featureColumns || values.featureColumns=="") {
+  if (!values.featureColumns || values.featureColumns == '') {
     errors.featureColumns = 'Required';
   }
-  if (!values.targetColumn || values.targetColumn=="") {
+  if (!values.targetColumn || values.targetColumn == '') {
     errors.targetColumn = 'Required';
   }
-  if (!values.positiveLabel || values.positiveLabel=="") {
+  if (!values.positiveLabel || values.positiveLabel == '') {
     errors.positiveLabel = 'Required';
   }
 
-  setSubmitButtonDisable(errors.featureColumns || errors.targetColumn || errors.positiveLabel);
+  setSubmitButtonDisable(
+    errors.featureColumns || errors.targetColumn || errors.positiveLabel
+  );
 
   return errors;
 };
@@ -95,47 +99,51 @@ const OptimizerClassificationForm = (props) => {
     props: { style: '' },
   }));
 
-  const methods = ['Circus', 'Morgan_fingerprints', 'Morgan_features',
-                   'RDKit_Fingerprints', 'RDKit_Linear_Fingerprints', 'Layered', 'Avalon',
-                   'Torsion', 'Atom_Pairs', 'Linear_fragments', 'Mordred_2D'];
+  const methods = [
+    'Circus',
+    'Morgan_fingerprints',
+    'Morgan_features',
+    'RDKit_Fingerprints',
+    'RDKit_Linear_Fingerprints',
+    'Layered',
+    'Avalon',
+    'Torsion',
+    'Atom_Pairs',
+    'Linear_fragments',
+    'Mordred_2D',
+  ];
   const methodsArgs = {
     Circus: [
       { name: 'Lower', defVal: 0 },
       { name: 'Upper', defVal: 3 },
-      { name: 'Use stereo fragments', defVal: 'no' }
+      { name: 'Use stereo fragments', defVal: 'no' },
     ],
     Morgan_fingerprints: [
       { name: '#Bits', defVal: 1024 },
-      { name: 'Radius', defVal: 2 }
+      { name: 'Radius', defVal: 2 },
     ],
     Morgan_features: [
       { name: '#Bits', defVal: 1024 },
-      { name: 'Radius', defVal: 2 }
+      { name: 'Radius', defVal: 2 },
     ],
     RDKit_Fingerprints: [
       { name: '#Bits', defVal: 1024 },
-      { name: 'Radius', defVal: 3 }
+      { name: 'Radius', defVal: 3 },
     ],
     RDKit_Linear_Fingerprints: [
       { name: '#Bits', defVal: 1024 },
-      { name: 'Radius', defVal: 3 }
+      { name: 'Radius', defVal: 3 },
     ],
     Layered: [
       { name: '#Bits', defVal: 1024 },
-      { name: 'Radius', defVal: 3 }
+      { name: 'Radius', defVal: 3 },
     ],
-    Avalon: [
-      { name: '#Bits', defVal: 1024 },
-    ],
-    Torsion: [
-      { name: '#Bits', defVal: 1024 },
-    ],
-    Atom_Pairs: [
-      { name: '#Bits', defVal: 1024 },
-    ],
+    Avalon: [{ name: '#Bits', defVal: 1024 }],
+    Torsion: [{ name: '#Bits', defVal: 1024 }],
+    Atom_Pairs: [{ name: '#Bits', defVal: 1024 }],
     Linear_fragments: [
       { name: 'Lower', defVal: 2 },
-      { name: 'Upper', defVal: 5 }
+      { name: 'Upper', defVal: 5 },
     ],
     Mordred_2D: [],
   };
@@ -221,27 +229,23 @@ const OptimizerClassificationForm = (props) => {
     }
   };
 
-  const [currentMethodVal, setValue] = useState(
-    initialValues.method
-  );
+  const [currentMethodVal, setValue] = useState(initialValues.method);
 
   const onMethodChange = (event) => {
     setValue(event);
-    if(event != "Mordred_2D"){
+    if (event != 'Mordred_2D') {
       props.change('methodArguments.arg1', methodsArgs[event][0].defVal);
-      if(event != "Avalon" && event != "Torsion" && event != "Atom_Pairs"){
+      if (event != 'Avalon' && event != 'Torsion' && event != 'Atom_Pairs') {
         props.change('methodArguments.arg2', methodsArgs[event][1].defVal);
       }
-    }
-    else{
+    } else {
       props.change('methodArguments.arg1', initialValues.methodArguments.arg1);
       props.change('methodArguments.arg2', initialValues.methodArguments.arg2);
     }
-    if(event == 'Circus'){
+    if (event == 'Circus') {
       props.change('methodArguments.arg3', initialValues.methodArguments.arg3);
-    };
+    }
   };
-
 
   // The form itself, as being displayed in the DOM
   return (
@@ -271,35 +275,43 @@ const OptimizerClassificationForm = (props) => {
           />
         </Form.Field>
 
-        {(currentMethodVal != 'Mordred_2D') && <div>
-          <Form.Group widths="equal" style={{paddingTop: "6px"}}>
-            <Form.Field>
-              <label>{methodsArgs[currentMethodVal][0].name}</label>
-              <Field
-                name="methodArguments.arg1"
-                component="input"
-                type="number"
-              />
-            </Form.Field>
-            {(currentMethodVal != 'Avalon' && currentMethodVal != 'Torsion' && currentMethodVal != 'Atom_Pairs') && <Form.Field>
-            <label>{methodsArgs[currentMethodVal][1].name}</label>
-              <Field
-                name="methodArguments.arg2"
-                component="input"
-                type="number"
-              />
-            </Form.Field>}
-            {(currentMethodVal == 'Circus') && <Form.Field>
-            <label>{methodsArgs[currentMethodVal][2].name}</label>
-              <Field
-                name="methodArguments.arg3"
-                component={SemanticDropdown}
-                placeholder="Yes/No/Both"
-                options={getDropdownOptions(Circus_keep_stereo_options)}
-              />
-            </Form.Field>}
-          </Form.Group>
-        </div>}
+        {currentMethodVal != 'Mordred_2D' && (
+          <div>
+            <Form.Group widths="equal" style={{ paddingTop: '6px' }}>
+              <Form.Field>
+                <label>{methodsArgs[currentMethodVal][0].name}</label>
+                <Field
+                  name="methodArguments.arg1"
+                  component="input"
+                  type="number"
+                />
+              </Form.Field>
+              {currentMethodVal != 'Avalon' &&
+                currentMethodVal != 'Torsion' &&
+                currentMethodVal != 'Atom_Pairs' && (
+                  <Form.Field>
+                    <label>{methodsArgs[currentMethodVal][1].name}</label>
+                    <Field
+                      name="methodArguments.arg2"
+                      component="input"
+                      type="number"
+                    />
+                  </Form.Field>
+                )}
+              {currentMethodVal == 'Circus' && (
+                <Form.Field>
+                  <label>{methodsArgs[currentMethodVal][2].name}</label>
+                  <Field
+                    name="methodArguments.arg3"
+                    component={SemanticDropdown}
+                    placeholder="Yes/No/Both"
+                    options={getDropdownOptions(Circus_keep_stereo_options)}
+                  />
+                </Form.Field>
+              )}
+            </Form.Group>
+          </div>
+        )}
 
         <Form.Field>
           <label>Numerical column(s)</label>
@@ -359,7 +371,7 @@ const OptimizerClassificationForm = (props) => {
           />
         </Form.Field>
 
-        <Form.Group widths="equal" style={{paddingTop: "6px"}}>
+        <Form.Group widths="equal" style={{ paddingTop: '6px' }}>
           <Form.Field>
             <label>#CV splits (2-20)</label>
             <Field
@@ -392,11 +404,13 @@ const OptimizerClassificationForm = (props) => {
           </Form.Field>
         </Form.Group>
 
-
         <hr />
         <h4>Prediction</h4>
-        <p>You can set a part of the data as external prediction set. In this case, this data will not be used to build the model,
-           but rather be predicted with the optimized, then rebuilt, model.</p>
+        <p>
+          You can set a part of the data as external prediction set. In this
+          case, this data will not be used to build the model, but rather be
+          predicted with the optimized, then rebuilt, model.
+        </p>
         <Form.Group widths="equal">
           <Form.Field>
             <Field
@@ -438,8 +452,11 @@ const OptimizerClassificationForm = (props) => {
 
         <hr />
         <h4>Save model</h4>
-        <p>This option allows to save a model (re)built with the parameters of the best model obtained by the optimizer.
-        Model optimization should be run once before being able to be saved.</p>
+        <p>
+          This option allows to save a model (re)built with the parameters of
+          the best model obtained by the optimizer. Model optimization should be
+          run once before being able to be saved.
+        </p>
 
         <Button
           color="blue"
@@ -453,10 +470,7 @@ const OptimizerClassificationForm = (props) => {
       <Modal open={saveDialogOpen} onClose={closeSaveDialog}>
         <Modal.Header>Save Model</Modal.Header>
         <Modal.Content>
-          <ModelNameForm
-            ref={saveForm}
-            onSubmit={handleSaveFormSubmit}
-          />
+          <ModelNameForm ref={saveForm} onSubmit={handleSaveFormSubmit} />
         </Modal.Content>
         <Modal.Actions>
           <Button negative onClick={() => closeSaveDialog()}>
@@ -476,7 +490,6 @@ const OptimizerClassificationForm = (props) => {
   );
 };
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Exporting and sharing this ReduxForm Module

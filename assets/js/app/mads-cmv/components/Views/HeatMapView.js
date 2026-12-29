@@ -28,12 +28,10 @@ import HeatMapForm from './HeatMapForm';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The View Class for this Visualization Component
 //-------------------------------------------------------------------------------------------------
 class HeatMapView extends withCommandInterface(HeatMap, HeatMapForm) {
-
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, view, updateView, colorTags, actions, dataset } = this.props;
@@ -50,37 +48,58 @@ class HeatMapView extends withCommandInterface(HeatMap, HeatMapForm) {
 
     // extract data
     const df = new DataFrame(dataset.main.data);
-    const xData = (df.get(newValues.xData).values.toArray()).map(v => (v + ''));
-    const yData = (df.get(newValues.yData).values.toArray()).map(v => (v + ''));
-    const heatVal = (df.get(newValues.heatVal).values.toArray()).map(v => (parseFloat(v)));
+    const xData = df
+      .get(newValues.xData)
+      .values.toArray()
+      .map((v) => v + '');
+    const yData = df
+      .get(newValues.yData)
+      .values.toArray()
+      .map((v) => v + '');
+    const heatVal = df
+      .get(newValues.heatVal)
+      .values.toArray()
+      .map((v) => parseFloat(v));
     const data = { xData, yData, heatVal };
 
     let xRange = [];
-    if(isNaN(xData[0])){
-      xRange = (xData.filter((v, i, a) => a.indexOf(v) === i)).sort();
-    }
-    else{
-      xRange = (xData.filter((v, i, a) => a.indexOf(v) === i)).sort((a,b) => parseInt(a)-parseInt(b));
-      if(parseInt(xRange[1]) > parseInt(xRange[xRange.length - 1])){
+    if (isNaN(xData[0])) {
+      xRange = xData.filter((v, i, a) => a.indexOf(v) === i).sort();
+    } else {
+      xRange = xData
+        .filter((v, i, a) => a.indexOf(v) === i)
+        .sort((a, b) => parseInt(a) - parseInt(b));
+      if (parseInt(xRange[1]) > parseInt(xRange[xRange.length - 1])) {
         xRange.reverse();
       }
     }
 
     let yRange = [];
-    if(isNaN(yData[0])){
-      yRange = (yData.filter((v, i, a) => a.indexOf(v) === i)).sort();
-    }
-    else{
-      yRange = (yData.filter((v, i, a) => a.indexOf(v) === i)).sort((a,b) => parseInt(a)-parseInt(b));
-      if(parseInt(yRange[1]) < parseInt(yRange[yRange.length - 1])){
+    if (isNaN(yData[0])) {
+      yRange = yData.filter((v, i, a) => a.indexOf(v) === i).sort();
+    } else {
+      yRange = yData
+        .filter((v, i, a) => a.indexOf(v) === i)
+        .sort((a, b) => parseInt(a) - parseInt(b));
+      if (parseInt(yRange[1]) < parseInt(yRange[yRange.length - 1])) {
         yRange.reverse();
       }
     }
 
     newValues['options']['x_range'] = xRange;
     newValues['options']['y_range'] = yRange;
-    newValues['options']['toolTipTitles'] = [newValues.xData, newValues.yData, newValues.heatVal];
-    newValues['options']['title'] = 'Heat map for ' + newValues.heatVal + ' for each cross section of a specific ' + newValues.xData + ' and ' + newValues.yData;
+    newValues['options']['toolTipTitles'] = [
+      newValues.xData,
+      newValues.yData,
+      newValues.heatVal,
+    ];
+    newValues['options']['title'] =
+      'Heat map for ' +
+      newValues.heatVal +
+      ' for each cross section of a specific ' +
+      newValues.xData +
+      ' and ' +
+      newValues.yData;
 
     newValues = convertExtentValues(newValues);
 
@@ -91,12 +110,14 @@ class HeatMapView extends withCommandInterface(HeatMap, HeatMapForm) {
   // Manages data changes in the view
   mapData = (dataset) => {
     var data = {};
-    var dataFields = this.props.dataset.main.schema ? this.props.dataset.main.schema.fields.map(a => a.name) : [];
+    var dataFields = this.props.dataset.main.schema
+      ? this.props.dataset.main.schema.fields.map((a) => a.name)
+      : [];
     var currUsedField = this.props.view.settings.xData;
 
-    if (dataFields.length > 0 && !dataFields.some(e => e === currUsedField)) {
-      if(this.props.view.settings){
-        this.props.view.settings["appMsg"] = {resetRequest: true};
+    if (dataFields.length > 0 && !dataFields.some((e) => e === currUsedField)) {
+      if (this.props.view.settings) {
+        this.props.view.settings['appMsg'] = { resetRequest: true };
       }
     }
 

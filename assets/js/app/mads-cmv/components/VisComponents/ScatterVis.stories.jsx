@@ -31,7 +31,6 @@ import data2 from './testdata/chem';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Available VizComp setups/configs for this specific VizComp to be displayed inside storybook
 // environment.
@@ -39,7 +38,7 @@ import data2 from './testdata/chem';
 
 // 'with bigger data'
 //=========================================
-export function getScatterDataPack(){
+export function getScatterDataPack() {
   const data = bData.data;
   const mappings = {
     x: 'Formation Energy (eV)',
@@ -47,12 +46,11 @@ export function getScatterDataPack(){
   };
   const onSelectedIndicesChange = action('selected_change');
 
-  return {data, mappings, onSelectedIndicesChange};
+  return { data, mappings, onSelectedIndicesChange };
 }
 const SDPack = getScatterDataPack();
 
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Adding the various stories configured above to the storybook environment.
@@ -79,9 +77,9 @@ stories
   })
   .add('with bigger data', () => (
     <Scatter
-      data = { SDPack.data }
-      mappings = { SDPack.mappings }
-      onSelectedIndicesChange = { SDPack.onSelectedIndicesChange }
+      data={SDPack.data}
+      mappings={SDPack.mappings}
+      onSelectedIndicesChange={SDPack.onSelectedIndicesChange}
     />
   ))
   .add('with selection', () => (

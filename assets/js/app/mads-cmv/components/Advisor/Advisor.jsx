@@ -18,7 +18,12 @@ import PropTypes from 'prop-types';
 import { Button, Icon } from 'semantic-ui-react';
 import './style.css';
 
-export default function Advisor({ enabled, messages, isMinimized, onToggleMinimize }) {
+export default function Advisor({
+  enabled,
+  messages,
+  isMinimized,
+  onToggleMinimize,
+}) {
   if (!enabled) {
     return null;
   }
@@ -27,14 +32,21 @@ export default function Advisor({ enabled, messages, isMinimized, onToggleMinimi
 
   if (isMinimized) {
     return (
-      <div className="advisor-minimized" onClick={() => onToggleMinimize(false)}>
+      <div
+        className="advisor-minimized"
+        onClick={() => onToggleMinimize(false)}
+      >
         <Icon name="help circle" /> Advisor
       </div>
     );
   }
 
   return (
-    <div className="advisor-floating" role="complementary" aria-label="CADS Advisor">
+    <div
+      className="advisor-floating"
+      role="complementary"
+      aria-label="CADS Advisor"
+    >
       <div className="advisor-header">
         <div className="advisor-title">
           <Icon name="help circle" /> Advisor
@@ -51,18 +63,27 @@ export default function Advisor({ enabled, messages, isMinimized, onToggleMinimi
       <div className="advisor-body">
         {hasMessages ? (
           messages.map((message) => (
-            <div key={message.id} className={`advisor-message advisor-message-${message.type}`}>
-              <div className="advisor-message-header">
-                {message.title}
-              </div>
+            <div
+              key={message.id}
+              className={`advisor-message advisor-message-${message.type}`}
+            >
+              <div className="advisor-message-header">{message.title}</div>
               <div className="advisor-message-content">
                 <div className="advisor-message-body">{message.body}</div>
                 {message.imageUrl ? (
-                  <img className="advisor-message-image" src={message.imageUrl} alt={message.title || 'Advisor image'} />
+                  <img
+                    className="advisor-message-image"
+                    src={message.imageUrl}
+                    alt={message.title || 'Advisor image'}
+                  />
                 ) : null}
                 {message.link ? (
                   <div className="advisor-message-link">
-                    <a href={message.link.href} target={message.link.target || '_blank'} rel="noreferrer">
+                    <a
+                      href={message.link.href}
+                      target={message.link.target || '_blank'}
+                      rel="noreferrer"
+                    >
                       {message.link.label || message.link.href}
                     </a>
                   </div>
@@ -98,26 +119,28 @@ export default function Advisor({ enabled, messages, isMinimized, onToggleMinimi
 
 Advisor.propTypes = {
   enabled: PropTypes.bool.isRequired,
-  messages: PropTypes.arrayOf(PropTypes.shape({
-    id: PropTypes.string,
-    title: PropTypes.string,
-    body: PropTypes.oneOfType([PropTypes.string, PropTypes.node]),
-    imageUrl: PropTypes.string,
-    link: PropTypes.shape({
-      href: PropTypes.string.isRequired,
-      label: PropTypes.string,
-      target: PropTypes.string,
-    }),
-    actions: PropTypes.arrayOf(
-      PropTypes.shape({
-        label: PropTypes.string.isRequired,
-        onClick: PropTypes.func,
-        disabled: PropTypes.bool,
-      })
-    ),
-    type: PropTypes.string,
-    createdAt: PropTypes.string,
-  })).isRequired,
+  messages: PropTypes.arrayOf(
+    PropTypes.shape({
+      id: PropTypes.string,
+      title: PropTypes.string,
+      body: PropTypes.oneOfType([PropTypes.string, PropTypes.node]),
+      imageUrl: PropTypes.string,
+      link: PropTypes.shape({
+        href: PropTypes.string.isRequired,
+        label: PropTypes.string,
+        target: PropTypes.string,
+      }),
+      actions: PropTypes.arrayOf(
+        PropTypes.shape({
+          label: PropTypes.string.isRequired,
+          onClick: PropTypes.func,
+          disabled: PropTypes.bool,
+        })
+      ),
+      type: PropTypes.string,
+      createdAt: PropTypes.string,
+    })
+  ).isRequired,
   isMinimized: PropTypes.bool.isRequired,
   onToggleMinimize: PropTypes.func.isRequired,
 };

@@ -33,17 +33,21 @@ const settings = {
   options: { title: 'MLP' },
 };
 
-
 //-------------------------------------------------------------------------------------------------
-// Works as a wrapper class for MLP_Component_View (a function component uses React hooks) and 
+// Works as a wrapper class for MLP_Component_View (a function component uses React hooks) and
 // is necessary to work properly within CADS class system
 //-------------------------------------------------------------------------------------------------
-class MLP_Base_Component extends withCommandInterface(MLP_Component, MLP_Component_Form, settings) {
+class MLP_Base_Component extends withCommandInterface(
+  MLP_Component,
+  MLP_Component_Form,
+  settings
+) {
   handleSubmit = (values) => {
     if (this.props.customSubmit) {
-      const currentColumns = typeof this.getColumnOptionArray === 'function'
-        ? this.getColumnOptionArray()
-        : [];
+      const currentColumns =
+        typeof this.getColumnOptionArray === 'function'
+          ? this.getColumnOptionArray()
+          : [];
 
       this.props.customSubmit(values, currentColumns);
     }
@@ -53,7 +57,11 @@ class MLP_Base_Component extends withCommandInterface(MLP_Component, MLP_Compone
   handleModelSave = (name, overwrite, id) => {
     const { actions, saveParams, dataset } = this.props;
 
-    if (dataset[this.props.id] && this.formReference && typeof this.formReference.submit === 'function') {
+    if (
+      dataset[this.props.id] &&
+      this.formReference &&
+      typeof this.formReference.submit === 'function'
+    ) {
       this.formReference.submit();
       actions.saveModel(name, saveParams, overwrite, id);
     }
@@ -64,10 +72,9 @@ class MLP_Base_Component extends withCommandInterface(MLP_Component, MLP_Compone
     //     type: 'error',
     //   });
     // }
-
   };
 
-  composeSubmittingData = (values) => { };
+  composeSubmittingData = (values) => {};
 
   mapData = () => {
     return this.props.data;
@@ -89,7 +96,6 @@ class MLP_Base_Component extends withCommandInterface(MLP_Component, MLP_Compone
 }
 
 const MLP_Component_View = (props) => {
-
   const formRef = useRef(null);
 
   const {
@@ -111,10 +117,8 @@ const MLP_Component_View = (props) => {
       return {};
     }
 
-
     const extractedData = {};
     const df = new DataFrame(dataset.main.data);
-
 
     if (newValues && newValues.targetColumn) {
       // extract target column
@@ -123,14 +127,20 @@ const MLP_Component_View = (props) => {
       const tc = df.get ? df.get(targetName) : df[targetName];
 
       if (tc && tc.values) {
-        extractedData[newValues.targetColumn] = typeof tc.values.toArray === 'function' ? tc.values.toArray() : tc.values;
+        extractedData[newValues.targetColumn] =
+          typeof tc.values.toArray === 'function'
+            ? tc.values.toArray()
+            : tc.values;
       }
 
       // extract feature columns
       newValues.featureColumns.forEach((c) => {
         const fc = df.get(c);
         if (fc && fc.values) {
-          extractedData[c] = typeof fc.values.toArray === 'function' ? fc.values.toArray() : fc.values;
+          extractedData[c] =
+            typeof fc.values.toArray === 'function'
+              ? fc.values.toArray()
+              : fc.values;
         }
       });
     }
@@ -172,9 +182,9 @@ const MLP_Component_View = (props) => {
         // True vs Predict plot
       } else if (dataset[id]['d1']['Predict']) {
         xx = dataset[id]['d1']['Predict']; // y_train predicted
-        xx2 = dataset[id]['d2']['Predict'] ? dataset[id]['d2']['Predict'] : [];  // y_test predicted
-        yy = dataset[id]['d1']['True'] ? dataset[id]['d1']['True'] : [];  // y_train
-        yy2 = dataset[id]['d2']['True'] ? dataset[id]['d2']['True'] : [];  // y_test
+        xx2 = dataset[id]['d2']['Predict'] ? dataset[id]['d2']['Predict'] : []; // y_test predicted
+        yy = dataset[id]['d1']['True'] ? dataset[id]['d1']['True'] : []; // y_train
+        yy2 = dataset[id]['d2']['True'] ? dataset[id]['d2']['True'] : []; // y_test
 
         // Train data
         xx.forEach((x, i) => {
@@ -193,7 +203,6 @@ const MLP_Component_View = (props) => {
             data.d2.data.push(item);
           });
         }
-
       }
       // Prevent invalid values
       else {
@@ -203,15 +212,24 @@ const MLP_Component_View = (props) => {
         yy2 = [];
       }
 
-      if (xx == undefined || !Array.isArray(xx) || yy == undefined || !Array.isArray(yy)) {
+      if (
+        xx == undefined ||
+        !Array.isArray(xx) ||
+        yy == undefined ||
+        !Array.isArray(yy)
+      ) {
         return {};
       }
 
-      if (!(dataset.main.schema.fields.some(e => e.name === props.view.settings.targetColumn))) {
+      if (
+        !dataset.main.schema.fields.some(
+          (e) => e.name === props.view.settings.targetColumn
+        )
+      ) {
         data.d1 = { data: [] };
         data.d2 = { data: [] };
-        data["resetRequest"] = true;
-        data["resetTitle"] = "MLP";
+        data['resetRequest'] = true;
+        data['resetTitle'] = 'MLP';
       }
 
       const targetDataKeys = Object.keys(dataset[id] || {});
@@ -222,7 +240,6 @@ const MLP_Component_View = (props) => {
           data[key] = dataset[id][key];
         }
       });
-
     }
 
     const finalData = { ...extractedData, ...data };
@@ -230,10 +247,8 @@ const MLP_Component_View = (props) => {
     return finalData;
   }, [dataset, id, view, newValues]);
 
-
   // MLPForm submit
   const mlpHandleSubmit = (values, availableColumns) => {
-
     let updatedValues = { ...values };
 
     // filter out non-existing columns & colorTags
@@ -254,7 +269,6 @@ const MLP_Component_View = (props) => {
       updatedValues.featureColumns = filteredColumns;
     }
 
-
     //----------data (→mlp.py)---------------------------------
     const data = {};
     const df = new DataFrame(dataset.main.data);
@@ -266,7 +280,6 @@ const MLP_Component_View = (props) => {
       data[c] = fc.values.toArray();
     });
 
-
     // set mapping
     updatedValues.mappings = {
       x: updatedValues.targetColumn,
@@ -275,12 +288,11 @@ const MLP_Component_View = (props) => {
 
     updatedValues = convertExtentValues(updatedValues);
     setNewValues(updatedValues);
-    setVersion(v => v + 1);
+    setVersion((v) => v + 1);
 
     actions.sendRequestViewUpdate(view, updatedValues, data);
     //----------------------------------------------------------
   };
-
 
   const tmpViewParamsList = { view, newValues: newValues, data: processedData };
 
@@ -289,7 +301,7 @@ const MLP_Component_View = (props) => {
     return {
       view,
       newValues: currentValues,
-      data: processedData
+      data: processedData,
     };
   }, [view, processedData, newValues]);
 
@@ -305,6 +317,3 @@ const MLP_Component_View = (props) => {
 };
 
 export default MLP_Component_View;
-
-
-

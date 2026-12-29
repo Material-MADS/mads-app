@@ -27,7 +27,6 @@ import { Form, Button, ButtonGroup } from 'semantic-ui-react';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The FormField Component
 //-------------------------------------------------------------------------------------------------
@@ -39,31 +38,38 @@ const SemButtonGroup = ({
   meta: { touched, error, warning },
   ...props
 }) => {
-  const [activeButton, setActiveButton] = useState(input.value)
-  const {buttonList} = props;
+  const [activeButton, setActiveButton] = useState(input.value);
+  const { buttonList } = props;
 
   const handleClick = (value) => {
-  setActiveButton(value);
-  input.onChange(value);
-  }
+    setActiveButton(value);
+    input.onChange(value);
+  };
   return (
     <Form.Field>
       <ButtonGroup>
-        {buttonList.map((element, index)=> (
+        {buttonList.map((element, index) => (
           <Button
             type="button"
             key={index}
             onClick={() => handleClick(element)}
-            active={element === activeButton}>{element}</Button>
-                ))}
+            active={element === activeButton}
+          >
+            {element}
+          </Button>
+        ))}
       </ButtonGroup>
       <Form.Field>
         {true &&
-          ((error && <i style={{ color: '#9f3a38', fontWeight: 'bold' }}>{error}</i>) ||
-            (warning && <i style={{ color: '#e07407', fontWeight: 'bold' }}>{warning}</i>))}
+          ((error && (
+            <i style={{ color: '#9f3a38', fontWeight: 'bold' }}>{error}</i>
+          )) ||
+            (warning && (
+              <i style={{ color: '#e07407', fontWeight: 'bold' }}>{warning}</i>
+            )))}
       </Form.Field>
     </Form.Field>
-    )
+  );
 };
 //-------------------------------------------------------------------------------------------------
 

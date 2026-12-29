@@ -21,7 +21,6 @@ import * as messageActions from './message';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Export constants and methods
 //-------------------------------------------------------------------------------------------------
@@ -48,17 +47,28 @@ const updateModel = async (id, model) => {
 //-------------------------------------------------------------------------------------------------
 
 //-------------------------------------------------------------------------------------------------
-export const saveModel = (name, viewSettings, overwrite, id) => async (
-  dispatch,
-  getState
-) => {
-  const model = { name };
-  const metadata = {};
-  model.metadata = metadata;
-  model.viewSettings = viewSettings;
+export const saveModel =
+  (name, viewSettings, overwrite, id) => async (dispatch, getState) => {
+    const model = { name };
+    const metadata = {};
+    model.metadata = metadata;
+    model.viewSettings = viewSettings;
 
-  if (overwrite) {
-    const updatedModel = await updateModel(id, model);
+    if (overwrite) {
+      const updatedModel = await updateModel(id, model);
+      dispatch(
+        messageActions.setMessage({
+          header: 'Info',
+          content: 'The model is stored.',
+          type: 'info',
+        })
+      );
+      dispatch(messageActions.setMessageOpen(true));
+      return;
+    }
+
+    // create new model
+    const createdModel = await createNewModel(model);
     dispatch(
       messageActions.setMessage({
         header: 'Info',
@@ -67,18 +77,5 @@ export const saveModel = (name, viewSettings, overwrite, id) => async (
       })
     );
     dispatch(messageActions.setMessageOpen(true));
-    return;
-  }
-
-  // create new model
-  const createdModel = await createNewModel(model);
-  dispatch(
-    messageActions.setMessage({
-      header: 'Info',
-      content: 'The model is stored.',
-      type: 'info',
-    })
-  );
-  dispatch(messageActions.setMessageOpen(true));
-};
+  };
 //-------------------------------------------------------------------------------------------------

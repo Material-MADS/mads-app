@@ -28,9 +28,12 @@ import Input from '../FormFields/Input';
 
 //=======================
 const setSubmitButtonDisable = (disableState) => {
-  if (disableState) { $(".ui.positive.button").prop('disabled', true); }
-  else{ $(".ui.positive.button").prop('disabled', false); }
-}
+  if (disableState) {
+    $('.ui.positive.button').prop('disabled', true);
+  } else {
+    $('.ui.positive.button').prop('disabled', false);
+  }
+};
 //=======================
 
 //=======================
@@ -40,7 +43,7 @@ const validate = (values) => {
     errors.smiles_columns = 'Required';
   }
 
-  setSubmitButtonDisable( errors.smiles_columns);
+  setSubmitButtonDisable(errors.smiles_columns);
 
   return errors;
 };
@@ -50,7 +53,6 @@ const validate = (values) => {
 // The ReduxForm Module for this specific view and Visualisation Component
 //-------------------------------------------------------------------------------------------------
 const MolTableForm = (props) => {
-
   // parameters and such
   const {
     handleSubmit,
@@ -108,12 +110,7 @@ const MolTableForm = (props) => {
       <h4>Molecules size</h4>
       <Form.Group widths="equal">
         <label>Extent:</label>
-        <Field
-          fluid
-          name="mols_width"
-          component={Input}
-          placeholder="Width"
-        />
+        <Field fluid name="mols_width" component={Input} placeholder="Width" />
         <Field
           fluid
           name="mols_height"
@@ -143,7 +140,6 @@ const MolTableForm = (props) => {
   );
 };
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Exporting and sharing this ReduxForm Module

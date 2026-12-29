@@ -34,7 +34,6 @@ import Input from '../FormFields/Input';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Form Support Methods and Variables that manages various individual form fields that requires
 // some form of attention to its content
@@ -96,12 +95,10 @@ import Input from '../FormFields/Input';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The ReduxForm Module for this specific view and Visualisation Component
 //-------------------------------------------------------------------------------------------------
 const CustomForm = (props) => {
-
   // parameters and such
   const {
     handleSubmit,
@@ -150,14 +147,9 @@ const CustomForm = (props) => {
   // The form itself, as being displayed in the DOM
   return (
     <Form onSubmit={handleSubmit}>
-
       <Form.Field>
         <label>PLACEHOLDER:</label>
-        <Field
-          name="ph"
-          component={Input}
-          placeholder="Placeholder"
-        />
+        <Field name="ph" component={Input} placeholder="Placeholder" />
       </Form.Field>
 
       {/* <Form.Field>
@@ -382,12 +374,10 @@ const CustomForm = (props) => {
         type="hidden"
         name="options.camera"
       /> */}
-
     </Form>
   );
 };
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Exporting and sharing this ReduxForm Module

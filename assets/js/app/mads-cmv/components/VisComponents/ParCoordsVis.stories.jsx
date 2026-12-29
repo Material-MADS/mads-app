@@ -28,7 +28,6 @@ import ColorTag from '../../models/ColorTag';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Available VizComp setups/configs for this specific VizComp to be displayed inside storybook
 // environment.
@@ -47,18 +46,13 @@ const foods = [
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Adding the various stories configured above to the storybook environment.
 //-------------------------------------------------------------------------------------------------
 const stories = storiesOf('ParCoord', module);
 stories
   .add('empty bar chart', () => <ParCoordsPlot />)
-  .add('with simple data', () => (
-    <ParCoordsPlot
-      data={foods}
-    />
-  ))
+  .add('with simple data', () => <ParCoordsPlot data={foods} />)
   .add('with extent', () => (
     <ParCoordsPlot
       data={foods}

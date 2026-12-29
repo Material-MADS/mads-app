@@ -17,10 +17,13 @@
 //-------------------------------------------------------------------------------------------------
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
-import { WORKSPACE_INFO_REQUEST, WORKSPACE_INFO_SUCCESS, WORKSPACE_INFO_FAILURE, } from '../actions';
+import {
+  WORKSPACE_INFO_REQUEST,
+  WORKSPACE_INFO_SUCCESS,
+  WORKSPACE_INFO_FAILURE,
+} from '../actions';
 
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // The Reducer method for this module/feature

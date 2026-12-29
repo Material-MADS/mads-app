@@ -38,7 +38,6 @@ const Category10_10 = Category10.Category10_10;
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Default Options / Settings
 //-------------------------------------------------------------------------------------------------
@@ -49,7 +48,6 @@ const defaultOptions = {
   extent: { width: 400, height: 400 },
 };
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Creates an empty basic default Visualization Component of the specific type
@@ -75,7 +73,6 @@ function createEmptyChart(options, dataIsEmpty) {
 }
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Reset Key Props
 //-------------------------------------------------------------------------------------------------
@@ -83,11 +80,10 @@ function resetKeyProps(compProps) {
   compProps.options.title = defaultOptions.title;
   delete compProps.options.x_range;
   delete compProps.options.y_range;
-  compProps.mappings.x = "";
-  compProps.mappings.y = "";
+  compProps.mappings.x = '';
+  compProps.mappings.y = '';
 }
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component Class
@@ -102,7 +98,8 @@ export default class ClassificationVis extends Component {
 
     this.clearChart = this.clearChart.bind(this);
     this.createChart = this.createChart.bind(this);
-    this.handleSelectedIndicesChange = this.handleSelectedIndicesChange.bind(this);
+    this.handleSelectedIndicesChange =
+      this.handleSelectedIndicesChange.bind(this);
     this.lastSelections = [];
     this.selecting = false;
   }
@@ -166,7 +163,7 @@ export default class ClassificationVis extends Component {
       }
     }
 
-    if(this.props.appMsg && this.props.appMsg.resetRequest){
+    if (this.props.appMsg && this.props.appMsg.resetRequest) {
       resetKeyProps(this.props);
       delete this.props.appMsg.resetRequest;
     }
@@ -196,14 +193,18 @@ export default class ClassificationVis extends Component {
     window.c = cols;
 
     // this.mainFigure = createEmptyChart(options);
-    this.mainFigure = createEmptyChart(options, !(xName && yName && cols.includes(xName) && cols.includes(yName)));
+    this.mainFigure = createEmptyChart(
+      options,
+      !(xName && yName && cols.includes(xName) && cols.includes(yName))
+    );
 
     if (xName && yName && cols.includes(xName) && cols.includes(yName)) {
       x = df.get(xName).to_json({ orient: 'records' });
       y = df.get(yName).to_json({ orient: 'records' });
       this.cds = new Bokeh.ColumnDataSource({ data: { x, y } });
 
-      this.mainFigure.title.text = this.mainFigure.title.text + " (" + this.props.method + ")";
+      this.mainFigure.title.text =
+        this.mainFigure.title.text + ' (' + this.props.method + ')';
       this.mainFigure.xaxis[0].axis_label = xName;
       this.mainFigure.yaxis[0].axis_label = yName;
 
@@ -311,7 +312,10 @@ export default class ClassificationVis extends Component {
       this.mainFigure.add_glyph(line, source);
     }
 
-    const views = await Bokeh.Plotting.show( this.mainFigure, this.rootNode.current );
+    const views = await Bokeh.Plotting.show(
+      this.mainFigure,
+      this.rootNode.current
+    );
 
     if (this.views) {
       this.clearChart();
@@ -330,7 +334,6 @@ export default class ClassificationVis extends Component {
   }
 }
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component's Allowed and expected Property Types
@@ -358,7 +361,6 @@ ClassificationVis.propTypes = {
 };
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component's default initial start Property Values
 //-------------------------------------------------------------------------------------------------
@@ -372,5 +374,3 @@ ClassificationVis.defaultProps = {
   onSelectedIndicesChange: undefined,
 };
 //-------------------------------------------------------------------------------------------------
-
-

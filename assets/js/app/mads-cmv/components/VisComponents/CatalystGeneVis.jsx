@@ -17,34 +17,35 @@
 //===================================================================================================================
 // Main Dependent libraries (React and related)
 //---------------------------------------------
-import React, { useState, useEffect, useRef, } from "react";
-import { useSelector } from "react-redux";
-import PropTypes from "prop-types";
+import React, { useState, useEffect, useRef } from 'react';
+import { useSelector } from 'react-redux';
+import PropTypes from 'prop-types';
 import { DataFrame } from 'pandas-js';
-import * as Bokeh from "@bokeh/bokehjs";
-import * as allPal from "@bokeh/bokehjs/build/js/lib/api/palettes";
+import * as Bokeh from '@bokeh/bokehjs';
+import * as allPal from '@bokeh/bokehjs/build/js/lib/api/palettes';
 import { cmMax } from '../Views/FormUtils';
 import SemCheckbox from '../FormFields/Checkbox';
 import { Field, reduxForm } from 'redux-form';
-import deepEqual from 'deep-equal'
-
+import deepEqual from 'deep-equal';
 
 // Available Visual Components to be used with this customizable one
 //------------------------------------------------------------------
-import BarChart from "./BarVis";
-import LineChart from "./LineChartVis";
-import ClassificationVis from "./ClassificationVis";
-import HeatMap from "./HeatMapVis";
-import ImageView from "./ImageVis";
+import BarChart from './BarVis';
+import LineChart from './LineChartVis';
+import ClassificationVis from './ClassificationVis';
+import HeatMap from './HeatMapVis';
+import ImageView from './ImageVis';
 import Molecule3D from './Molecule3DVis';
-import PeriodicTableChart from "./PeriodicTableVis";
-import PieChart from "./PieChartVis";
-import QuadBarChart from "./QuadBarChartVis";
-import RegressionVis from "./RegressionVis";
-import Scatter from "./ScatterVis";
+import PeriodicTableChart from './PeriodicTableVis';
+import PieChart from './PieChartVis';
+import QuadBarChart from './QuadBarChartVis';
+import RegressionVis from './RegressionVis';
+import Scatter from './ScatterVis';
 import Scatter3D from './Scatter3DVis';
-import { createCellFormatter, createTableColumn } from './componentSupport/bokehSupport';
-
+import {
+  createCellFormatter,
+  createTableColumn,
+} from './componentSupport/bokehSupport';
 
 // CONSTANTS AND VARIABLES
 //===================================================================================================================
@@ -54,17 +55,17 @@ import { createCellFormatter, createTableColumn } from './componentSupport/bokeh
 // object that contains all default settings for this visual component
 //----------------------------------------------------------------------------------
 const defaultOptions = {
-  title: "Catalyst Gene Analysis",           // Displayed Name/Title of the component
-  extent: { width: 600, height: 600 },        // Size (Width & Height) of the component
+  title: 'Catalyst Gene Analysis', // Displayed Name/Title of the component
+  extent: { width: 600, height: 600 }, // Size (Width & Height) of the component
   axisLabels: ['x', 'y'],
   x_range: [-1.0, 10],
   y_range: [-1.0, 10],
   legendLabel: undefined,
-  margin: { l: 0, r: 10, b: 10, t: 10},
-  modebar: { orientation: 'h'},
+  margin: { l: 0, r: 10, b: 10, t: 10 },
+  modebar: { orientation: 'h' },
   lineWidth: 2,
   lineDash: undefined,
-  colorMap: 'Category10',  
+  colorMap: 'Category10',
   tools: 'pan,crosshair,wheel_zoom,box_zoom,box_select,reset,save',
   mappings: {
     xData: 'xData',
@@ -73,11 +74,10 @@ const defaultOptions = {
   },
   toolTipTitles: ['Catalyst', 'HeatValue'],
   heatValUnit: '',
-  fontSize: '7px'
-   // Which Visual Component to use for displaying data
+  fontSize: '7px',
+  // Which Visual Component to use for displaying data
 };
 //----------------------------------------------------------------------------------
-
 
 //----------------------------------------------------------------------------------
 // CONSTANT VARIABLE: availableComponents
@@ -101,8 +101,6 @@ const availableComponents = {
 
 //===================================================================================================================
 
-
-
 // MAIN CLASS OBJECT
 //===================================================================================================================
 
@@ -116,52 +114,82 @@ const availableComponents = {
 // A function that marks catalysts with a yellow marker whose edit distance is less than the user-specified value.
 //---------------------------------------------------------------------------------------
 
-const markerMaker = (dfData, rootCatalyst, similarDistance, minY, maxY, minX, maxX, yTickLabels) => {
-  const similarIndex = dfData.distance.map((dist, ind) => (dist <= similarDistance ? ind : null)).filter(ind => (ind !== null) & (ind !== 0));
-  const similarGeneCatalyst = similarIndex.map(ind => dfData.Catalyst[ind])
-  if(!Object(similarGeneCatalyst).includes(rootCatalyst)){
+const markerMaker = (
+  dfData,
+  rootCatalyst,
+  similarDistance,
+  minY,
+  maxY,
+  minX,
+  maxX,
+  yTickLabels
+) => {
+  const similarIndex = dfData.distance
+    .map((dist, ind) => (dist <= similarDistance ? ind : null))
+    .filter((ind) => (ind !== null) & (ind !== 0));
+  const similarGeneCatalyst = similarIndex.map((ind) => dfData.Catalyst[ind]);
+  if (!Object(similarGeneCatalyst).includes(rootCatalyst)) {
     similarGeneCatalyst.push(rootCatalyst);
   }
-  const yTickPoint = yTickLabels.map((label, index) => ((maxY - minY) / (yTickLabels.length - 1)) * index + minY)
-  const yTickDiff = yTickPoint[1]-yTickPoint[0]
-  const similarGeneCatalystIndxs = similarGeneCatalyst.map((label,index) => yTickLabels.indexOf(label))
-  
-  const similarGeneCatalystYPoints = similarGeneCatalystIndxs.map((index) => yTickPoint[index])
-  const circleX = Array.from({ length: similarGeneCatalystYPoints.length }, () => -maxX*0.025);
-  const ellipseheight = Array.from({ length: similarGeneCatalystYPoints.length }, () => yTickDiff*0.98);
-  const ellipsewidth = Array.from({ length: similarGeneCatalystYPoints.length }, () => maxX*0.05);
+  const yTickPoint = yTickLabels.map(
+    (label, index) => ((maxY - minY) / (yTickLabels.length - 1)) * index + minY
+  );
+  const yTickDiff = yTickPoint[1] - yTickPoint[0];
+  const similarGeneCatalystIndxs = similarGeneCatalyst.map((label, index) =>
+    yTickLabels.indexOf(label)
+  );
 
-  const rootCatalystIndex =  yTickLabels.indexOf(rootCatalyst)
-  const yRootCatalyst = yTickPoint[rootCatalystIndex]
-  const circleColor = similarGeneCatalystYPoints.map((yPoint) => yPoint === yRootCatalyst ? 'green': 'yellow');
+  const similarGeneCatalystYPoints = similarGeneCatalystIndxs.map(
+    (index) => yTickPoint[index]
+  );
+  const circleX = Array.from(
+    { length: similarGeneCatalystYPoints.length },
+    () => -maxX * 0.025
+  );
+  const ellipseheight = Array.from(
+    { length: similarGeneCatalystYPoints.length },
+    () => yTickDiff * 0.98
+  );
+  const ellipsewidth = Array.from(
+    { length: similarGeneCatalystYPoints.length },
+    () => maxX * 0.05
+  );
 
+  const rootCatalystIndex = yTickLabels.indexOf(rootCatalyst);
+  const yRootCatalyst = yTickPoint[rootCatalystIndex];
+  const circleColor = similarGeneCatalystYPoints.map((yPoint) =>
+    yPoint === yRootCatalyst ? 'green' : 'yellow'
+  );
 
   const similarGeneSource = new Bokeh.ColumnDataSource({
     data: {
       xData: circleX,
       yData: similarGeneCatalystYPoints,
-      height:ellipseheight,
-      width:ellipsewidth,
-      color:circleColor,
-    }
+      height: ellipseheight,
+      width: ellipsewidth,
+      color: circleColor,
+    },
   });
   return similarGeneSource;
-}
+};
 
 //----------------------------------------------------------------------------------------------
 // A function that displays information when hovering over the input frame that specifies the editdistance value.
 //---------------------------------------------------------------------------------------
 
-const DelayedTooltip = ({ similarDistance, maxDistance, setSimilarDistance }) => {
-  
+const DelayedTooltip = ({
+  similarDistance,
+  maxDistance,
+  setSimilarDistance,
+}) => {
   const [showTooltip, setShowTooltip] = useState(false);
-  const timerRef = useRef(null); 
+  const timerRef = useRef(null);
 
   // Detect the hover and after 20 ms information will comes up
   const handleMouseEnter = () => {
     timerRef.current = setTimeout(() => {
       setShowTooltip(true);
-    }, 20); 
+    }, 20);
   };
 
   // Detect the mouse off and reset timerRef
@@ -173,35 +201,35 @@ const DelayedTooltip = ({ similarDistance, maxDistance, setSimilarDistance }) =>
 
   return (
     <div
-      style={{ position: "relative", display: "inline-block" }}
+      style={{ position: 'relative', display: 'inline-block' }}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
       <input
         value={similarDistance}
-        type="number" 
-        id="tentacles" 
-        name="tentacles" 
-        min="0" 
-        max={maxDistance} 
-        onInput={(event) =>{
+        type="number"
+        id="tentacles"
+        name="tentacles"
+        min="0"
+        max={maxDistance}
+        onInput={(event) => {
           setSimilarDistance(event.target.value);
-        }
-      }/>
+        }}
+      />
       {showTooltip && (
         <div
           style={{
-            position: "absolute",
-            bottom: "120%",
-            left: "0%",
-            transform: "translateX(0%)",
-            backgroundColor: "white",
-            color: "black",
-            padding: "15px",
-            borderRadius: "15px",
-            whiteSpace: "nowrap",
+            position: 'absolute',
+            bottom: '120%',
+            left: '0%',
+            transform: 'translateX(0%)',
+            backgroundColor: 'white',
+            color: 'black',
+            padding: '15px',
+            borderRadius: '15px',
+            whiteSpace: 'nowrap',
             zIndex: 1,
-            boxShadow: "0px 4px 6px rgba(0, 0, 0, 0.3)",
+            boxShadow: '0px 4px 6px rgba(0, 0, 0, 0.3)',
           }}
         >
           Change the value of edit_distance
@@ -220,20 +248,32 @@ function Clustering({
   options,
   selectedIndices,
   onSelectedIndicesChange,
-  colorMap
-}){
+  colorMap,
+}) {
   // Get data and options. Set visualizetion size and graph ticks.
   const internalOptions = Object.assign({}, defaultOptions, options);
   const internalData = data;
   const rootNode = useRef(null);
   const [similarDistance, setSimilarDistance] = useState(0);
   const dfData = internalData.dfDistanceIntroduced;
-  const rootCatalyst = internalData["rootCatalyst"];
+  const rootCatalyst = internalData['rootCatalyst'];
   const linePoints = internalData['clusteringData'];
-  const minY = Math.min(Math.min(...linePoints.map(p => p[1])),Math.min(...linePoints.map(p => p[3])))
-  const maxY = Math.max(Math.max(...linePoints.map(p => p[1])),Math.max(...linePoints.map(p => p[3])))
-  const minX = Math.min(Math.min(...linePoints.map(p => p[0])),Math.min(...linePoints.map(p => p[2])))
-  const maxX = Math.max(Math.max(...linePoints.map(p => p[0])),Math.max(...linePoints.map(p => p[2])))
+  const minY = Math.min(
+    Math.min(...linePoints.map((p) => p[1])),
+    Math.min(...linePoints.map((p) => p[3]))
+  );
+  const maxY = Math.max(
+    Math.max(...linePoints.map((p) => p[1])),
+    Math.max(...linePoints.map((p) => p[3]))
+  );
+  const minX = Math.min(
+    Math.min(...linePoints.map((p) => p[0])),
+    Math.min(...linePoints.map((p) => p[2]))
+  );
+  const maxX = Math.max(
+    Math.max(...linePoints.map((p) => p[0])),
+    Math.max(...linePoints.map((p) => p[2]))
+  );
   const maxDistance = Math.max(...dfData.distance);
   const { extent, margin } = internalOptions;
   const { width, height } = extent;
@@ -241,7 +281,9 @@ function Clustering({
   const plotWidth = width - left - right;
   const plotHeight = height - top - bottom;
   const yTickLabels = internalData['clusteringTicks'];
-  const yTickPoint = yTickLabels.map((label, index) => ((maxY - minY) / (yTickLabels.length - 1)) * index + minY);
+  const yTickPoint = yTickLabels.map(
+    (label, index) => ((maxY - minY) / (yTickLabels.length - 1)) * index + minY
+  );
   const xRange = new Bokeh.Range1d({ start: -maxX * 0.05, end: maxX * 1.1 });
   const yRange = new Bokeh.Range1d({ start: -maxY * 0.05, end: maxY * 1.1 });
 
@@ -255,11 +297,11 @@ function Clustering({
     // Create ColumnDataSource with clustering data
     const source = new Bokeh.ColumnDataSource({
       data: {
-        x0: linePoints.map(p => (p[0] )),
-        y0: linePoints.map(p => (p[1] )),
-        x1: linePoints.map(p => (p[2] )),
-        y1: linePoints.map(p => (p[3] )),
-      }
+        x0: linePoints.map((p) => p[0]),
+        y0: linePoints.map((p) => p[1]),
+        x1: linePoints.map((p) => p[2]),
+        y1: linePoints.map((p) => p[3]),
+      },
     });
 
     // Create the canvas to show clustering figure
@@ -271,20 +313,35 @@ function Clustering({
       y_range: yRange,
     });
 
-    // Create clustering with segment 
-    const hierarchy = plot.segment({ field: 'x0' }, { field: 'y0' }, { field: 'x1' }, { field: 'y1' }, { source });
+    // Create clustering with segment
+    const hierarchy = plot.segment(
+      { field: 'x0' },
+      { field: 'y0' },
+      { field: 'x1' },
+      { field: 'y1' },
+      { source }
+    );
 
     // Select catalyst to mark on yTick label
-    const similarGeneSource = markerMaker(dfData, rootCatalyst, similarDistance, minY, maxY, minX, maxX, yTickLabels)
+    const similarGeneSource = markerMaker(
+      dfData,
+      rootCatalyst,
+      similarDistance,
+      minY,
+      maxY,
+      minX,
+      maxX,
+      yTickLabels
+    );
 
     // Mark catalysts with edit distance less than the specified value
     const circles = plot.ellipse({
-      x: { field: "xData" },
-      y: { field: "yData" },
-      width: { field: "width" },
-      height: { field: "height" },
-      fill_color:{ field: "color" },
-      line_color:{ field: "color" },
+      x: { field: 'xData' },
+      y: { field: 'yData' },
+      width: { field: 'width' },
+      height: { field: 'height' },
+      fill_color: { field: 'color' },
+      line_color: { field: 'color' },
       source: similarGeneSource,
     });
 
@@ -298,21 +355,20 @@ function Clustering({
         code: `
           const ind = tickPoints.indexOf(tick);
           return labels[ind] ? labels[ind] : '';
-        `
-      });    
+        `,
+      });
     }
 
     // Show clustering
     Bokeh.Plotting.show(plot, rootNode.current);
-
   }, [data, similarDistance]);
 
-  return(
+  return (
     <div>
-      <DelayedTooltip 
-        similarDistance={similarDistance} 
-        setSimilarDistance={setSimilarDistance} 
-        maxDistance={maxDistance} 
+      <DelayedTooltip
+        similarDistance={similarDistance}
+        setSimilarDistance={setSimilarDistance}
+        maxDistance={maxDistance}
       />
       <div ref={rootNode} />
     </div>
@@ -327,41 +383,48 @@ function HeatMapGene({
   options,
   selectedIndices,
   onSelectedIndicesChange,
-  colorMap
-}){
+  colorMap,
+}) {
   const internalOptions = Object.assign({}, defaultOptions, options);
   const internalData = data.heatmapData;
   const dfData = data.dfDistanceIntroduced;
   const columnsForGene = data.columnsForGene;
-  const rootCatalyst = data["rootCatalyst"];
+  const rootCatalyst = data['rootCatalyst'];
 
   const maxY = Math.max(...internalData['yData']);
   const minY = Math.min(...internalData['yData']);
   const maxX = Math.max(...internalData['xData']);
   const minX = Math.min(...internalData['xData']);
   const rootNode = useRef(null);
-  const yTickLabels =internalData['yTicks'];
-  const xTickLabels =internalData['xTicks'];
-  const yTickPoint = yTickLabels.map((label, index) => ((maxY - minY) / (yTickLabels.length - 1)) * index + minY);
-  const xTickPoints = Array.from({ length: internalData["yTicks"].length }, (_, index) => index);
-  const xLabelPoints = Array.from({ length: columnsForGene.length }, (_, index) => index + 1/2);
+  const yTickLabels = internalData['yTicks'];
+  const xTickLabels = internalData['xTicks'];
+  const yTickPoint = yTickLabels.map(
+    (label, index) => ((maxY - minY) / (yTickLabels.length - 1)) * index + minY
+  );
+  const xTickPoints = Array.from(
+    { length: internalData['yTicks'].length },
+    (_, index) => index
+  );
+  const xLabelPoints = Array.from(
+    { length: columnsForGene.length },
+    (_, index) => index + 1 / 2
+  );
 
   const { extent, margin } = internalOptions;
   const { width, height } = extent;
   const { l: left, r: right, t: top, b: bottom } = margin;
   const plotWidth = width - left - right;
   const plotHeight = height - top - bottom;
-  const xRange = new Bokeh.Range1d({ start: -maxX * 0.05, end: maxX + 1.5});
+  const xRange = new Bokeh.Range1d({ start: -maxX * 0.05, end: maxX + 1.5 });
   const yRange = new Bokeh.Range1d({ start: -maxY * 0.1, end: maxY * 1.1 });
 
   const [isXlabelArea, setIsXlabelArea] = useState(true);
   const [similarDistance, setSimilarDistance] = useState(0);
-  const [lastIndices, setLastIndices] = useState([...selectedIndices])
+  const [lastIndices, setLastIndices] = useState([...selectedIndices]);
 
-  const buttonWords = isXlabelArea? "Show columns Info" : "Show area Info" 
+  const buttonWords = isXlabelArea ? 'Show columns Info' : 'Show area Info';
   const maxDistance = Math.max(...dfData.distance);
 
-  
   useEffect(() => {
     //  If there is not a rootNode.current stop the process
     if (!rootNode.current) return;
@@ -372,43 +435,63 @@ function HeatMapGene({
     // Share the selected catalysts with the Table as SelectedIndices
     const handleSelectedIndicesChange = () => {
       const rectangulars = source.selected.indices;
-      const selectedCatalystIndices = rectangulars.map(indeice => Math.floor(indeice / xTickLabels.length))
+      const selectedCatalystIndices = rectangulars.map((indeice) =>
+        Math.floor(indeice / xTickLabels.length)
+      );
       const uniqueIndices = [...new Set(selectedCatalystIndices)];
-      const selectedCatalysts = uniqueIndices.map(indice => yTickLabels[indice])
-      const Indices = selectedCatalysts.map(cat => dfData.Catalyst.indexOf(cat))
+      const selectedCatalysts = uniqueIndices.map(
+        (indice) => yTickLabels[indice]
+      );
+      const Indices = selectedCatalysts.map((cat) =>
+        dfData.Catalyst.indexOf(cat)
+      );
       if (onSelectedIndicesChange && !deepEqual(lastIndices, uniqueIndices)) {
         onSelectedIndicesChange(Indices);
         setLastIndices(uniqueIndices);
       }
-    }
+    };
 
     let colors = internalOptions.colors;
-    if(!colors){
-      colors = (cmMax[internalOptions.colorMap] != undefined) ? allPal[internalOptions.colorMap+cmMax[internalOptions.colorMap]] : allPal[defaultOptions.colorMap+cmMax[defaultOptions.colorMap]];
+    if (!colors) {
+      colors =
+        cmMax[internalOptions.colorMap] != undefined
+          ? allPal[internalOptions.colorMap + cmMax[internalOptions.colorMap]]
+          : allPal[defaultOptions.colorMap + cmMax[defaultOptions.colorMap]];
     }
 
-    const colMapMinMax = internalOptions.colorMapperMinMax ? internalOptions.colorMapperMinMax : [Math.min(...(internalData["heatVal"])), Math.max(...(internalData["heatVal"]))];
-    var mapper = new Bokeh.LinearColorMapper({palette: colors, low: colMapMinMax[0], high: colMapMinMax[1]});
+    const colMapMinMax = internalOptions.colorMapperMinMax
+      ? internalOptions.colorMapperMinMax
+      : [
+          Math.min(...internalData['heatVal']),
+          Math.max(...internalData['heatVal']),
+        ];
+    var mapper = new Bokeh.LinearColorMapper({
+      palette: colors,
+      low: colMapMinMax[0],
+      high: colMapMinMax[1],
+    });
 
     // Create the columnDataSource with position and value of recutangular
     const source = new Bokeh.ColumnDataSource({
       data: {
-        xData: internalData['xData'].map(x => x + 1/2),
-        yData: internalData['yData'].map(y => y),
+        xData: internalData['xData'].map((x) => x + 1 / 2),
+        yData: internalData['yData'].map((y) => y),
         heatVal: internalData['heatVal'],
-        x0: internalData['xData'].map(x => 0),
-        y0: internalData['yData'].map(y => 0),
-        catalyst: internalData['yData'].map(y => [...internalData["yTicks"]][y] )
-      }
+        x0: internalData['xData'].map((x) => 0),
+        y0: internalData['yData'].map((y) => 0),
+        catalyst: internalData['yData'].map(
+          (y) => [...internalData['yTicks']][y]
+        ),
+      },
     });
 
     // Select all rectangles to highlight based on SelectedIndices
     const selected = [];
-    const catalysts = selectedIndices.map(i => dfData.Catalyst[i]);
-    const firstIndices = catalysts.map(indice => yTickLabels.indexOf(indice));
+    const catalysts = selectedIndices.map((i) => dfData.Catalyst[i]);
+    const firstIndices = catalysts.map((indice) => yTickLabels.indexOf(indice));
 
     for (let i = 0; i < yTickLabels.length; i++) {
-      if(firstIndices.includes(i)){
+      if (firstIndices.includes(i)) {
         for (let j = 0; j < xTickLabels.length; j++) {
           selected.push(i * xTickLabels.length + j);
         }
@@ -420,7 +503,16 @@ function HeatMapGene({
     // When the recutangular were selected, execute the handleSelectedIndicesChange to midify selectedIndices
     source.connect(source.selected.change, () => handleSelectedIndicesChange());
 
-    const similarGeneSource =markerMaker(dfData, rootCatalyst, similarDistance, minY, maxY, minX, maxX, yTickLabels)
+    const similarGeneSource = markerMaker(
+      dfData,
+      rootCatalyst,
+      similarDistance,
+      minY,
+      maxY,
+      minX,
+      maxX,
+      yTickLabels
+    );
 
     const plot = new Bokeh.Plotting.figure({
       tools: internalOptions.tools,
@@ -429,50 +521,58 @@ function HeatMapGene({
       x_range: xRange,
       y_range: yRange,
     });
-    
 
     const circles = plot.ellipse({
-      x: { field: "xData" },
-      y: { field: "yData" },
-      width: { field: "width" },
-      height: { field: "height" },
-      fill_color:{ field: "color" },
-      line_color:{ field: "color" },
+      x: { field: 'xData' },
+      y: { field: 'yData' },
+      width: { field: 'width' },
+      height: { field: 'height' },
+      fill_color: { field: 'color' },
+      line_color: { field: 'color' },
       source: similarGeneSource,
     });
 
     const renderer = plot.rect({
-      x: { field: "xData" },
-      y: { field: "yData" },
-      cat:{ field: "catalyst" },
+      x: { field: 'xData' },
+      y: { field: 'yData' },
+      cat: { field: 'catalyst' },
       width: 1,
       height: 1,
       source: source,
       fill_color: {
-        field: "heatVal",
-        transform: mapper
+        field: 'heatVal',
+        transform: mapper,
       },
-      line_color: "black",
+      line_color: 'black',
     });
-    
 
     // When user Hover the mouse on rectangular, catalyst name and heatVale will be shown
-    let activeToolTipTitles = internalOptions.toolTipTitles || defaultOptions.toolTipTitles;
-    const tooltip = [[activeToolTipTitles[0], '@'+"catalyst"],[activeToolTipTitles[1], '@'+"heatVal"],]
-    plot.add_tools(new Bokeh.HoverTool({ tooltips: tooltip, renderers: [renderer] }));
+    let activeToolTipTitles =
+      internalOptions.toolTipTitles || defaultOptions.toolTipTitles;
+    const tooltip = [
+      [activeToolTipTitles[0], '@' + 'catalyst'],
+      [activeToolTipTitles[1], '@' + 'heatVal'],
+    ];
+    plot.add_tools(
+      new Bokeh.HoverTool({ tooltips: tooltip, renderers: [renderer] })
+    );
 
     // Creat the color bar
     const color_bar = new Bokeh.ColorBar({
       color_mapper: mapper,
-      major_label_text_font_size: internalOptions.fontSize || defaultOptions.fontSize,
-      ticker: new Bokeh.BasicTicker({desired_num_ticks: colors.length}),
-      formatter: new Bokeh.PrintfTickFormatter({format: "%f"+(internalOptions.heatValUnit || defaultOptions.heatValUnit)}),
+      major_label_text_font_size:
+        internalOptions.fontSize || defaultOptions.fontSize,
+      ticker: new Bokeh.BasicTicker({ desired_num_ticks: colors.length }),
+      formatter: new Bokeh.PrintfTickFormatter({
+        format:
+          '%f' + (internalOptions.heatValUnit || defaultOptions.heatValUnit),
+      }),
       label_standoff: 6,
-      border_line_color: null
+      border_line_color: null,
     });
-    
+
     // Show the area name on xTickLabel
-    if ((xTickLabels.length > 0) && isXlabelArea) {
+    if (xTickLabels.length > 0 && isXlabelArea) {
       const xaxis = plot.xaxis[0];
       xaxis.ticker = new Bokeh.FixedTicker({ ticks: xLabelPoints });
       xaxis.major_label_orientation = 45;
@@ -481,12 +581,12 @@ function HeatMapGene({
         code: `
           const ind = tickPoints.indexOf(tick);
           return labels[ind] ? labels[ind] : '';
-        `
-      });    
+        `,
+      });
     }
 
     // Show the columns name on xTickLabel
-    if ((columnsForGene.length > 0) && !isXlabelArea) {
+    if (columnsForGene.length > 0 && !isXlabelArea) {
       const xaxis = plot.xaxis[0];
       xaxis.ticker = new Bokeh.FixedTicker({ ticks: xTickPoints });
       xaxis.major_label_orientation = 45;
@@ -495,8 +595,8 @@ function HeatMapGene({
         code: `
           const ind = tickPoints.indexOf(tick);
           return labels[ind] ? labels[ind] : '';
-        `
-      });    
+        `,
+      });
     }
 
     plot.add_layout(color_bar, 'right');
@@ -507,31 +607,34 @@ function HeatMapGene({
       yaxis.ticker = new Bokeh.FixedTicker({ ticks: yTickPoint });
       yaxis.major_label_orientation = 0;
       yaxis.formatter = new Bokeh.FuncTickFormatter({
-        args: { labels: yTickLabels, tickPoints: yTickPoint, rootCatalyst: rootCatalyst},
+        args: {
+          labels: yTickLabels,
+          tickPoints: yTickPoint,
+          rootCatalyst: rootCatalyst,
+        },
         code: `
           const ind = tickPoints.indexOf(tick);
           return labels[ind]
-          `
-      });    
+          `,
+      });
     }
 
-   Bokeh.Plotting.show(plot, rootNode.current);
+    Bokeh.Plotting.show(plot, rootNode.current);
+  }, [data, isXlabelArea, selectedIndices, similarDistance]);
 
-  }, [data, isXlabelArea, selectedIndices, similarDistance])
-
-  return(
+  return (
     <div id="containerHolder">
       <button
         onClick={() => {
           setIsXlabelArea(!isXlabelArea);
-          }
-        }
-      >{buttonWords}
+        }}
+      >
+        {buttonWords}
       </button>
-      <DelayedTooltip 
-        similarDistance={similarDistance} 
-        setSimilarDistance={setSimilarDistance} 
-        maxDistance={maxDistance} 
+      <DelayedTooltip
+        similarDistance={similarDistance}
+        setSimilarDistance={setSimilarDistance}
+        maxDistance={maxDistance}
       />
       <div ref={rootNode} />
     </div>
@@ -546,27 +649,39 @@ function AreaPlot({
   options,
   selectedIndices,
   onSelectedIndicesChange,
-  colorMap
-}){
+  colorMap,
+}) {
   const internalOptions = Object.assign({}, defaultOptions, options);
   const parallelData = data.parallelData;
-  const xTickLabels = Object.keys(data.dfDistanceIntroduced).filter(key => key.includes("area"));
+  const xTickLabels = Object.keys(data.dfDistanceIntroduced).filter((key) =>
+    key.includes('area')
+  );
   const columnsForGene = data.columnsForGene;
-  const rootCatalyst = data["rootCatalyst"];
+  const rootCatalyst = data['rootCatalyst'];
   const xAxisRange = parallelData[rootCatalyst].length;
-  const yMin = Math.min(...Object.values(parallelData).map(line => Math.min(...line)));
-  const yMax = Math.max(...Object.values(parallelData).map(line => Math.max(...line)));
+  const yMin = Math.min(
+    ...Object.values(parallelData).map((line) => Math.min(...line))
+  );
+  const yMax = Math.max(
+    ...Object.values(parallelData).map((line) => Math.max(...line))
+  );
   const yRangeMin = yMin < 0 ? yMin * 1.1 : -xAxisRange / 100;
   const yAxisRange = yMax - yMin;
-  const xTickPoints = Array.from({ length: parallelData[rootCatalyst].length }, (_, index) => index + 1 / 2);
-  const xLabelPoints = Array.from({ length: columnsForGene.length }, (_, index) => index );
+  const xTickPoints = Array.from(
+    { length: parallelData[rootCatalyst].length },
+    (_, index) => index + 1 / 2
+  );
+  const xLabelPoints = Array.from(
+    { length: columnsForGene.length },
+    (_, index) => index
+  );
 
   const { extent, margin } = internalOptions;
-  const { width,height } = extent;
+  const { width, height } = extent;
   const { l: left, r: right, t: top, b: bottom } = margin;
   const plotWidth = width - left - right;
   const plotHeight = height - top - bottom;
-  const xRange = new Bokeh.Range1d({ start: 0, end: xAxisRange  });
+  const xRange = new Bokeh.Range1d({ start: 0, end: xAxisRange });
   const yRange = new Bokeh.Range1d({ start: yRangeMin, end: yMax * 1.1 });
 
   const rootNode = useRef(null);
@@ -588,61 +703,62 @@ function AreaPlot({
       y_range: yRange,
     });
 
-
-
     // Creat white back ground
     const backGroundSource = new Bokeh.ColumnDataSource({
       data: {
         xData: [xAxisRange / 2],
-        yData: [(yMax - yRangeMin + yMin)/ 2],
-      }
+        yData: [(yMax - yRangeMin + yMin) / 2],
+      },
     });
 
     // Make the back ground color white
     const renderer = plot.rect({
-      x: { field: "xData" },
-      y: { field: "yData" },
+      x: { field: 'xData' },
+      y: { field: 'yData' },
       width: xAxisRange,
       height: yAxisRange,
       source: backGroundSource,
-      fill_color: "white"
+      fill_color: 'white',
     });
-    
-    // Create 15 holizon lines 
-    const holizonLInes = Array.from({length:15},(_, index) => (index * yAxisRange / 15 + yMin))
+
+    // Create 15 holizon lines
+    const holizonLInes = Array.from(
+      { length: 15 },
+      (_, index) => (index * yAxisRange) / 15 + yMin
+    );
 
     const holizonSource = new Bokeh.ColumnDataSource({
-      data:{
-        x0: holizonLInes.map(p => 0),
-        y0: holizonLInes.map(p => p),
-        x1: holizonLInes.map(p => xAxisRange),
-        y1: holizonLInes.map(p => p),
-      }
+      data: {
+        x0: holizonLInes.map((p) => 0),
+        y0: holizonLInes.map((p) => p),
+        x1: holizonLInes.map((p) => xAxisRange),
+        y1: holizonLInes.map((p) => p),
+      },
     });
 
     // Show 15 holizon lines
     const holizonDraw = plot.segment(
-      {field:"x0"},
-      {field:"y0"},
-      {field:"x1"},
-      {field:"y1"},
-      {source : holizonSource}
-    );   
+      { field: 'x0' },
+      { field: 'y0' },
+      { field: 'x1' },
+      { field: 'y1' },
+      { source: holizonSource }
+    );
 
     // Create 15 alphabet characters and determin the position to put
     const labelSource = new Bokeh.ColumnDataSource({
-      data:{
-        xData: holizonLInes.map(p =>1 / 4),
-        yData: holizonLInes.map(p => p),
-        labels: Array.from(Array(15), (_, i) => String.fromCharCode(i + 65))
-      }
+      data: {
+        xData: holizonLInes.map((p) => 1 / 4),
+        yData: holizonLInes.map((p) => p),
+        labels: Array.from(Array(15), (_, i) => String.fromCharCode(i + 65)),
+      },
     });
 
     // Put 15 characters
     const labelDraw = new Bokeh.LabelSet({
-      x: {field: "xData"},
-      y: {field: "yData"},
-      text: {field: "labels"},
+      x: { field: 'xData' },
+      y: { field: 'yData' },
+      text: { field: 'labels' },
       x_units: 'data',
       y_units: 'data',
       source: labelSource,
@@ -650,40 +766,38 @@ function AreaPlot({
       text_font_size: '10pt',
       text_color: 'black',
       text_align: 'center',
-      text_baseline: 'bottom'
+      text_baseline: 'bottom',
     });
 
-    // Creat columnDataSource and draw line for all lines 
-    Object.keys(parallelData).forEach(catalyst => {
-      const yData = parallelData[catalyst].map(y => y );
-      const color = catalyst === rootCatalyst ? "orange": "blue";
-      const width = catalyst === rootCatalyst ? 10: 1;
+    // Creat columnDataSource and draw line for all lines
+    Object.keys(parallelData).forEach((catalyst) => {
+      const yData = parallelData[catalyst].map((y) => y);
+      const color = catalyst === rootCatalyst ? 'orange' : 'blue';
+      const width = catalyst === rootCatalyst ? 10 : 1;
 
       const parallelSource = new Bokeh.ColumnDataSource({
-        data: { x: xTickPoints, y: yData }
+        data: { x: xTickPoints, y: yData },
       });
-    
+
       plot.line({
-        x: { field: "x" },
-        y: { field: "y" },
+        x: { field: 'x' },
+        y: { field: 'y' },
         line_color: color,
         line_width: width,
-        source: parallelSource });
+        source: parallelSource,
+      });
 
       const circles = plot.ellipse({
-        x: { field: "x" },
-        y: { field: "y" },
+        x: { field: 'x' },
+        y: { field: 'y' },
         width: xAxisRange / 40,
         height: yAxisRange / 40,
-        fill_color: "red",
+        fill_color: 'red',
         source: parallelSource,
       });
     });
 
-
-
-
-    if ((xTickLabels.length > 0) && isXlabelArea) {
+    if (xTickLabels.length > 0 && isXlabelArea) {
       const xaxis = plot.xaxis[0];
       xaxis.ticker = new Bokeh.FixedTicker({ ticks: xTickPoints });
       xaxis.major_label_orientation = 45;
@@ -692,11 +806,11 @@ function AreaPlot({
         code: `
           const ind = tickPoints.indexOf(tick);
           return labels[ind] ? labels[ind] : '';
-        `
-      });    
+        `,
+      });
     }
 
-    if ((columnsForGene.length > 0) && !isXlabelArea) {
+    if (columnsForGene.length > 0 && !isXlabelArea) {
       const xaxis = plot.xaxis[0];
       xaxis.ticker = new Bokeh.FixedTicker({ ticks: xLabelPoints });
       xaxis.major_label_orientation = 45;
@@ -705,27 +819,26 @@ function AreaPlot({
         code: `
           const ind = tickPoints.indexOf(tick);
           return labels[ind] ? labels[ind] : '';
-        `
-      });    
+        `,
+      });
     }
 
     plot.add_layout(labelDraw);
 
     Bokeh.Plotting.show(plot, rootNode.current);
+  }, [parallelData, isXlabelArea]);
 
-  }, [parallelData, isXlabelArea])
+  const buttonWords = isXlabelArea ? 'Show columns Info' : 'Show area Info';
 
-  const buttonWords = isXlabelArea? "Show columns Info" : "Show area Info" 
-
-  return(
+  return (
     <div id="containerHolder">
-          <button
-            onClick={() => {
-              setIsXlabelArea(!isXlabelArea);
-              }
-            }
-          >{buttonWords}
-          </button>
+      <button
+        onClick={() => {
+          setIsXlabelArea(!isXlabelArea);
+        }}
+      >
+        {buttonWords}
+      </button>
       <div ref={rootNode} />
     </div>
   );
@@ -741,19 +854,19 @@ function GeneTable({
   selectedIndices,
   filteredIndices,
   onSelectedIndicesChange,
-  colorMap
-}){
+  colorMap,
+}) {
   const internalOptions = Object.assign({}, defaultOptions, options);
   const internalData = data;
   const dfData = internalData.dfDistanceIntroduced;
   const xTickLabels = Object.keys(data.areaData);
 
   const { extent, margin } = internalOptions;
-  const { width,height } = extent;
-  
+  const { width, height } = extent;
+
   const rootNode = useRef(null);
-  const [lastIndices, setLastIndices] = useState([...selectedIndices])
-  const [isPatternData, setIsPatternData] = useState(false)
+  const [lastIndices, setLastIndices] = useState([...selectedIndices]);
+  const [isPatternData, setIsPatternData] = useState(false);
   const [similarDistance, setSimilarDistance] = useState(0);
 
   useEffect(() => {
@@ -765,7 +878,7 @@ function GeneTable({
 
     const formatter = createCellFormatter(colorTags);
 
-    if(!isPatternData){
+    if (!isPatternData) {
       // return dataframe
       const handleSelectedIndicesChange = () => {
         const indices = tableSource.selected.indices;
@@ -773,33 +886,38 @@ function GeneTable({
           onSelectedIndicesChange(indices);
           setLastIndices([...indices]);
         }
-      }
+      };
 
       const colNamesInProperOrder = Object.keys(dfData);
 
       const tableSource = new Bokeh.ColumnDataSource({ data: dfData });
 
       tableSource.selected.indices = [...selectedIndices];
-      tableSource.connect(tableSource.selected.change, () => handleSelectedIndicesChange());
+      tableSource.connect(tableSource.selected.change, () =>
+        handleSelectedIndicesChange()
+      );
 
-      let displayColumns = colNamesInProperOrder.map((v) => createTableColumn(v, { formatter }));
+      let displayColumns = colNamesInProperOrder.map((v) =>
+        createTableColumn(v, { formatter })
+      );
 
       const dataTable = new Bokeh.Tables.DataTable({
         source: tableSource,
         columns: displayColumns,
-        width: width || defaultOptions.extent.width,//INITIAL_WIDTH,
+        width: width || defaultOptions.extent.width, //INITIAL_WIDTH,
         height: height || defaultOptions.extent.height,
         selection_color: 'red',
       });
 
       Bokeh.Plotting.show(dataTable, rootNode.current);
-
-    }else{
+    } else {
       // common pattern
       const patternData = internalData.patternCounts[similarDistance];
       const tableSource = new Bokeh.ColumnDataSource({ data: patternData });
 
-      let displayColumns = Object.keys(patternData).map((v) => createTableColumn(v, { formatter }));
+      let displayColumns = Object.keys(patternData).map((v) =>
+        createTableColumn(v, { formatter })
+      );
 
       const dataTable = new Bokeh.Tables.DataTable({
         source: tableSource,
@@ -810,28 +928,30 @@ function GeneTable({
       });
 
       Bokeh.Plotting.show(dataTable, rootNode.current);
-
     }
+  }, [data, selectedIndices, isPatternData, similarDistance]);
 
-  }, [data, selectedIndices, isPatternData, similarDistance])
-
-  const buttonWords = isPatternData? "Show dataFrame info" : "Show pattern info" 
+  const buttonWords = isPatternData
+    ? 'Show dataFrame info'
+    : 'Show pattern info';
   const maxDistance = Math.max(...dfData.distance);
 
-  return(
+  return (
     <div id="containerHolder">
       <button
         onClick={() => {
           setIsPatternData(!isPatternData);
-          }
-        }
-      >{buttonWords}
+        }}
+      >
+        {buttonWords}
       </button>
-      {isPatternData && <DelayedTooltip 
-        similarDistance={similarDistance} 
-        setSimilarDistance={setSimilarDistance} 
-        maxDistance={maxDistance} 
-      />}
+      {isPatternData && (
+        <DelayedTooltip
+          similarDistance={similarDistance}
+          setSimilarDistance={setSimilarDistance}
+          maxDistance={maxDistance}
+        />
+      )}
       <div ref={rootNode} />
     </div>
   );
@@ -840,7 +960,7 @@ function GeneTable({
 //----------------------------------------------------------------------------------------------
 //  A function to draw empty graph before configure and after data changed.
 //---------------------------------------------------------------------------------------
-function EmptyCatalystGeneVC({data, options}) {
+function EmptyCatalystGeneVC({ data, options }) {
   const rootNode = useRef(null);
   useEffect(() => {
     if (!rootNode.current) return;
@@ -871,55 +991,65 @@ function EmptyCatalystGeneVC({data, options}) {
 //----------------------------------------------------------------------------------------------
 //  A function to choose the visComp based on setting
 //---------------------------------------------------------------------------------------
-function componentSelector(data, dataChanged){
-  const columnNumber = (data && data.scaledData) ? Object.keys(data.scaledData).length : 0;
-  const visualization = data && data["visualizationMethod"];
-  if(dataChanged){
-    return EmptyCatalystGeneVC
-  }else{
-    if (columnNumber > 0 && visualization){
-      if (visualization === "Hierarchical Clustering"){
+function componentSelector(data, dataChanged) {
+  const columnNumber =
+    data && data.scaledData ? Object.keys(data.scaledData).length : 0;
+  const visualization = data && data['visualizationMethod'];
+  if (dataChanged) {
+    return EmptyCatalystGeneVC;
+  } else {
+    if (columnNumber > 0 && visualization) {
+      if (visualization === 'Hierarchical Clustering') {
         return Clustering;
-      } else if (visualization === 'Heatmap'){
+      } else if (visualization === 'Heatmap') {
         return HeatMapGene;
-      } else if (visualization === 'Area Plot'){
+      } else if (visualization === 'Area Plot') {
         return AreaPlot;
-      } else{
+      } else {
         return GeneTable;
       }
     }
   }
-  return EmptyCatalystGeneVC
+  return EmptyCatalystGeneVC;
 }
 export default function CatalystGene({
-  actions, 
+  actions,
   appMgs,
   filteredIndices,
   id,
-  data, 
-  options, 
-  colorTags, 
-  selectedIndices, 
+  data,
+  options,
+  colorTags,
+  selectedIndices,
   onSelectedIndicesChange,
   mappings,
   originalOptions,
-  
-}){
-  const internalData = data
+}) {
+  const internalData = data;
   const internalOptions = Object.assign({}, defaultOptions, options);
   const [shownDataSource, setShownDataSource] = useState('');
-  const selectedDataSource = useSelector((state) => state.dataSources.selectedDataSource);
+  const selectedDataSource = useSelector(
+    (state) => state.dataSources.selectedDataSource
+  );
 
   // detect the change of dataset
   const dataChanged = selectedDataSource != shownDataSource;
 
-  const SelComp = componentSelector(internalData, dataChanged)
+  const SelComp = componentSelector(internalData, dataChanged);
 
-  const params = { data, mappings, options, colorTags, selectedIndices, filteredIndices, onSelectedIndicesChange,}
+  const params = {
+    data,
+    mappings,
+    options,
+    colorTags,
+    selectedIndices,
+    filteredIndices,
+    onSelectedIndicesChange,
+  };
 
   useEffect(() => {
-    if(data && data.resetRequest){
-      internalOptions.title = "EMPTY CUSTOM COMPONENT";
+    if (data && data.resetRequest) {
+      internalOptions.title = 'EMPTY CUSTOM COMPONENT';
       delete data.resetRequest;
     }
     setShownDataSource(selectedDataSource);
@@ -930,10 +1060,7 @@ export default function CatalystGene({
       <SelComp {...params} />
     </div>
   );
-
 }
-
-
 
 //----------------------------------------------------------------------------------
 // OPJECT DEFINES: propTypes

@@ -40,8 +40,10 @@ export const setMessageOpen = (state) => ({
 //-------------------------------------------------------------------------------------------------
 
 //-------------------------------------------------------------------------------------------------
-export const showMessage = ({ header, content, type }) => (dispatch) => {
-  dispatch(setMessage({ header, content, type }));
-  dispatch(setMessageOpen(true));
-};
+export const showMessage =
+  ({ header, content, type }) =>
+  (dispatch) => {
+    dispatch(setMessage({ header, content, type }));
+    dispatch(setMessageOpen(true));
+  };
 //-------------------------------------------------------------------------------------------------

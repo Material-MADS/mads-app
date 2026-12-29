@@ -14,10 +14,21 @@ const e2eDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 test('the app does not run as root', () => {
   const pid1 = execFileSync(
     'docker',
-    ['compose', 'exec', '-T', '-u', 'app', 'app', 'sh', '-c',
-      "awk '/^Uid:/ {print $2}' /proc/1/status; tr '\\0' '\\n' < /proc/1/environ | grep '^HOME='"],
-    { cwd: e2eDir, encoding: 'utf8' },
-  ).trim().split('\n');
+    [
+      'compose',
+      'exec',
+      '-T',
+      '-u',
+      'app',
+      'app',
+      'sh',
+      '-c',
+      "awk '/^Uid:/ {print $2}' /proc/1/status; tr '\\0' '\\n' < /proc/1/environ | grep '^HOME='",
+    ],
+    { cwd: e2eDir, encoding: 'utf8' }
+  )
+    .trim()
+    .split('\n');
   expect(pid1[0]).not.toBe('0');
   // Libraries keep their caches under HOME, so it must be the app's own.
   expect(pid1[1]).toBe('HOME=/home/app');
@@ -25,7 +36,9 @@ test('the app does not run as root', () => {
 
 // The uploaded file goes to private_media, a volume as on the server, so
 // this fails if the app's user cannot write there.
-test('a data source uploaded on the page is saved and shown', async ({ userPage: page }) => {
+test('a data source uploaded on the page is saved and shown', async ({
+  userPage: page,
+}) => {
   const name = `Upload ${randomUUID().slice(0, 8)}`;
   await page.goto('/datamanagement/datasources-add/');
   await page.locator('#id_name').fill(name);

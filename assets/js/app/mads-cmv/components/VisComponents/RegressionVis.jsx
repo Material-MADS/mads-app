@@ -38,7 +38,6 @@ const Category10_10 = Category10.Category10_10;
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Default Options / Settings
 //-------------------------------------------------------------------------------------------------
@@ -51,13 +50,14 @@ const defaultOptions = {
 };
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Creates an empty basic default Visualization Component of the specific type
 //-------------------------------------------------------------------------------------------------
 function createEmptyChart(options, dataIsEmpty, isThisOld) {
   const params = Object.assign({}, defaultOptions, options);
-  if(isThisOld){ params.title = "Out of date. Old Settings! Replace with New!" }
+  if (isThisOld) {
+    params.title = 'Out of date. Old Settings! Replace with New!';
+  }
 
   const tools = 'pan,crosshair,wheel_zoom,box_zoom,box_select,reset,save';
   const fig = Bokeh.Plotting.figure({
@@ -69,13 +69,12 @@ function createEmptyChart(options, dataIsEmpty, isThisOld) {
   });
 
   fig.title.text = params.title; //title object must be set separately or it will become a string (bokeh bug)
-  if(isThisOld){
-    fig.title.text_color = "red";
-    fig.title.text_font_size = "15px";
-  }
-  else{
-    fig.title.text_color = "#303030";
-    fig.title.text_font_size = "13px";
+  if (isThisOld) {
+    fig.title.text_color = 'red';
+    fig.title.text_font_size = '15px';
+  } else {
+    fig.title.text_color = '#303030';
+    fig.title.text_font_size = '13px';
   }
   //fig.title.text_font_size = "40px";
   //fig.title.text_font = "Times New Roman";
@@ -83,7 +82,6 @@ function createEmptyChart(options, dataIsEmpty, isThisOld) {
   return fig;
 }
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component Creation Method
@@ -167,13 +165,13 @@ export default class RegressionVis extends Component {
         v.remove();
       }
     }
-    if(this.props.data.resetRequest){
+    if (this.props.data.resetRequest) {
       this.props.options.title = this.props.data.resetTitle;
       delete this.props.options.x_range;
       delete this.props.options.y_range;
       delete this.props.data.resetRequest;
       delete this.props.data.resetTitle;
-      if((this.state.scores !== {})){
+      if (this.state.scores !== {}) {
         this.setState({ scores: {} });
       }
     }
@@ -192,7 +190,8 @@ export default class RegressionVis extends Component {
       filteredIndices,
     } = this.props;
 
-    let internalData = data.d1 !== undefined ? data : {d1: {data: []}, d2: {data: []}};
+    let internalData =
+      data.d1 !== undefined ? data : { d1: { data: [] }, d2: { data: [] } };
 
     const { x: xName, y: yName } = mappings;
     const df = new DataFrame(internalData.d1.data);
@@ -201,7 +200,11 @@ export default class RegressionVis extends Component {
     let y = [];
     const cols = df.columns;
 
-    this.mainFigure = createEmptyChart(options, !(xName && yName && cols.includes(xName) && cols.includes(yName)), (data.d1 === undefined && !this.state.dataShouldBeFine));
+    this.mainFigure = createEmptyChart(
+      options,
+      !(xName && yName && cols.includes(xName) && cols.includes(yName)),
+      data.d1 === undefined && !this.state.dataShouldBeFine
+    );
 
     if (xName && yName && cols.includes(xName) && cols.includes(yName)) {
       y = df.get(xName).to_json({ orient: 'records' });
@@ -209,7 +212,13 @@ export default class RegressionVis extends Component {
 
       this.cds = new Bokeh.ColumnDataSource({ data: { x, y } });
 
-      this.mainFigure.title.text = this.mainFigure.title.text + " (" + this.props.cvmethod + ") [" + this.props.method + "]";
+      this.mainFigure.title.text =
+        this.mainFigure.title.text +
+        ' (' +
+        this.props.cvmethod +
+        ') [' +
+        this.props.method +
+        ']';
       this.mainFigure.xaxis[0].axis_label = yName;
       this.mainFigure.yaxis[0].axis_label = xName + '--True';
 
@@ -233,8 +242,10 @@ export default class RegressionVis extends Component {
       });
 
       // call the circle glyph method to add some circle glyphs
-      const selectionColor = options.selectionColor || defaultOptions.selectionColor;
-      const nonselectionColor = options.nonselectionColor || defaultOptions.nonselectionColor;
+      const selectionColor =
+        options.selectionColor || defaultOptions.selectionColor;
+      const nonselectionColor =
+        options.nonselectionColor || defaultOptions.nonselectionColor;
 
       // Plot Main data
       let circles = this.mainFigure.circle(
@@ -248,17 +259,17 @@ export default class RegressionVis extends Component {
           nonselection_color: nonselectionColor,
           line_alpha: 0.7,
           line_color: colors,
-          legend: (internalData.d2.data.length != 0)?'Train':undefined,
+          legend: internalData.d2.data.length != 0 ? 'Train' : undefined,
         }
       );
       let xMax = Math.max.apply(null, x);
       let xMin = Math.min.apply(null, x);
 
       // Plot Separate Test data if such exists
-      if(internalData.d2.data.length != 0){
+      if (internalData.d2.data.length != 0) {
         let y2 = df2.get(xName).to_json({ orient: 'records' });
         let x2 = df2.get(yName).to_json({ orient: 'records' });
-        const colors2 = new Array(x2.length).fill("red");
+        const colors2 = new Array(x2.length).fill('red');
         let cds2 = new Bokeh.ColumnDataSource({ data: { x2, y2 } });
         let circles2 = this.mainFigure.triangle(
           { field: 'x2' },
@@ -286,7 +297,6 @@ export default class RegressionVis extends Component {
         circles.view = view;
       }
 
-
       const source = new Bokeh.ColumnDataSource({
         data: { x: [xMin, xMax], y: [xMin, xMax] },
       });
@@ -307,7 +317,11 @@ export default class RegressionVis extends Component {
           scores.meanMAE = _.mean(ss['test_mae']);
         }
       }
-      if((scores.meanR2 || scores.meanMAE) && (scores.meanR2 !== this.state.scores.meanR2 || scores.meanMAE !== this.state.scores.meanMAE)){
+      if (
+        (scores.meanR2 || scores.meanMAE) &&
+        (scores.meanR2 !== this.state.scores.meanR2 ||
+          scores.meanMAE !== this.state.scores.meanMAE)
+      ) {
         this.setState({ scores: scores });
       }
 
@@ -325,7 +339,7 @@ export default class RegressionVis extends Component {
 
     this.views = views;
 
-    if(!this.state.dataShouldBeFine){
+    if (!this.state.dataShouldBeFine) {
       this.setState({ dataShouldBeFine: true });
     }
   }
@@ -333,11 +347,11 @@ export default class RegressionVis extends Component {
   // Add the VizComp to the DOM
   render() {
     return (
-      <div style={{display: 'flex'}} >
+      <div style={{ display: 'flex' }}>
         <div ref={this.rootNode} />
-        <div style={{marginLeft: '10px', marginRight: '10px'}}>
+        <div style={{ marginLeft: '10px', marginRight: '10px' }}>
           <Card>
-           <Card.Content>
+            <Card.Content>
               <h3>CV scores:</h3>
               <ul>
                 <li>mean r2: {this.state.scores.meanR2}</li>
@@ -351,7 +365,6 @@ export default class RegressionVis extends Component {
   }
 }
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component's Allowed and expected Property Types
@@ -380,12 +393,11 @@ RegressionVis.propTypes = {
 };
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component's default initial start Property Values
 //-------------------------------------------------------------------------------------------------
 RegressionVis.defaultProps = {
-  data: {data: []},
+  data: { data: [] },
   mappings: {},
   options: {
     title: 'Regression',

@@ -18,20 +18,20 @@
 //-------------------------------------------------------------------------------------------------
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
-import React, { useEffect, useRef, useState } from "react";
-import PropTypes from "prop-types";
+import React, { useEffect, useRef, useState } from 'react';
+import PropTypes from 'prop-types';
 
-import { getStandarizedColor } from "./VisCompUtils";
-import elements from "./data/elements";
-import iconImg from "./images/webLinkIcon.png";
-import scanIconImg from "./images/scanLogo.png";
-import { webUrl } from "./componentSupport/safeHtml";
-import { DRAW_TYPES } from "./componentSupport/moleculeStyles";
+import { getStandarizedColor } from './VisCompUtils';
+import elements from './data/elements';
+import iconImg from './images/webLinkIcon.png';
+import scanIconImg from './images/scanLogo.png';
+import { webUrl } from './componentSupport/safeHtml';
+import { DRAW_TYPES } from './componentSupport/moleculeStyles';
 import {
   createMoleculeViewer,
   load3Dmol,
-} from "./componentSupport/moleculeViewer";
-import readMolecule from "./componentSupport/readMolecule";
+} from './componentSupport/moleculeViewer';
+import readMolecule from './componentSupport/readMolecule';
 
 //-------------------------------------------------------------------------------------------------
 
@@ -39,22 +39,22 @@ import readMolecule from "./componentSupport/readMolecule";
 // Default Options / Settings
 //-------------------------------------------------------------------------------------------------
 const defaultOptions = {
-  title: "Empty 3D Molecule",
+  title: 'Empty 3D Molecule',
   extent: { width: 500, height: 400 },
   molDrawType: DRAW_TYPES[0],
-  bkgCol: "#ffffff",
-  txtCol: "black",
-  border: "1px solid black",
+  bkgCol: '#ffffff',
+  txtCol: 'black',
+  border: '1px solid black',
   bkgGradientEnabled: false,
-  bkgGradientCols: ["white", "red", "orange", "yellow"],
+  bkgGradientCols: ['white', 'red', 'orange', 'yellow'],
   customAtomColorsEnabled: false,
   customAtomCols: [
-    ["C", "purple"],
-    ["H", "green"],
-    ["O", "orange"],
+    ['C', 'purple'],
+    ['H', 'green'],
+    ['O', 'orange'],
   ],
   customBondsEnabled: false,
-  customBondsColAndSize: ["gray", "0.3"],
+  customBondsColAndSize: ['gray', '0.3'],
 };
 //-------------------------------------------------------------------------------------------------
 
@@ -67,7 +67,7 @@ const countText = ({ atoms, bondCount }) =>
 const atomText = ({ elem }) => {
   const element = elements.find(({ symbol }) => symbol === elem);
   if (!element) return `[Selected: ${elem}]`;
-  const { name, "atomic number": number, "atomic mass": mass } = element;
+  const { name, 'atomic number': number, 'atomic mass': mass } = element;
   return `[Selected: ${elem} - ${name} (Z: ${number}, amu: ${mass}u)]`;
 };
 
@@ -78,14 +78,14 @@ const gradient = (colors) => {
   const stops = colors.map(
     (color, i) => `${getStandarizedColor(color)} ${Math.round(step * i)}%`
   );
-  return `linear-gradient(135deg, ${stops.join(", ")})`;
+  return `linear-gradient(135deg, ${stops.join(', ')})`;
 };
 
 // The color of the text, or another one if it would not be seen.
 const readableColor = (color, background) => {
   if (getStandarizedColor(background) !== getStandarizedColor(color))
     return color;
-  return getStandarizedColor(background) === "#000000" ? "white" : "black";
+  return getStandarizedColor(background) === '#000000' ? 'white' : 'black';
 };
 
 // The keys go to the picture under the mouse, but not while the user types.
@@ -95,12 +95,12 @@ const isTyping = ({ target }) =>
 const openImage = (url) => {
   const page = window.open();
   if (!page) return; // blocked by the browser
-  const image = page.document.createElement("img");
+  const image = page.document.createElement('img');
   image.src = url;
   page.document.body.append(image);
 };
 
-const EMPTY = { count: "", atom: "", hasFailed: false };
+const EMPTY = { count: '', atom: '', hasFailed: false };
 //-------------------------------------------------------------------------------------------------
 
 //-------------------------------------------------------------------------------------------------
@@ -143,7 +143,7 @@ export default function Molecule3D({ data, options }) {
       if (event.ctrlKey || event.metaKey || event.altKey) return;
       const { code } = event;
       const key = event.key.toLowerCase();
-      const isNumpad = code.startsWith("Numpad");
+      const isNumpad = code.startsWith('Numpad');
       const digit = Number((code.match(/^(?:Digit|Numpad)(\d)$/) || [])[1]);
       const setAtom = (atom) =>
         setInfo({ ...EMPTY, count: countText(molecule), atom });
@@ -151,21 +151,21 @@ export default function Molecule3D({ data, options }) {
       if (isNumpad && digit >= 1 && digit <= 3) viewer.setLabelSize(12 * digit);
       else if (!isNumpad && digit >= 1 && digit <= 5)
         viewer.setType(DRAW_TYPES[digit - 1]);
-      else if (key === "c") viewer.toggleCompass();
-      else if (key === "l") viewer.toggleLabels();
-      else if (key === "x") {
+      else if (key === 'c') viewer.toggleCompass();
+      else if (key === 'l') viewer.toggleLabels();
+      else if (key === 'x') {
         openImage(
           viewer.image(
             settings.bkgGradientEnabled ? undefined : settings.bkgCol
           )
         );
-      } else if (key === "arrowright") setAtom(atomText(viewer.select(1)));
-      else if (key === "arrowleft") setAtom(atomText(viewer.select(-1)));
-      else if (key === "escape") {
+      } else if (key === 'arrowright') setAtom(atomText(viewer.select(1)));
+      else if (key === 'arrowleft') setAtom(atomText(viewer.select(-1)));
+      else if (key === 'escape') {
         viewer.clearSelection();
-        setAtom("");
-      } else if (key === "p") {
-        if (viewer.lock()) setAtom("");
+        setAtom('');
+      } else if (key === 'p') {
+        if (viewer.lock()) setAtom('');
       } else return;
       event.preventDefault();
     };
@@ -176,10 +176,10 @@ export default function Molecule3D({ data, options }) {
       try {
         molecule = readMolecule($3Dmol, text, fileExt);
       } catch (error) {
-        console.warn("The molecule cannot be read:", error);
+        console.warn('The molecule cannot be read:', error);
         setInfo({
           ...EMPTY,
-          count: "This is not a proper molecule.",
+          count: 'This is not a proper molecule.',
           hasFailed: true,
         });
         return;
@@ -208,15 +208,15 @@ export default function Molecule3D({ data, options }) {
       setInfo({ ...EMPTY, count: countText(molecule) });
     };
 
-    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener('keydown', onKeyDown);
     draw().catch((error) => {
-      console.error("The molecule cannot be drawn:", error);
+      console.error('The molecule cannot be drawn:', error);
       if (isCurrent)
-        setInfo({ ...EMPTY, count: "The molecule cannot be drawn." });
+        setInfo({ ...EMPTY, count: 'The molecule cannot be drawn.' });
     });
     return () => {
       isCurrent = false;
-      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener('keydown', onKeyDown);
       if (viewer) viewer.destroy();
     };
     // Everything that is used here comes from these two.
@@ -224,8 +224,8 @@ export default function Molecule3D({ data, options }) {
   }, [data, options]);
 
   let title = name || settings.title;
-  if (!name && ["xyz", "cif"].includes(fileExt)) title = `${fileExt} molecule`;
-  if (hasFailed) title = "MOL DATA ERROR";
+  if (!name && ['xyz', 'cif'].includes(fileExt)) title = `${fileExt} molecule`;
+  if (hasFailed) title = 'MOL DATA ERROR';
   const link = !hasFailed && url && webUrl(url);
   const scanLink =
     smiles &&
@@ -234,19 +234,19 @@ export default function Molecule3D({ data, options }) {
   // Add the VizComp to the DOM
   return (
     <div>
-      <div style={{ position: "relative" }}>
+      <div style={{ position: 'relative' }}>
         {hasOverlay && (
           <div
             style={{
-              position: "absolute",
+              position: 'absolute',
               zIndex: 1,
-              margin: "10px",
+              margin: '10px',
               width: `${width - 20}px`,
               color: textColor,
-              fontSize: "18px",
-              fontWeight: "bold",
-              textAlign: "center",
-              pointerEvents: "none",
+              fontSize: '18px',
+              fontWeight: 'bold',
+              textAlign: 'center',
+              pointerEvents: 'none',
             }}
           >
             {scanLink && (
@@ -254,7 +254,7 @@ export default function Molecule3D({ data, options }) {
                 href={scanLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ float: "left", pointerEvents: "auto" }}
+                style={{ float: 'left', pointerEvents: 'auto' }}
               >
                 <img src={scanIconImg} width="30" alt="SCAN" />
               </a>
@@ -264,25 +264,25 @@ export default function Molecule3D({ data, options }) {
                 href={link}
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ float: "right", pointerEvents: "auto" }}
+                style={{ float: 'right', pointerEvents: 'auto' }}
               >
                 <img src={iconImg} width="30" alt="Further details" />
               </a>
             )}
             <div name="cd-overlayTxt1">{title}</div>
-            <div name="cd-overlayTxt2" style={{ fontSize: "14px" }}>
+            <div name="cd-overlayTxt2" style={{ fontSize: '14px' }}>
               {!hasFailed &&
-                `${formula || ""}`
+                `${formula || ''}`
                   .split(/(\d+)/)
                   .map((part, i) => (i % 2 ? <sub key={i}>{part}</sub> : part))}
             </div>
             <div
               name="cd-overlayTxt3"
-              style={{ fontSize: "11px", fontWeight: "normal" }}
+              style={{ fontSize: '11px', fontWeight: 'normal' }}
             >
               {info.count}
               {info.atom && (
-                <div style={{ fontWeight: "bold" }}>{info.atom}</div>
+                <div style={{ fontWeight: 'bold' }}>{info.atom}</div>
               )}
             </div>
           </div>
@@ -297,8 +297,8 @@ export default function Molecule3D({ data, options }) {
           }}
           onDoubleClick={() => setHasOverlay((isShown) => !isShown)}
           style={{
-            position: "relative",
-            boxSizing: "content-box",
+            position: 'relative',
+            boxSizing: 'content-box',
             width: `${width}px`,
             height: `${height}px`,
             border: settings.border,
@@ -313,16 +313,16 @@ export default function Molecule3D({ data, options }) {
         onClick={() => setHasInstructions((isShown) => !isShown)}
         style={{
           width: `${width - 20}px`,
-          textAlign: "left",
+          textAlign: 'left',
           lineHeight: 1.0,
-          cursor: "pointer",
+          cursor: 'pointer',
         }}
       >
-        <div style={{ fontSize: "14px", fontWeight: "bold" }}>
+        <div style={{ fontSize: '14px', fontWeight: 'bold' }}>
           Click to show Full Instructions:
         </div>
         {hasInstructions && (
-          <div style={{ fontSize: "10px" }}>
+          <div style={{ fontSize: '10px' }}>
             Double click to toggle overlay visibilty. Use Numbers 1-5 for 3D
             types.
             <br />

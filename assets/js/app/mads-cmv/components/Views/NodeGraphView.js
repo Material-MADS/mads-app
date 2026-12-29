@@ -28,16 +28,19 @@ import NodeGraphForm from './NodeGraphForm';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The View Class for this Visualization Component
 //-------------------------------------------------------------------------------------------------
-export default class NodeGraphView extends withCommandInterface(NodeGraph, NodeGraphForm) {
-
+export default class NodeGraphView extends withCommandInterface(
+  NodeGraph,
+  NodeGraphForm
+) {
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, view, updateView, colorTags, actions, dataset } = this.props;
-    if(dataset == undefined){ throw "No data to work with" }
+    if (dataset == undefined) {
+      throw 'No data to work with';
+    }
     let newValues = { ...values };
 
     // filter out non-existing columns & colorTags
@@ -51,18 +54,22 @@ export default class NodeGraphView extends withCommandInterface(NodeGraph, NodeG
 
     let internalData = dataset.main.data;
 
-
-
-    let data = internalData.map( (v) => {
+    let data = internalData.map((v) => {
       var newDataObj = {};
-      newDataObj['sn'] = v[newValues.sourceNodeColumn] == null ? "NULL" : String(v[newValues.sourceNodeColumn]);
-      newDataObj['tn'] = v[newValues.targetNodeColumn] == null ? "NULL" : String(v[newValues.targetNodeColumn]);
+      newDataObj['sn'] =
+        v[newValues.sourceNodeColumn] == null
+          ? 'NULL'
+          : String(v[newValues.sourceNodeColumn]);
+      newDataObj['tn'] =
+        v[newValues.targetNodeColumn] == null
+          ? 'NULL'
+          : String(v[newValues.targetNodeColumn]);
       newDataObj['lw'] = parseInt(v[newValues.linkWeightColumn]);
 
-      return newDataObj
-    })
+      return newDataObj;
+    });
 
-    newValues["data"] = {linkList: data};
+    newValues['data'] = { linkList: data };
     newValues = convertExtentValues(newValues);
 
     // actions.sendRequestViewUpdate(view, newValues,  newValues["data"]);

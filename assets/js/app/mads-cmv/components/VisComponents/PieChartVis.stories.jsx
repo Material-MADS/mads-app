@@ -27,7 +27,6 @@ import PieChart from './PieChartVis';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Available VizComp setups/configs for this specific VizComp to be displayed inside storybook
 // environment.
@@ -35,7 +34,7 @@ import PieChart from './PieChartVis';
 
 // Simple Test Data
 //=========================================
-export function getPieDataPack(){
+export function getPieDataPack() {
   const originalTestData = {
     'United States': 157,
     'United Kingdom': 93,
@@ -57,11 +56,11 @@ export function getPieDataPack(){
     countries.push(key);
     scores.push(originalTestData[key]);
   }
-  const data =  { countries, scores }
+  const data = { countries, scores };
   const mappings = { dimensions: 'countries', values: 'scores' };
-  const options = {title: "Scores per Country"};
+  const options = { title: 'Scores per Country' };
 
-  return {data, mappings, options};
+  return { data, mappings, options };
 }
 const STDPack = getPieDataPack();
 //=========================================
@@ -70,12 +69,15 @@ const STDPack = getPieDataPack();
 //=========================================
 import sampledata from './testdata/data-ex';
 const sgc = {};
-sampledata.forEach(item => {
+sampledata.forEach((item) => {
   let sg = item.Spacegroup;
-  if(!sgc[sg]){ sgc[sg] = 1; }
-  else { sgc[sg]++; }
+  if (!sgc[sg]) {
+    sgc[sg] = 1;
+  } else {
+    sgc[sg]++;
+  }
 });
-const sgData =  { dimensions: [], values: [] };
+const sgData = { dimensions: [], values: [] };
 for (let key in sgc) {
   sgData.dimensions.push(key);
   sgData.values.push(sgc[key]);
@@ -86,12 +88,15 @@ for (let key in sgc) {
 //=========================================
 import biggersampledata from './testdata/response-ex';
 const sgc2 = {};
-biggersampledata.data.forEach(item => {
+biggersampledata.data.forEach((item) => {
   let sg = item.Spacegroup;
-  if(!sgc2[sg]){ sgc2[sg] = 1; }
-  else { sgc2[sg]++; }
+  if (!sgc2[sg]) {
+    sgc2[sg] = 1;
+  } else {
+    sgc2[sg]++;
+  }
 });
-const bsgData =  { dimensions: [], values: [] };
+const bsgData = { dimensions: [], values: [] };
 for (let key in sgc2) {
   bsgData.dimensions.push(key);
   bsgData.values.push(sgc2[key]);
@@ -101,15 +106,19 @@ for (let key in sgc2) {
 // Numeric Chem File Data
 //=========================================
 import numericchemdata from './testdata/chem';
-const cData =  { dimensions: _.range(10).map((num) => { return num * 10 + "% - " + ((num * 10) + 10) + "%"; }), values: Array(10).fill(0) };
-numericchemdata.data.forEach(item => {
+const cData = {
+  dimensions: _.range(10).map((num) => {
+    return num * 10 + '% - ' + (num * 10 + 10) + '%';
+  }),
+  values: Array(10).fill(0),
+};
+numericchemdata.data.forEach((item) => {
   let sg = item['CH4-Conversion%'];
-  cData.values[Math.floor(sg/10)]++;
+  cData.values[Math.floor(sg / 10)]++;
 });
 //=========================================
 
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Adding the various stories configured above to the storybook environment.
@@ -119,27 +128,36 @@ stories
   .add('...empty', () => <PieChart />)
   .add('...with small data', () => (
     <PieChart
-      data = {STDPack.data}
+      data={STDPack.data}
       mappings={STDPack.mappings}
-      options = {STDPack.options}
+      options={STDPack.options}
     />
   ))
   .add('...with file data', () => (
     <PieChart
-       data = {sgData}
-       options = {{title: "The composition of all categories in the column of SpaceGroup in small sample Material Data"}}
+      data={sgData}
+      options={{
+        title:
+          'The composition of all categories in the column of SpaceGroup in small sample Material Data',
+      }}
     />
   ))
   .add('...with bigger file data', () => (
     <PieChart
-       data = {bsgData}
-       options = {{title: "The composition of all categories in the column of SpaceGroup in larger sample Material Data"}}
+      data={bsgData}
+      options={{
+        title:
+          'The composition of all categories in the column of SpaceGroup in larger sample Material Data',
+      }}
     />
   ))
   .add('...with numerical chem data', () => (
     <PieChart
-       data = {cData}
-       options = {{title: "The composition of 10 categories in the column of CH4-Conversion% in sample Material Data"}}
+      data={cData}
+      options={{
+        title:
+          'The composition of 10 categories in the column of CH4-Conversion% in sample Material Data',
+      }}
     />
   ));
 //-------------------------------------------------------------------------------------------------
