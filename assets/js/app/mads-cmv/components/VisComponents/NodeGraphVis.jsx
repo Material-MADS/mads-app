@@ -35,6 +35,7 @@ import isSelectedImg from './images/isSelectedImg.png';
 
 import { Turbo256 } from '@bokeh/bokehjs/build/js/lib/api/palettes';
 import { html } from './componentSupport/safeHtml';
+import useDataSourceName from './componentSupport/useDataSourceName';
 
 
 
@@ -614,7 +615,6 @@ export default function NodeGraph({
   let internalOptions = Object.assign({}, defaultOptions, options);
   const internalData = {...data};
   const ngd = "graphDiv" + id;
-  var dataResetRequest = false;
   var selectedNodes = [];
 
   const r = useRef();
@@ -627,7 +627,12 @@ export default function NodeGraph({
   const [pinned, setPinned] = useState(false);
   const [nodeLabelEnabled, setNodeLabelEnabled] = useState(false);
   const [linkLabelEnabled, setLinkLabelEnabled] = useState(false);
-  const [currentDataSource, setCurrentDataSource] = useState({id: '', name: ''});
+  const selectedDataSource = useSelector((state) => state.dataSources.selectedDataSource);
+  const shownDataSource = useRef(selectedDataSource);
+  const dataSourceName = useDataSourceName();
+  const shownLinks = useRef(); // undefined for the sample graph
+  const outdatedLinks = useRef(); // made from a data source that is no longer selected
+  const keyListeners = useRef();
   const [selectedAttr, setSelectedAttr] = useState({size: 20, color: 0xffff00ff, src: isSelectedImg});
 
   const PopupNodeInfo = () => (
@@ -711,21 +716,14 @@ export default function NodeGraph({
     r.current.rerender();
   };
 
-  try {
-    // oxlint-disable-next-line react/rules-of-hooks -- runs at every render; to be moved out of the try
-    const availableDataSources = useSelector((state) => state.dataSources);
-    if(availableDataSources.selectedDataSource != currentDataSource.id){
-      if(currentDataSource.id != ''){
-        dataResetRequest = true;
-        if(g.current){ g.current.clear(); };
-        setTimeout(function(){ delete internalData.linkList; createChart(); dataResetRequest = false; }, 1000);
-      }
-      setCurrentDataSource({id: availableDataSources.selectedDataSource, name: ((availableDataSources.items.find(item => availableDataSources.selectedDataSource == item.id)).name)});
-    }
-  } catch (error) { /*Just ignore and move on*/ }
+  const showDataSourceName = () => {
+    if (shownLinks.current) $(rootNode.current).find('#networkTitle').text(`Node Graph for '${dataSourceName}' data`);
+  };
 
   // Create the VizComp based on the incomming parameters
   const createChart = async () => {
+    const linkList = internalData.linkList === outdatedLinks.current ? undefined : internalData.linkList;
+    shownLinks.current = linkList;
     $(rootNode.current).empty();
 
     $(rootNode.current).append(html`
@@ -759,8 +757,8 @@ export default function NodeGraph({
     };
     var imgNode; //Only used if images for nodes are enabled
 
-    if(internalData.linkList){
-      setTimeout(function(){ $(rootNode.current).find('#networkTitle').text("Node Graph for '" + currentDataSource.name + "' data"); }, 1000);
+    if(linkList){
+      showDataSourceName();
 
       // Setting Layout  (including Link lengths and interaction forces)
       //---------------------------------------
@@ -773,8 +771,8 @@ export default function NodeGraph({
         timeStep : internalOptions.graphLayout.timeStep,
       };
 
-      if(!isNaN(internalData.linkList[0].lw)){
-        var maxWeight = Math.max(...(internalData.linkList).map(item => item.lw)) + internalOptions.links.minLength;
+      if(!isNaN(linkList[0].lw)){
+        var maxWeight = Math.max(...(linkList).map(item => item.lw)) + internalOptions.links.minLength;
         layoutObj["springTransform"] = function (link, spring) {
           spring.length = maxWeight - link.data.lw;
           //spring.coeff = ???;
@@ -783,7 +781,7 @@ export default function NodeGraph({
 
       // Creating Node and Links based on Data
       //---------------------------------------
-      for(var i = 0, link; link = internalData.linkList[i]; i++){
+      for(var i = 0, link; link = linkList[i]; i++){
         graph.addLink(link.sn, link.tn, { lw: link.lw });
       }
     }
@@ -804,7 +802,7 @@ export default function NodeGraph({
     var opacity = internalOptions.nodes && internalOptions.nodes.opacity ? internalOptions.nodes.opacity : 1.0;
     colour = parseInt(colour.toString().replace('#', '') + Math.floor(opacity * 255).toString(16), 16);
     var calculator, degree, maxWeight, colStep, sizeStep, bezierLink, circleNode, imgNode;
-    if(internalOptions.nodes && (internalOptions.nodes.colorGradeEnabled || internalOptions.nodes.sizeGradeEnabled) && dataResetRequest == false && internalData.linkList){
+    if(internalOptions.nodes && (internalOptions.nodes.colorGradeEnabled || internalOptions.nodes.sizeGradeEnabled) && linkList){
       calculator = Viva.Graph.centrality(); //(also available: betweenness, closeness, eccentricity)
       degree = calculator.degreeCentrality(graph);
       maxWeight = Math.max(...degree.map(item => item.value));
@@ -927,17 +925,24 @@ export default function NodeGraph({
       else{ $(rootNode.current).parent().parent().find("[name='instr']").show(); }
     });
 
+    // Only the chart that was drawn last listens
+    if (keyListeners.current) keyListeners.current.abort();
+    keyListeners.current = new AbortController();
+    const { signal } = keyListeners.current;
     var multiSelectOverlay;
     document.addEventListener('keydown', function(e) {
       if (e.key === 'Shift' && !multiSelectOverlay) { // shift key
         multiSelectOverlay = startMultiSelect(graph, renderer, layout);
       }
-    });
+    }, { signal });
     document.addEventListener('keyup', function(e) {
       if (e.key === 'Shift' && multiSelectOverlay) {
         multiSelectOverlay.destroy();
         multiSelectOverlay = null;
       }
+    }, { signal });
+    signal.addEventListener('abort', function() {
+      if (multiSelectOverlay) multiSelectOverlay.destroy();
     });
 
     // Multi Select Nodes
@@ -1074,12 +1079,26 @@ export default function NodeGraph({
   };
 
   // Clear away the VizComp
-  const clearChart = () => { /* Called when component is deleted */ };
+  const clearChart = () => { if (keyListeners.current) keyListeners.current.abort(); };
 
   // attach an exit strategy
   useEffect(() => {
     return () => { clearChart(); };
   }, [])
+
+  // The data of the chart belongs to the data source it was made with, so show
+  // the sample graph when the user selects another one.
+  useEffect(() => {
+    if (shownDataSource.current && shownDataSource.current !== selectedDataSource) {
+      if (g.current) g.current.clear();
+      outdatedLinks.current = internalData.linkList;
+      createChart();
+    }
+    shownDataSource.current = selectedDataSource;
+  }, [selectedDataSource]);
+
+  // The list of data sources may arrive after the chart was drawn
+  useEffect(showDataSourceName, [dataSourceName]);
 
   // Recreate the chart if the data and settings change
   useEffect(() => {

@@ -18,7 +18,6 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React, { useState, useEffect, useRef } from "react";
-import { useSelector } from 'react-redux'
 import { Popup, Modal, Button, Input } from 'semantic-ui-react';
 import PropTypes from "prop-types";
 
@@ -96,13 +95,6 @@ export default function NetworkAnalysis({
     d3.select(rootNode.current).select('g').attr('transform', event.transform); 
     zoomTransform.current = event.transform; 
   };
-
-  let currentDataSourceName = "";
-  try {
-    // oxlint-disable-next-line react/rules-of-hooks -- runs at every render; to be moved out of the try
-    const availableDataSources = useSelector((state) => state.dataSources);
-    currentDataSourceName = (availableDataSources.items.find(item => availableDataSources.selectedDataSource == item.id)).name;
-  } catch (error) { /*Just ignore and move on*/ }
 
   // -----------------------------------------------------------------------------------------
   

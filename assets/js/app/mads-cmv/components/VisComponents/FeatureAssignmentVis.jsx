@@ -20,7 +20,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Button, Header, Grid, GridRow, Modal, ModalActions, ModalContent, ModalHeader ,Table, GridColumn, Image, Loader, Dimmer } from 'semantic-ui-react'
 import PropTypes from "prop-types";
-import { useSelector } from "react-redux";
 import $ from "jquery";
 
 import csvinput from './images/featureAssignment/csvinput.png';
@@ -62,19 +61,7 @@ export default function FeatureAssignment({
   const [saDisabled, setsaDisabled] = useState(true); // manage button of simple average
   const [waaDisabled, setwaaDisabled] = useState(true); // manage button of weighted average format A
   const [wabDisabled, setwabDisabled] = useState(true); // manage button of weighted average format B
-  const [currentDataSource, setCurrentDataSource] = useState({id: '', name: ''}); //manage data souerce change
 
-  try {
-    // oxlint-disable-next-line react/rules-of-hooks -- runs at every render; to be moved out of the try
-    const availableDataSources = useSelector((state) => state.dataSources);
-    if (availableDataSources.selectedDataSource != currentDataSource.id) {
-      if(currentDataSource.id != '') {
-        // manageButton(true, true, true);
-      }
-      setCurrentDataSource({id: availableDataSources.selectedDataSource, name: ((availableDataSources.items.find(item => availableDataSources.selectedDataSource == item.id)).name)})
-    }
-  } catch (error) { /*Just ignore and move on*/ }
-  
   // Create the VizComp based on the incomming parameters
   const createChart = () => {
     if (data.data) {

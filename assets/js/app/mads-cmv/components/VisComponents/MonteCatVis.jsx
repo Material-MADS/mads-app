@@ -22,7 +22,6 @@ import PropTypes from "prop-types";
 
 import $ from "jquery";
 import { Button, Header, Grid, GridRow, Modal, ModalActions, ModalContent, ModalHeader ,Table, GridColumn, Image} from 'semantic-ui-react'
-import { useSelector } from "react-redux";
 
 import csvinput from './images/monteCat/csvinput.png';
 import csvoutput from './images/monteCat/csvoutput.png';
@@ -52,23 +51,10 @@ export default function MonteCat({
   id,
 }) {
   const [disabled, setdisabled] = useState(true);
-  const [currentDataSource, setCurrentDataSource] = useState({id: '', name: ''}); //manage data souerce change
   const rootNode = useRef(null);
 
   // Initiation of the VizComp
   let internalOptions = {...defaultOptions, ...options};
-
-  try {
-    // oxlint-disable-next-line react/rules-of-hooks -- runs at every render; to be moved out of the try
-    const availableDataSources = useSelector((state) => state.dataSources);
-    // console.log(availableDataSources)
-    if (availableDataSources.selectedDataSource != currentDataSource.id) {
-      if(currentDataSource.id != '') {
-        // setdisabled(true);
-      }
-      setCurrentDataSource({id: availableDataSources.selectedDataSource, name: ((availableDataSources.items.find(item => availableDataSources.selectedDataSource == item.id)).name)})
-    }
-  } catch (error) { /*Just ignore and move on*/ }
 
   // Create the VizComp based on the incomming parameters
   const createChart = () => {

@@ -20,7 +20,7 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React, { useEffect, useRef } from "react";
-import { useSelector } from 'react-redux'
+import useDataSourceName from './componentSupport/useDataSourceName';
 import { Card } from 'semantic-ui-react';
 import PropTypes from "prop-types";
 
@@ -287,13 +287,7 @@ export default function GaussianProcess({
   let internalFeatureColumns = featureColumns;
   let internalTargetColumn = targetColumn;
 
-  let currentDataSourceName = "";
-  try {
-    // oxlint-disable-next-line react/rules-of-hooks -- runs at every render; to be moved out of the try
-    const availableDataSources = useSelector((state) => state.dataSources);
-
-    currentDataSourceName = (availableDataSources.items.find(item => availableDataSources.selectedDataSource == item.id)).name;
-  } catch (error) { /*Just ignore and move on*/ }
+  const currentDataSourceName = useDataSourceName();
 
   // Create the VizComp based on the incoming parameters
   const createChart = async () => {
