@@ -29,12 +29,11 @@ import pieColors from './componentSupport/pieColors';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Default Options / Settings
 //-------------------------------------------------------------------------------------------------
 const defaultOptions = {
-  title: "Pie Chart",
+  title: 'Pie Chart',
   extent: { width: undefined, height: 400 },
   x_range: [-1.0, 1.0],
   y_range: [-1.0, 1.0],
@@ -46,17 +45,16 @@ const defaultOptions = {
 const FULL_CIRCLE = 2 * Math.PI * (1 - 1e-6);
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Creates an empty basic default Visualization Component of the specific type
 //-------------------------------------------------------------------------------------------------
 function createEmptyChart(options) {
   const params = Object.assign({}, defaultOptions, options);
-  const tools = "pan,crosshair,tap,wheel_zoom,reset,save";
+  const tools = 'pan,crosshair,tap,wheel_zoom,reset,save';
 
   const fig = Bokeh.Plotting.figure({
     tools,
-    toolbar_location: "right",
+    toolbar_location: 'right',
     width: params.extent.width || defaultOptions.extent.width,
     height: params.extent.height || defaultOptions.extent.height,
     x_range: params.x_range || defaultOptions.x_range,
@@ -72,8 +70,6 @@ function createEmptyChart(options) {
 }
 //-------------------------------------------------------------------------------------------------
 
-
-
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component Class
 //-------------------------------------------------------------------------------------------------
@@ -86,7 +82,8 @@ export default class PieChart extends Component {
     this.rootNode = React.createRef();
     this.clearChart = this.clearChart.bind(this);
     this.createChart = this.createChart.bind(this);
-    this.handleSelectedIndicesChange = this.handleSelectedIndicesChange.bind(this);
+    this.handleSelectedIndicesChange =
+      this.handleSelectedIndicesChange.bind(this);
     this.lastSelections = [];
     this.selecting = false;
   }
@@ -149,7 +146,7 @@ export default class PieChart extends Component {
         v.remove();
       }
     }
-    if(this.props.data.resetRequest){
+    if (this.props.data.resetRequest) {
       this.props.options.title = defaultOptions.title;
       delete this.props.data.resetRequest;
     }
@@ -175,24 +172,33 @@ export default class PieChart extends Component {
     // Create the VizComp based on the incomming parameters
     this.mainFigure = createEmptyChart(internalOptions);
 
-    internalOptions.colorMap = internalOptions.colorMap || defaultOptions.colorMap;
+    internalOptions.colorMap =
+      internalOptions.colorMap || defaultOptions.colorMap;
     const { dimensions, values } = mappings;
 
-    if(internalData[values] && internalData[values].length > 256){
-      this.mainFigure.title.text_color = "red";
-      this.mainFigure.title.text = "Your target column includes way too many categories (" + internalData[values].length + "), No Pie Chart drawn!";
+    if (internalData[values] && internalData[values].length > 256) {
+      this.mainFigure.title.text_color = 'red';
+      this.mainFigure.title.text =
+        'Your target column includes way too many categories (' +
+        internalData[values].length +
+        '), No Pie Chart drawn!';
       internalData = {};
     }
 
-    if(internalData[dimensions]){
+    if (internalData[dimensions]) {
       const sum = Bokeh.LinAlg.sum(internalData[values]);
       const angles = internalData[values].map((v) => {
         return (v / sum) * FULL_CIRCLE;
       });
 
-      const percentage = internalData[values].map((v) => { return ((v / sum) * 100).toFixed(1); });
+      const percentage = internalData[values].map((v) => {
+        return ((v / sum) * 100).toFixed(1);
+      });
 
-      const { colors, colorMap } = pieColors(angles.length, internalOptions.colorMap);
+      const { colors, colorMap } = pieColors(
+        angles.length,
+        internalOptions.colorMap
+      );
       internalOptions.colorMap = colorMap;
 
       const { indices } = internalData;
@@ -231,18 +237,25 @@ export default class PieChart extends Component {
         });
       }
 
-      this.mainFigure.add_tools(new Bokeh.HoverTool({ tooltips: [[dimensions, '@dimensions'], [values, '@values (@percentage %)']] }));
+      this.mainFigure.add_tools(
+        new Bokeh.HoverTool({
+          tooltips: [
+            [dimensions, '@dimensions'],
+            [values, '@values (@percentage %)'],
+          ],
+        })
+      );
 
       this.mainFigure.wedge({
         x: 0,
         y: 0,
         radius: 0.4,
         start_angle: {
-          expr: new Bokeh.CumSum({ field: "angles", include_zero: true }),
+          expr: new Bokeh.CumSum({ field: 'angles', include_zero: true }),
         },
-        end_angle: { expr: new Bokeh.CumSum({ field: "angles" }) },
-        line_color: "white",
-        fill_color: { field: "colors" },
+        end_angle: { expr: new Bokeh.CumSum({ field: 'angles' }) },
+        line_color: 'white',
+        fill_color: { field: 'colors' },
         legend: dimensions,
         source: sData,
       });
@@ -255,7 +268,10 @@ export default class PieChart extends Component {
       this.mainFigure.ygrid[0].grid_line_color = null;
     }
 
-    const views = await Bokeh.Plotting.show(this.mainFigure, this.rootNode.current);
+    const views = await Bokeh.Plotting.show(
+      this.mainFigure,
+      this.rootNode.current
+    );
 
     if (this.views) {
       this.clearChart();
@@ -274,7 +290,6 @@ export default class PieChart extends Component {
   }
 }
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component's Allowed and expected Property Types
@@ -301,7 +316,6 @@ PieChart.propTypes = {
   onSelectedIndicesChange: PropTypes.func,
 };
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component's default initial start Property Values

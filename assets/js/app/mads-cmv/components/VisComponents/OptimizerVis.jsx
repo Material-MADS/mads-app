@@ -36,7 +36,6 @@ const Category10_10 = Category10.Category10_10;
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Default Options / Settings
 //-------------------------------------------------------------------------------------------------
@@ -51,13 +50,14 @@ const defaultOptions = {
 };
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Creates an empty basic default Visualization Component of the specific type
 //-------------------------------------------------------------------------------------------------
 function createEmptyChart(options, dataIsEmpty, isThisOld) {
   const params = Object.assign({}, defaultOptions, options);
-  if(isThisOld){ params.title = "Out of date. Old Settings! Replace with New!" }
+  if (isThisOld) {
+    params.title = 'Out of date. Old Settings! Replace with New!';
+  }
 
   const tools = 'pan,crosshair,wheel_zoom,box_zoom,box_select,tap,reset,save';
   const fig = Bokeh.Plotting.figure({
@@ -69,13 +69,12 @@ function createEmptyChart(options, dataIsEmpty, isThisOld) {
   });
 
   fig.title.text = params.title; //title object must be set separately or it will become a string (bokeh bug)
-  if(isThisOld){
-    fig.title.text_color = "red";
-    fig.title.text_font_size = "15px";
-  }
-  else{
-    fig.title.text_color = "#303030";
-    fig.title.text_font_size = "13px";
+  if (isThisOld) {
+    fig.title.text_color = 'red';
+    fig.title.text_font_size = '15px';
+  } else {
+    fig.title.text_color = '#303030';
+    fig.title.text_font_size = '13px';
   }
 
   return fig;
@@ -86,13 +85,16 @@ function createEmptyChart(options, dataIsEmpty, isThisOld) {
 // Save predictions to the local computer
 //-------------------------------------------------------------------------------------------------
 function downloadCSV(csvStr, fileName) {
-  const link = document.createElement("a");
-  link.setAttribute("href", 'data:text/csv;charset=utf-8,' + encodeURIComponent(csvStr));
-  link.setAttribute("target", "_blank");
-  link.setAttribute("download", fileName);
+  const link = document.createElement('a');
+  link.setAttribute(
+    'href',
+    'data:text/csv;charset=utf-8,' + encodeURIComponent(csvStr)
+  );
+  link.setAttribute('target', '_blank');
+  link.setAttribute('download', fileName);
   link.click();
   try {
-    document.body.removeChild(link)
+    document.body.removeChild(link);
   } catch (error) {}
 }
 //-------------------------------------------------------------------------------------------------
@@ -112,7 +114,8 @@ export default class OptimizerVis extends Component {
 
     this.clearChart = this.clearChart.bind(this);
     this.createChart = this.createChart.bind(this);
-    this.handleSelectedIndicesChange = this.handleSelectedIndicesChange.bind(this);
+    this.handleSelectedIndicesChange =
+      this.handleSelectedIndicesChange.bind(this);
     this.lastSelections = [];
     this.selecting = false;
   }
@@ -139,10 +142,13 @@ export default class OptimizerVis extends Component {
 
     if (diff.selectedIndices) {
       if (this.cds) {
-        this.cds.selected.indices = diff.selectedIndices.filter(v => (v < this.props.data.d2.first_test));
+        this.cds.selected.indices = diff.selectedIndices.filter(
+          (v) => v < this.props.data.d2.first_test
+        );
         if (this.cds2) {
-          this.cds2.selected.indices = diff.selectedIndices.filter(v =>
-                    (v >= this.props.data.d2.first_test)).map(v=> v - this.props.data.d2.first_test);
+          this.cds2.selected.indices = diff.selectedIndices
+            .filter((v) => v >= this.props.data.d2.first_test)
+            .map((v) => v - this.props.data.d2.first_test);
         }
       }
       return false;
@@ -152,12 +158,7 @@ export default class OptimizerVis extends Component {
   }
 
   componentDidUpdate(prevProps, prevState) {
-    const {
-      filteredIndices,
-      colorTags,
-      data,
-      options,
-    } = this.props;
+    const { filteredIndices, colorTags, data, options } = this.props;
 
     if (!deepEqual(prevProps.filteredIndices, filteredIndices)) {
       this.clearChart();
@@ -193,7 +194,9 @@ export default class OptimizerVis extends Component {
     const { indices } = this.cds.selected;
     let all_indices = indices;
     if (this.cds2) {
-      const indices2 = this.cds2.selected.indices.map(v=> v+this.props.data.d2.first_test);
+      const indices2 = this.cds2.selected.indices.map(
+        (v) => v + this.props.data.d2.first_test
+      );
       all_indices = [...new Set([...indices, ...indices2])];
     }
 
@@ -201,7 +204,7 @@ export default class OptimizerVis extends Component {
     if (options.show_uncertainties) {
       if (all_indices.length > 0) {
         for (const key in this.cds.data) {
-          newData_whiskers[key] = indices.map(i => this.cds.data[key][i]);
+          newData_whiskers[key] = indices.map((i) => this.cds.data[key][i]);
         }
       } else {
         newData_whiskers = Object.assign({}, this.cds.data);
@@ -214,7 +217,10 @@ export default class OptimizerVis extends Component {
       return;
     }
 
-    if (onSelectedIndicesChange && !deepEqual(this.lastSelections, all_indices)) {
+    if (
+      onSelectedIndicesChange &&
+      !deepEqual(this.lastSelections, all_indices)
+    ) {
       this.selecting = true;
       this.lastSelections = all_indices;
       onSelectedIndicesChange(all_indices);
@@ -231,13 +237,13 @@ export default class OptimizerVis extends Component {
         v.remove();
       }
     }
-    if(this.props.data.resetRequest){
+    if (this.props.data.resetRequest) {
       this.props.options.title = this.props.data.resetTitle;
       delete this.props.options.x_range;
       delete this.props.options.y_range;
       delete this.props.data.resetRequest;
       delete this.props.data.resetTitle;
-      if((this.state.scores !== {})){
+      if (this.state.scores !== {}) {
         this.setState({ scores: {} });
       }
     }
@@ -257,43 +263,70 @@ export default class OptimizerVis extends Component {
       filteredIndices,
     } = this.props;
 
-    let internalData = data.d1 !== undefined ? data : {d1: {data: []}, d1_detailed: {}, d2: {data: [], first_test: 0}};
+    let internalData =
+      data.d1 !== undefined
+        ? data
+        : {
+            d1: { data: [] },
+            d1_detailed: {},
+            d2: { data: [], first_test: 0 },
+          };
     let internalData_detailed = data.d1_detailed;
 
     const { x: xName, y: yName } = mappings;
     const df = new DataFrame(internalData.d1.data);
-    const df_detailed = Object.keys(internalData_detailed).length > 0
+    const df_detailed =
+      Object.keys(internalData_detailed).length > 0
         ? new DataFrame(internalData_detailed)
         : new DataFrame([]);
     const df2 = new DataFrame(internalData.d2.data);
     const cols = df.columns;
 
     // Custom Download CSV button
-    var tableDataString = "empty";
-    const viewWrapperCustomButton_DLCSV = $(this.rootNode.current).parent().parent().find('#saveCSVData' + id);
+    var tableDataString = 'empty';
+    const viewWrapperCustomButton_DLCSV = $(this.rootNode.current)
+      .parent()
+      .parent()
+      .find('#saveCSVData' + id);
     viewWrapperCustomButton_DLCSV.off('click');
-    viewWrapperCustomButton_DLCSV.on( "click", function () { downloadCSV(tableDataString, 'stats_data.csv'); });
-    tableDataString = df_detailed.to_csv('tmp.csv')+df2.to_csv('tmp.csv');
+    viewWrapperCustomButton_DLCSV.on('click', function () {
+      downloadCSV(tableDataString, 'stats_data.csv');
+    });
+    tableDataString = df_detailed.to_csv('tmp.csv') + df2.to_csv('tmp.csv');
 
     // Figure starts here
-    this.mainFigure = createEmptyChart(options, !(xName && yName && cols.includes(xName) && cols.includes(yName)), (data.d1 === undefined && !this.state.dataShouldBeFine));
+    this.mainFigure = createEmptyChart(
+      options,
+      !(xName && yName && cols.includes(xName) && cols.includes(yName)),
+      data.d1 === undefined && !this.state.dataShouldBeFine
+    );
 
     if (xName && yName && cols.includes(xName) && cols.includes(yName)) {
       const x = df.get(xName).to_json({ orient: 'records' });
       const y = df.get(yName).to_json({ orient: 'records' });
-      const y_i = df.get(yName+'_uncertain').to_json({ orient: 'records' });
-      const y_lower = y.map((value, index) => value - y_i[index])
-      const y_upper = y.map((value, index) => value + y_i[index])
+      const y_i = df.get(yName + '_uncertain').to_json({ orient: 'records' });
+      const y_lower = y.map((value, index) => value - y_i[index]);
+      const y_upper = y.map((value, index) => value + y_i[index]);
 
-      this.cds = new Bokeh.ColumnDataSource({ data: { x, y, y_i, y_lower, y_upper } });
+      this.cds = new Bokeh.ColumnDataSource({
+        data: { x, y, y_i, y_lower, y_upper },
+      });
 
-      this.mainFigure.title.text = this.mainFigure.title.text + " (" + this.props.MLmethod + ") [" + this.props.method + "]";
+      this.mainFigure.title.text =
+        this.mainFigure.title.text +
+        ' (' +
+        this.props.MLmethod +
+        ') [' +
+        this.props.method +
+        ']';
       this.mainFigure.xaxis[0].axis_label = xName + '--True';
       this.mainFigure.yaxis[0].axis_label = yName;
 
       // selection
       if (selectedIndices.length > 0) {
-        this.cds.selected.indices = selectedIndices.filter(v=> (v < internalData.d2.first_test));
+        this.cds.selected.indices = selectedIndices.filter(
+          (v) => v < internalData.d2.first_test
+        );
         this.lastSelections = selectedIndices;
       }
 
@@ -311,8 +344,10 @@ export default class OptimizerVis extends Component {
       });
 
       // call the circle glyph method to add some circle glyphs
-      const selectionColor = options.selectionColor || defaultOptions.selectionColor;
-      const nonselectionColor = options.nonselectionColor || defaultOptions.nonselectionColor;
+      const selectionColor =
+        options.selectionColor || defaultOptions.selectionColor;
+      const nonselectionColor =
+        options.nonselectionColor || defaultOptions.nonselectionColor;
 
       // Plot Main data
       let circles = this.mainFigure.circle(
@@ -326,52 +361,72 @@ export default class OptimizerVis extends Component {
           nonselection_color: nonselectionColor,
           line_alpha: 0.7,
           line_color: colors,
-          legend: (internalData.d2.data.length != 0)?'Train':undefined,
+          legend: internalData.d2.data.length != 0 ? 'Train' : undefined,
         }
       );
 
       if (options.show_uncertainties) {
-        this.cds_whiskers = new Bokeh.ColumnDataSource({ data: Object.assign({}, this.cds.data) });
+        this.cds_whiskers = new Bokeh.ColumnDataSource({
+          data: Object.assign({}, this.cds.data),
+        });
         if (selectedIndices.length > 0) {
           const newData_whiskers = Object.fromEntries(
-            Object.entries(this.cds.data).map(([key, values]) => [key, selectedIndices.map(i => values[i])])
+            Object.entries(this.cds.data).map(([key, values]) => [
+              key,
+              selectedIndices.map((i) => values[i]),
+            ])
           );
           this.cds_whiskers.data = newData_whiskers;
           this.cds_whiskers.change.emit();
         }
-      }
-      else {
-        this.cds_whiskers = new Bokeh.ColumnDataSource()
+      } else {
+        this.cds_whiskers = new Bokeh.ColumnDataSource();
       }
 
       let customHead = new Bokeh.TeeHead({
         size: 5,
         line_width: 0.5,
-        line_color: "black"
+        line_color: 'black',
       });
 
       let whiskers = new Bokeh.Whisker({
-          base: { field: 'x' },
-          upper: { field: 'y_upper' },
-          lower: { field: 'y_lower' },
-          source: this.cds_whiskers,
-          line_color: "black",
-          line_width: 0.5,
-          upper_head: customHead,
-          lower_head: customHead,
+        base: { field: 'x' },
+        upper: { field: 'y_upper' },
+        lower: { field: 'y_lower' },
+        source: this.cds_whiskers,
+        line_color: 'black',
+        line_width: 0.5,
+        upper_head: customHead,
+        lower_head: customHead,
       });
       this.mainFigure.add_layout(whiskers);
 
-      const tips_train = [['Index', '$index'], ['True', '@x{0.000}'], ['Predicted', '@y{0.000}±@y_i{0.000}']];
-      this.mainFigure.add_tools(new Bokeh.HoverTool({tooltips: tips_train, renderers: [circles], description: "Training Tooltips"},))
+      const tips_train = [
+        ['Index', '$index'],
+        ['True', '@x{0.000}'],
+        ['Predicted', '@y{0.000}±@y_i{0.000}'],
+      ];
+      this.mainFigure.add_tools(
+        new Bokeh.HoverTool({
+          tooltips: tips_train,
+          renderers: [circles],
+          description: 'Training Tooltips',
+        })
+      );
 
       // Plot Test data if such exists
-      if(internalData.d2.data.length != 0){
+      if (internalData.d2.data.length != 0) {
         let x2 = df2.get(xName).to_json({ orient: 'records' });
         let y2 = df2.get(yName).to_json({ orient: 'records' });
-        const true_index = y2.map((_, index) => index + internalData.d2.first_test);
-        this.cds2 = new Bokeh.ColumnDataSource({ data: { x2, y2, true_index } });
-        const colors_test = new Array(x2.length).fill(defaultOptions.color_testData);
+        const true_index = y2.map(
+          (_, index) => index + internalData.d2.first_test
+        );
+        this.cds2 = new Bokeh.ColumnDataSource({
+          data: { x2, y2, true_index },
+        });
+        const colors_test = new Array(x2.length).fill(
+          defaultOptions.color_testData
+        );
         colorTags.forEach((colorTag) => {
           colorTag.itemIndices.forEach((i) => {
             colors[i] = colorTag.color;
@@ -391,10 +446,12 @@ export default class OptimizerVis extends Component {
             legend: 'Test',
           }
         );
-        this.mainFigure.legend.location = 'bottom_right'
+        this.mainFigure.legend.location = 'bottom_right';
 
         if (selectedIndices.length > 0) {
-          this.cds2.selected.indices = selectedIndices.filter(v=> (v > internalData.d2.first_test)).map(v=> v - internalData.d2.first_test);
+          this.cds2.selected.indices = selectedIndices
+            .filter((v) => v > internalData.d2.first_test)
+            .map((v) => v - internalData.d2.first_test);
         }
 
         // setup callback
@@ -402,8 +459,18 @@ export default class OptimizerVis extends Component {
           this.handleSelectedIndicesChange();
         });
 
-        const tips_test = [['Index', '@true_index'], ['True', '@x2{0.000}'], ['Predicted', '@y2{0.000}']];
-        this.mainFigure.add_tools(new Bokeh.HoverTool({tooltips: tips_test, renderers: [circles2], description: "Test Tooltips"},))
+        const tips_test = [
+          ['Index', '@true_index'],
+          ['True', '@x2{0.000}'],
+          ['Predicted', '@y2{0.000}'],
+        ];
+        this.mainFigure.add_tools(
+          new Bokeh.HoverTool({
+            tooltips: tips_test,
+            renderers: [circles2],
+            description: 'Test Tooltips',
+          })
+        );
       }
 
       // filter
@@ -431,7 +498,6 @@ export default class OptimizerVis extends Component {
         line_width: 1,
       });
 
-
       if (internalData.scores) {
         this.setState({ scores: internalData.scores });
       }
@@ -455,7 +521,7 @@ export default class OptimizerVis extends Component {
 
     this.views = views;
 
-    if(!this.state.dataShouldBeFine){
+    if (!this.state.dataShouldBeFine) {
       this.setState({ dataShouldBeFine: true });
     }
   }
@@ -463,30 +529,35 @@ export default class OptimizerVis extends Component {
   // Add the VizComp to the DOM
   render() {
     return (
-      <div style={{display: 'flex'}} >
+      <div style={{ display: 'flex' }}>
         <div ref={this.rootNode} />
-        <div style={{marginLeft: '10px', marginRight: '10px'}}>
+        <div style={{ marginLeft: '10px', marginRight: '10px' }}>
           <Card>
-           <Card.Content>
-              { Object.keys(this.state.scores).length === 0 ? (
+            <Card.Content>
+              {Object.keys(this.state.scores).length === 0 ? (
                 <p>Optimization not yet performed.</p>
               ) : (
                 <>
-                  <h4>CV scores <small>over all repeats</small></h4>
-                    <ul>
-                      {Object.keys(this.state.scores).map((key, id) => (
-                            <li key={id}>Mean {key}: {this.state.scores[key]}</li>
-                      ))}
-                    </ul>
+                  <h4>
+                    CV scores <small>over all repeats</small>
+                  </h4>
+                  <ul>
+                    {Object.keys(this.state.scores).map((key, id) => (
+                      <li key={id}>
+                        Mean {key}: {this.state.scores[key]}
+                      </li>
+                    ))}
+                  </ul>
                   <h4>Optimized parameters</h4>
-                    <ul>
-                      {Object.keys(this.state.params).map((key, id) => (
-                          <li key={id}>{key}: {this.state.params[key]}</li>
-                      ))}
-                    </ul>
+                  <ul>
+                    {Object.keys(this.state.params).map((key, id) => (
+                      <li key={id}>
+                        {key}: {this.state.params[key]}
+                      </li>
+                    ))}
+                  </ul>
                 </>
-              )
-              }
+              )}
             </Card.Content>
           </Card>
         </div>
@@ -495,7 +566,6 @@ export default class OptimizerVis extends Component {
   }
 }
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component's Allowed and expected Property Types

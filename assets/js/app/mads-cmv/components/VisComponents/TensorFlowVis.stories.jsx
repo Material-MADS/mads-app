@@ -24,15 +24,12 @@ import TensorFlow from './TensorFlowVis';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Available VizComp setups/configs for this specific VizComp to be displayed inside storybook
 // environment.
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Adding the various stories configured above to the storybook environment.
@@ -42,30 +39,30 @@ stories
   .add('...Empty', () => <TensorFlow />)
   .add('...WebCam Object Detection', () => (
     <TensorFlow
-      options = { {
+      options={{
         tfMode: 'WebCam Object Detection',
-        modeArgs: {arg1: 2},
-      } }
+        modeArgs: { arg1: 2 },
+      }}
     />
   ))
   .add('...Image Classification', () => (
     <TensorFlow
-      options = { {
+      options={{
         tfMode: 'Image Classification',
-        modeArgs: {arg1: "Dog Breeds"},
-      } }
+        modeArgs: { arg1: 'Dog Breeds' },
+      }}
     />
   ));
-  // .add('...with medium local file image', () => (
-  //   <ImageView
-  //     data = { localFileData }
-  //     options = { localFileOptions }
-  //   />
-  // ))
-  // .add('...with large online file image', () => (
-  //   <ImageView
-  //     data = { IVDPack.data }
-  //     options = { IVDPack.options }
-  //   />
-  // ));
-  //-------------------------------------------------------------------------------------------------
+// .add('...with medium local file image', () => (
+//   <ImageView
+//     data = { localFileData }
+//     options = { localFileOptions }
+//   />
+// ))
+// .add('...with large online file image', () => (
+//   <ImageView
+//     data = { IVDPack.data }
+//     options = { IVDPack.options }
+//   />
+// ));
+//-------------------------------------------------------------------------------------------------

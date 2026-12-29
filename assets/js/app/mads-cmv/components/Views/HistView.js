@@ -28,7 +28,6 @@ import HistForm from './HistForm';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Custom Settings to pass to the VisComp
 //-------------------------------------------------------------------------------------------------
@@ -38,12 +37,14 @@ const settings = {
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The View Class for this Visualization Component
 //-------------------------------------------------------------------------------------------------
-export default class HistView extends withCommandInterface(QuadBarChart, HistForm, settings) {
-
+export default class HistView extends withCommandInterface(
+  QuadBarChart,
+  HistForm,
+  settings
+) {
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, view, updateView, colorTags, actions, dataset } = this.props;
@@ -81,11 +82,14 @@ export default class HistView extends withCommandInterface(QuadBarChart, HistFor
     let data = {};
 
     if (dataset[id]) {
-      if (dataset.main.schema.fields.some(e => e.name === this.props.view.settings.targetColumns[0])) {
+      if (
+        dataset.main.schema.fields.some(
+          (e) => e.name === this.props.view.settings.targetColumns[0]
+        )
+      ) {
         data = dataset[id];
-      }
-      else{
-        data["resetRequest"] = true;
+      } else {
+        data['resetRequest'] = true;
       }
     }
 

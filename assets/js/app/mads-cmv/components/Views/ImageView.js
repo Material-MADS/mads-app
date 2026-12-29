@@ -24,12 +24,13 @@ import ImageViewForm from './ImageForm';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The View Class for this Visualization Component
 //-------------------------------------------------------------------------------------------------
-export default class ImageViewView extends withCommandInterface(ImageView, ImageViewForm) {
-
+export default class ImageViewView extends withCommandInterface(
+  ImageView,
+  ImageViewForm
+) {
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, view, updateView, colorTags, actions, dataset } = this.props;
@@ -45,18 +46,25 @@ export default class ImageViewView extends withCommandInterface(ImageView, Image
     }
 
     let data = {};
-    newValues.options.border.size = isNaN(Number(newValues.options.border.size)) ? 0 : Number(newValues.options.border.size);
+    newValues.options.border.size = isNaN(Number(newValues.options.border.size))
+      ? 0
+      : Number(newValues.options.border.size);
     newValues = convertExtentValues(newValues);
     for (const cf in newValues.options.cssFilters) {
-      if(cf !== "isEnabled"){
-        newValues.options.cssFilters[cf] = parseInt(newValues.options.cssFilters[cf]);
+      if (cf !== 'isEnabled') {
+        newValues.options.cssFilters[cf] = parseInt(
+          newValues.options.cssFilters[cf]
+        );
       }
     }
 
-    if(newValues.options.skImg.isEnabled){
-      const originData = (newValues.options.backupBlob && newValues.options.backupBlob !== "none") ? newValues.options.backupBlob : (newValues.options.imgData || "");
-      const manipData = dataset[id] ? dataset[id].manipVer : "";
-      data = {origin: originData, manipVer: manipData};
+    if (newValues.options.skImg.isEnabled) {
+      const originData =
+        newValues.options.backupBlob && newValues.options.backupBlob !== 'none'
+          ? newValues.options.backupBlob
+          : newValues.options.imgData || '';
+      const manipData = dataset[id] ? dataset[id].manipVer : '';
+      data = { origin: originData, manipVer: manipData };
     }
     actions.sendRequestViewUpdate(view, newValues, data);
   };
@@ -70,7 +78,7 @@ export default class ImageViewView extends withCommandInterface(ImageView, Image
       data = dataset[id];
 
       if (data.debugInfo) {
-        console.log("SERVER SIDE DEBUG INFO:");
+        console.log('SERVER SIDE DEBUG INFO:');
         console.log(data.debugInfo);
       }
     }

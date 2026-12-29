@@ -23,7 +23,6 @@ import * as loadingActions from './loading';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Export constants and methods
 //-------------------------------------------------------------------------------------------------
@@ -137,6 +136,7 @@ export function viewUpdateErrorMessage(err) {
   if (status === 401 || status === 403) {
     return 'Log in to run calculations. Saved results stay visible without logging in.';
   }
-  const detail = err && err.response && err.response.data && err.response.data.detail;
+  const detail =
+    err && err.response && err.response.data && err.response.data.detail;
   return detail || 'The calculation failed. Please try again later.';
 }

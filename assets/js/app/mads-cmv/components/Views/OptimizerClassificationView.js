@@ -30,7 +30,6 @@ import OptimizerClassificationForm from './OptimizerClassificationForm';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Custom Settings to pass to the VisComp
 //-------------------------------------------------------------------------------------------------
@@ -39,11 +38,14 @@ const settings = {
 };
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The View Class for this Visualization Component
 //-------------------------------------------------------------------------------------------------
-export default class OptimizerClassificationView extends withCommandInterface( OptimizerClassificationVis, OptimizerClassificationForm, settings ) {
+export default class OptimizerClassificationView extends withCommandInterface(
+  OptimizerClassificationVis,
+  OptimizerClassificationForm,
+  settings
+) {
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, view, colorTags, actions, dataset, updateView } = this.props;
@@ -68,7 +70,10 @@ export default class OptimizerClassificationView extends withCommandInterface( O
     }
 
     // filter out numericalFeatureColumns
-    if (values.numericalFeatureColumns && values.numericalFeatureColumns.length > 0) {
+    if (
+      values.numericalFeatureColumns &&
+      values.numericalFeatureColumns.length > 0
+    ) {
       const filteredColumns2 = values.numericalFeatureColumns.filter((f) =>
         columns.includes(f)
       );
@@ -85,17 +90,20 @@ export default class OptimizerClassificationView extends withCommandInterface( O
       const fc = df.get(c);
       data[c] = fc.values.toArray();
     });
-    if(values.numericalFeatureColumns && values.numericalFeatureColumns.length > 0) {
+    if (
+      values.numericalFeatureColumns &&
+      values.numericalFeatureColumns.length > 0
+    ) {
       const nfc = df.get(newValues.numericalFeatureColumns);
       newValues.numericalFeatureColumns.forEach((c) => {
         const nfc = df.get(c);
         data[c] = nfc.values.toArray();
       });
-    };
-    if(values.solventColumn) {
+    }
+    if (values.solventColumn) {
       const sc = df.get(newValues.solventColumn);
       data[newValues.solventColumn] = sc.values.toArray();
-    };
+    }
 
     // set mapping
     newValues.mappings = {
@@ -111,23 +119,23 @@ export default class OptimizerClassificationView extends withCommandInterface( O
   handleModelSave = async (name, overwrite, id) => {
     const { actions, dataset, view, data } = this.props;
 
-    if(dataset[this.props.id] && dataset[this.props.id]['params']) {
-      actions.setLoadingState(true)
+    if (dataset[this.props.id] && dataset[this.props.id]['params']) {
+      actions.setLoadingState(true);
       let newValues, data, params, tmpViewParams;
-      newValues = view.settings
-      data = dataset[this.props.id].data.data
+      newValues = view.settings;
+      data = dataset[this.props.id].data.data;
       view['params'] = dataset[this.props.id]['params'];
-      tmpViewParams = { view, newValues, data }
+      tmpViewParams = { view, newValues, data };
       const a = await actions.saveModel(name, tmpViewParams, overwrite, id);
-      actions.setLoadingState(false)
-      this.close()
-    }
-    else {
+      actions.setLoadingState(false);
+      this.close();
+    } else {
       actions.showMessage({
-          header: 'MODEL NOT OPTIMIZED',
-          content: 'The model is not optimized yet and cannot be saved. Please submit the module first.',
-          type: 'warning',
-        });
+        header: 'MODEL NOT OPTIMIZED',
+        content:
+          'The model is not optimized yet and cannot be saved. Please submit the module first.',
+        type: 'warning',
+      });
     }
   };
 
@@ -136,7 +144,11 @@ export default class OptimizerClassificationView extends withCommandInterface( O
   // Manages data changes in the view
   mapData = (dataset) => {
     const { id, view, actions } = this.props;
-    const data = {data_desc: [], d1: {data: []}, d2: {data: [], first_test: 0}};
+    const data = {
+      data_desc: [],
+      d1: { data: [] },
+      d2: { data: [], first_test: 0 },
+    };
 
     if (dataset[id]) {
       const targetName = view.settings.targetColumn;
@@ -144,31 +156,35 @@ export default class OptimizerClassificationView extends withCommandInterface( O
       let xx, yy, yyu, xx2, yy2;
 
       if (!dataset[id]['processed']) {
-        return  {};
+        return {};
       }
 
-      data.d1.data = dataset[id]['d1']
+      data.d1.data = dataset[id]['d1'];
 
-      data.d2.data = dataset[id]['d2']
-      data.d2.first_test = dataset[id]['first_test']
+      data.d2.data = dataset[id]['d2'];
+      data.d2.first_test = dataset[id]['first_test'];
 
-      if (!(dataset.main.schema.fields.some(e => e.name === this.props.view.settings.targetColumn))) {
-        data.d1 = {data: []};
-        data.d2 = {data: [], first_test: []};
-        data["resetRequest"] = true;
-        data["resetTitle"] = "Optimizer (Classification)";
+      if (
+        !dataset.main.schema.fields.some(
+          (e) => e.name === this.props.view.settings.targetColumn
+        )
+      ) {
+        data.d1 = { data: [] };
+        data.d2 = { data: [], first_test: [] };
+        data['resetRequest'] = true;
+        data['resetTitle'] = 'Optimizer (Classification)';
       }
 
       if (dataset[id].scores) {
-        data["scores"] = dataset[id].scores;
+        data['scores'] = dataset[id].scores;
       }
 
       if (dataset[id].cv) {
-        data["cv"] = dataset[id].cv;
+        data['cv'] = dataset[id].cv;
       }
 
       if (dataset[id].params) {
-        data["params"] = dataset[id].params;
+        data['params'] = dataset[id].params;
       }
     }
 

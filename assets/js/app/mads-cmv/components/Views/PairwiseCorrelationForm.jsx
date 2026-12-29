@@ -28,10 +28,9 @@ import Input from '../FormFields/Input';
 
 import _ from 'lodash';
 import * as chroma from 'chroma-js';
-import * as allPal from "@bokeh/bokehjs/build/js/lib/api/palettes";
+import * as allPal from '@bokeh/bokehjs/build/js/lib/api/palettes';
 
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Form Initiation Values
@@ -39,42 +38,47 @@ import * as allPal from "@bokeh/bokehjs/build/js/lib/api/palettes";
 
 //=======================
 const setSubmitButtonDisable = (disableState) => {
-  if (disableState) { $(".ui.positive.button").prop('disabled', true); }
-  else{ $(".ui.positive.button").prop('disabled', false); }
-}
+  if (disableState) {
+    $('.ui.positive.button').prop('disabled', true);
+  } else {
+    $('.ui.positive.button').prop('disabled', false);
+  }
+};
 
 const errors = {};
 const errorValidate = (value, values, props, fieldName) => {
   let error = undefined;
 
   //Is required
-  if (fieldName == 'featureColumns'){
-    if((!value || _.isEmpty(value) || value.length < 2) && !values.selectAllColumns){
+  if (fieldName == 'featureColumns') {
+    if (
+      (!value || _.isEmpty(value) || value.length < 2) &&
+      !values.selectAllColumns
+    ) {
       error = 'At least two columns Required';
+    } else {
+      errors[fieldName] = false;
     }
-    else { errors[fieldName] = false; }
   }
 
-  if (fieldName == 'selectAllColumns'){
-    if(values.selectAllColumns){
+  if (fieldName == 'selectAllColumns') {
+    if (values.selectAllColumns) {
       values.featureColumns = undefined;
     }
   }
 
-  errors[fieldName] = (error != undefined);
-  setSubmitButtonDisable((Object.values(errors)).includes(true));
+  errors[fieldName] = error != undefined;
+  setSubmitButtonDisable(Object.values(errors).includes(true));
 
   return error;
-}
+};
 //=======================
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // The ReduxForm Module for this specific view and Visualisation Component
 //-------------------------------------------------------------------------------------------------
 const PairwiseCorrelationForm = (props) => {
-
   // parameters and such
   const {
     handleSubmit,
@@ -92,16 +96,14 @@ const PairwiseCorrelationForm = (props) => {
     props: { style: '' },
   }));
 
-  let dataCols = columns.filter(col => col.key != 'index');
+  let dataCols = columns.filter((col) => col.key != 'index');
 
   // input managers
   const [selectAllColumns, setSelectAllColumns] = useState(
     !initialValues.selectAllColumns
   );
 
-  const [colorRange, setSelectColorRange] = useState(
-    !initialValues.colorRange
-  );
+  const [colorRange, setSelectColorRange] = useState(!initialValues.colorRange);
 
   // The form itself, as being displayed in the DOM
   return (
@@ -115,7 +117,7 @@ const PairwiseCorrelationForm = (props) => {
             placeholder="Columns"
             options={dataCols}
             disabled={!selectAllColumns}
-            validate={[ errorValidate ]}
+            validate={[errorValidate]}
           />
         </Form.Field>
         <Form.Field>
@@ -127,28 +129,36 @@ const PairwiseCorrelationForm = (props) => {
             onChange={(e, data) => {
               setSelectAllColumns(!data);
             }}
-            validate={[ errorValidate ]}
+            validate={[errorValidate]}
           />
         </Form.Field>
       </Form.Group>
 
       <hr />
-        <Form.Field>
-          <label>Enable Half-Mask:</label>
-          <Field
-            name="options.maskEnabled"
-            component={SemCheckbox}
-            toggle
-          />
-        </Form.Field>
+      <Form.Field>
+        <label>Enable Half-Mask:</label>
+        <Field name="options.maskEnabled" component={SemCheckbox} toggle />
+      </Form.Field>
 
       <hr />
       <Form.Group widths="equal">
         <Form.Field>
           <div>
-            {(chroma.scale(["#3B4CC0", "white", "#B40426"]).domain([-1, 0, 1]).colors(100)).map((color, index) => (
-              <span key={color.toString()+"_"+index} style={{display: 'inline-block', width: '2px', height: '20px', backgroundColor: color}}></span>
-            ))}
+            {chroma
+              .scale(['#3B4CC0', 'white', '#B40426'])
+              .domain([-1, 0, 1])
+              .colors(100)
+              .map((color, index) => (
+                <span
+                  key={color.toString() + '_' + index}
+                  style={{
+                    display: 'inline-block',
+                    width: '2px',
+                    height: '20px',
+                    backgroundColor: color,
+                  }}
+                ></span>
+              ))}
           </div>
         </Form.Field>
         <Form.Field>
@@ -164,9 +174,18 @@ const PairwiseCorrelationForm = (props) => {
         </Form.Field>
         <Form.Field>
           <div>
-            {(allPal['RdYlBu11']).map((color, index) => (
+            {allPal['RdYlBu11'].map((color, index) => (
               // <span key={color.toString()+"_"+index} style={{display: 'inline-block', width: '2px', height: '20px', backgroundColor: ("#"+color.toString(16).slice(0, -2).padStart(6, '0'))}}></span>
-              <div key={color.toString()+"_"+index} style={{display: 'inline-block', width: '10px', height: '20px', backgroundColor: ("#"+color.toString(16).slice(0, -2).padStart(6, '0'))}}></div>
+              <div
+                key={color.toString() + '_' + index}
+                style={{
+                  display: 'inline-block',
+                  width: '10px',
+                  height: '20px',
+                  backgroundColor:
+                    '#' + color.toString(16).slice(0, -2).padStart(6, '0'),
+                }}
+              ></div>
             ))}
           </div>
         </Form.Field>
@@ -189,12 +208,10 @@ const PairwiseCorrelationForm = (props) => {
           placeholder="Height"
         />
       </Form.Group>
-
     </Form>
   );
 };
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Exporting and sharing this ReduxForm Module

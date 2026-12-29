@@ -29,7 +29,7 @@ class AdvisorStandalone extends React.Component {
 
   handleToggle = (isMinimized) => {
     advisorApi.setMinimized(isMinimized);
-  }
+  };
 
   render() {
     const { enabled, messages, isMinimized } = this.state;

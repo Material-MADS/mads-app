@@ -32,7 +32,6 @@ const ensureNotesOptions = (options = {}) => {
 };
 
 export default class NotesView extends withCommandInterface(Notes, NotesForm) {
-
   handleSubmit = (values) => {
     const { id, updateView } = this.props;
 

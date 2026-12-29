@@ -29,7 +29,6 @@ import _ from 'lodash';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Form Support Methods that manages various individual form fields that requires some form of
 // attention to its content
@@ -41,9 +40,12 @@ import _ from 'lodash';
 
 //=======================
 const setSubmitButtonDisable = (disableState) => {
-  if (disableState) { $(".ui.positive.button").prop('disabled', true); }
-  else{ $(".ui.positive.button").prop('disabled', false); }
-}
+  if (disableState) {
+    $('.ui.positive.button').prop('disabled', true);
+  } else {
+    $('.ui.positive.button').prop('disabled', false);
+  }
+};
 //=======================
 
 //=======================
@@ -52,27 +54,35 @@ const errorValidate = (value, values, props, fieldName) => {
   let error = undefined;
 
   // Make sure the correct dataset is loaded
-  const testColumn = (values.mappings && values.mappings.x) ? values.mappings.x : undefined;
-  if(testColumn && !props.columns.some(e => e.value === testColumn)){
-    if(values.mappings){
-      if(values.mappings && values.mappings.y){ values.mappings.y = undefined; }
-      if(values.mappings && values.mappings.x){ values.mappings.x = undefined; }
+  const testColumn =
+    values.mappings && values.mappings.x ? values.mappings.x : undefined;
+  if (testColumn && !props.columns.some((e) => e.value === testColumn)) {
+    if (values.mappings) {
+      if (values.mappings && values.mappings.y) {
+        values.mappings.y = undefined;
+      }
+      if (values.mappings && values.mappings.x) {
+        values.mappings.x = undefined;
+      }
     }
-    if(values.mappings && values.mappings.color){ values.mappings.color = undefined; }
+    if (values.mappings && values.mappings.color) {
+      values.mappings.color = undefined;
+    }
   }
 
   //Is required
-  if(!value || _.isEmpty(value)){
+  if (!value || _.isEmpty(value)) {
     error = 'Required';
   }
 
-  setSubmitButtonDisable(!value || error || (Object.values(errors)).includes(true));
+  setSubmitButtonDisable(
+    !value || error || Object.values(errors).includes(true)
+  );
 
   return error;
-}
+};
 //=======================
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // The ReduxForm Module for this specific view and Visualisation Component
@@ -121,7 +131,7 @@ const ScatterForm = (props) => {
           component={SemanticDropdown}
           placeholder="X"
           search
-          validate={[ errorValidate ]}
+          validate={[errorValidate]}
           options={columns}
         />
       </Form.Field>
@@ -132,7 +142,7 @@ const ScatterForm = (props) => {
           component={SemanticDropdown}
           placeholder="Y"
           search
-          validate={[ errorValidate ]}
+          validate={[errorValidate]}
           options={columns}
         />
       </Form.Field>
@@ -182,7 +192,6 @@ const ScatterForm = (props) => {
   );
 };
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Exporting and sharing this ReduxForm Module

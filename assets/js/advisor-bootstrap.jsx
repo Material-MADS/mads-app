@@ -32,14 +32,21 @@ function shouldMountAdvisor() {
     // ignore localStorage errors
   }
   const enabledByLS = override === 'true';
-  const enabledByConfig = !!(configSettings && configSettings.cadsAdvisorEnabled);
+  const enabledByConfig = !!(
+    configSettings && configSettings.cadsAdvisorEnabled
+  );
   return enabledByLS || enabledByConfig;
 }
 
 function getPageLabel(pathname) {
   if (!pathname) return null;
   const normalized = pathname.toLowerCase();
-  if (normalized === '/' || normalized === '/index/' || normalized === '/home' || normalized === '/home/') {
+  if (
+    normalized === '/' ||
+    normalized === '/index/' ||
+    normalized === '/home' ||
+    normalized === '/home/'
+  ) {
     return 'Home';
   }
   if (normalized.startsWith('/analysis')) {
@@ -121,11 +128,16 @@ function mountIfNeeded() {
         const mo = new MutationObserver((mutations) => {
           mutations.forEach((m) => {
             if (m.type === 'childList') {
-              const removed = Array.from(m.removedNodes || []).some((n) => n && n.id === 'cads-advisor-root');
+              const removed = Array.from(m.removedNodes || []).some(
+                (n) => n && n.id === 'cads-advisor-root'
+              );
             }
           });
         });
-        mo.observe(document.documentElement || document.body, { childList: true, subtree: true });
+        mo.observe(document.documentElement || document.body, {
+          childList: true,
+          subtree: true,
+        });
       } catch (e) {
         // ignore mutation observer errors
       }
@@ -136,11 +148,21 @@ function mountIfNeeded() {
 
   // send a welcome message on the front page (quick smoke test)
   try {
-    const path = (typeof window !== 'undefined' && window.location && window.location.pathname) ? window.location.pathname : '/';
-    if (path === '/' || path === '/index/' || path === '/home' || path === '/home/') {
+    const path =
+      typeof window !== 'undefined' &&
+      window.location &&
+      window.location.pathname
+        ? window.location.pathname
+        : '/';
+    if (
+      path === '/' ||
+      path === '/index/' ||
+      path === '/home' ||
+      path === '/home/'
+    ) {
       advisorApi.sendMessage({
         title: 'Welcome',
-        body: 'Welcome to CADS — the Advisor is enabled for this session.'
+        body: 'Welcome to CADS — the Advisor is enabled for this session.',
       });
     }
   } catch (e) {}

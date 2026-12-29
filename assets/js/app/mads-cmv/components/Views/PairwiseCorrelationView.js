@@ -30,7 +30,6 @@ import PairwiseCorrelationForm from './PairwiseCorrelationForm';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Custom Settings to pass to the VisComp
 //-------------------------------------------------------------------------------------------------
@@ -44,12 +43,14 @@ var fcMemory = [];
 //=======================
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The ReduxForm Module for this specific view and Visualisation Component
 //-------------------------------------------------------------------------------------------------
-export default class PairwiseCorrelationView extends withCommandInterface(HeatMap, PairwiseCorrelationForm, settings) {
-
+export default class PairwiseCorrelationView extends withCommandInterface(
+  HeatMap,
+  PairwiseCorrelationForm,
+  settings
+) {
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, view, updateView, colorTags, actions, dataset } = this.props;
@@ -67,8 +68,10 @@ export default class PairwiseCorrelationView extends withCommandInterface(HeatMa
     // extract data
     let data = { xData: [], yData: [], heatVal: [] };
 
-    if(newValues.selectAllColumns){
-      newValues.featureColumns = (Object.keys(dataset.main.data[0])).filter(col => col != 'index');
+    if (newValues.selectAllColumns) {
+      newValues.featureColumns = Object.keys(dataset.main.data[0]).filter(
+        (col) => col != 'index'
+      );
       fcMemory = newValues.featureColumns;
     }
 
@@ -76,39 +79,42 @@ export default class PairwiseCorrelationView extends withCommandInterface(HeatMa
     const colsSorted = newValues.featureColumns.sort();
     const colsSortedR = newValues.featureColumns.sort().reverse();
     var isVisible = 1;
-    for(var i = 0; i < colsSorted.length; i++){
-      for(var k = 0; k < colsSortedR.length; k++){
-        if(isVisible == 1){
-          if(colsSorted[i] == colsSortedR[k]){
+    for (var i = 0; i < colsSorted.length; i++) {
+      for (var k = 0; k < colsSortedR.length; k++) {
+        if (isVisible == 1) {
+          if (colsSorted[i] == colsSortedR[k]) {
             isVisible = 0;
           }
         }
-        mask.push([colsSorted[i]+"-"+colsSortedR[k], isVisible]);
+        mask.push([colsSorted[i] + '-' + colsSortedR[k], isVisible]);
       }
       isVisible = 1;
     }
 
-    var corr = jz.arr.correlationMatrix(dataset.main.data, newValues.featureColumns);
-    var allX = [], allY = [];
-    corr.forEach(item => {
-      if(newValues.options.maskEnabled){
+    var corr = jz.arr.correlationMatrix(
+      dataset.main.data,
+      newValues.featureColumns
+    );
+    var allX = [],
+      allY = [];
+    corr.forEach((item) => {
+      if (newValues.options.maskEnabled) {
         var corrVal = 0;
-        var testStr = item.column_x +"-"+item.column_y;
-        for(var i = 0; i < mask.length; i++){
-          if(testStr == mask[i][0]){
-            if(mask[i][1] != 0){
+        var testStr = item.column_x + '-' + item.column_y;
+        for (var i = 0; i < mask.length; i++) {
+          if (testStr == mask[i][0]) {
+            if (mask[i][1] != 0) {
               corrVal = item.correlation;
             }
             break;
           }
         }
-        if(corrVal != 0){
+        if (corrVal != 0) {
           data.xData.push(item.column_x);
           data.yData.push(item.column_y);
           data.heatVal.push(corrVal);
         }
-      }
-      else{
+      } else {
         data.xData.push(item.column_x);
         data.yData.push(item.column_y);
         data.heatVal.push(item.correlation);
@@ -116,11 +122,21 @@ export default class PairwiseCorrelationView extends withCommandInterface(HeatMa
       allX.push(item.column_x);
       allY.push(item.column_y);
     });
-    const xRange = (allX.filter((v, i, a) => a.indexOf(v) === i)).sort();
-    const yRange = (allY.filter((v, i, a) => a.indexOf(v) === i)).sort().reverse();
+    const xRange = allX.filter((v, i, a) => a.indexOf(v) === i).sort();
+    const yRange = allY
+      .filter((v, i, a) => a.indexOf(v) === i)
+      .sort()
+      .reverse();
 
-    var c = chroma.scale(["#3B4CC0", "white", "#B40426"]).domain([-1, 0, 1]).colors(100), cMap = undefined;
-    if(newValues.colorRange){ c = undefined; cMap = 'RdYlBu'; }
+    var c = chroma
+        .scale(['#3B4CC0', 'white', '#B40426'])
+        .domain([-1, 0, 1])
+        .colors(100),
+      cMap = undefined;
+    if (newValues.colorRange) {
+      c = undefined;
+      cMap = 'RdYlBu';
+    }
 
     const newOptions = {
       ...newValues.options,
@@ -129,7 +145,7 @@ export default class PairwiseCorrelationView extends withCommandInterface(HeatMa
       toolTipTitles: ['X', 'Y', 'Correlation'],
       colorMap: cMap,
       colors: c,
-      colorMapperMinMax: [-1,1],
+      colorMapperMinMax: [-1, 1],
       heatValUnit: '',
       x_axis_location: 'below',
       title: `Pairwise Correlation Values for the selected columns of current Data`,
@@ -146,15 +162,16 @@ export default class PairwiseCorrelationView extends withCommandInterface(HeatMa
     let data = {};
 
     if (dataset[id]) {
-      const testColumn = this.props.view.settings.featureColumns ? this.props.view.settings.featureColumns[0] : fcMemory[0];
-      if (dataset.main.schema.fields.some(e => e.name === testColumn)) {
+      const testColumn = this.props.view.settings.featureColumns
+        ? this.props.view.settings.featureColumns[0]
+        : fcMemory[0];
+      if (dataset.main.schema.fields.some((e) => e.name === testColumn)) {
         data = dataset[id];
-      }
-      else{
-         data["resetRequest"] = true;
-         fcMemory = [];
-         this.props.view.settings.featureColumns = [];
-         this.props.view.settings.selectAllColumns = false;
+      } else {
+        data['resetRequest'] = true;
+        fcMemory = [];
+        this.props.view.settings.featureColumns = [];
+        this.props.view.settings.selectAllColumns = false;
       }
     }
 

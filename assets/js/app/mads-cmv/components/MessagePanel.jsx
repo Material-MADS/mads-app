@@ -46,9 +46,7 @@ class MessagePanel extends Component {
       <Modal size="small" open={messageOpen}>
         <Modal.Header>{header}</Modal.Header>
 
-        <Modal.Content>
-          {content}
-        </Modal.Content>
+        <Modal.Content>{content}</Modal.Content>
 
         <Modal.Actions>
           {isWorkspaceDataChanged ? (

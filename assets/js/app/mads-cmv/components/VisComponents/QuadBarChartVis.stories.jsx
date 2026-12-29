@@ -27,7 +27,6 @@ import QuadBarChart from './QuadBarChartVis';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Available VizComp setups/configs for this specific VizComp to be displayed inside storybook
 // environment.
@@ -35,30 +34,28 @@ import QuadBarChart from './QuadBarChartVis';
 
 // 'with simple data'
 //=========================================
-export function getQuadBarDataPack(){
+export function getQuadBarDataPack() {
   const data = {
     hist: [1, 10, 63, 190, 262, 272, 149, 43, 7, 3],
     binEdges: [
-      11.9497944, 19.68161764, 27.41344088, 35.14526412, 42.87708736, 50.6089106,
-      58.34073384, 66.07255707, 73.80438031, 81.53620355, 89.26802679,
+      11.9497944, 19.68161764, 27.41344088, 35.14526412, 42.87708736,
+      50.6089106, 58.34073384, 66.07255707, 73.80438031, 81.53620355,
+      89.26802679,
     ],
-    indices: []
+    indices: [],
   };
 
   const mappings = { n: 'hist', bins: 'binEdges' };
 
-  return {data, mappings};
+  return { data, mappings };
 }
 const QBDPack = getQuadBarDataPack();
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Adding the various stories configured above to the storybook environment.
 //-------------------------------------------------------------------------------------------------
 const stories = storiesOf('QuadBarChart', module);
-stories
-  .add('empty bar chart', () => <QuadBarChart />
-);
+stories.add('empty bar chart', () => <QuadBarChart />);
 //-------------------------------------------------------------------------------------------------

@@ -34,7 +34,6 @@ import { getDropdownOptions } from './FormUtils';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Form Support Methods and Variables that manages various individual form fields that requires
 // some form of attention to its content
@@ -45,20 +44,21 @@ const cads_component_templateOpts = ['Something', 'Something Else'];
 
 //=======================
 
-
 //=======================
 const setSubmitButtonDisable = (disableState) => {
-  if (disableState) { $(".ui.positive.button").prop('disabled', true); }
-  else{ $(".ui.positive.button").prop('disabled', false); }
-}
+  if (disableState) {
+    $('.ui.positive.button').prop('disabled', true);
+  } else {
+    $('.ui.positive.button').prop('disabled', false);
+  }
+};
 //=======================
-
 
 //=======================
 const validate = (values) => {
   const errors = {};
 
-  setSubmitButtonDisable( errors.mappings.measures || errors.mappings.dimension );
+  setSubmitButtonDisable(errors.mappings.measures || errors.mappings.dimension);
 
   return errors;
 };
@@ -66,13 +66,10 @@ const validate = (values) => {
 
 //-------------------------------------------------------------------------------------------------
 
-
-
 //-------------------------------------------------------------------------------------------------
 // The ReduxForm Module for this specific view and Visualisation Component
 //-------------------------------------------------------------------------------------------------
 const Cads_Component_TemplateForm = (props) => {
-
   // parameters and such
   const {
     handleSubmit,
@@ -84,24 +81,30 @@ const Cads_Component_TemplateForm = (props) => {
     colorTags,
   } = props;
 
-  initialValues.options = {...defaultOptions, ...(initialValues.options) };
+  initialValues.options = { ...defaultOptions, ...initialValues.options };
 
-  const [currentChoice, setValue] = useState(
-    initialValues.options.something
-  );
+  const [currentChoice, setValue] = useState(initialValues.options.something);
 
   const onSomeChange = (event) => {
     setValue(event);
   };
 
-  if(!initialValues.options.anotherThing){ initialValues.options.anotherThing = 1 };
+  if (!initialValues.options.anotherThing) {
+    initialValues.options.anotherThing = 1;
+  }
 
   // The form itself, as being displayed in the DOM
   return (
     <Form onSubmit={handleSubmit}>
-
       <Form.Field>
-        <label>Whatever<Popup trigger={<span style={{fontSize: "20px", color: "blue"}}>ⓘ</span>} content='Bla bla bla' size='small' /></label>
+        <label>
+          Whatever
+          <Popup
+            trigger={<span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>}
+            content="Bla bla bla"
+            size="small"
+          />
+        </label>
         <Field
           name="options.something"
           placeholder="Select Something"
@@ -111,36 +114,40 @@ const Cads_Component_TemplateForm = (props) => {
         />
       </Form.Field>
 
-      {(currentChoice == cads_component_templateOpts[0]) && <div>
-        <label style={{fontWeight: "bold", textDecoration: "underline"}}>{currentChoice} Parameters:</label>
-        <Form.Group widths="equal" style={{paddingTop: "6px"}}>
-          <Form.Field>
-            <label>Another thing:</label>
-            <Field
-              name="options.anotherThing"
-              component={inputTrad}
-              type="number"
-              step={1}
-              min={0}
-              max={10}
-            />
-          </Form.Field>
-        </Form.Group>
-      </div>}
+      {currentChoice == cads_component_templateOpts[0] && (
+        <div>
+          <label style={{ fontWeight: 'bold', textDecoration: 'underline' }}>
+            {currentChoice} Parameters:
+          </label>
+          <Form.Group widths="equal" style={{ paddingTop: '6px' }}>
+            <Form.Field>
+              <label>Another thing:</label>
+              <Field
+                name="options.anotherThing"
+                component={inputTrad}
+                type="number"
+                step={1}
+                min={0}
+                max={10}
+              />
+            </Form.Field>
+          </Form.Group>
+        </div>
+      )}
 
-      {(currentChoice == cads_component_templateOpts[1]) && <div>
-        <label style={{fontWeight: "bold", textDecoration: "underline"}}>{currentChoice} Parameters:</label>
-        <Form.Group widths="equal" style={{paddingTop: "6px"}}>
-          <Form.Field>
-            <label>Completely different:</label>
-            <Field
-              name="options.diff"
-              component={inputTrad}
-              type="text"
-            />
-          </Form.Field>
-        </Form.Group>
-      </div>}
+      {currentChoice == cads_component_templateOpts[1] && (
+        <div>
+          <label style={{ fontWeight: 'bold', textDecoration: 'underline' }}>
+            {currentChoice} Parameters:
+          </label>
+          <Form.Group widths="equal" style={{ paddingTop: '6px' }}>
+            <Form.Field>
+              <label>Completely different:</label>
+              <Field name="options.diff" component={inputTrad} type="text" />
+            </Form.Field>
+          </Form.Group>
+        </div>
+      )}
 
       <hr />
 
@@ -159,12 +166,10 @@ const Cads_Component_TemplateForm = (props) => {
           placeholder="Height"
         />
       </Form.Group>
-
     </Form>
   );
 };
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Exporting and sharing this ReduxForm Module

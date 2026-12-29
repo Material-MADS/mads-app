@@ -32,7 +32,6 @@ import api from '../../api';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Form Support Methods that manages various individual form fields that requires some form of
 // attention to its content
@@ -45,18 +44,21 @@ const getDropdownOptions = (list) =>
 
 //=======================
 const setSubmitButtonDisable = (disableState) => {
-  if (disableState) { $(".ui.positive.button").prop('disabled', true); }
-  else{ $(".ui.positive.button").prop('disabled', false); }
-}
+  if (disableState) {
+    $('.ui.positive.button').prop('disabled', true);
+  } else {
+    $('.ui.positive.button').prop('disabled', false);
+  }
+};
 //=======================
 
 //=======================
 const validate = (values) => {
   const errors = {};
-  if (!values.featureColumns || values.featureColumns=="") {
+  if (!values.featureColumns || values.featureColumns == '') {
     errors.featureColumns = 'Required';
   }
-  if (!values.targetColumn || values.targetColumn=="") {
+  if (!values.targetColumn || values.targetColumn == '') {
     errors.targetColumn = 'Required';
   }
 
@@ -90,46 +92,50 @@ const DescriptorsForm = (props) => {
     props: { style: '' },
   }));
 
-  const methods = ['Circus', 'Morgan_fingerprints', 'Morgan_features',
-                   'RDKit_Fingerprints', 'RDKit_Linear_Fingerprints', 'Layered', 'Avalon',
-                   'Torsion', 'Atom_Pairs', 'Linear_fragments', 'Mordred_2D'];
+  const methods = [
+    'Circus',
+    'Morgan_fingerprints',
+    'Morgan_features',
+    'RDKit_Fingerprints',
+    'RDKit_Linear_Fingerprints',
+    'Layered',
+    'Avalon',
+    'Torsion',
+    'Atom_Pairs',
+    'Linear_fragments',
+    'Mordred_2D',
+  ];
   const methodsArgs = {
     Circus: [
       { name: 'Lower', defVal: 0 },
-      { name: 'Upper', defVal: 4 }
+      { name: 'Upper', defVal: 4 },
     ],
     Morgan_fingerprints: [
       { name: '#Bits', defVal: 1024 },
-      { name: 'Radius', defVal: 2 }
+      { name: 'Radius', defVal: 2 },
     ],
     Morgan_features: [
       { name: '#Bits', defVal: 1024 },
-      { name: 'Radius', defVal: 2 }
+      { name: 'Radius', defVal: 2 },
     ],
     RDKit_Fingerprints: [
       { name: '#Bits', defVal: 1024 },
-      { name: 'Radius', defVal: 3 }
+      { name: 'Radius', defVal: 3 },
     ],
     RDKit_Linear_Fingerprints: [
       { name: '#Bits', defVal: 1024 },
-      { name: 'Radius', defVal: 3 }
+      { name: 'Radius', defVal: 3 },
     ],
     Layered: [
       { name: '#Bits', defVal: 1024 },
-      { name: 'Radius', defVal: 3 }
+      { name: 'Radius', defVal: 3 },
     ],
-    Avalon: [
-      { name: '#Bits', defVal: 1024 },
-    ],
-    Torsion: [
-      { name: '#Bits', defVal: 1024 },
-    ],
-    Atom_Pairs: [
-      { name: '#Bits', defVal: 1024 },
-    ],
+    Avalon: [{ name: '#Bits', defVal: 1024 }],
+    Torsion: [{ name: '#Bits', defVal: 1024 }],
+    Atom_Pairs: [{ name: '#Bits', defVal: 1024 }],
     Linear_fragments: [
       { name: 'Lower', defVal: 2 },
-      { name: 'Upper', defVal: 5 }
+      { name: 'Upper', defVal: 5 },
     ],
     Mordred_2D: [],
   };
@@ -137,24 +143,20 @@ const DescriptorsForm = (props) => {
   // input managers
   const formElement = useRef(null);
 
-  const [currentMethodVal, setValue] = useState(
-    initialValues.method
-  );
+  const [currentMethodVal, setValue] = useState(initialValues.method);
 
   const onMethodChange = (event) => {
     setValue(event);
-    if(event != "Mordred_2D"){
+    if (event != 'Mordred_2D') {
       props.change('methodArguments.arg1', methodsArgs[event][0].defVal);
-      if(event != "Avalon" && event != "Torsion" && event != "Atom_Pairs"){
+      if (event != 'Avalon' && event != 'Torsion' && event != 'Atom_Pairs') {
         props.change('methodArguments.arg2', methodsArgs[event][1].defVal);
       }
-    }
-    else{
+    } else {
       props.change('methodArguments.arg1', initialValues.methodArguments.arg1);
       props.change('methodArguments.arg2', initialValues.methodArguments.arg2);
     }
   };
-
 
   // The form itself, as being displayed in the DOM
   return (
@@ -184,26 +186,32 @@ const DescriptorsForm = (props) => {
           />
         </Form.Field>
 
-        {(currentMethodVal != 'Mordred_2D') && <div>
-          <Form.Group widths="equal" style={{paddingTop: "6px"}}>
-            <Form.Field>
-              <label>{methodsArgs[currentMethodVal][0].name}</label>
-              <Field
-                name="methodArguments.arg1"
-                component="input"
-                type="number"
-              />
-            </Form.Field>
-            {(currentMethodVal != 'Avalon' && currentMethodVal != 'Torsion' && currentMethodVal != 'Atom_Pairs') && <Form.Field>
-            <label>{methodsArgs[currentMethodVal][1].name}</label>
-              <Field
-                name="methodArguments.arg2"
-                component="input"
-                type="number"
-              />
-            </Form.Field>}
-          </Form.Group>
-        </div>}
+        {currentMethodVal != 'Mordred_2D' && (
+          <div>
+            <Form.Group widths="equal" style={{ paddingTop: '6px' }}>
+              <Form.Field>
+                <label>{methodsArgs[currentMethodVal][0].name}</label>
+                <Field
+                  name="methodArguments.arg1"
+                  component="input"
+                  type="number"
+                />
+              </Form.Field>
+              {currentMethodVal != 'Avalon' &&
+                currentMethodVal != 'Torsion' &&
+                currentMethodVal != 'Atom_Pairs' && (
+                  <Form.Field>
+                    <label>{methodsArgs[currentMethodVal][1].name}</label>
+                    <Field
+                      name="methodArguments.arg2"
+                      component="input"
+                      type="number"
+                    />
+                  </Form.Field>
+                )}
+            </Form.Group>
+          </div>
+        )}
 
         <Form.Field>
           <label>Numerical column(s)</label>
@@ -265,7 +273,6 @@ const DescriptorsForm = (props) => {
   );
 };
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Exporting and sharing this ReduxForm Module

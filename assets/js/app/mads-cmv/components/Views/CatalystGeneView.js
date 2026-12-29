@@ -28,30 +28,30 @@ import CatalystGeneForm from './CatalystGeneForm';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The View Class for this Visualization Component
 //-------------------------------------------------------------------------------------------------
-export default class CatalystGeneView extends withCommandInterface(CatalystGene, CatalystGeneForm) {
-
+export default class CatalystGeneView extends withCommandInterface(
+  CatalystGene,
+  CatalystGeneForm
+) {
   handleSubmit = (values) => {
-    const { id, view, updateView, colorTags, actions, dataset,  } = this.props;
+    const { id, view, updateView, colorTags, actions, dataset } = this.props;
     let newValues = { ...values };
 
     // extract data
     let internalData = dataset.main.data;
     const df = new DataFrame(internalData);
     const columns = [];
-    dataset.main.schema.fields.map(c => columns.push(c['name']));
+    dataset.main.schema.fields.map((c) => columns.push(c['name']));
     const listToChoose = [...newValues.featureColumns];
-    listToChoose.push("Catalyst")
+    listToChoose.push('Catalyst');
     const s = df.get(listToChoose);
     const data = s.values.toArray();
 
     newValues = convertExtentValues(newValues);
     actions.sendRequestViewUpdate(view, newValues, dataset);
   };
-
 
   mapData = (dataset) => {
     const { id } = this.props;
@@ -61,9 +61,8 @@ export default class CatalystGeneView extends withCommandInterface(CatalystGene,
       // const testColumn = this.props.view.settings.targetColumn || (this.props.view.settings.options?(this.props.view.settings.options.axisTitles?this.props.view.settings.options.axisTitles[0]:undefined):undefined)
       if (dataset[id]) {
         data = dataset[id];
-      }
-      else{
-        data["resetRequest"] = true;
+      } else {
+        data['resetRequest'] = true;
       }
     }
 

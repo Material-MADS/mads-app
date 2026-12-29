@@ -28,16 +28,17 @@ import { DataFrame } from 'pandas-js';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The View Class for this Visualization Component
 //-------------------------------------------------------------------------------------------------
-export default class MolTableView extends withCommandInterface(MolTable, MolTableForm) {
-
+export default class MolTableView extends withCommandInterface(
+  MolTable,
+  MolTableForm
+) {
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, view, updateView, colorTags, dataset, actions } = this.props;
-    const data = dataset.main.data
+    const data = dataset.main.data;
 
     let newValues = { ...values };
 
@@ -45,7 +46,9 @@ export default class MolTableView extends withCommandInterface(MolTable, MolTabl
     const options = this.getColumnOptionArray();
     const filteredColumns = values.columns.filter((c) => options.includes(c));
     newValues.columns = filteredColumns;
-    const filteredSmiColumns = values.smiles_columns.filter((c) => options.includes(c));
+    const filteredSmiColumns = values.smiles_columns.filter((c) =>
+      options.includes(c)
+    );
     newValues.smiles_columns = filteredSmiColumns;
 
     if (values.filter) {
@@ -65,12 +68,12 @@ export default class MolTableView extends withCommandInterface(MolTable, MolTabl
 
   // Manages data changes in the view
   mapData = (dataset) => {
-    const {id, view, actions } = this.props;
+    const { id, view, actions } = this.props;
     if (dataset[id]) {
-       return dataset[id].data.data
+      return dataset[id].data.data;
+    } else {
+      return dataset.main.data;
     }
-    else { return dataset.main.data };
-  }
-
+  };
 }
 //-------------------------------------------------------------------------------------------------

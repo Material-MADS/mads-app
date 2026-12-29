@@ -21,7 +21,6 @@
   overflow: hidden;
 }
 
-
 #container {
   display: flex;
   height: 100vh;
@@ -124,7 +123,9 @@
 .tooltip .tooltiptext {
   visibility: hidden;
   opacity: 0;
-  transition: visibility 0s linear, opacity 1s linear;
+  transition:
+    visibility 0s linear,
+    opacity 1s linear;
 
   background-color: black;
   color: #fff;
@@ -142,5 +143,7 @@
 .tooltip:hover .tooltiptext {
   visibility: visible;
   opacity: 1;
-  transition: visibility 0s linear 0.5s, opacity 1s linear 0.5s;
+  transition:
+    visibility 0s linear 0.5s,
+    opacity 1s linear 0.5s;
 }

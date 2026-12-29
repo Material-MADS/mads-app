@@ -26,12 +26,13 @@ import PeriodicTableForm from './PeriodicTableForm';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The View Class for this Visualization Component
 //-------------------------------------------------------------------------------------------------
-export default class PeriodicTableView extends withCommandInterface(PeriodicTableChart, PeriodicTableForm) {
-
+export default class PeriodicTableView extends withCommandInterface(
+  PeriodicTableChart,
+  PeriodicTableForm
+) {
   // Manages config settings changes (passed by the connected form) in the view
   // handleSubmit = (values) => {
   //   const { id, view, updateView, colorTags, actions, dataset } = this.props;

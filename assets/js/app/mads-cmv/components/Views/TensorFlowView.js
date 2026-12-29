@@ -24,12 +24,13 @@ import TensorFlowForm from './TensorFlowForm';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The View Class for this Visualization Component
 //-------------------------------------------------------------------------------------------------
-export default class TensorFlowView extends withCommandInterface(TensorFlow, TensorFlowForm) {
-
+export default class TensorFlowView extends withCommandInterface(
+  TensorFlow,
+  TensorFlowForm
+) {
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, view, updateView, colorTags, actions, dataset } = this.props;

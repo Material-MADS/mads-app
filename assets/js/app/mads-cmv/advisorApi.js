@@ -116,7 +116,7 @@ const createAdvisorApi = () => ({
     }
 
     const payload = {
-      id: message.id || `${Date.now()}-${Math.floor(Math.random()*1000)}`,
+      id: message.id || `${Date.now()}-${Math.floor(Math.random() * 1000)}`,
       title: message.title || 'Advisor',
       body: message.body || '',
       imageUrl: message.imageUrl || null,
@@ -171,8 +171,14 @@ const createAdvisorApi = () => ({
     try {
       cb({
         enabled: this.isEnabled(),
-        messages: this.store && this.store.getState ? (this.store.getState().advisor || {}).messages || [] : this._messages.slice(),
-        isMinimized: this.store && this.store.getState ? (this.store.getState().advisor || {}).isMinimized || false : this._isMinimized,
+        messages:
+          this.store && this.store.getState
+            ? (this.store.getState().advisor || {}).messages || []
+            : this._messages.slice(),
+        isMinimized:
+          this.store && this.store.getState
+            ? (this.store.getState().advisor || {}).isMinimized || false
+            : this._isMinimized,
       });
     } catch (e) {}
     return () => {
@@ -183,18 +189,27 @@ const createAdvisorApi = () => ({
   _notifyListeners() {
     const state = {
       enabled: this.isEnabled(),
-      messages: this.store && this.store.getState ? (this.store.getState().advisor || {}).messages || [] : this._messages.slice(),
-      isMinimized: this.store && this.store.getState ? (this.store.getState().advisor || {}).isMinimized || false : this._isMinimized,
+      messages:
+        this.store && this.store.getState
+          ? (this.store.getState().advisor || {}).messages || []
+          : this._messages.slice(),
+      isMinimized:
+        this.store && this.store.getState
+          ? (this.store.getState().advisor || {}).isMinimized || false
+          : this._isMinimized,
     };
     this._listeners.forEach((cb) => {
-      try { cb(state); } catch (e) {}
+      try {
+        cb(state);
+      } catch (e) {}
     });
   },
 });
 
-const advisorApi = (typeof window !== 'undefined' && window[GLOBAL_ADVISOR_API_KEY])
-  ? window[GLOBAL_ADVISOR_API_KEY]
-  : createAdvisorApi();
+const advisorApi =
+  typeof window !== 'undefined' && window[GLOBAL_ADVISOR_API_KEY]
+    ? window[GLOBAL_ADVISOR_API_KEY]
+    : createAdvisorApi();
 
 if (typeof window !== 'undefined') {
   window[GLOBAL_ADVISOR_API_KEY] = advisorApi;

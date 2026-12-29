@@ -28,12 +28,11 @@ import Input from '../FormFields/Input';
 import inputTrad from '../FormFields/inputTraditional';
 
 import _ from 'lodash';
-import * as allPal from "@bokeh/bokehjs/build/js/lib/api/palettes";
+import * as allPal from '@bokeh/bokehjs/build/js/lib/api/palettes';
 
 import { cmMax, colorMapOptions, getDropdownOptions } from './FormUtils';
 
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Form Support Methods that manages various individual form fields that requires some form of
@@ -42,9 +41,12 @@ import { cmMax, colorMapOptions, getDropdownOptions } from './FormUtils';
 
 //=======================
 const setSubmitButtonDisable = (disableState) => {
-  if (disableState) { $(".ui.positive.button").prop('disabled', true); }
-  else{ $(".ui.positive.button").prop('disabled', false); }
-}
+  if (disableState) {
+    $('.ui.positive.button').prop('disabled', true);
+  } else {
+    $('.ui.positive.button').prop('disabled', false);
+  }
+};
 //=======================
 
 //=======================
@@ -53,18 +55,21 @@ const errorValidate = (value, values, props, fieldName) => {
   let error = undefined;
 
   //Is required
-  if ((values.numDataAxis)){
-    if(!value || _.isEmpty(value)){
+  if (values.numDataAxis) {
+    if (!value || _.isEmpty(value)) {
       error = 'Required';
+    } else {
+      errors[fieldName] = false;
     }
-    else { errors[fieldName] = false; }
   }
 
-  errors[fieldName] = (error != undefined);
-  setSubmitButtonDisable(!value || error || (Object.values(errors)).includes(true));
+  errors[fieldName] = error != undefined;
+  setSubmitButtonDisable(
+    !value || error || Object.values(errors).includes(true)
+  );
 
   return error;
-}
+};
 //=======================
 
 //=======================
@@ -73,30 +78,29 @@ const plotOrientations = ['Vertical', 'Horizontal'];
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // is It Numerical
 // Check if the grouping column is numerical at initiation of the form
 //-------------------------------------------------------------------------------------------------
-function isItNumerical(data, grCol){
+function isItNumerical(data, grCol) {
   var retres = false;
-  if(!(grCol == undefined || grCol == 'noneAtAll') ){
-    var grColData = data.map(a => (a[grCol]))
+  if (!(grCol == undefined || grCol == 'noneAtAll')) {
+    var grColData = data.map((a) => a[grCol]);
     var grColDataType = typeof grColData[0];
-    let grColDataUniques = [... new Set(grColData)];
-    if(grColDataType == 'number' && grColDataUniques.length > 10){ retres = true; };
+    let grColDataUniques = [...new Set(grColData)];
+    if (grColDataType == 'number' && grColDataUniques.length > 10) {
+      retres = true;
+    }
   }
 
   return retres;
 }
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The ReduxForm Module for this specific view and Visualisation Component
 //-------------------------------------------------------------------------------------------------
 const ViolinPlotForm = (props) => {
-
   // parameters and such
   const {
     handleSubmit,
@@ -109,34 +113,56 @@ const ViolinPlotForm = (props) => {
     dataset,
   } = props;
 
-  if(!initialValues.options.plotOrientation){ initialValues.options.plotOrientation = "Vertical" };
-  if(!initialValues.options.splitEnabled){ initialValues.options.splitEnabled = false };
-  if(!initialValues.options.numOfCats){ initialValues.options.numOfCats = 4 };
+  if (!initialValues.options.plotOrientation) {
+    initialValues.options.plotOrientation = 'Vertical';
+  }
+  if (!initialValues.options.splitEnabled) {
+    initialValues.options.splitEnabled = false;
+  }
+  if (!initialValues.options.numOfCats) {
+    initialValues.options.numOfCats = 4;
+  }
 
-  const [currentCMVal, setValue] = useState( initialValues.options.colorMap );
-  const onCMChange = (event) => { setValue(event); };
+  const [currentCMVal, setValue] = useState(initialValues.options.colorMap);
+  const onCMChange = (event) => {
+    setValue(event);
+  };
 
-  const [isNumericalCat, setIsNumericalCat] = useState( isItNumerical(dataset.main.data, initialValues.options.category) );
+  const [isNumericalCat, setIsNumericalCat] = useState(
+    isItNumerical(dataset.main.data, initialValues.options.category)
+  );
 
-  const [isCategorizing, setIsGrouping] = useState( !(initialValues.options.category == undefined || initialValues.options.category=='noneAtAll') );
+  const [isCategorizing, setIsGrouping] = useState(
+    !(
+      initialValues.options.category == undefined ||
+      initialValues.options.category == 'noneAtAll'
+    )
+  );
   const onCatChanged = (event) => {
-    setIsGrouping(event!='noneAtAll');
-    if(event != 'noneAtAll'){
-      var catColData = dataset.main.data.map(a => (a[event]))
+    setIsGrouping(event != 'noneAtAll');
+    if (event != 'noneAtAll') {
+      var catColData = dataset.main.data.map((a) => a[event]);
       var catColDataType = typeof catColData[0];
-      let catColDataUniques = [... new Set(catColData)];
-      setIsNumericalCat(catColDataType == 'number' && catColDataUniques.length > 10);
+      let catColDataUniques = [...new Set(catColData)];
+      setIsNumericalCat(
+        catColDataType == 'number' && catColDataUniques.length > 10
+      );
     }
   };
 
-  const [isSplit, setIsSplitting] = useState( !(initialValues.options.groupCol == undefined || initialValues.options.groupCol=='noneAtAll') );
-  const onGroupChanged = (event) => { setIsSplitting(event!='noneAtAll'); };
-
+  const [isSplit, setIsSplitting] = useState(
+    !(
+      initialValues.options.groupCol == undefined ||
+      initialValues.options.groupCol == 'noneAtAll'
+    )
+  );
+  const onGroupChanged = (event) => {
+    setIsSplitting(event != 'noneAtAll');
+  };
 
   // The form itself, as being displayed in the DOM
   return (
     <Form onSubmit={handleSubmit}>
-
       <Form.Field>
         <label>Plot Title:</label>
         <Field
@@ -154,59 +180,75 @@ const ViolinPlotForm = (props) => {
           component={SemanticDropdown}
           placeholder="Numerical Data Column"
           options={columns}
-          validate={[ errorValidate ]}
+          validate={[errorValidate]}
         />
       </Form.Field>
 
-      <Form.Field style={{paddingTop: '10px'}}>
+      <Form.Field style={{ paddingTop: '10px' }}>
         <label>Primary Category Column:</label>
         <Field
           name="options.category"
           component={SemanticDropdown}
           placeholder="None"
-          options={getDropdownOptions(columns, true, "None")}
+          options={getDropdownOptions(columns, true, 'None')}
           onChange={onCatChanged}
         />
       </Form.Field>
 
-      {isNumericalCat && <div>
-        <Form.Field style={{width: '250px'}}>
-          <label>Number of categories (ranges) <Popup trigger={<span style={{fontSize: "20px", color: "blue"}}>ⓘ</span>} content='The grouping category has numerical data, so it should be slimmed down into a set number of ranges.' size='small' />:</label>
-          <Field
-            fluid
-            name="options.numOfCats"
-            component={inputTrad}
-            type="number"
-            placeholder="4"
-            step={1}
-            min={1}
-          />
-        </Form.Field>
-      </div> }
-
-      {isCategorizing && <div>
-        <Form.Field style={{paddingTop: '10px'}}>
-          <label>Secondary Category Column:</label>
-          <Field
-            name="options.groupCol"
-            component={SemanticDropdown}
-            placeholder="None"
-            options={getDropdownOptions(columns, true, "None")}
-            onChange={onGroupChanged}
-          />
-        </Form.Field>
-
-        {isSplit && <div>
-          <Form.Field>
-            <label>Split Secondary Category in One Plot:</label>
+      {isNumericalCat && (
+        <div>
+          <Form.Field style={{ width: '250px' }}>
+            <label>
+              Number of categories (ranges){' '}
+              <Popup
+                trigger={
+                  <span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>
+                }
+                content="The grouping category has numerical data, so it should be slimmed down into a set number of ranges."
+                size="small"
+              />
+              :
+            </label>
             <Field
-              name="options.splitEnabled"
-              component={SemCheckbox}
-              toggle
+              fluid
+              name="options.numOfCats"
+              component={inputTrad}
+              type="number"
+              placeholder="4"
+              step={1}
+              min={1}
             />
           </Form.Field>
-        </div> }
-      </div> }
+        </div>
+      )}
+
+      {isCategorizing && (
+        <div>
+          <Form.Field style={{ paddingTop: '10px' }}>
+            <label>Secondary Category Column:</label>
+            <Field
+              name="options.groupCol"
+              component={SemanticDropdown}
+              placeholder="None"
+              options={getDropdownOptions(columns, true, 'None')}
+              onChange={onGroupChanged}
+            />
+          </Form.Field>
+
+          {isSplit && (
+            <div>
+              <Form.Field>
+                <label>Split Secondary Category in One Plot:</label>
+                <Field
+                  name="options.splitEnabled"
+                  component={SemCheckbox}
+                  toggle
+                />
+              </Form.Field>
+            </div>
+          )}
+        </div>
+      )}
 
       <hr />
 
@@ -232,16 +274,46 @@ const ViolinPlotForm = (props) => {
         />
       </Form.Field>
       <div>
-        {(cmMax[currentCMVal] == "256") ? allPal[currentCMVal+cmMax[currentCMVal]].map((color, index) => (
-          <span key={color.toString()+"_"+index} style={{display: 'inline-block', width: '2px', height: '20px', backgroundColor: ("#"+color.toString(16).slice(0, -2).padStart(6, '0'))}}></span>
-        )) : allPal[currentCMVal+cmMax[currentCMVal]].map((color, index) => (
-          <div key={color.toString()+"_"+index} style={{display: 'inline-block', width: '20px', height: '20px', backgroundColor: ("#"+color.toString(16).slice(0, -2).padStart(6, '0'))}}></div>
-        ))}
-        <div style={{padingLeft: 10}}>(Max Colors: {cmMax[currentCMVal].replace(/[^0-9a-z]/gi, '')})</div>
+        {cmMax[currentCMVal] == '256'
+          ? allPal[currentCMVal + cmMax[currentCMVal]].map((color, index) => (
+              <span
+                key={color.toString() + '_' + index}
+                style={{
+                  display: 'inline-block',
+                  width: '2px',
+                  height: '20px',
+                  backgroundColor:
+                    '#' + color.toString(16).slice(0, -2).padStart(6, '0'),
+                }}
+              ></span>
+            ))
+          : allPal[currentCMVal + cmMax[currentCMVal]].map((color, index) => (
+              <div
+                key={color.toString() + '_' + index}
+                style={{
+                  display: 'inline-block',
+                  width: '20px',
+                  height: '20px',
+                  backgroundColor:
+                    '#' + color.toString(16).slice(0, -2).padStart(6, '0'),
+                }}
+              ></div>
+            ))}
+        <div style={{ padingLeft: 10 }}>
+          (Max Colors: {cmMax[currentCMVal].replace(/[^0-9a-z]/gi, '')})
+        </div>
       </div>
 
       <Form.Field>
-        <label>Personal Colors(Manual) <Popup trigger={<span style={{fontSize: "20px", color: "blue"}}>ⓘ</span>} content='Type the color names you wish to use with space or comma between.' size='small' />:</label>
+        <label>
+          Personal Colors(Manual){' '}
+          <Popup
+            trigger={<span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>}
+            content="Type the color names you wish to use with space or comma between."
+            size="small"
+          />
+          :
+        </label>
         <Field
           fluid
           name="options.manualColors"
@@ -268,12 +340,10 @@ const ViolinPlotForm = (props) => {
           placeholder="Height"
         />
       </Form.Group>
-
     </Form>
   );
 };
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Exporting and sharing this ReduxForm Module

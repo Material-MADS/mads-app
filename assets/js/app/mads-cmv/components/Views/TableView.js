@@ -26,12 +26,10 @@ import TableForm from './TableForm';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The View Class for this Visualization Component
 //-------------------------------------------------------------------------------------------------
 export default class TableView extends withCommandInterface(Table, TableForm) {
-
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, updateView, colorTags } = this.props;

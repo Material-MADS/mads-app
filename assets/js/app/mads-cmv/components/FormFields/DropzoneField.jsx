@@ -17,12 +17,11 @@
 //-------------------------------------------------------------------------------------------------
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
-import React, { useState,useCallback } from 'react';
+import React, { useState, useCallback } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { Icon } from 'semantic-ui-react';
 
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // The FormField Component
@@ -31,36 +30,39 @@ import { Icon } from 'semantic-ui-react';
 const DropzoneField = ({ input, meta }) => {
   const [fileData, setFileData] = useState(null);
 
-  const onDrop = useCallback((acceptedFiles) => {
-    const file = acceptedFiles[0];
-    if (!file) return;
+  const onDrop = useCallback(
+    (acceptedFiles) => {
+      const file = acceptedFiles[0];
+      if (!file) return;
 
-    const reader = new FileReader();
+      const reader = new FileReader();
 
-    function arrayBufferToBase64(arrayBuffer) {
-      let binary = '';
-      const bytes = new Uint8Array(arrayBuffer);
-      const length = bytes.byteLength;
-      for (let i = 0; i < length; i++) {
-        binary += String.fromCharCode(bytes[i]);
+      function arrayBufferToBase64(arrayBuffer) {
+        let binary = '';
+        const bytes = new Uint8Array(arrayBuffer);
+        const length = bytes.byteLength;
+        for (let i = 0; i < length; i++) {
+          binary += String.fromCharCode(bytes[i]);
+        }
+        return window.btoa(binary);
       }
-      return window.btoa(binary);
-    }
 
-    reader.onloadend = () => {
-      const base64Buffer = arrayBufferToBase64(reader.result);
-      const newFileData = {
-        buffer: base64Buffer,
-        name: file.name,
-        size: file.size,
+      reader.onloadend = () => {
+        const base64Buffer = arrayBufferToBase64(reader.result);
+        const newFileData = {
+          buffer: base64Buffer,
+          name: file.name,
+          size: file.size,
+        };
+
+        input.onChange(newFileData);
+        setFileData(newFileData);
       };
 
-      input.onChange(newFileData);
-      setFileData(newFileData);
-    };
-
-    reader.readAsArrayBuffer(file);
-  }, [input]);
+      reader.readAsArrayBuffer(file);
+    },
+    [input]
+  );
 
   const removeFile = () => {
     setFileData(null);
@@ -90,12 +92,16 @@ const DropzoneField = ({ input, meta }) => {
       <input {...getInputProps()} />
 
       {!fileData ? (
-        <p style={{
-          position:'absolute',
-          top:'50%',
-          left:'50%',
-          transform:'translate(-50%,-50%)',
-        }}>{isDragActive ? 'Drop your file here' : 'Drop or select your file'}</p>
+        <p
+          style={{
+            position: 'absolute',
+            top: '50%',
+            left: '50%',
+            transform: 'translate(-50%,-50%)',
+          }}
+        >
+          {isDragActive ? 'Drop your file here' : 'Drop or select your file'}
+        </p>
       ) : (
         <div
           style={{
@@ -132,7 +138,9 @@ const DropzoneField = ({ input, meta }) => {
           <Icon name="file" size="huge" style={{ margin: '0 0 10px' }} />
 
           {/* file name */}
-          <div style={{ fontSize: '14px', wordBreak: 'break-all' }}>{fileData.name}</div>
+          <div style={{ fontSize: '14px', wordBreak: 'break-all' }}>
+            {fileData.name}
+          </div>
         </div>
       )}
     </div>

@@ -28,12 +28,13 @@ import Scatter3DForm from './Scatter3DForm';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The View Class for this Visualization Component
 //-------------------------------------------------------------------------------------------------
-export default class Scatter3DView extends withCommandInterface(Scatter3D, Scatter3DForm) {
-
+export default class Scatter3DView extends withCommandInterface(
+  Scatter3D,
+  Scatter3DForm
+) {
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, view, updateView, colorTags, actions, dataset } = this.props;
@@ -50,48 +51,75 @@ export default class Scatter3DView extends withCommandInterface(Scatter3D, Scatt
 
     // extract data
     let internalData = dataset.main.data;
-    if (values.colorAssignmentEnabled && newValues.mappings && newValues.mappings.color) {
+    if (
+      values.colorAssignmentEnabled &&
+      newValues.mappings &&
+      newValues.mappings.color
+    ) {
       internalData = _.clone(dataset.main.data);
-      internalData.sort(function(a, b) { return a[newValues.mappings.color] - b[newValues.mappings.color]; });
+      internalData.sort(function (a, b) {
+        return a[newValues.mappings.color] - b[newValues.mappings.color];
+      });
     }
     const df = new DataFrame(internalData);
     let data = {};
 
-    if(newValues.method == "PCA"){
+    if (newValues.method == 'PCA') {
       if (!newValues.featureColumns[0] || !newValues.targetColumn) {
         return;
       }
 
-      if(!newValues.options){ newValues["options"] = { axisTitles: [] } }
+      if (!newValues.options) {
+        newValues['options'] = { axisTitles: [] };
+      }
       newValues.options.axisTitles = ['PC 1', 'PC 2', 'PC 3'];
 
-      (dataset.main.data).forEach(obj => {
-        Object.keys(obj).forEach(key => {
+      dataset.main.data.forEach((obj) => {
+        Object.keys(obj).forEach((key) => {
           data[key] = (data[key] || []).concat([obj[key]]);
         });
       });
-    }
-    else { //"Manual"
-      if(newValues.method == undefined){
+    } else {
+      //"Manual"
+      if (newValues.method == undefined) {
         newValues['method'] = 'Manual';
       }
-      if (!newValues.options.axisTitles[0] || !newValues.options.axisTitles[1] || !newValues.options.axisTitles[2]) {
+      if (
+        !newValues.options.axisTitles[0] ||
+        !newValues.options.axisTitles[1] ||
+        !newValues.options.axisTitles[2]
+      ) {
         return;
       }
-      data = {x: (df.get(newValues.options.axisTitles[0])).values.toArray(), y: (df.get(newValues.options.axisTitles[1])).values.toArray(), z: (df.get(newValues.options.axisTitles[2])).values.toArray()};
+      data = {
+        x: df.get(newValues.options.axisTitles[0]).values.toArray(),
+        y: df.get(newValues.options.axisTitles[1]).values.toArray(),
+        z: df.get(newValues.options.axisTitles[2]).values.toArray(),
+      };
     }
 
-    if(newValues.method != undefined){
-      if (values.colorAssignmentEnabled && newValues.mappings && newValues.mappings.color) {
-        data["gr"] = (df.get(newValues.mappings.color)).values.toArray();
+    if (newValues.method != undefined) {
+      if (
+        values.colorAssignmentEnabled &&
+        newValues.mappings &&
+        newValues.mappings.color
+      ) {
+        data['gr'] = df.get(newValues.mappings.color).values.toArray();
       }
 
-      if (values.sizeAssignmentEnabled && newValues.mappings && newValues.mappings.size) {
-        const sizeVals = (df.get(newValues.mappings.size)).values.toArray();
+      if (
+        values.sizeAssignmentEnabled &&
+        newValues.mappings &&
+        newValues.mappings.size
+      ) {
+        const sizeVals = df.get(newValues.mappings.size).values.toArray();
         const ratio = Math.max(...sizeVals) / 10;
-        newValues.options.marker['manySizes'] = sizeVals.map(v => Math.round(v / ratio)*2);
+        newValues.options.marker['manySizes'] = sizeVals.map(
+          (v) => Math.round(v / ratio) * 2
+        );
+      } else {
+        newValues.options.marker['manySizes'] = [];
       }
-      else{ newValues.options.marker['manySizes'] = []; }
     }
 
     newValues = convertExtentValues(newValues);
@@ -104,12 +132,17 @@ export default class Scatter3DView extends withCommandInterface(Scatter3D, Scatt
     let data = {};
 
     if (dataset[id]) {
-      const testColumn = this.props.view.settings.targetColumn || (this.props.view.settings.options?(this.props.view.settings.options.axisTitles?this.props.view.settings.options.axisTitles[0]:undefined):undefined)
-      if (dataset.main.schema.fields.some(e => e.name === testColumn)) {
+      const testColumn =
+        this.props.view.settings.targetColumn ||
+        (this.props.view.settings.options
+          ? this.props.view.settings.options.axisTitles
+            ? this.props.view.settings.options.axisTitles[0]
+            : undefined
+          : undefined);
+      if (dataset.main.schema.fields.some((e) => e.name === testColumn)) {
         data = dataset[id];
-      }
-      else{
-         data["resetRequest"] = true;
+      } else {
+        data['resetRequest'] = true;
       }
     }
 

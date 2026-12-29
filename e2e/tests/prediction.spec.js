@@ -6,7 +6,9 @@ import { WorkspacePage, coloredPixels } from './workspace-page.js';
 // so a linear regression fits it perfectly.
 const DATA_SOURCE = 'E2E data';
 
-test('a regression model is trained, saved and predicts', async ({ userPage }) => {
+test('a regression model is trained, saved and predicts', async ({
+  userPage,
+}) => {
   const workspace = new WorkspacePage(userPage);
   await workspace.openNew();
   await workspace.selectDataSource(DATA_SOURCE);
@@ -47,7 +49,9 @@ test('a regression model is trained, saved and predicts', async ({ userPage }) =
   });
 });
 
-test('a classification model can be saved again under the same name', async ({ userPage }) => {
+test('a classification model can be saved again under the same name', async ({
+  userPage,
+}) => {
   const workspace = new WorkspacePage(userPage);
   await workspace.openNew();
   await workspace.selectDataSource(DATA_SOURCE);

@@ -20,7 +20,6 @@ import createId from './createId';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The exported base Class/Model
 //-------------------------------------------------------------------------------------------------
@@ -33,7 +32,9 @@ export default class View {
     this.rglRules = initialState.rglRules || {};
     this.component = initialState.component || new (class empty {})();
     this.settings = initialState.settings ? { ...initialState.settings } : {};
-    this.properties = initialState.properties ? { ...initialState.properties } : {};
+    this.properties = initialState.properties
+      ? { ...initialState.properties }
+      : {};
     this.filter = initialState.filter ? [...initialState.filter] : [];
     this.deps = initialState.deps || [];
   }

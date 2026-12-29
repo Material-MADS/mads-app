@@ -23,15 +23,12 @@ import { storiesOf } from '@storybook/react';
 import FeatureEngineering from './FeatureEngineeringVis';
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Available VizComp setups/configs for this specific VizComp to be displayed inside storybook
 // environment.
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Adding the various stories configured above to the storybook environment.
@@ -41,11 +38,11 @@ stories
   .add('...Empty', () => <FeatureEngineering />)
   .add('...With Something', () => (
     <FeatureEngineering
-      data = { {} }
-      options = { {
-        something: "Something",
-        anotherThing: 7
-      } }
+      data={{}}
+      options={{
+        something: 'Something',
+        anotherThing: 7,
+      }}
     />
   ));
-  //-------------------------------------------------------------------------------------------------
+//-------------------------------------------------------------------------------------------------

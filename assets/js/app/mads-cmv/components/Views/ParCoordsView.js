@@ -26,12 +26,13 @@ import ParCoordsForm from './ParCoordsForm';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The View Class for this Visualization Component
 //-------------------------------------------------------------------------------------------------
-export default class TableView extends withCommandInterface( ParCoords, ParCoordsForm ) {
-
+export default class TableView extends withCommandInterface(
+  ParCoords,
+  ParCoordsForm
+) {
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, updateView, colorTags } = this.props;

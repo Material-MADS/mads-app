@@ -28,12 +28,10 @@ import PieForm from './PieForm';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The View Class for this Visualization Component
 //-------------------------------------------------------------------------------------------------
 export default class PieView extends withCommandInterface(PieChart, PieForm) {
-
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, view, updateView, colorTags, actions, dataset } = this.props;
@@ -58,7 +56,14 @@ export default class PieView extends withCommandInterface(PieChart, PieForm) {
     const data = s.values.toArray();
 
     newValues = convertExtentValues(newValues);
-    newValues['options']['title'] = 'The composition of ' + ((newValues.bins == 0 || typeof data[0] == 'string') ? 'all' : newValues.bins) + ' categories in the column of "' + newValues.targetColumn + '"';
+    newValues['options']['title'] =
+      'The composition of ' +
+      (newValues.bins == 0 || typeof data[0] == 'string'
+        ? 'all'
+        : newValues.bins) +
+      ' categories in the column of "' +
+      newValues.targetColumn +
+      '"';
 
     actions.sendRequestViewUpdate(view, newValues, data);
   };
@@ -69,11 +74,14 @@ export default class PieView extends withCommandInterface(PieChart, PieForm) {
     let data = {};
 
     if (dataset[id]) {
-      if (dataset.main.schema.fields.some(e => e.name === this.props.view.settings.targetColumn)) {
+      if (
+        dataset.main.schema.fields.some(
+          (e) => e.name === this.props.view.settings.targetColumn
+        )
+      ) {
         data = dataset[id];
-      }
-      else{
-        data["resetRequest"] = true;
+      } else {
+        data['resetRequest'] = true;
       }
     }
 

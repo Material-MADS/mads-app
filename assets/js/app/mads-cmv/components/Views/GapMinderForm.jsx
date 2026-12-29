@@ -27,24 +27,25 @@ import SemCheckbox from '../FormFields/Checkbox';
 import Input from '../FormFields/Input';
 
 import _ from 'lodash';
-import * as allPal from "@bokeh/bokehjs/build/js/lib/api/palettes";
+import * as allPal from '@bokeh/bokehjs/build/js/lib/api/palettes';
 
 import { getDropdownOptions } from './FormUtils';
 
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Form Support Methods that manages various individual form fields that requires some form of
 // attention to its content
 //-------------------------------------------------------------------------------------------------
 
-
 //=======================
 const setSubmitButtonDisable = (disableState) => {
-  if (disableState) { $(".ui.positive.button").prop('disabled', true); }
-  else{ $(".ui.positive.button").prop('disabled', false); }
-}
+  if (disableState) {
+    $('.ui.positive.button').prop('disabled', true);
+  } else {
+    $('.ui.positive.button').prop('disabled', false);
+  }
+};
 //=======================
 
 //=======================
@@ -53,18 +54,21 @@ const errorValidate = (value, values, props, fieldName) => {
   let error = undefined;
 
   //Is required
-  if ((values.tempq)){
-    if(!value || _.isEmpty(value)){
+  if (values.tempq) {
+    if (!value || _.isEmpty(value)) {
       error = 'Required';
+    } else {
+      errors[fieldName] = false;
     }
-    else { errors[fieldName] = false; }
   }
 
-  errors[fieldName] = (error != undefined);
-  setSubmitButtonDisable(!value || error || (Object.values(errors)).includes(true));
+  errors[fieldName] = error != undefined;
+  setSubmitButtonDisable(
+    !value || error || Object.values(errors).includes(true)
+  );
 
   return error;
-}
+};
 //=======================
 //-------------------------------------------------------------------------------------------------
 
@@ -76,7 +80,6 @@ const tempQOpts = ['Happy', 'Sad', 'Tired', 'Pillimarisk'];
 // The ReduxForm Module for this specific view and Visualisation Component
 //-------------------------------------------------------------------------------------------------
 const GapMinderForm = (props) => {
-
   // parameters and such
   const {
     handleSubmit,
@@ -97,8 +100,7 @@ const GapMinderForm = (props) => {
   // The form itself, as being displayed in the DOM
   return (
     <Form onSubmit={handleSubmit}>
-
-{/* <Form.Field>
+      {/* <Form.Field>
           <label>Mood:</label>
           <Field
             name="options.tempq"
@@ -254,12 +256,10 @@ const GapMinderForm = (props) => {
           placeholder="Height"
         />
       </Form.Group>
-
     </Form>
   );
 };
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Exporting and sharing this ReduxForm Module

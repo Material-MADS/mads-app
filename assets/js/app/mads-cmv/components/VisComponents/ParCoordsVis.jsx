@@ -35,7 +35,6 @@ const Category10_10 = Category10.Category10_10;
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Default Options / Settings
 //-------------------------------------------------------------------------------------------------
@@ -74,7 +73,6 @@ const headerStyle = {
 const pcMemory = {};
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component Creation Method
 //-------------------------------------------------------------------------------------------------
@@ -89,21 +87,20 @@ export default function ParCoordsPlot({
   tellWSSomething,
   showMessage,
 }) {
-
   // Initiation of the VizComp
   const rootNode = useRef(null);
   const pcRef = useRef(null);
   let selectedIndicesInternal = [];
-  const uid = "pc_id_"+id;
+  const uid = 'pc_id_' + id;
 
   const color = `#${Category10_10[0].toString(16)}`;
 
-  if(!pcMemory[uid]){
+  if (!pcMemory[uid]) {
     pcMemory[uid] = options.extent.height | defaultStyle.height;
   }
 
   // style settings
-  const style = { ...defaultStyle};
+  const style = { ...defaultStyle };
 
   // Create the VizComp based on the incomming parameters
   const createChart = () => {
@@ -130,21 +127,26 @@ export default function ParCoordsPlot({
     if (noOfCrossSections > 50000) {
       showMessage({
         header: 'WARNING',
-        content: 'The dataset is too large (too many rows and columns together) to be suitable for this type of visualization. So we will not attempt to draw it since it basically would take too much time.',
+        content:
+          'The dataset is too large (too many rows and columns together) to be suitable for this type of visualization. So we will not attempt to draw it since it basically would take too much time.',
         type: 'warning',
       });
-      console.warn('The dataset is too large (too many rows and columns together) to be suitable for this type of visualization. So we will not attempt to draw it since it basically would take too much time. (amount: ' + noOfCrossSections + ')');
+      console.warn(
+        'The dataset is too large (too many rows and columns together) to be suitable for this type of visualization. So we will not attempt to draw it since it basically would take too much time. (amount: ' +
+          noOfCrossSections +
+          ')'
+      );
       data = [];
       axes = [];
       // pc.data([{x: 0, y:0},{x: 0, y:0}]);
       try {
-        pc.clear("foreground");
+        pc.clear('foreground');
         pc.removeAxes();
         // pc.clear("shadows");
         // pc.clear("marks");
         // pc.clear("extents");
         // pc.clear("highlight");
-      } catch (error) { }
+      } catch (error) {}
 
       return;
     }
@@ -158,12 +160,12 @@ export default function ParCoordsPlot({
     let modData = df.to_json({ orient: 'records' });
 
     // Make sure that the axes values correlate to the current data, otherwise reset axes
-    if(axes.length > 0 && modData.length > 0){
+    if (axes.length > 0 && modData.length > 0) {
       var AllDataKeys = Object.keys(modData[0]);
-      var isSubset = axes.every(function(val) {
+      var isSubset = axes.every(function (val) {
         return AllDataKeys.indexOf(val) >= 0;
-      })
-      if(!isSubset){
+      });
+      if (!isSubset) {
         axes = [];
       }
     }
@@ -176,7 +178,7 @@ export default function ParCoordsPlot({
     modData.forEach(function (o) {
       Object.keys(o).forEach(function (k) {
         if (o[k] === null) {
-            o[k] = 0;
+          o[k] = 0;
         }
       });
     });
@@ -223,15 +225,18 @@ export default function ParCoordsPlot({
           .to_json({ orient: 'records' });
       }
 
-      if (onSelectedIndicesChange && !deepEqual(selectedIndices, selectedIndicesInternal)) {
+      if (
+        onSelectedIndicesChange &&
+        !deepEqual(selectedIndices, selectedIndicesInternal)
+      ) {
         selectedIndicesInternal = selectedIndices;
         onSelectedIndicesChange(selectedIndices);
       }
     });
 
-    if(pcMemory[uid] != options.extent.height){
+    if (pcMemory[uid] != options.extent.height) {
       pcMemory[uid] = options.extent.height;
-      tellWSSomething({reloadWS: true});
+      tellWSSomething({ reloadWS: true });
     }
   };
 
@@ -291,7 +296,6 @@ export default function ParCoordsPlot({
 }
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component's Allowed and expected Property Types
 //-------------------------------------------------------------------------------------------------
@@ -310,7 +314,6 @@ ParCoordsPlot.propTypes = {
   showMessage: PropTypes.func,
 };
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component's default initial start Property Values

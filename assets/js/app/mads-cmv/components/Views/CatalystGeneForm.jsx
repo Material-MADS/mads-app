@@ -29,11 +29,10 @@ import SemCheckbox from '../FormFields/Checkbox';
 import Input from '../FormFields/Input';
 import _ from 'lodash';
 
-import * as allPal from "@bokeh/bokehjs/build/js/lib/api/palettes";
+import * as allPal from '@bokeh/bokehjs/build/js/lib/api/palettes';
 import { cmMax, colorMapOptions } from './FormUtils';
 
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Form Support Methods and Variables that manages various individual form fields that requires
@@ -41,102 +40,120 @@ import { cmMax, colorMapOptions } from './FormUtils';
 //-------------------------------------------------------------------------------------------------
 
 //=======================
-const getDropdownOptions = (list) => list.map((i) => ({ key: i, text: i, value: i }));
+const getDropdownOptions = (list) =>
+  list.map((i) => ({ key: i, text: i, value: i }));
 //=======================
 
 //=======================
 const setSubmitButtonDisable = (disableState) => {
-  if (disableState) { $(".ui.positive.button").prop('disabled', true); }
-  else{ $(".ui.positive.button").prop('disabled', false); }
-}
+  if (disableState) {
+    $('.ui.positive.button').prop('disabled', true);
+  } else {
+    $('.ui.positive.button').prop('disabled', false);
+  }
+};
 //=======================
 
 const errors = {};
 const errorValidate = (value, values, props, fieldName) => {
-  const loadData = props.dataset
-  const dataColumns = loadData.main.schema.fields.map(a => a.name);
-  if (values.featureColumns){
-    const valueInclude = values.featureColumns.map(v => dataColumns.includes(v));
-    if(valueInclude.includes(false)){
+  const loadData = props.dataset;
+  const dataColumns = loadData.main.schema.fields.map((a) => a.name);
+  if (values.featureColumns) {
+    const valueInclude = values.featureColumns.map((v) =>
+      dataColumns.includes(v)
+    );
+    if (valueInclude.includes(false)) {
       values.featureColumns = [];
-      values.compomentColumns =[];
+      values.compomentColumns = [];
       values.componentFirstColumn = undefined;
       values.componentLastColumn = undefined;
       values.rootCatalyst = undefined;
       values.visualizationMethod = undefined;
       values.clusteringMethod = undefined;
-      
-
     }
   }
 
   let error = undefined;
 
   // at least three columns are selected
-  if(fieldName === "featureColumns"){
-    if(value && value.length < 3){
+  if (fieldName === 'featureColumns') {
+    if (value && value.length < 3) {
       error = 'At least three(3) columns have to be selected';
     }
   }
 
-
   //Is required
-  if (values && (fieldName == "rootCatalyst") || (fieldName == "featureColumns") || (fieldName == "visualizationMethod")){
-    if(!value || _.isEmpty(value)){
+  if (
+    (values && fieldName == 'rootCatalyst') ||
+    fieldName == 'featureColumns' ||
+    fieldName == 'visualizationMethod'
+  ) {
+    if (!value || _.isEmpty(value)) {
       error = 'Required';
-  } else { errors[fieldName] = false; }
-  }
-
-  if (values){
-    if(!values.dataOneHot && (fieldName == "compomentColumns")){
-      if(!value || _.isEmpty(value)){
-        error = 'Required';
-      }else{
-        errors[fieldName] = false;
-      }
-    }else if(values.dataOneHot && ((fieldName == "componentFirstColumn") || (fieldName == "componentLastColumn"))){
-      if(!value || _.isEmpty(value)){
-        error = 'Required';
-      }else{
-        errors[fieldName] = false;
-      }
+    } else {
+      errors[fieldName] = false;
     }
   }
 
-  if(values){
-    if(values.preprocessingEnabled && fieldName == "preprocMethod"){
-      if(!value || _.isEmpty(value)){
+  if (values) {
+    if (!values.dataOneHot && fieldName == 'compomentColumns') {
+      if (!value || _.isEmpty(value)) {
         error = 'Required';
-      }else{
+      } else {
+        errors[fieldName] = false;
+      }
+    } else if (
+      values.dataOneHot &&
+      (fieldName == 'componentFirstColumn' ||
+        fieldName == 'componentLastColumn')
+    ) {
+      if (!value || _.isEmpty(value)) {
+        error = 'Required';
+      } else {
         errors[fieldName] = false;
       }
     }
   }
 
-  if(values){
-    if((values.visualizationMethod == 'Hierarchical Clustering' | values.visualizationMethod == 'Heatmap') && fieldName == "clusteringMethod"){
-      if(!value || _.isEmpty(value)){
+  if (values) {
+    if (values.preprocessingEnabled && fieldName == 'preprocMethod') {
+      if (!value || _.isEmpty(value)) {
         error = 'Required';
-      }else{
+      } else {
         errors[fieldName] = false;
       }
     }
   }
 
-  if(values){
-    if(!values.preprocessingEnabled){
-      values.preprocMethod = undefined
-      setSubmitButtonDisable(error || (Object.values(errors)).includes(true));
-    }else{
-      setSubmitButtonDisable(!value || error || (Object.values(errors)).includes(true));
-
+  if (values) {
+    if (
+      (values.visualizationMethod == 'Hierarchical Clustering') |
+        (values.visualizationMethod == 'Heatmap') &&
+      fieldName == 'clusteringMethod'
+    ) {
+      if (!value || _.isEmpty(value)) {
+        error = 'Required';
+      } else {
+        errors[fieldName] = false;
+      }
     }
   }
 
-  errors[fieldName] = (error != undefined);
+  if (values) {
+    if (!values.preprocessingEnabled) {
+      values.preprocMethod = undefined;
+      setSubmitButtonDisable(error || Object.values(errors).includes(true));
+    } else {
+      setSubmitButtonDisable(
+        !value || error || Object.values(errors).includes(true)
+      );
+    }
+  }
+
+  errors[fieldName] = error != undefined;
 
   return error;
-}
+};
 //=======================
 
 //=======================
@@ -153,7 +170,7 @@ const CatalystSemanticDropdown = ({
   const [options, setOptions] = React.useState(props.options || []);
 
   const handleSearchChange = (e, { searchQuery }) => {
-    const filteredOptions = props.options.filter(option =>
+    const filteredOptions = props.options.filter((option) =>
       option.text.toLowerCase().includes(searchQuery.toLowerCase())
     );
     setOptions(filteredOptions);
@@ -178,9 +195,13 @@ const CatalystSemanticDropdown = ({
       />
       {warning && <div>{JSON.stringify(error)}</div>}
       <Form.Field>
-        {touched && 
-          ((error && <i style={{ color: '#9f3a38', fontWeight: 'bold' }}>{error}</i>) ||
-          (warning && <i style={{ color: '#e07407', fontWeight: 'bold' }}>{warning}</i>))}
+        {touched &&
+          ((error && (
+            <i style={{ color: '#9f3a38', fontWeight: 'bold' }}>{error}</i>
+          )) ||
+            (warning && (
+              <i style={{ color: '#e07407', fontWeight: 'bold' }}>{warning}</i>
+            )))}
       </Form.Field>
     </Form.Field>
   );
@@ -189,7 +210,7 @@ const CatalystSemanticDropdown = ({
 function makeCatalystOptions(data, columnName) {
   var catalystOptions = [];
   if (data) {
-    const cataList = data.map(a => a[columnName]);
+    const cataList = data.map((a) => a[columnName]);
     catalystOptions = getDropdownOptions(cataList);
   }
   return catalystOptions;
@@ -215,7 +236,6 @@ const CatalystGeneForm = (props) => {
     targetId,
     colorTags,
     dataset,
-
   } = props;
 
   const cTags = colorTags.map((c) => ({
@@ -226,29 +246,28 @@ const CatalystGeneForm = (props) => {
 
   const methods = ['Manual', 'PCA'];
   const preprocMethods = [
-    'StandardScaler', 
-    'Normalizer', 
-    'MaxAbsScaler', 
+    'StandardScaler',
+    'Normalizer',
+    'MaxAbsScaler',
     'MinMaxScaler',
   ];
 
   const visualizationMethod = [
-    'Hierarchical Clustering', 
+    'Hierarchical Clustering',
     'Area Plot',
-    'Heatmap', 
-    'Table', 
+    'Heatmap',
+    'Table',
   ];
 
   const clusteringMethodList = [
-    "single",
-    "complete",
-    "average",
-    "weighted",
-    "centroid",
-    "median",
-    "ward"
+    'single',
+    'complete',
+    'average',
+    'weighted',
+    'centroid',
+    'median',
+    'ward',
   ];
-
 
   //input managers
   const [fieldsAreShowing, toggleVisibleFields] = useState(
@@ -269,61 +288,45 @@ const CatalystGeneForm = (props) => {
 
   const [visualization, setVisualization] = useState(
     initialValues.visualizationMethod
-  );  
+  );
 
   const [clusteringMethod, setClusteringMethod] = useState(
     initialValues.clusteringMethod
-  );  
-
-  const [currentCMVal, setValue] = useState(
-    initialValues.options.colorMap
   );
-  
+
+  const [currentCMVal, setValue] = useState(initialValues.options.colorMap);
+
   const [scalingMethod, setScalingMethod] = useState(
     initialValues.preprocMethod
   );
 
-  const [isDataOneHOt, setIsDataOneHot] = useState(
-    !initialValues.dataOneHot
-  );
+  const [isDataOneHOt, setIsDataOneHot] = useState(!initialValues.dataOneHot);
 
-  if(dataset.main.schema){
-    const columnsName = dataset.main.schema.fields.map(s => s.name)
-    const dataHaveCatalyst = columnsName.includes("Catalyst");
-  }else{
+  if (dataset.main.schema) {
+    const columnsName = dataset.main.schema.fields.map((s) => s.name);
+    const dataHaveCatalyst = columnsName.includes('Catalyst');
+  } else {
     setSubmitButtonDisable(true);
-    return (
-      <div>
-        {"Please select data source"}
-      </div>
-    )
+    return <div>{'Please select data source'}</div>;
   }
 
-  const columnsName = dataset.main.schema.fields.map(s => s.name)
+  const columnsName = dataset.main.schema.fields.map((s) => s.name);
 
-  const dataHaveCatalyst = columnsName.includes("Catalyst");
-
+  const dataHaveCatalyst = columnsName.includes('Catalyst');
 
   const onCMChange = (event) => {
     setValue(event);
   };
 
   // if the dataset doesn't have catalyst column, return warning
-  if (!dataHaveCatalyst){
+  if (!dataHaveCatalyst) {
     setSubmitButtonDisable(true);
-    return (
-      <div>
-        {"Dataset need to have Catalyst column"}
-      </div>
-    )
+    return <div>{'Dataset need to have Catalyst column'}</div>;
   }
-
 
   // The form itself, as being displayed in the DOM
   return (
     <Form onSubmit={handleSubmit}>
-      
-
       <Form.Field>
         <label>Feature columns</label>
         <Field
@@ -331,7 +334,7 @@ const CatalystGeneForm = (props) => {
           component={MultiSelectDropdown}
           placeholder="Columns"
           options={columns}
-          validate={[ errorValidate ]}
+          validate={[errorValidate]}
         />
       </Form.Field>
 
@@ -342,7 +345,7 @@ const CatalystGeneForm = (props) => {
           component={CatalystSemanticDropdown}
           placeholder="catalysts"
           options={makeCatalystOptions(dataset.main.data, 'Catalyst')}
-          validate={[ errorValidate ]}
+          validate={[errorValidate]}
         />
       </Form.Field>
 
@@ -358,29 +361,32 @@ const CatalystGeneForm = (props) => {
         />
       </Form.Field>
 
-      {isDataOneHOt && <div>
-        <Form.Field>
-          <label>Element columns</label>
-          <Field
-            name="compomentColumns"
-            component={MultiSelectDropdown}
-            placeholder="Componet column"
-            options={columns}
-            validate={[ errorValidate ]}
-          />
-        </Form.Field>
-      </div>}
+      {isDataOneHOt && (
+        <div>
+          <Form.Field>
+            <label>Element columns</label>
+            <Field
+              name="compomentColumns"
+              component={MultiSelectDropdown}
+              placeholder="Componet column"
+              options={columns}
+              validate={[errorValidate]}
+            />
+          </Form.Field>
+        </div>
+      )}
 
-      {!isDataOneHOt && <div>
-        <Form.Group widths="equal">
-          <label>Element columns:</label>
+      {!isDataOneHOt && (
+        <div>
+          <Form.Group widths="equal">
+            <label>Element columns:</label>
             <Field
               fluid
               name="componentFirstColumn"
               component={SemanticDropdown}
               options={columns}
               placeholder="Firts componet column"
-              validate={[ errorValidate ]}
+              validate={[errorValidate]}
             />
             <Field
               fluid
@@ -388,10 +394,11 @@ const CatalystGeneForm = (props) => {
               component={SemanticDropdown}
               options={columns}
               placeholder="Last componet column"
-              validate={[ errorValidate ]}
+              validate={[errorValidate]}
             />
-        </Form.Group>
-      </div>}
+          </Form.Group>
+        </div>
+      )}
 
       <Form.Field>
         <label>Apply Scaling:</label>
@@ -405,44 +412,46 @@ const CatalystGeneForm = (props) => {
         />
       </Form.Field>
 
-      {!preprocDisabled && <div>
-        <Form.Field>
-          <label>Scaling Method:</label>
-          <Field
-            name="preprocMethod"
-            component={SemanticDropdown}
-            placeholder="scalingMethod"
-            options={getDropdownOptions(preprocMethods)}
-            disabled={preprocDisabled}
-            validate={[ errorValidate ]}
-            onChange={(e, data)=> {
-              setScalingMethod(data)
-            }}
-          />
-        </Form.Field>
-      </div>}
+      {!preprocDisabled && (
+        <div>
+          <Form.Field>
+            <label>Scaling Method:</label>
+            <Field
+              name="preprocMethod"
+              component={SemanticDropdown}
+              placeholder="scalingMethod"
+              options={getDropdownOptions(preprocMethods)}
+              disabled={preprocDisabled}
+              validate={[errorValidate]}
+              onChange={(e, data) => {
+                setScalingMethod(data);
+              }}
+            />
+          </Form.Field>
+        </div>
+      )}
 
-      {!preprocDisabled && scalingMethod === 'MinMaxScaler' && 
-      <Form.Group widths="equal">
-        <label>Scaling Parameters:</label>
-        <Field
-          fluid
-          name="options.scaling.max"
-          component={Input}
-          type="number"
-          placeholder="max"
-          label="Max"
-        />
-        <Field
-          fluid
-          name="options.scaling.min"
-          component={Input}
-          placeholder="min"
-          type="number"
-          label="Min"
-        />
-      </Form.Group>
-      }
+      {!preprocDisabled && scalingMethod === 'MinMaxScaler' && (
+        <Form.Group widths="equal">
+          <label>Scaling Parameters:</label>
+          <Field
+            fluid
+            name="options.scaling.max"
+            component={Input}
+            type="number"
+            placeholder="max"
+            label="Max"
+          />
+          <Field
+            fluid
+            name="options.scaling.min"
+            component={Input}
+            placeholder="min"
+            type="number"
+            label="Min"
+          />
+        </Form.Group>
+      )}
 
       <Form.Field>
         <label>Visualization </label>
@@ -454,48 +463,81 @@ const CatalystGeneForm = (props) => {
           onChange={(e, data) => {
             setVisualization(data);
           }}
-          validate={[ errorValidate ]}
+          validate={[errorValidate]}
         />
       </Form.Field>
 
-      {visualization && visualization === 'Heatmap' && 
-      <div>
-      <Form.Field>
-        <label>Color Palette (if number of bins exceed number of colors available in the palette, default palette will be used)</label>
-        <Field
-          name="options.colorMap"
-          component={SemanticDropdown}
-          placeholder="Color Map"
-          options={colorMapOptions}
-          onChange={onCMChange}
-        />
-      </Form.Field>
-      <div>
-        {(cmMax[currentCMVal] == "256") ? allPal[currentCMVal+cmMax[currentCMVal]].map((color, index) => (
-           <span key={color.toString()+"_"+index} style={{display: 'inline-block', width: '2px', height: '20px', backgroundColor: ("#"+color.toString(16).slice(0, -2).padStart(6, '0'))}}></span>
-        )) : allPal[currentCMVal+cmMax[currentCMVal]].map((color, index) => (
-           <div key={color.toString()+"_"+index} style={{display: 'inline-block', width: '20px', height: '20px', backgroundColor: ("#"+color.toString(16).slice(0, -2).padStart(6, '0'))}}></div>
-        ))}
-        <div style={{padingLeft: 10}}>(Max Colors: {cmMax[currentCMVal].replace(/[^0-9a-z]/gi, '')})</div>
-      </div>
-      </div>
-      }
+      {visualization && visualization === 'Heatmap' && (
+        <div>
+          <Form.Field>
+            <label>
+              Color Palette (if number of bins exceed number of colors available
+              in the palette, default palette will be used)
+            </label>
+            <Field
+              name="options.colorMap"
+              component={SemanticDropdown}
+              placeholder="Color Map"
+              options={colorMapOptions}
+              onChange={onCMChange}
+            />
+          </Form.Field>
+          <div>
+            {cmMax[currentCMVal] == '256'
+              ? allPal[currentCMVal + cmMax[currentCMVal]].map(
+                  (color, index) => (
+                    <span
+                      key={color.toString() + '_' + index}
+                      style={{
+                        display: 'inline-block',
+                        width: '2px',
+                        height: '20px',
+                        backgroundColor:
+                          '#' +
+                          color.toString(16).slice(0, -2).padStart(6, '0'),
+                      }}
+                    ></span>
+                  )
+                )
+              : allPal[currentCMVal + cmMax[currentCMVal]].map(
+                  (color, index) => (
+                    <div
+                      key={color.toString() + '_' + index}
+                      style={{
+                        display: 'inline-block',
+                        width: '20px',
+                        height: '20px',
+                        backgroundColor:
+                          '#' +
+                          color.toString(16).slice(0, -2).padStart(6, '0'),
+                      }}
+                    ></div>
+                  )
+                )}
+            <div style={{ padingLeft: 10 }}>
+              (Max Colors: {cmMax[currentCMVal].replace(/[^0-9a-z]/gi, '')})
+            </div>
+          </div>
+        </div>
+      )}
 
-      {visualization && (visualization === 'Hierarchical Clustering') | (visualization === 'Heatmap') && 
-      <Form.Field>
-        <label>Clustering method</label>
-        <Field
-          name="clusteringMethod"
-          component={SemanticDropdown}
-          placeholder="Clustering methid"
-          options={getDropdownOptions(clusteringMethodList)}
-          validate={[ errorValidate ]}
-          onChange={(e, data) => {
-            setClusteringMethod(data);
-          }}
-        />
-      </Form.Field>      
-      }
+      {visualization &&
+        (visualization === 'Hierarchical Clustering') |
+          (visualization === 'Heatmap') && (
+          <Form.Field>
+            <label>Clustering method</label>
+            <Field
+              name="clusteringMethod"
+              component={SemanticDropdown}
+              placeholder="Clustering methid"
+              options={getDropdownOptions(clusteringMethodList)}
+              validate={[errorValidate]}
+              onChange={(e, data) => {
+                setClusteringMethod(data);
+              }}
+            />
+          </Form.Field>
+        )}
 
       <hr />
       <Form.Group widths="equal">
@@ -518,12 +560,10 @@ const CatalystGeneForm = (props) => {
         type="hidden"
         name="options.camera"
       /> */}
-
     </Form>
   );
 };
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Exporting and sharing this ReduxForm Module

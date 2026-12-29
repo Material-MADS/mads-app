@@ -24,7 +24,6 @@ import { Form, Dropdown } from 'semantic-ui-react';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The FormField Component
 //-------------------------------------------------------------------------------------------------
@@ -52,8 +51,12 @@ const MultiSelectDropdown = ({
     />
     <Form.Field>
       {true &&
-        ((error && <i style={{ color: '#9f3a38', fontWeight: 'bold' }}>{error}</i>) ||
-          (warning && <i style={{ color: '#e07407', fontWeight: 'bold' }}>{warning}</i>))}
+        ((error && (
+          <i style={{ color: '#9f3a38', fontWeight: 'bold' }}>{error}</i>
+        )) ||
+          (warning && (
+            <i style={{ color: '#e07407', fontWeight: 'bold' }}>{warning}</i>
+          )))}
     </Form.Field>
   </Form.Field>
 );

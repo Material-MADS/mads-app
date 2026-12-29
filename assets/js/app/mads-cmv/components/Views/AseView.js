@@ -26,18 +26,16 @@ import AseForm from './AseForm';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The View Class for this Visualization Component
 //-------------------------------------------------------------------------------------------------
 export default class ASEView extends withCommandInterface(ASE, AseForm) {
-
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, view, updateView, colorTags, actions, dataset } = this.props;
     let newValues = { ...values };
 
-    let data = { content: "No" };
+    let data = { content: 'No' };
 
     newValues = convertExtentValues(newValues);
 
@@ -59,7 +57,5 @@ export default class ASEView extends withCommandInterface(ASE, AseForm) {
 
     return data;
   };
-
-  
 }
 //-------------------------------------------------------------------------------------------------

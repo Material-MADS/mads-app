@@ -17,7 +17,7 @@ services:
     image: ${E2E_IMAGE:-cads_app:latest}
     # The app image is built locally and is not on Docker Hub.
     pull_policy: never
-    command: ["./bin/wait-for-postgres.sh", "db", "sh", "./bin/start-app.sh"]
+    command: ['./bin/wait-for-postgres.sh', 'db', 'sh', './bin/start-app.sh']
     environment:
       <<: *db-env
       DJANGO_SETTINGS_MODULE: madsapp.settings.production
@@ -26,12 +26,12 @@ services:
       SECRET_KEY: e2e-only
       ALLOWED_HOSTS: localhost,127.0.0.1
       EMAIL_HOST: localhost
-      EMAIL_HOST_USER: ""
-      EMAIL_HOST_PASSWORD: ""
-      APP_DISABLE_SIGNUP: "False"
-      GOOGLE_ANALYTICS_TRACKING_ID: ""
-      MAX_FILE_SIZE: "10485760"
-      MAX_PRIVATE_DATA_FILES: "25"
+      EMAIL_HOST_USER: ''
+      EMAIL_HOST_PASSWORD: ''
+      APP_DISABLE_SIGNUP: 'False'
+      GOOGLE_ANALYTICS_TRACKING_ID: ''
+      MAX_FILE_SIZE: '10485760'
+      MAX_PRIVATE_DATA_FILES: '25'
       PROJECT_NAME: Catalyst Acquisition by Data Science
       PROJECT_NAME_ABBR: CADS
       PROJECT_MAIN_LOGO_PATH: images/icons/cads.png
@@ -41,14 +41,20 @@ services:
       NEWS_IFRAME_URL: about:blank
       NEWS_VIEW_URL: about:blank
     ports:
-      - "127.0.0.1:${E2E_PORT:-8020}:8000"
+      - '127.0.0.1:${E2E_PORT:-8020}:8000'
     # Mounted as on the server, so the app writes to volumes, not its image.
     volumes:
       - staticfiles:/usr/src/app/staticfiles
       - mediafiles:/usr/src/app/mediafiles
       - private_media:/usr/src/app/private_media
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/')"]
+      test:
+        [
+          'CMD',
+          'python',
+          '-c',
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/')",
+        ]
       interval: 5s
       timeout: 20s
       retries: 3

@@ -22,11 +22,21 @@ import React from 'react';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The FormField Component
 //-------------------------------------------------------------------------------------------------
-const inputTrad = ({ input, label, type, min, max, step, disabled, style, meta: { touched, error, warning }, value }) => (
+const inputTrad = ({
+  input,
+  label,
+  type,
+  min,
+  max,
+  step,
+  disabled,
+  style,
+  meta: { touched, error, warning },
+  value,
+}) => (
   <div>
     <label>{label}</label>
     <div>{JSON.stringify(error)}</div>
@@ -42,8 +52,16 @@ const inputTrad = ({ input, label, type, min, max, step, disabled, style, meta: 
         disabled={disabled}
       />
       {touched &&
-        ((error && <span><i style={{ color: '#9f3a38', fontWeight: 'bold' }}>{error}</i></span>) ||
-          (warning && <span><i style={{ color: '#e07407', fontWeight: 'bold' }}>{warning}</i></span>))}
+        ((error && (
+          <span>
+            <i style={{ color: '#9f3a38', fontWeight: 'bold' }}>{error}</i>
+          </span>
+        )) ||
+          (warning && (
+            <span>
+              <i style={{ color: '#e07407', fontWeight: 'bold' }}>{warning}</i>
+            </span>
+          )))}
     </div>
   </div>
 );

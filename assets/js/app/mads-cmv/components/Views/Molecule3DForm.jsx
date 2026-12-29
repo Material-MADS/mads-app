@@ -31,17 +31,14 @@ import lookUpMolecule, { canLookUp, compoundUrl } from './pubChem';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 const formValue = formValueSelector('Molecule3D');
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // The ReduxForm Module for this specific view and Visualisation Component
 //-------------------------------------------------------------------------------------------------
 const Molecule3DForm = (props) => {
-
   // parameters and such
   const {
     handleSubmit,
@@ -58,13 +55,21 @@ const Molecule3DForm = (props) => {
   const fileExt = useSelector((state) => formValue(state, 'fileExt'));
   const molUrl = useSelector((state) => formValue(state, 'molUrl'));
 
-  const isLookable = useMemo(() => canLookUp(molStr, fileExt), [molStr, fileExt]);
+  const isLookable = useMemo(
+    () => canLookUp(molStr, fileExt),
+    [molStr, fileExt]
+  );
 
   // The state of the lookup on PubChem: { isBusy }, { cid, hasName } or { message }.
   const [lookup, setLookup] = useState({});
   // Goes up with each file and lookup, so that a late answer or file is not used.
   const turn = useRef(0);
-  useEffect(() => () => { turn.current += 1; }, []);
+  useEffect(
+    () => () => {
+      turn.current += 1;
+    },
+    []
+  );
 
   const lookUp = async () => {
     turn.current += 1;
@@ -76,9 +81,10 @@ const Molecule3DForm = (props) => {
       result = await lookUpMolecule(molStr);
     } catch (error) {
       console.warn('The lookup on PubChem failed:', error);
-      message = error.status === 400
-        ? 'PubChem could not read this structure.'
-        : 'PubChem did not answer. Please try again later.';
+      message =
+        error.status === 400
+          ? 'PubChem could not read this structure.'
+          : 'PubChem did not answer. Please try again later.';
     }
     if (thisTurn !== turn.current) return;
     if (!result) {
@@ -93,7 +99,7 @@ const Molecule3DForm = (props) => {
   };
 
   // input managers
-  const fileChange = e => {
+  const fileChange = (e) => {
     var file = e.target.files[0]; // File object
     if (!file) return;
     // No lookup until the file is read: it would send the previous one.
@@ -102,41 +108,46 @@ const Molecule3DForm = (props) => {
     setLookup({ isBusy: true });
     var reader = new FileReader();
 
-    reader.onloadend = function(evt) {
+    reader.onloadend = function (evt) {
       if (thisTurn !== turn.current) return; // another file was chosen
       if (evt.target.error) {
         setLookup({ message: 'The file could not be read.' });
         return;
       }
-      if (evt.target.readyState == FileReader.DONE) { // DONE == 2
+      if (evt.target.readyState == FileReader.DONE) {
+        // DONE == 2
         setLookup({});
         props.change('fileExt', file.name.split('.').pop().toLowerCase());
         props.change('molStr', evt.target.result);
-        var trimmedMolStr = evt.target.result.toString().replace(/\s/g, '').toLowerCase();
-        var formulaPos = trimmedMolStr.indexOf("<formula>");
-        if(formulaPos != -1){
-          var formula = trimmedMolStr.substr((formulaPos + 9));
-          formula = formula.substring(0, formula.indexOf(">"));
+        var trimmedMolStr = evt.target.result
+          .toString()
+          .replace(/\s/g, '')
+          .toLowerCase();
+        var formulaPos = trimmedMolStr.indexOf('<formula>');
+        if (formulaPos != -1) {
+          var formula = trimmedMolStr.substr(formulaPos + 9);
+          formula = formula.substring(0, formula.indexOf('>'));
           props.change('molForm', formula.toUpperCase());
-        }
-        else{
-          props.change('molForm', "");
-          document.getElementsByName('molForm')[0].placeholder='';
+        } else {
+          props.change('molForm', '');
+          document.getElementsByName('molForm')[0].placeholder = '';
         }
 
-        var csidPos = trimmedMolStr.indexOf("<csid>");
-        if(csidPos != -1){
-          var csIdStr = trimmedMolStr.substr((csidPos + 6));
-          csIdStr = csIdStr.substring(0, csIdStr.indexOf("$"));
-          props.change('molUrl', ("http://www.chemspider.com/Chemical-Structure." + csIdStr + ".html"));
+        var csidPos = trimmedMolStr.indexOf('<csid>');
+        if (csidPos != -1) {
+          var csIdStr = trimmedMolStr.substr(csidPos + 6);
+          csIdStr = csIdStr.substring(0, csIdStr.indexOf('$'));
+          props.change(
+            'molUrl',
+            'http://www.chemspider.com/Chemical-Structure.' + csIdStr + '.html'
+          );
+        } else {
+          props.change('molUrl', '');
+          document.getElementsByName('molUrl')[0].placeholder = '';
         }
-        else{
-          props.change('molUrl', "");
-          document.getElementsByName('molUrl')[0].placeholder='';
-        }
-        props.change('molName', "");
-        document.getElementsByName('molName')[0].placeholder='';
-        props.change('molSmiles', "");
+        props.change('molName', '');
+        document.getElementsByName('molName')[0].placeholder = '';
+        props.change('molSmiles', '');
       }
     };
 
@@ -170,7 +181,33 @@ const Molecule3DForm = (props) => {
       <hr />
 
       <Form.Field>
-      <label>MOL, XYZ or CIF File: <Button as="label" htmlFor="file" type="button" color="blue" style={{fontSize: "14px", padding: "4px", fontWeight: "bold", height: "22px", marginLeft: "5px"}}>Load File</Button> [Perhaps Use <a target='_blank' rel="noopener noreferrer" href='http://www.chemspider.com'>ChemSpider</a> for locating files]</label>
+        <label>
+          MOL, XYZ or CIF File:{' '}
+          <Button
+            as="label"
+            htmlFor="file"
+            type="button"
+            color="blue"
+            style={{
+              fontSize: '14px',
+              padding: '4px',
+              fontWeight: 'bold',
+              height: '22px',
+              marginLeft: '5px',
+            }}
+          >
+            Load File
+          </Button>{' '}
+          [Perhaps Use{' '}
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            href="http://www.chemspider.com"
+          >
+            ChemSpider
+          </a>{' '}
+          for locating files]
+        </label>
         <Field
           fluid
           name="molStr"
@@ -186,17 +223,17 @@ const Molecule3DForm = (props) => {
           M  END
           "
         />
-        <input type="file" id="file" style={{ display: "none" }} onChange={fileChange} />
+        <input
+          type="file"
+          id="file"
+          style={{ display: 'none' }}
+          onChange={fileChange}
+        />
       </Form.Field>
 
       <Form.Field>
         <label>Chemical Name:</label>
-        <Field
-          fluid
-          name="molName"
-          component={Input}
-          placeholder="Water"
-        />
+        <Field fluid name="molName" component={Input} placeholder="Water" />
         <Button
           type="button"
           size="mini"
@@ -208,13 +245,25 @@ const Molecule3DForm = (props) => {
           Look up on PubChem
         </Button>
         <small>
-          This sends the atoms and bonds of the molecule to PubChem (U.S. National Library of Medicine). For MOL files only.
+          This sends the atoms and bonds of the molecule to PubChem (U.S.
+          National Library of Medicine). For MOL files only.
         </small>
         <div role="status">
           {lookup.message}
           {lookup.cid && (
             <>
-              Source: <a target="_blank" rel="noopener noreferrer" href={compoundUrl(lookup.cid)}>PubChem CID {lookup.cid}</a>. {lookup.hasName ? 'Please check the name.' : 'It has no name there.'}
+              Source:{' '}
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href={compoundUrl(lookup.cid)}
+              >
+                PubChem CID {lookup.cid}
+              </a>
+              .{' '}
+              {lookup.hasName
+                ? 'Please check the name.'
+                : 'It has no name there.'}
             </>
           )}
         </div>
@@ -222,12 +271,7 @@ const Molecule3DForm = (props) => {
 
       <Form.Field>
         <label>Chemical Formula:</label>
-        <Field
-          fluid
-          name="molForm"
-          component={Input}
-          placeholder="H2O"
-        />
+        <Field fluid name="molForm" component={Input} placeholder="H2O" />
       </Form.Field>
 
       <Form.Field>
@@ -240,14 +284,8 @@ const Molecule3DForm = (props) => {
         />
       </Form.Field>
 
-      <input
-        type="hidden"
-        name="molSmiles"
-      />
-      <input
-        type="hidden"
-        name="fileExt"
-      />
+      <input type="hidden" name="molSmiles" />
+      <input type="hidden" name="fileExt" />
 
       <hr />
       <Form.Group widths="equal">
@@ -266,12 +304,10 @@ const Molecule3DForm = (props) => {
           placeholder="Height"
         />
       </Form.Group>
-
     </Form>
   );
 };
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Exporting and sharing this ReduxForm Module

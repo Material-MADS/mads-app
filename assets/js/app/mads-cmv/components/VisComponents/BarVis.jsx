@@ -25,12 +25,11 @@ import { getRGBAColorStrFromAnyColor, RGB_Linear_Blend } from './VisCompUtils';
 import deepEqual from 'deep-equal';
 import * as Bokeh from '@bokeh/bokehjs';
 
-import * as allPal from "@bokeh/bokehjs/build/js/lib/api/palettes";
+import * as allPal from '@bokeh/bokehjs/build/js/lib/api/palettes';
 import _ from 'lodash';
 import { tooltipField, tooltipText } from './componentSupport/bokehSupport';
 
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Default Options / Settings
@@ -42,10 +41,9 @@ const defaultOptions = {
   extent: { width: 400, height: 400 },
   colorMap: 'Category10',
   barColors: [],
-  barType: "Vertical",
+  barType: 'Vertical',
 };
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Creates an empty basic default Visualization Component of the specific type
@@ -75,7 +73,6 @@ function createEmptyChart(options, dataIsEmpty) {
 }
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Reset Key Props
 //-------------------------------------------------------------------------------------------------
@@ -89,11 +86,10 @@ function resetKeyProps(compProps) {
   delete compProps.options.transposeSplitColumn;
   compProps.options.valCalcMethod = false;
 
-  compProps.mappings.dimension = "";
+  compProps.mappings.dimension = '';
   compProps.mappings.measures = [];
 }
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component Creation Method
@@ -105,7 +101,8 @@ export default class BokehBarChart extends Component {
     this.rootNode = React.createRef();
     this.clearChart = this.clearChart.bind(this);
     this.createChart = this.createChart.bind(this);
-    this.handleSelectedIndicesChange = this.handleSelectedIndicesChange.bind(this);
+    this.handleSelectedIndicesChange =
+      this.handleSelectedIndicesChange.bind(this);
     this.lastSelections = [];
     this.selecting = false;
   }
@@ -168,7 +165,7 @@ export default class BokehBarChart extends Component {
         v.remove();
       }
     }
-    if(this.props.appMsg && this.props.appMsg.resetRequest){
+    if (this.props.appMsg && this.props.appMsg.resetRequest) {
       resetKeyProps(this.props);
       delete this.props.appMsg.resetRequest;
     }
@@ -188,7 +185,7 @@ export default class BokehBarChart extends Component {
     // console.log(data);
 
     let selectedIndicesInternal = [];
-    let internalOptions = {...defaultOptions, ...options};
+    let internalOptions = { ...defaultOptions, ...options };
     const { dimension, measures } = mappings;
 
     const testDataMapMeasure = measures ? [...measures][0] : undefined;
@@ -196,28 +193,49 @@ export default class BokehBarChart extends Component {
     // setup ranges
     if (dimension && measures && data[dimension] && data[testDataMapMeasure]) {
       data[dimension] = data[dimension].map(String);
-      if(internalOptions.barType == "Vertical"){ internalOptions.x_range = new Bokeh.FactorRange({ factors: data[dimension] }); }
-      else { internalOptions.y_range = new Bokeh.FactorRange({ factors: data[dimension] }); }
+      if (internalOptions.barType == 'Vertical') {
+        internalOptions.x_range = new Bokeh.FactorRange({
+          factors: data[dimension],
+        });
+      } else {
+        internalOptions.y_range = new Bokeh.FactorRange({
+          factors: data[dimension],
+        });
+      }
     }
 
-    this.mainFigure = createEmptyChart(internalOptions, !(dimension && measures && data[dimension] && data[testDataMapMeasure]));
+    this.mainFigure = createEmptyChart(
+      internalOptions,
+      !(dimension && measures && data[dimension] && data[testDataMapMeasure])
+    );
 
     if (dimension && measures && data[dimension] && data[testDataMapMeasure]) {
       const ds = new Bokeh.ColumnDataSource({ data });
       this.cds = ds;
 
       var noOfMeasures = measures.length > 2 ? measures.length : 3;
-      var cm = (allPal[(internalOptions.colorMap + noOfMeasures)] != undefined) ? allPal[(internalOptions.colorMap + noOfMeasures)] : allPal[(internalOptions.colorMap + '_' + noOfMeasures)];
+      var cm =
+        allPal[internalOptions.colorMap + noOfMeasures] != undefined
+          ? allPal[internalOptions.colorMap + noOfMeasures]
+          : allPal[internalOptions.colorMap + '_' + noOfMeasures];
       let colors = [];
-      if(noOfMeasures <= 20){ colors = cm.slice(0, noOfMeasures); }
-      else{
-        if(allPal[(internalOptions.colorMap + '256')] != undefined){ cm = allPal[(internalOptions.colorMap + '256')]; }
-        else{ cm = allPal.Magma256;  internalOptions.colorMap = 'Magma'; }
-        if(noOfMeasures > 20 && noOfMeasures < 256){
-          const step = Math.floor(256/noOfMeasures);
-          for(let i = 0; i < noOfMeasures; i++) { colors.push(cm[i*step]); };
+      if (noOfMeasures <= 20) {
+        colors = cm.slice(0, noOfMeasures);
+      } else {
+        if (allPal[internalOptions.colorMap + '256'] != undefined) {
+          cm = allPal[internalOptions.colorMap + '256'];
+        } else {
+          cm = allPal.Magma256;
+          internalOptions.colorMap = 'Magma';
         }
-        else{ colors = cm; }
+        if (noOfMeasures > 20 && noOfMeasures < 256) {
+          const step = Math.floor(256 / noOfMeasures);
+          for (let i = 0; i < noOfMeasures; i++) {
+            colors.push(cm[i * step]);
+          }
+        } else {
+          colors = cm;
+        }
       }
 
       // setup callback
@@ -239,7 +257,10 @@ export default class BokehBarChart extends Component {
         const xv = new Bokeh.Dodge({
           name: dimension,
           value: step * i - (step * (measures.length - 1)) / 2,
-          range: ((internalOptions.barType == "Vertical") ? this.mainFigure.x_range : this.mainFigure.y_range),
+          range:
+            internalOptions.barType == 'Vertical'
+              ? this.mainFigure.x_range
+              : this.mainFigure.y_range,
         });
 
         const l = data[dimension].length;
@@ -251,21 +272,29 @@ export default class BokehBarChart extends Component {
           });
         }
 
-        for(var n = 0, ct; ct = colorTags[n]; n++){
+        for (var n = 0, ct; (ct = colorTags[n]); n++) {
           var target = parseInt(ct.itemIndices[0]);
-          const baseColorAsHexStr = "#" + (ppal[target] & 0x00FFFFFF).toString(16).padStart(6, '0');
+          const baseColorAsHexStr =
+            '#' + (ppal[target] & 0x00ffffff).toString(16).padStart(6, '0');
           const baseColorAsRGB = getRGBAColorStrFromAnyColor(baseColorAsHexStr);
           const tintColorAsRGB = getRGBAColorStrFromAnyColor(ct.color);
-          ppal[target] = RGB_Linear_Blend(0.85,baseColorAsRGB,tintColorAsRGB);
+          ppal[target] = RGB_Linear_Blend(0.85, baseColorAsRGB, tintColorAsRGB);
         }
 
         const barChartParamObj = {
-          x: ((internalOptions.barType == "Vertical") ? { field: dimension, transform: xv } : undefined),
-          y: ((internalOptions.barType != "Vertical") ? { field: dimension, transform: xv } : undefined),
-          top: ((internalOptions.barType == "Vertical") ? { field: m } : undefined),
-          right: ((internalOptions.barType != "Vertical") ? { field: m } : undefined),
-          width: ((internalOptions.barType == "Vertical") ? barWidth : undefined),
-          height: ((internalOptions.barType != "Vertical") ? barWidth : undefined),
+          x:
+            internalOptions.barType == 'Vertical'
+              ? { field: dimension, transform: xv }
+              : undefined,
+          y:
+            internalOptions.barType != 'Vertical'
+              ? { field: dimension, transform: xv }
+              : undefined,
+          top: internalOptions.barType == 'Vertical' ? { field: m } : undefined,
+          right:
+            internalOptions.barType != 'Vertical' ? { field: m } : undefined,
+          width: internalOptions.barType == 'Vertical' ? barWidth : undefined,
+          height: internalOptions.barType != 'Vertical' ? barWidth : undefined,
           source: ds,
           color: ppal,
           legend: {
@@ -274,24 +303,33 @@ export default class BokehBarChart extends Component {
         };
 
         let renderer;
-        if(internalOptions.barType == "Vertical"){
+        if (internalOptions.barType == 'Vertical') {
           renderer = this.mainFigure.vbar(barChartParamObj);
-        }
-        else {
+        } else {
           renderer = this.mainFigure.hbar(barChartParamObj);
         }
 
         const tooltip = [
-          [dimension, tooltipField(dimension)+'\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0'],
-          ["Group", tooltipText(m)],
-          ["Value", tooltipField(m)],
-        ]
-        this.mainFigure.add_tools(new Bokeh.HoverTool({ tooltips: tooltip, renderers: [renderer] }));
-        this.mainFigure.legend.location = internalOptions.legendLocation || 'top_right';
+          [
+            dimension,
+            tooltipField(dimension) +
+              '\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0',
+          ],
+          ['Group', tooltipText(m)],
+          ['Value', tooltipField(m)],
+        ];
+        this.mainFigure.add_tools(
+          new Bokeh.HoverTool({ tooltips: tooltip, renderers: [renderer] })
+        );
+        this.mainFigure.legend.location =
+          internalOptions.legendLocation || 'top_right';
       });
     }
 
-    const views = await Bokeh.Plotting.show(this.mainFigure, this.rootNode.current);
+    const views = await Bokeh.Plotting.show(
+      this.mainFigure,
+      this.rootNode.current
+    );
 
     if (this.views) {
       this.clearChart();
@@ -310,7 +348,6 @@ export default class BokehBarChart extends Component {
   }
 }
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component's Allowed and expected Property Types
@@ -337,7 +374,6 @@ BokehBarChart.propTypes = {
   onSelectedIndicesChange: PropTypes.func,
 };
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component's default initial start Property Values

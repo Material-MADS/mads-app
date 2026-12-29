@@ -36,7 +36,6 @@ const Category10_10 = Category10.Category10_10;
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Default Options / Settings
 //-------------------------------------------------------------------------------------------------
@@ -46,13 +45,14 @@ const defaultOptions = {
 };
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Creates an empty basic default Visualization Component of the specific type
 //-------------------------------------------------------------------------------------------------
 function createEmptyChart(options, dataIsEmpty, isThisOld) {
   const params = Object.assign({}, defaultOptions, options);
-  if(isThisOld){ params.title = "Out of date. Old Settings! Replace with New!" }
+  if (isThisOld) {
+    params.title = 'Out of date. Old Settings! Replace with New!';
+  }
 
   const tools = 'pan,wheel_zoom,box_zoom,reset,save';
   const fig = Bokeh.Plotting.figure({
@@ -66,13 +66,12 @@ function createEmptyChart(options, dataIsEmpty, isThisOld) {
   fig.title.text = params.title; //title object must be set separately or it will become a string (bokeh bug)
   fig.xaxis[0].axis_label = 'False Positive Rate (FPR)';
   fig.yaxis[0].axis_label = 'True Positive Rate (TPR)';
-  if(isThisOld){
-    fig.title.text_color = "red";
-    fig.title.text_font_size = "15px";
-  }
-  else{
-    fig.title.text_color = "#303030";
-    fig.title.text_font_size = "13px";
+  if (isThisOld) {
+    fig.title.text_color = 'red';
+    fig.title.text_font_size = '15px';
+  } else {
+    fig.title.text_color = '#303030';
+    fig.title.text_font_size = '13px';
   }
 
   return fig;
@@ -83,13 +82,16 @@ function createEmptyChart(options, dataIsEmpty, isThisOld) {
 // Save predictions to the local computer
 //-------------------------------------------------------------------------------------------------
 function downloadCSV(csvStr, fileName) {
-  const link = document.createElement("a");
-  link.setAttribute("href", 'data:text/csv;charset=utf-8,' + encodeURIComponent(csvStr));
-  link.setAttribute("target", "_blank");
-  link.setAttribute("download", fileName);
+  const link = document.createElement('a');
+  link.setAttribute(
+    'href',
+    'data:text/csv;charset=utf-8,' + encodeURIComponent(csvStr)
+  );
+  link.setAttribute('target', '_blank');
+  link.setAttribute('download', fileName);
   link.click();
   try {
-    document.body.removeChild(link)
+    document.body.removeChild(link);
   } catch (error) {}
 }
 //-------------------------------------------------------------------------------------------------
@@ -134,12 +136,7 @@ export default class OptimizerClassificationVis extends Component {
   }
 
   componentDidUpdate(prevProps, prevState) {
-    const {
-      filteredIndices,
-      colorTags,
-      data,
-      options,
-    } = this.props;
+    const { filteredIndices, colorTags, data, options } = this.props;
 
     if (!deepEqual(prevProps.filteredIndices, filteredIndices)) {
       this.clearChart();
@@ -179,13 +176,13 @@ export default class OptimizerClassificationVis extends Component {
         v.remove();
       }
     }
-    if(this.props.data.resetRequest){
+    if (this.props.data.resetRequest) {
       this.props.options.title = this.props.data.resetTitle;
       delete this.props.options.x_range;
       delete this.props.options.y_range;
       delete this.props.data.resetRequest;
       delete this.props.data.resetTitle;
-      if((this.state.scores !== {})){
+      if (this.state.scores !== {}) {
         this.setState({ scores: {} });
       }
     }
@@ -205,7 +202,10 @@ export default class OptimizerClassificationVis extends Component {
       filteredIndices,
     } = this.props;
 
-    let internalData = data.d1 !== undefined ? data : {d1: {data: []}, d2: {data: [], first_test: 0}};
+    let internalData =
+      data.d1 !== undefined
+        ? data
+        : { d1: { data: [] }, d2: { data: [], first_test: 0 } };
 
     const { x: xName, y: yName } = mappings;
     const df = new DataFrame(internalData.d1.data);
@@ -213,36 +213,67 @@ export default class OptimizerClassificationVis extends Component {
 
     // Custom Download CSV buttons
     if (df.length > 0) {
-      const tableDataStringTrain = df.to_csv('tmp.csv', {index: true, index_label: "Index"})
-      const viewWrapperCustomButtonTrain_DLCSV = $(this.rootNode.current).parent().parent().find('#saveCSVData-training' + id);
+      const tableDataStringTrain = df.to_csv('tmp.csv', {
+        index: true,
+        index_label: 'Index',
+      });
+      const viewWrapperCustomButtonTrain_DLCSV = $(this.rootNode.current)
+        .parent()
+        .parent()
+        .find('#saveCSVData-training' + id);
       viewWrapperCustomButtonTrain_DLCSV.off('click');
-      viewWrapperCustomButtonTrain_DLCSV.on( "click", function () { downloadCSV(tableDataStringTrain, 'stats_data_training.csv'); });
+      viewWrapperCustomButtonTrain_DLCSV.on('click', function () {
+        downloadCSV(tableDataStringTrain, 'stats_data_training.csv');
+      });
     }
     if (df2.length > 0) {
-      const tableDataStringTest = df2.to_csv('tmp.csv')
-      const viewWrapperCustomButtonTest_DLCSV = $(this.rootNode.current).parent().parent().find('#saveCSVData-test' + id);
+      const tableDataStringTest = df2.to_csv('tmp.csv');
+      const viewWrapperCustomButtonTest_DLCSV = $(this.rootNode.current)
+        .parent()
+        .parent()
+        .find('#saveCSVData-test' + id);
       viewWrapperCustomButtonTest_DLCSV.off('click');
-      viewWrapperCustomButtonTest_DLCSV.on( "click", function () { downloadCSV(tableDataStringTest, 'stats_data_test.csv'); });
+      viewWrapperCustomButtonTest_DLCSV.on('click', function () {
+        downloadCSV(tableDataStringTest, 'stats_data_test.csv');
+      });
     }
 
     // Figure starts here
-    this.mainFigure = createEmptyChart(options, !(xName && yName && df.length > 0), (data.d1 === undefined && !this.state.dataShouldBeFine));
+    this.mainFigure = createEmptyChart(
+      options,
+      !(xName && yName && df.length > 0),
+      data.d1 === undefined && !this.state.dataShouldBeFine
+    );
 
-    if (xName && yName && df.length > 0) { // && df.length > 0 &&
-      this.mainFigure.title.text = this.mainFigure.title.text + " (" + this.props.MLmethod + ") [" + this.props.method + "]";
+    if (xName && yName && df.length > 0) {
+      // && df.length > 0 &&
+      this.mainFigure.title.text =
+        this.mainFigure.title.text +
+        ' (' +
+        this.props.MLmethod +
+        ') [' +
+        this.props.method +
+        ']';
 
       // data.scores
       if ('roc_repeats' in data.cv) {
         let roc_repeats_data = {};
         let roc_repeats_lines = {};
 
-        Object.keys(data.cv.roc_repeats).forEach(key => {
+        Object.keys(data.cv.roc_repeats).forEach((key) => {
           roc_repeats_data[key] = new Bokeh.ColumnDataSource({
-            data: { x: data.cv.roc_repeats[key]['fpr'],
-                    y: data.cv.roc_repeats[key]['tpr'],
-                    auc: Array.from({ length: data.cv.roc_repeats[key]['fpr'].length }, () => data.cv.roc_repeats[key]['auc']),
-                    legend: Array.from({ length: data.cv.roc_repeats[key]['fpr'].length }, () => "Repeat "+ String(key)),
-                   },
+            data: {
+              x: data.cv.roc_repeats[key]['fpr'],
+              y: data.cv.roc_repeats[key]['tpr'],
+              auc: Array.from(
+                { length: data.cv.roc_repeats[key]['fpr'].length },
+                () => data.cv.roc_repeats[key]['auc']
+              ),
+              legend: Array.from(
+                { length: data.cv.roc_repeats[key]['fpr'].length },
+                () => 'Repeat ' + String(key)
+              ),
+            },
           });
           roc_repeats_lines[key] = this.mainFigure.line(
             { field: 'x' },
@@ -250,24 +281,41 @@ export default class OptimizerClassificationVis extends Component {
             {
               source: roc_repeats_data[key],
               line_width: 1,
-              line_color: Category10_10[key-1 % 10],
-              legend: "Repeat "+ String(key),
+              line_color: Category10_10[key - (1 % 10)],
+              legend: 'Repeat ' + String(key),
             }
           );
-
         });
-        const tips_auc_r = [['ROC', '@legend'], ['FPR', '@x{0.000}'], ['TPR', '@y{0.000}'], ['AUC', '@auc{0.000}']];
-        this.mainFigure.add_tools(new Bokeh.HoverTool({tooltips: tips_auc_r, renderers: Object.values(roc_repeats_lines), description: "Repeats ROC Tooltips"},))
+        const tips_auc_r = [
+          ['ROC', '@legend'],
+          ['FPR', '@x{0.000}'],
+          ['TPR', '@y{0.000}'],
+          ['AUC', '@auc{0.000}'],
+        ];
+        this.mainFigure.add_tools(
+          new Bokeh.HoverTool({
+            tooltips: tips_auc_r,
+            renderers: Object.values(roc_repeats_lines),
+            description: 'Repeats ROC Tooltips',
+          })
+        );
 
         const roc_mean_data = new Bokeh.ColumnDataSource({
-          data: { x: data.cv.roc_mean['fpr'],
-                  y: data.cv.roc_mean['tpr'],
-                  y_lower: data.cv.roc_mean['tpr_lower'],
-                  y_upper: data.cv.roc_mean['tpr_upper'],
-                  std_tpr: data.cv.roc_mean['std_tpr'],
-                  auc: Array.from({ length: data.cv.roc_mean['tpr'].length }, () => data.cv.roc_mean['auc']),
-                  std_auc: Array.from({ length: data.cv.roc_mean['tpr'].length }, () => data.cv.roc_mean['std_auc']),
-                },
+          data: {
+            x: data.cv.roc_mean['fpr'],
+            y: data.cv.roc_mean['tpr'],
+            y_lower: data.cv.roc_mean['tpr_lower'],
+            y_upper: data.cv.roc_mean['tpr_upper'],
+            std_tpr: data.cv.roc_mean['std_tpr'],
+            auc: Array.from(
+              { length: data.cv.roc_mean['tpr'].length },
+              () => data.cv.roc_mean['auc']
+            ),
+            std_auc: Array.from(
+              { length: data.cv.roc_mean['tpr'].length },
+              () => data.cv.roc_mean['std_auc']
+            ),
+          },
         });
         const roc_mean_line = this.mainFigure.line(
           { field: 'x' },
@@ -276,24 +324,35 @@ export default class OptimizerClassificationVis extends Component {
             source: roc_mean_data,
             line_width: 2,
             line_color: 'black',
-            legend: "Mean ROC",
+            legend: 'Mean ROC',
           }
         );
         const roc_mean_fill = new Bokeh.Band({
-          base: { field: "x" },
-          lower: { field: "y_lower" },
-          upper: { field: "y_upper" },
+          base: { field: 'x' },
+          lower: { field: 'y_lower' },
+          upper: { field: 'y_upper' },
           source: roc_mean_data,
-          level: "underlay",
-          fill_color: "gray",
+          level: 'underlay',
+          fill_color: 'gray',
           fill_alpha: 0.3,
           line_width: 0.5,
-          line_color: "black"
+          line_color: 'black',
         });
         this.mainFigure.add_layout(roc_mean_fill);
 
-        const tips_auc = [['ROC', 'Mean'], ['FPR', '@x{0.000}'], ['TPR', '@y{0.000}±@std_tpr{0.000}'], ['AUC', '@auc{0.000}±@std_auc{0.000}']];
-        this.mainFigure.add_tools(new Bokeh.HoverTool({tooltips: tips_auc, renderers: [roc_mean_line], description: "Mean ROC Tooltips"},))
+        const tips_auc = [
+          ['ROC', 'Mean'],
+          ['FPR', '@x{0.000}'],
+          ['TPR', '@y{0.000}±@std_tpr{0.000}'],
+          ['AUC', '@auc{0.000}±@std_auc{0.000}'],
+        ];
+        this.mainFigure.add_tools(
+          new Bokeh.HoverTool({
+            tooltips: tips_auc,
+            renderers: [roc_mean_line],
+            description: 'Mean ROC Tooltips',
+          })
+        );
 
         this.mainFigure.legend.location = 'bottom_right';
         this.mainFigure.legend.click_policy = 'hide';
@@ -306,7 +365,6 @@ export default class OptimizerClassificationVis extends Component {
       if (internalData.params) {
         this.setState({ params: internalData.params });
       }
-
     }
 
     const views = await Bokeh.Plotting.show(
@@ -321,7 +379,7 @@ export default class OptimizerClassificationVis extends Component {
 
     this.views = views;
 
-    if(!this.state.dataShouldBeFine){
+    if (!this.state.dataShouldBeFine) {
       this.setState({ dataShouldBeFine: true });
     }
   }
@@ -329,30 +387,35 @@ export default class OptimizerClassificationVis extends Component {
   // Add the VizComp to the DOM
   render() {
     return (
-      <div style={{display: 'flex'}} >
+      <div style={{ display: 'flex' }}>
         <div ref={this.rootNode} />
-        <div style={{marginLeft: '10px', marginRight: '10px'}}>
+        <div style={{ marginLeft: '10px', marginRight: '10px' }}>
           <Card>
-           <Card.Content>
-              { Object.keys(this.state.scores).length === 0 ? (
+            <Card.Content>
+              {Object.keys(this.state.scores).length === 0 ? (
                 <p>Optimization not yet performed.</p>
               ) : (
                 <>
-                  <h4>CV scores <small>over all repeats and classes</small></h4>
-                    <ul>
-                      {Object.keys(this.state.scores).map((key, id) => (
-                            <li key={id}>Mean {key}: {this.state.scores[key]}</li>
-                      ))}
-                    </ul>
+                  <h4>
+                    CV scores <small>over all repeats and classes</small>
+                  </h4>
+                  <ul>
+                    {Object.keys(this.state.scores).map((key, id) => (
+                      <li key={id}>
+                        Mean {key}: {this.state.scores[key]}
+                      </li>
+                    ))}
+                  </ul>
                   <h4>Optimized parameters</h4>
-                    <ul>
-                      {Object.keys(this.state.params).map((key, id) => (
-                          <li key={id}>{key}: {this.state.params[key]}</li>
-                      ))}
-                    </ul>
+                  <ul>
+                    {Object.keys(this.state.params).map((key, id) => (
+                      <li key={id}>
+                        {key}: {this.state.params[key]}
+                      </li>
+                    ))}
+                  </ul>
                 </>
-              )
-              }
+              )}
             </Card.Content>
           </Card>
         </div>
@@ -361,7 +424,6 @@ export default class OptimizerClassificationVis extends Component {
   }
 }
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component's Allowed and expected Property Types

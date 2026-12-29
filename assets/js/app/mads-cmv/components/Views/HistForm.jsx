@@ -26,12 +26,10 @@ import MultiSelectDropdown from '../FormFields/MultiSelectDropdown';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The ReduxForm Module for this specific view and Visualisation Component
 //-------------------------------------------------------------------------------------------------
 const HistForm = (props) => {
-
   // parameters and such
   const {
     handleSubmit,
@@ -54,12 +52,18 @@ const HistForm = (props) => {
     !initialValues.colorAssignmentEnabled
   );
 
-  if(initialValues.targetColumns && initialValues.targetColumns.length > 0){
+  if (initialValues.targetColumns && initialValues.targetColumns.length > 0) {
     var hitCounter = 0;
-    for(var i = 0; i < initialValues.targetColumns.length; i++){
-      hitCounter += columns.some(e => e.value === initialValues.targetColumns[i]) ? 1 : 0;
+    for (var i = 0; i < initialValues.targetColumns.length; i++) {
+      hitCounter += columns.some(
+        (e) => e.value === initialValues.targetColumns[i]
+      )
+        ? 1
+        : 0;
     }
-    if(hitCounter != initialValues.targetColumns.length){ initialValues.targetColumns = []; }
+    if (hitCounter != initialValues.targetColumns.length) {
+      initialValues.targetColumns = [];
+    }
   }
 
   // The form itself, as being displayed in the DOM
@@ -107,7 +111,6 @@ const HistForm = (props) => {
   );
 };
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Exporting and sharing this ReduxForm Module

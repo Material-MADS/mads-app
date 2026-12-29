@@ -27,7 +27,6 @@ import BarChart from './BarVis';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Available VizComp setups/configs for this specific VizComp to be displayed inside storybook
 // environment.
@@ -35,9 +34,16 @@ import BarChart from './BarVis';
 
 // 'with simple data specified with x axis'
 //=========================================
-export function getBarChartDataPack(){
+export function getBarChartDataPack() {
   const data = {
-    fruits: ['Apples', 'Pears', 'Nectarines', 'Plums', 'Grapes', 'Strawberries'],
+    fruits: [
+      'Apples',
+      'Pears',
+      'Nectarines',
+      'Plums',
+      'Grapes',
+      'Strawberries',
+    ],
     2015: [2, 1, 4, 3, 2, 4],
     2016: [5, 3, 3, 2, 4, 6],
     2017: [3, 2, 4, 4, 5, 3],
@@ -47,14 +53,14 @@ export function getBarChartDataPack(){
   const options = { legendLocation: 'top_left' };
   const onSelectedIndicesChange = action('selected_change');
 
-  return {data, mappings, options, onSelectedIndicesChange};
+  return { data, mappings, options, onSelectedIndicesChange };
 }
 const barChartDataPack = getBarChartDataPack();
 //=========================================
 
 // 'same as above but transposed data'
 //=========================================
-export function getBarChartDataPackTransposed(){
+export function getBarChartDataPackTransposed() {
   const data = {
     years: ['2015', '2016', '2017'],
     Apples: [2, 5, 3],
@@ -65,15 +71,24 @@ export function getBarChartDataPackTransposed(){
     Strawberries: [4, 6, 3],
   };
 
-  const mappings = { dimension: 'years', measures: ['Apples', 'Pears', 'Nectarines', 'Plums', 'Grapes', 'Strawberries'] };
+  const mappings = {
+    dimension: 'years',
+    measures: [
+      'Apples',
+      'Pears',
+      'Nectarines',
+      'Plums',
+      'Grapes',
+      'Strawberries',
+    ],
+  };
   const options = { legendLocation: 'top_left' };
   const onSelectedIndicesChange = action('selected_change');
 
-  return {data, mappings, options, onSelectedIndicesChange};
+  return { data, mappings, options, onSelectedIndicesChange };
 }
 const barChartDataPackTransposed = getBarChartDataPackTransposed();
 //=========================================
-
 
 //=========================================
 
@@ -88,7 +103,6 @@ const data02 = {
   2019: [5, 3, 3, 2, 4, 6],
 };
 //=========================================
-
 
 // 'with simple data (features)'
 //=========================================
@@ -124,7 +138,6 @@ const data03 = {
 };
 //=========================================
 
-
 // 'with simple data (features2)' & 'with simple data (features2) with barColor'
 //=========================================
 const data04 = {
@@ -148,13 +161,12 @@ const data04 = {
 };
 //=========================================
 
-
 // 'with large file filled with many values'
 //=========================================
 import chemData from './testdata/chem';
 
-const cfData =  { dimension: [], measures: [] };
-chemData.data.forEach(item => {
+const cfData = { dimension: [], measures: [] };
+chemData.data.forEach((item) => {
   cfData.dimension.push(item['index']);
   cfData.measures.push(item['Temperature']);
 });
@@ -164,7 +176,6 @@ const cfMappings = { dimension: 'dimension', measures: ['measures'] };
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Adding the various stories configured above to the storybook environment.
 //-------------------------------------------------------------------------------------------------
@@ -173,17 +184,17 @@ stories
   .add('empty bar chart', () => <BarChart />)
   .add('with simple data specified with x axis', () => (
     <BarChart
-      data = { barChartDataPack.data }
-      mappings = { barChartDataPack.mappings }
-      options = { barChartDataPack.options }
-      onSelectedIndicesChange = { barChartDataPack.onSelectedIndicesChange }
+      data={barChartDataPack.data}
+      mappings={barChartDataPack.mappings}
+      options={barChartDataPack.options}
+      onSelectedIndicesChange={barChartDataPack.onSelectedIndicesChange}
     />
   ))
   .add('same as above with transposed data', () => (
     <BarChart
-      data = { barChartDataPackTransposed.data }
-      mappings = { barChartDataPackTransposed.mappings }
-      options = { barChartDataPackTransposed.options }
+      data={barChartDataPackTransposed.data}
+      mappings={barChartDataPackTransposed.mappings}
+      options={barChartDataPackTransposed.options}
       // onSelectedIndicesChange = { barChartDataPackTransposed.onSelectedIndicesChange }
     />
   ))

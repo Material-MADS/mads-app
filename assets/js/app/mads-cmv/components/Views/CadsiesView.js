@@ -26,18 +26,19 @@ import CadsiesForm from './CadsiesForm';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The View Class for this Visualization Component
 //-------------------------------------------------------------------------------------------------
-export default class CadsiesView extends withCommandInterface(Cadsies, CadsiesForm) {
-
+export default class CadsiesView extends withCommandInterface(
+  Cadsies,
+  CadsiesForm
+) {
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, view, updateView, colorTags, actions, dataset } = this.props;
     let newValues = { ...values };
 
-    let data = {data: dataset.main.data};
+    let data = { data: dataset.main.data };
 
     newValues = convertExtentValues(newValues);
 
@@ -50,9 +51,17 @@ export default class CadsiesView extends withCommandInterface(Cadsies, CadsiesFo
     const { id } = this.props;
     let data = {};
 
-    if((dataset && dataset.main && dataset.main.schema && dataset.main.schema.fields)){
-      if((dataset.main.schema.fields.some(e => e.name === "elemParam")) && (dataset.main.schema.fields.some(e => e.name === "objParam"))){
-        data = {data: dataset.main.data};
+    if (
+      dataset &&
+      dataset.main &&
+      dataset.main.schema &&
+      dataset.main.schema.fields
+    ) {
+      if (
+        dataset.main.schema.fields.some((e) => e.name === 'elemParam') &&
+        dataset.main.schema.fields.some((e) => e.name === 'objParam')
+      ) {
+        data = { data: dataset.main.data };
       }
     }
 

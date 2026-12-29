@@ -17,18 +17,28 @@
 //-------------------------------------------------------------------------------------------------
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
-import React, { useState, useEffect, useRef } from "react";
-import PropTypes from "prop-types";
+import React, { useState, useEffect, useRef } from 'react';
+import PropTypes from 'prop-types';
 
-import $ from "jquery";
-import { Button, Header, Grid, GridRow, Modal, ModalActions, ModalContent, ModalHeader ,Table, GridColumn, Image} from 'semantic-ui-react'
+import $ from 'jquery';
+import {
+  Button,
+  Header,
+  Grid,
+  GridRow,
+  Modal,
+  ModalActions,
+  ModalContent,
+  ModalHeader,
+  Table,
+  GridColumn,
+  Image,
+} from 'semantic-ui-react';
 
 import csvinput from './images/monteCat/csvinput.png';
 import csvoutput from './images/monteCat/csvoutput.png';
 
-
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Default Options / Settings
@@ -54,7 +64,7 @@ export default function MonteCat({
   const rootNode = useRef(null);
 
   // Initiation of the VizComp
-  let internalOptions = {...defaultOptions, ...options};
+  let internalOptions = { ...defaultOptions, ...options };
 
   // Create the VizComp based on the incomming parameters
   const createChart = () => {
@@ -63,14 +73,16 @@ export default function MonteCat({
     }
   };
 
-   // Clear away the VizComp
-   const clearChart = () => {
+  // Clear away the VizComp
+  const clearChart = () => {
     /* Called when component is deleted */
   };
 
   // Only called at init and set our final exit function
   useEffect(() => {
-    return () => { clearChart(); };
+    return () => {
+      clearChart();
+    };
   }, []);
 
   // Recreate the chart if the data and settings change
@@ -80,12 +92,42 @@ export default function MonteCat({
 
   // Add the VizComp to the DOM
   return (
-    <div style={{width: internalOptions.extent.width, height: internalOptions.extent.height, overflow: 'hidden', boxSizing: 'border-box'}}>
-      <Header as='h2' style={{margin:'15px auto 30px auto', textAlign:'center'}}>Monte Cat</Header>
-      <DataItemActions data={data['process']} content='Process Result' disabled={disabled} filename='montecat_process'/>
-      <DataItemActions data={data['output']} content='Best Model' disabled={disabled} filename={`${machineLearningModel}_T${temperature}`}/>
-      <CSVFileModal image={csvinput} title={'Input CSV File Data Requirements Format'} attr={'#inputcsvfile' + id}/>
-      <CSVFileModal image={csvoutput} title={'Output CSV File Data Format'} attr={'#outputcsvfile' + id}/>
+    <div
+      style={{
+        width: internalOptions.extent.width,
+        height: internalOptions.extent.height,
+        overflow: 'hidden',
+        boxSizing: 'border-box',
+      }}
+    >
+      <Header
+        as="h2"
+        style={{ margin: '15px auto 30px auto', textAlign: 'center' }}
+      >
+        Monte Cat
+      </Header>
+      <DataItemActions
+        data={data['process']}
+        content="Process Result"
+        disabled={disabled}
+        filename="montecat_process"
+      />
+      <DataItemActions
+        data={data['output']}
+        content="Best Model"
+        disabled={disabled}
+        filename={`${machineLearningModel}_T${temperature}`}
+      />
+      <CSVFileModal
+        image={csvinput}
+        title={'Input CSV File Data Requirements Format'}
+        attr={'#inputcsvfile' + id}
+      />
+      <CSVFileModal
+        image={csvoutput}
+        title={'Output CSV File Data Format'}
+        attr={'#outputcsvfile' + id}
+      />
       <div ref={rootNode} />
     </div>
   );
@@ -93,18 +135,24 @@ export default function MonteCat({
 //-------------------------------------------------------------------------------------------------
 
 //Modal component of csv file format and csv file output
-const CSVFileModal = ({image, title, attr}) => {
+const CSVFileModal = ({ image, title, attr }) => {
   const [open, setOpen] = useState(false);
   const rootNode = useRef(null);
 
   useEffect(() => {
-    const viewWrapperCustomButton = $(rootNode.current).parent().parent().parent().find(attr);
+    const viewWrapperCustomButton = $(rootNode.current)
+      .parent()
+      .parent()
+      .parent()
+      .find(attr);
     viewWrapperCustomButton.off('click');
-    viewWrapperCustomButton.on( "click", function () {
+    viewWrapperCustomButton.on('click', function () {
       setOpen(true);
-    })
-    return () => { viewWrapperCustomButton.off('click'); }
-  }, [])
+    });
+    return () => {
+      viewWrapperCustomButton.off('click');
+    };
+  }, []);
 
   return (
     <div>
@@ -116,89 +164,99 @@ const CSVFileModal = ({image, title, attr}) => {
         centered
         size="large"
       >
-        <ModalHeader >{title}</ModalHeader>
-        <ModalContent image style={{ display: 'flex', justifyContent: 'center' }}>
-          <Image size='huge' src={image} wrapped />
+        <ModalHeader>{title}</ModalHeader>
+        <ModalContent
+          image
+          style={{ display: 'flex', justifyContent: 'center' }}
+        >
+          <Image size="huge" src={image} wrapped />
         </ModalContent>
         <ModalActions>
-          <Button negative onClick={() => setOpen(false)}>Close</Button>
+          <Button negative onClick={() => setOpen(false)}>
+            Close
+          </Button>
         </ModalActions>
       </Modal>
       <div ref={rootNode} />
     </div>
-  )
-}
+  );
+};
 
 //Dawnload and view button Component
-const DataItemActions = ({data, content, disabled, filename}) => {
+const DataItemActions = ({ data, content, disabled, filename }) => {
   const [open, setOpen] = useState(false);
 
   //Buttun Clicked Funtuion
   const downloadButtonClick = (e, value) => {
-    const {filename} = value
+    const { filename } = value;
 
     //generate csv dataset
     let csv = data.header.join(',') + '\n';
-    Object.keys(data.data).forEach(key => {
+    Object.keys(data.data).forEach((key) => {
       csv += data.data[key].join(',') + '\n';
-      });
+    });
     // console.log(csv)
 
     //Download
-    const link = document.createElement("a");
-    link.setAttribute("href", 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv));
-    link.setAttribute("target", "_blank");
-    link.setAttribute("download", filename);
+    const link = document.createElement('a');
+    link.setAttribute(
+      'href',
+      'data:text/csv;charset=utf-8,' + encodeURIComponent(csv)
+    );
+    link.setAttribute('target', '_blank');
+    link.setAttribute('download', filename);
     link.click();
     try {
-      document.body.removeChild(link)
+      document.body.removeChild(link);
     } catch (error) {}
-  }
+  };
 
   return (
-    <Grid >
+    <Grid>
       <GridRow columns={3} centered>
-        <GridColumn textAlign={'center'} verticalAlign={"middle"}>
-          <Header as='h4'>{content}</Header>
+        <GridColumn textAlign={'center'} verticalAlign={'middle'}>
+          <Header as="h4">{content}</Header>
         </GridColumn>
-        <GridColumn textAlign={'justified'} verticalAlign={"middle"}>
+        <GridColumn textAlign={'justified'} verticalAlign={'middle'}>
           <Button
             disabled={disabled}
-            onClick={(e, value) => {downloadButtonClick(e, value)}}
-            filename = {filename}
-          >Download
+            onClick={(e, value) => {
+              downloadButtonClick(e, value);
+            }}
+            filename={filename}
+          >
+            Download
           </Button>
         </GridColumn>
-        <GridColumn textAlign={'justified'} verticalAlign={"middle"}>
+        <GridColumn textAlign={'justified'} verticalAlign={'middle'}>
           <Modal
             basic
             onClose={() => setOpen(false)}
             onOpen={() => setOpen(true)}
             open={open}
-            trigger={<Button
-                      disabled={disabled}
-                      >View
-                    </Button>}
+            trigger={<Button disabled={disabled}>View</Button>}
             centered
             size="fullscreen"
           >
-            <ModalContent  scrolling>
-              <ViewTable dataset = {data}/>
+            <ModalContent scrolling>
+              <ViewTable dataset={data} />
             </ModalContent>
             <ModalActions>
-              <Button negative onClick={() => setOpen(false)}>Close</Button>
+              <Button negative onClick={() => setOpen(false)}>
+                Close
+              </Button>
             </ModalActions>
           </Modal>
         </GridColumn>
       </GridRow>
     </Grid>
-  )
-}
+  );
+};
 
 //This is a component which show result data as table
-const ViewTable = ({dataset}) => {
+const ViewTable = ({ dataset }) => {
   // console.log(dataset)
-  const { header, data } = dataset
+  const { header, data } = dataset;
   return (
     <div>
       <Table celled compact>
@@ -222,9 +280,8 @@ const ViewTable = ({dataset}) => {
         </Table.Body>
       </Table>
     </div>
-  )
-}
-
+  );
+};
 
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component's Allowed and expected Property Types
@@ -249,7 +306,6 @@ MonteCat.propTypes = {
 };
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component's default initial start Property Values
 //-------------------------------------------------------------------------------------------------
@@ -262,7 +318,7 @@ MonteCat.defaultProps = {
   machineLearningModel: '',
   temperature: 0,
   targetColumn: '',
-  descriptorsFileName: "Nothing loaded.",
+  descriptorsFileName: 'Nothing loaded.',
   randomSeed: false,
   options: defaultOptions,
 };

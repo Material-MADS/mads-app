@@ -30,41 +30,75 @@ import { createNewId } from './compUtils';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Component properties and Initiation
 //-------------------------------------------------------------------------------------------------
 const startId = 1;
-const getAvailableComponentsList = function(hasSpecialPass){
-  const uniqueCategories = [...new Set( config.map(v => v.category)) ];
+const getAvailableComponentsList = function (hasSpecialPass) {
+  const uniqueCategories = [...new Set(config.map((v) => v.category))];
   const allAvaialableViews = Array(uniqueCategories.length);
-  for(var i = 0; i < allAvaialableViews.length; i++){
-    allAvaialableViews[i] = config.filter((v) => (v.category === uniqueCategories[i] && (v.enabled || hasSpecialPass) ));
+  for (var i = 0; i < allAvaialableViews.length; i++) {
+    allAvaialableViews[i] = config.filter(
+      (v) => v.category === uniqueCategories[i] && (v.enabled || hasSpecialPass)
+    );
   }
 
-  const catStr = "Category: ";
-  const catColors = ["MediumBlue", "OrangeRed", "HotPink", "DarkGreen", "DarkMagenta", "DarkRed", "GoldenRod", "Black", "Olive", "Sienna"];
+  const catStr = 'Category: ';
+  const catColors = [
+    'MediumBlue',
+    'OrangeRed',
+    'HotPink',
+    'DarkGreen',
+    'DarkMagenta',
+    'DarkRed',
+    'GoldenRod',
+    'Black',
+    'Olive',
+    'Sienna',
+  ];
 
   let key = 0;
   const options = [];
-  for(let i = 0; i < uniqueCategories.length; i++){
+  for (let i = 0; i < uniqueCategories.length; i++) {
     if (allAvaialableViews[i].length > 0) {
       key += 1;
-      options.push({ children: <i>{catStr + uniqueCategories[i]}</i>, disabled: true, key, style: {backgroundColor: catColors[i], color: "White", fontWeight: "bold", textDecoration: "underline", fontSize: "18px"} });
+      options.push({
+        children: <i>{catStr + uniqueCategories[i]}</i>,
+        disabled: true,
+        key,
+        style: {
+          backgroundColor: catColors[i],
+          color: 'White',
+          fontWeight: 'bold',
+          textDecoration: 'underline',
+          fontSize: '18px',
+        },
+      });
       const list = allAvaialableViews[i].map((v) => ({
-        text: v.name + ((v.devStage != undefined && v.devStage != "" && v.devStage != "Stable Release") ? " (** " + v.devStage + " **)" : "") + ((v.version != undefined && v.version != 1) ? " [v." + v.version + "]" + ((!v.enabled)?"{Hidden to others}":""): ""),
+        text:
+          v.name +
+          (v.devStage != undefined &&
+          v.devStage != '' &&
+          v.devStage != 'Stable Release'
+            ? ' (** ' + v.devStage + ' **)'
+            : '') +
+          (v.version != undefined && v.version != 1
+            ? ' [v.' +
+              v.version +
+              ']' +
+              (!v.enabled ? '{Hidden to others}' : '')
+            : ''),
         value: v.type,
         key: v.type,
-        style: {color: catColors[i]},
+        style: { color: catColors[i] },
       }));
       Array.prototype.push.apply(options, list);
     }
   }
 
   return options;
-}
+};
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // The Component Class
@@ -103,7 +137,8 @@ class AddViewButton extends React.Component {
     const { open, close } = this.state;
 
     const { userInfo } = this.props;
-    const user_email = (userInfo.user && userInfo.user.email) ? userInfo.user.email : "Anonymous"
+    const user_email =
+      userInfo.user && userInfo.user.email ? userInfo.user.email : 'Anonymous';
     const hasSpecialPass = specialPass.includes(user_email);
 
     const options = getAvailableComponentsList(hasSpecialPass);
@@ -111,7 +146,7 @@ class AddViewButton extends React.Component {
     return (
       <Modal
         trigger={
-          <Button onClick={this.open} style={{marginTop: "5px"}}>
+          <Button onClick={this.open} style={{ marginTop: '5px' }}>
             <Icon name="add" />
             Add View
           </Button>
@@ -122,7 +157,11 @@ class AddViewButton extends React.Component {
         <Header content="Select View" />
         <Modal.Content>
           <Dropdown
-            onKeyDown={(e) => {if(e.keyCode==13 && this.state.selected != null){this.onOk();}}}
+            onKeyDown={(e) => {
+              if (e.keyCode == 13 && this.state.selected != null) {
+                this.onOk();
+              }
+            }}
             fluid
             selection
             search
@@ -144,7 +183,6 @@ class AddViewButton extends React.Component {
   }
 }
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // The Component propTypes

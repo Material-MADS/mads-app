@@ -19,7 +19,9 @@ M  END
 
 $$$$
 `;
-const WATER = { PropertyTable: { Properties: [{ CID: 962, SMILES: 'O', Title: 'Water' }] } };
+const WATER = {
+  PropertyTable: { Properties: [{ CID: 962, SMILES: 'O', Title: 'Water' }] },
+};
 
 const openForm = async (page) => {
   const workspace = new WorkspacePage(page);
@@ -34,15 +36,23 @@ const openForm = async (page) => {
     button: dialog.getByRole('button', { name: 'Look up on PubChem' }),
     name: dialog.locator('[name="molName"]'),
     load: (name, text) =>
-      page.locator('#file').setInputFiles({ name, mimeType: 'text/plain', buffer: Buffer.from(text) }),
+      page.locator('#file').setInputFiles({
+        name,
+        mimeType: 'text/plain',
+        buffer: Buffer.from(text),
+      }),
   };
 };
 
-test('the name of a molecule is looked up on PubChem on request only', async ({ userPage: page, baseURL }) => {
+test('the name of a molecule is looked up on PubChem on request only', async ({
+  userPage: page,
+  baseURL,
+}) => {
   const elsewhere = [];
   page.on('request', (request) => {
     const { origin, hostname } = new URL(request.url());
-    if (origin !== new URL(baseURL).origin && !/^(fonts\.|$)/.test(hostname)) elsewhere.push(request);
+    if (origin !== new URL(baseURL).origin && !/^(fonts\.|$)/.test(hostname))
+      elsewhere.push(request);
   });
   await page.route(PUBCHEM, (route) => route.fulfill({ json: WATER }));
 
@@ -51,20 +61,30 @@ test('the name of a molecule is looked up on PubChem on request only', async ({ 
   await load('water.mol', MOL);
   await expect(button).toBeEnabled();
   await expect(dialog).toContainText('sends the atoms and bonds');
-  await expect(dialog.locator('[name="molUrl"]')).toHaveValue(/chemspider\.com\/Chemical-Structure\.937\.html$/);
+  await expect(dialog.locator('[name="molUrl"]')).toHaveValue(
+    /chemspider\.com\/Chemical-Structure\.937\.html$/
+  );
   await page.waitForTimeout(500);
-  expect(elsewhere.map((r) => r.url()), 'requests before the button').toEqual([]);
+  expect(
+    elsewhere.map((r) => r.url()),
+    'requests before the button'
+  ).toEqual([]);
 
   await button.click();
   await expect(name).toHaveValue('Water');
-  await expect(dialog.getByRole('link', { name: 'PubChem CID 962' }))
-    .toHaveAttribute('href', 'https://pubchem.ncbi.nlm.nih.gov/compound/962');
+  await expect(
+    dialog.getByRole('link', { name: 'PubChem CID 962' })
+  ).toHaveAttribute('href', 'https://pubchem.ncbi.nlm.nih.gov/compound/962');
   expect(elsewhere).toHaveLength(1);
-  expect(decodeURIComponent(elsewhere[0].postData())).not.toMatch(/Secret|Somebody|CSID/);
+  expect(decodeURIComponent(elsewhere[0].postData())).not.toMatch(
+    /Secret|Somebody|CSID/
+  );
 
   await workspace.submitSettings();
   await expect(view).toContainText('Water');
-  await expect(view.locator('a[href*="scan.sci.hokudai.ac.jp"]')).toHaveAttribute('href', /q=O&/);
+  await expect(
+    view.locator('a[href*="scan.sci.hokudai.ac.jp"]')
+  ).toHaveAttribute('href', /q=O&/);
 
   // The molecule is still there when the settings are opened again.
   await workspace.openSettings(view);
@@ -72,7 +92,9 @@ test('the name of a molecule is looked up on PubChem on request only', async ({ 
 });
 
 test('a lookup without a result keeps the name', async ({ userPage: page }) => {
-  await page.route(PUBCHEM, (route) => route.fulfill({ json: { PropertyTable: { Properties: [{ CID: 0 }] } } }));
+  await page.route(PUBCHEM, (route) =>
+    route.fulfill({ json: { PropertyTable: { Properties: [{ CID: 0 }] } } })
+  );
   const { dialog, button, name, load } = await openForm(page);
   await load('water.mol', MOL);
   await name.fill('My molecule');
@@ -81,7 +103,9 @@ test('a lookup without a result keeps the name', async ({ userPage: page }) => {
   await expect(name).toHaveValue('My molecule');
 
   await load('iron.xyz', '1\n\nFe 0 0 0\n');
-  await expect(dialog).not.toContainText('PubChem does not know this molecule.');
+  await expect(dialog).not.toContainText(
+    'PubChem does not know this molecule.'
+  );
   await expect(button).toBeDisabled();
 });
 
@@ -89,7 +113,9 @@ for (const [status, message] of [
   [400, 'PubChem could not read this structure.'],
   [503, 'PubChem did not answer. Please try again later.'],
 ]) {
-  test(`a failed lookup is explained: ${status}`, async ({ userPage: page }) => {
+  test(`a failed lookup is explained: ${status}`, async ({
+    userPage: page,
+  }) => {
     await page.route(PUBCHEM, (route) => route.fulfill({ status, json: {} }));
     const { dialog, button, load } = await openForm(page);
     await load('water.mol', MOL);
@@ -99,8 +125,14 @@ for (const [status, message] of [
   });
 }
 
-test('a molecule without a name on PubChem keeps the name', async ({ userPage: page }) => {
-  await page.route(PUBCHEM, (route) => route.fulfill({ json: { PropertyTable: { Properties: [{ CID: 5, SMILES: 'O' }] } } }));
+test('a molecule without a name on PubChem keeps the name', async ({
+  userPage: page,
+}) => {
+  await page.route(PUBCHEM, (route) =>
+    route.fulfill({
+      json: { PropertyTable: { Properties: [{ CID: 5, SMILES: 'O' }] } },
+    })
+  );
   const { dialog, button, name, load } = await openForm(page);
   await load('water.mol', MOL);
   await name.fill('My molecule');
@@ -109,7 +141,9 @@ test('a molecule without a name on PubChem keeps the name', async ({ userPage: p
   await expect(name).toHaveValue('My molecule');
 });
 
-test('the page on PubChem is kept as the source of the name', async ({ userPage: page }) => {
+test('the page on PubChem is kept as the source of the name', async ({
+  userPage: page,
+}) => {
   await page.route(PUBCHEM, (route) => route.fulfill({ json: WATER }));
   const { dialog, button, name, load } = await openForm(page);
   const url = dialog.locator('[name="molUrl"]');
@@ -117,7 +151,9 @@ test('the page on PubChem is kept as the source of the name', async ({ userPage:
   await expect(url).toHaveValue('');
   await button.click();
   await expect(name).toHaveValue('Water');
-  await expect(url).toHaveValue('https://pubchem.ncbi.nlm.nih.gov/compound/962');
+  await expect(url).toHaveValue(
+    'https://pubchem.ncbi.nlm.nih.gov/compound/962'
+  );
 
   // A link that is already there stays.
   await load('water.mol', MOL);
@@ -127,9 +163,13 @@ test('the page on PubChem is kept as the source of the name', async ({ userPage:
   await expect(url).toHaveValue(/chemspider/);
 });
 
-test('an answer for the previous file is not used', async ({ userPage: page }) => {
+test('an answer for the previous file is not used', async ({
+  userPage: page,
+}) => {
   let release;
-  const held = new Promise((resolve) => { release = resolve; });
+  const held = new Promise((resolve) => {
+    release = resolve;
+  });
   await page.route(PUBCHEM, async (route) => {
     await held;
     await route.fulfill({ json: WATER });
@@ -146,7 +186,9 @@ test('an answer for the previous file is not used', async ({ userPage: page }) =
   await expect(name).toHaveValue('');
 });
 
-test('nothing is looked up while a file is read', async ({ userPage: page }) => {
+test('nothing is looked up while a file is read', async ({
+  userPage: page,
+}) => {
   let requests = 0;
   await page.route(PUBCHEM, (route) => {
     requests += 1;

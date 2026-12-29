@@ -16,16 +16,15 @@
 //-------------------------------------------------------------------------------------------------
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
-import React, { useState, useEffect, useRef } from "react";
-import PropTypes from "prop-types";
+import React, { useState, useEffect, useRef } from 'react';
+import PropTypes from 'prop-types';
 
 import './Cads_Component_TemplateVisStyles.css';
 
-import $ from "jquery";
+import $ from 'jquery';
 import { html } from './componentSupport/safeHtml';
 
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // Default Options / Settings
@@ -37,14 +36,11 @@ const defaultOptions = {
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Component Default and Intial Options / Settings
 //-------------------------------------------------------------------------------------------------
 
 //-------------------------------------------------------------------------------------------------
-
-
 
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component Creation Method
@@ -59,50 +55,51 @@ export default function Cads_Component_Template({
 }) {
   // Initiation of the VizComp
   const rootNode = useRef(null);
-  const uid = "id"+id;
-  let internalOptions = {...defaultOptions, ...options};
+  const uid = 'id' + id;
+  let internalOptions = { ...defaultOptions, ...options };
 
   // Create the VizComp based on the incomming parameters
   const createChart = async () => {
     $(rootNode.current).empty();
 
-    $(rootNode.current).append(html`
-      <div class="compBody">
-        <div className="main" id="outputContainer${id}" style="
+    $(rootNode.current).append(
+      html` <div class="compBody">
+        <div
+          className="main"
+          id="outputContainer${id}"
+          style="
           position: relative;
           border: solid black 1px;
           padding: 10px;
           font-weight: bold;
           font-size: 20px;
           width: ${internalOptions.extent.width};
-        ">
-        </div>
+        "
+        ></div>
         <div>Server Say: ${data.content}</div>
       </div>`
     );
 
-    var outputContainer = $(rootNode.current).find("#outputContainer" + id);
-    const whatChoice = internalOptions.something || "";
+    var outputContainer = $(rootNode.current).find('#outputContainer' + id);
+    const whatChoice = internalOptions.something || '';
 
-    if(whatChoice == 'Something'){
+    if (whatChoice == 'Something') {
       const whatParameter = internalOptions.anotherThing;
 
       outputContainer.html(html`
         <h1 class="compH1Style">Choice: ${whatChoice}</h1>
         <p>We are going to do something ${whatParameter} times</p>
       `);
-    }
-
-    else if(whatChoice == 'Something Else'){
+    } else if (whatChoice == 'Something Else') {
       const whatParameter = internalOptions.diff;
 
       outputContainer.html(html`
         <h1 class="compH1Style">Choice: ${whatChoice}</h1>
-        <p>We are going to do something else, that is related to ${whatParameter}</p>
+        <p>
+          We are going to do something else, that is related to ${whatParameter}
+        </p>
       `);
-    }
-
-    else{
+    } else {
       outputContainer.html(html`
         <h1 class="compH1Style">Choice: None</h1>
         <p>We are going to do nothing (right now)</p>
@@ -110,14 +107,16 @@ export default function Cads_Component_Template({
     }
   };
 
-   // Clear away the VizComp
-   const clearChart = () => {
+  // Clear away the VizComp
+  const clearChart = () => {
     /* Called when component is deleted */
   };
 
   // Only called at init and set our final exit function
   useEffect(() => {
-    return () => { clearChart(); };
+    return () => {
+      clearChart();
+    };
   }, []);
 
   // Recreate the chart if the data and settings change
@@ -134,12 +133,11 @@ export default function Cads_Component_Template({
 }
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component's Allowed and expected Property Types
 //-------------------------------------------------------------------------------------------------
 Cads_Component_Template.propTypes = {
-  data: PropTypes.shape({ }),
+  data: PropTypes.shape({}),
   options: PropTypes.shape({
     something: PropTypes.string,
     anotherThing: PropTypes.number,
@@ -151,7 +149,6 @@ Cads_Component_Template.propTypes = {
   }),
 };
 //-------------------------------------------------------------------------------------------------
-
 
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component's default initial start Property Values

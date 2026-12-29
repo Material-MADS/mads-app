@@ -27,12 +27,13 @@ import CustomForm from './CustomForm';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // The View Class for this Visualization Component
 //-------------------------------------------------------------------------------------------------
-export default class CustomView extends withCommandInterface(CustomVC, CustomForm) {
-
+export default class CustomView extends withCommandInterface(
+  CustomVC,
+  CustomForm
+) {
   handleSubmit = (values) => {
     const { id, view, updateView, colorTags, actions, dataset } = this.props;
     let newValues = { ...values };
@@ -95,7 +96,6 @@ export default class CustomView extends withCommandInterface(CustomVC, CustomFor
     // actions.sendRequestViewUpdate(view, newValues, data);
     actions.sendRequestViewUpdate(view, newValues, data);
   };
-
 
   mapData = (dataset) => {
     const { id } = this.props;

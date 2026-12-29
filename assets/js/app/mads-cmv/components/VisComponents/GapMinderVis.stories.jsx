@@ -27,7 +27,6 @@ import GapMinder from './GapMinderVis';
 
 //-------------------------------------------------------------------------------------------------
 
-
 //-------------------------------------------------------------------------------------------------
 // Available VizComp setups/configs for this specific VizComp to be displayed inside storybook
 // environment.
@@ -37,9 +36,8 @@ import GapMinder from './GapMinderVis';
 //=========================================
 import gmData from './testdata/gapMinderSubData';
 const theData = gmData;
-const theOptions = { };
+const theOptions = {};
 //=========================================
-
 
 //-------------------------------------------------------------------------------------------------
 // Adding the various stories configured above to the storybook environment.
@@ -48,9 +46,6 @@ const stories = storiesOf('GapMinder', module);
 stories
   .add('...empty', () => <GapMinder />)
   .add('...with file data', () => (
-    <GapMinder
-       data = { theData }
-       options = { theOptions }
-    />
+    <GapMinder data={theData} options={theOptions} />
   ));
 //-------------------------------------------------------------------------------------------------

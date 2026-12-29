@@ -1,7 +1,7 @@
-import { execFileSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import path from "node:path";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 // The rules in .oxlintrc.json that protect the users run through a part of
 // oxlint that is still alpha (JS plugins). Make sure that they find what they
@@ -9,52 +9,52 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 const CASES = [
   // Text of other users that would act as HTML
   [
-    "a.jsx",
-    "export default (x) => <p dangerouslySetInnerHTML={{ __html: x }} />;",
-    "no-restricted-syntax",
+    'a.jsx',
+    'export default (x) => <p dangerouslySetInnerHTML={{ __html: x }} />;',
+    'no-restricted-syntax',
   ],
   [
-    "b.js",
-    "export default (el, x) => { el.innerHTML = x; };",
-    "no-restricted-syntax",
+    'b.js',
+    'export default (el, x) => { el.innerHTML = x; };',
+    'no-restricted-syntax',
   ],
   [
-    "c.js",
+    'c.js',
     'export default (x) => $("#a").html(`<b>${x}</b>`);',
-    "no-restricted-syntax",
+    'no-restricted-syntax',
   ],
   [
-    "d.js",
+    'd.js',
     'export default (x) => $("#a").append("<b>" + x);',
-    "no-restricted-syntax",
+    'no-restricted-syntax',
   ],
   [
-    "e.js",
-    "export default (B, x) => new B.HTMLTemplateFormatter({ template: x });",
-    "no-restricted-syntax",
+    'e.js',
+    'export default (B, x) => new B.HTMLTemplateFormatter({ template: x });',
+    'no-restricted-syntax',
   ],
   [
-    "f.js",
+    'f.js',
     'export default (B) => new B.HoverTool({ tooltips: "<b>@a</b>" });',
-    "no-restricted-syntax",
+    'no-restricted-syntax',
   ],
   // Tools that must not end up in the app
-  ["g.js", "import '@storybook/react';", "no-restricted-imports"],
-  ["h.js", "import 'postcss-x';", "no-restricted-imports"],
-  ["i.js", "export default () => missing();", "no-undef"],
-  ["j.jsx", "export default () => <Missing />;", "jsx-no-undef"],
+  ['g.js', "import '@storybook/react';", 'no-restricted-imports'],
+  ['h.js', "import 'postcss-x';", 'no-restricted-imports'],
+  ['i.js', 'export default () => missing();', 'no-undef'],
+  ['j.jsx', 'export default () => <Missing />;', 'jsx-no-undef'],
   [
-    "k.jsx",
+    'k.jsx',
     "import { useRef } from 'react'; export default (a) => { if (a) useRef(); };",
-    "rules-of-hooks",
+    'rules-of-hooks',
   ],
 ];
 const ALLOWED = [
   [
-    "ok-a.js",
+    'ok-a.js',
     'export default (el, x) => { el.innerHTML = ""; el.textContent = x; $("#a").text(x); };',
   ],
-  ["ok-b.stories.jsx", "import '@storybook/react'; module.hot.accept();"],
+  ['ok-b.stories.jsx', "import '@storybook/react'; module.hot.accept();"],
 ];
 
 const root = import.meta.dirname;
@@ -63,16 +63,16 @@ let found;
 
 beforeAll(() => {
   // Inside the project, so that the settings for its paths count.
-  dir = mkdtempSync(path.join(root, "assets/js/.oxlint-test-"));
+  dir = mkdtempSync(path.join(root, 'assets/js/.oxlint-test-'));
   [...CASES, ...ALLOWED].forEach(([name, code]) =>
     writeFileSync(path.join(dir, name), `${code}\n`)
   );
   let output;
   try {
     output = execFileSync(
-      path.join(root, "node_modules/.bin/oxlint"),
-      ["--format", "json", dir],
-      { cwd: root, encoding: "utf8" }
+      path.join(root, 'node_modules/.bin/oxlint'),
+      ['--format', 'json', dir],
+      { cwd: root, encoding: 'utf8' }
     );
   } catch (error) {
     output = error.stdout;
@@ -88,16 +88,16 @@ beforeAll(() => {
 
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
-describe("the lint rules", () => {
-  it.each(CASES)("find the problem in %s: %s", (file, code, rule) => {
+describe('the lint rules', () => {
+  it.each(CASES)('find the problem in %s: %s', (file, code, rule) => {
     expect(found).toContainEqual({
       file,
       code: expect.stringContaining(rule),
-      severity: "error",
+      severity: 'error',
     });
   });
 
-  it.each(ALLOWED)("accept %s: %s", (file) => {
+  it.each(ALLOWED)('accept %s: %s', (file) => {
     expect(found.filter((problem) => problem.file === file)).toEqual([]);
   });
 });
