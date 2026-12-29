@@ -220,7 +220,7 @@ export default function Molecule3D({ data, options }) {
       if (viewer) viewer.destroy();
     };
     // Everything that is used here comes from these two.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
   }, [data, options]);
 
   let title = name || settings.title;

@@ -99,6 +99,7 @@ export default function NetworkAnalysis({
 
   let currentDataSourceName = "";
   try {
+    // oxlint-disable-next-line react/rules-of-hooks -- runs at every render; to be moved out of the try
     const availableDataSources = useSelector((state) => state.dataSources);
     currentDataSourceName = (availableDataSources.items.find(item => availableDataSources.selectedDataSource == item.id)).name;
   } catch (error) { /*Just ignore and move on*/ }
@@ -1039,7 +1040,7 @@ export default function NetworkAnalysis({
             <br />
             Clicking on a node while holding down the Control key marks the node in yellow, 
             and clicking on another node while holding down the Control key again displays the shortest path between the two selected nodes. 
-            This shortest path is calculated by Dijkstra's algorithm.
+            This shortest path is calculated by Dijkstra&apos;s algorithm.
             {/* <div>
             <a href="/home/student/公開/naManual.pdf" target="_blank" rel="noopener noreferrer">
               PDFを表示

@@ -19,8 +19,8 @@
 //-------------------------------------------------------------------------------------------------
 // Load required libraries
 import React from 'react';
-import { storiesOf } from '@storybook/react'; // eslint-disable-line import/no-extraneous-dependencies
-import { action } from '@storybook/addon-actions'; // eslint-disable-line import/no-extraneous-dependencies
+import { storiesOf } from '@storybook/react';
+import { action } from '@storybook/addon-actions';
 
 import Scatter from './ScatterVis';
 import ColorTag from '../../models/ColorTag';

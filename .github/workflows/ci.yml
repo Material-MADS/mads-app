@@ -121,12 +121,9 @@ jobs:
       - run: pnpm test
 
   lint-js:
-    name: JavaScript lint (not blocking yet)
+    name: JavaScript lint
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    # The code has not been checked with eslint or formatted with Prettier
-    # for a while; report only until the findings are cleaned up.
-    continue-on-error: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
@@ -137,5 +134,6 @@ jobs:
           cache-dependency-path: pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm lint
+      # Not blocking until the whole code is formatted once.
       - run: pnpm format:check
-        if: success() || failure()
+        continue-on-error: true

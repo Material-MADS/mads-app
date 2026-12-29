@@ -256,6 +256,7 @@ export default function Scatter3D({
 
   let currentDataSourceName = "";
   try {
+    // oxlint-disable-next-line react/rules-of-hooks -- runs at every render; to be moved out of the try
     const availableDataSources = useSelector((state) => state.dataSources);
     currentDataSourceName = (availableDataSources.items.find(item => availableDataSources.selectedDataSource == item.id)).name;
   } catch (error) { /*Just ignore and move on*/ }

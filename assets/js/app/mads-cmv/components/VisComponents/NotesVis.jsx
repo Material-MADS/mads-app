@@ -19,7 +19,7 @@ const defaultOptions = {
 
 const htmlToPlainText = (html) => {
   const tmp = document.createElement("div");
-  // eslint-disable-next-line no-restricted-syntax -- sanitized by sanitizeNote
+  // oxlint-disable-next-line eslint-js/no-restricted-syntax -- sanitized by sanitizeNote
   tmp.innerHTML = html || "";
   return tmp.innerText || tmp.textContent || "";
 };
@@ -41,7 +41,7 @@ const htmlToMarkdown = (html) => {
   markdown = markdown.replace(/<[^>]+>/g, "");
 
   const tmp = document.createElement("textarea");
-  // eslint-disable-next-line no-restricted-syntax -- sanitized by sanitizeNote
+  // oxlint-disable-next-line eslint-js/no-restricted-syntax -- sanitized by sanitizeNote
   tmp.innerHTML = markdown;
 
   return tmp.value.trim();
@@ -242,7 +242,7 @@ export default function Notes({ options }) {
           lineHeight: "1.45",
           backgroundColor: "rgba(255,255,255,0.1)",
         }}
-        // eslint-disable-next-line no-restricted-syntax -- sanitized by sanitizeNote
+        // oxlint-disable-next-line eslint-js/no-restricted-syntax -- sanitized by sanitizeNote
         dangerouslySetInnerHTML={{
           __html: content || "<p><em>No note content yet.</em></p>",
         }}

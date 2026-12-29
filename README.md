@@ -99,6 +99,7 @@ The platform helps material scientists design new materials with:
   pnpm test              # once; `pnpm test:watch` runs them again after each change
   pnpm coverage
   ```
+  `pnpm lint` checks the code with oxlint (`.oxlintrc.json`). CI runs both.
 
 - Run the browser smoke tests. They start an app image with an empty database, click through
   the main features in Chrome (log in, draw a chart, calculate on the server, save a workspace)

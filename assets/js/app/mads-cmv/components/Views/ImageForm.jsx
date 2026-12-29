@@ -478,7 +478,7 @@ const ImageViewForm = (props) => {
               >
                 <h4>When Order Matters</h4>
                 <p>
-                  Sometimes the effects of each algorithm's order matter. Just applying them according to the order of the list below might be fine, but sometimes you want to have more control and change that order by enabling this option, reset the settings and apply a new set on the already manipulated image.<br />
+                  Sometimes the effects of each algorithm&apos;s order matter. Just applying them according to the order of the list below might be fine, but sometimes you want to have more control and change that order by enabling this option, reset the settings and apply a new set on the already manipulated image.<br />
                   Just remember to save intermediate states of an image for later reference, since the workspace only saves the current form setting in total disregard of the image currently being affected in the work flow.
                 </p>
               </Popup>
@@ -1333,7 +1333,7 @@ const ImageViewForm = (props) => {
               >
                 <h4>skimage.morphology.skeletonize</h4>
                 <p>
-                  This algorithm calculates the 'skeleton' of the image foreground object and remove everything else<br />
+                  This algorithm calculates the &apos;skeleton&apos; of the image foreground object and remove everything else<br />
                   No Parameters needed
                 </p>
                 <img src={info_skeletonize} alt="Skeletonize Example" style={{width: "220px"}} />

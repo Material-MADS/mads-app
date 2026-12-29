@@ -59,6 +59,7 @@ export default function MonteCat({
   let internalOptions = {...defaultOptions, ...options};
 
   try {
+    // oxlint-disable-next-line react/rules-of-hooks -- runs at every render; to be moved out of the try
     const availableDataSources = useSelector((state) => state.dataSources);
     // console.log(availableDataSources)
     if (availableDataSources.selectedDataSource != currentDataSource.id) {
