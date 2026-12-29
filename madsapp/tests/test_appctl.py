@@ -3,7 +3,6 @@
 The stubs record every call in a log file, so the tests check which
 docker compose commands the script runs, without touching Docker.
 """
-import os
 import shutil
 import stat
 import subprocess

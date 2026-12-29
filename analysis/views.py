@@ -28,11 +28,9 @@ from django.views.generic import DetailView
 from django.views.generic import DeleteView
 from django.views.generic import UpdateView
 from django.views.generic import TemplateView
-from django.urls import reverse
 from django.urls import reverse_lazy
 
 from django_filters.views import FilterView
-from django_tables2.config import RequestConfig
 from django_tables2.views import SingleTableMixin
 from rules.contrib.views import PermissionRequiredMixin
 
@@ -41,7 +39,6 @@ from .forms import WorkspaceForm
 
 from .models import Workspace
 from .helpers import WorkspaceTable
-from users.models import User
 
 #-------------------------------------------------------------------------------------------------
 

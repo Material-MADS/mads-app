@@ -30,6 +30,7 @@ os.environ['MAX_FILE_SIZE'] = '10485760'
 os.environ['MAX_PRIVATE_DATA_FILES'] = '10'
 
 from .base import *  # noqa: F403
+from .base import base_dir_join
 
 #-------------------------------------------------------------------------------------------------
 

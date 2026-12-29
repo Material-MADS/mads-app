@@ -20,14 +20,7 @@
 #-------------------------------------------------------------------------------------------------
 from django import forms
 from django.contrib import messages
-from django.contrib.auth.decorators import login_required
-from django.contrib.auth.decorators import permission_required
-from django.contrib.auth.mixins import LoginRequiredMixin
-from django.shortcuts import redirect
-from django.shortcuts import render
-from django.urls import reverse
 from django.urls import reverse_lazy
-from django.views.decorators.http import require_POST
 from django.views.generic import CreateView
 from django.views.generic import DeleteView
 from django.views.generic import DetailView
@@ -41,9 +34,7 @@ from django.http import HttpResponseNotFound
 from django.http import HttpResponseServerError
 
 from django_filters.views import FilterView
-from django_tables2.config import RequestConfig
 from django_tables2.views import SingleTableMixin
-from django_tables2.views import SingleTableView
 from rules.contrib.views import PermissionRequiredMixin
 from rules.contrib.views import LoginRequiredMixin
 
@@ -53,7 +44,6 @@ from .models import DataSource
 from .helpers import DataSourceTable
 from .helpers import DataSourceFilter
 from .helpers import DataSourceFilterHelper
-from users.models import User
 
 import rules
 

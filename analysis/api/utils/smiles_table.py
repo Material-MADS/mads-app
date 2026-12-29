@@ -34,13 +34,13 @@ def get_mol_svg(data):
                     if mol:
                         try:
                             mol.canonicalize()
-                        except:
+                        except Exception:
                             mol.canonicalize()
                         mol.clean2d()
                         line[col] = mol.depict(height="100px", width="200px")
                     else:
                         raise Exception()
-                except:
+                except Exception:
                     line[col] = "Not parsable "+str(line[col])
 
     return {'data': data}

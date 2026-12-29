@@ -19,7 +19,6 @@
 # Import required Libraries
 #-------------------------------------------------------------------------------------------------
 import logging
-import numpy as np
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.ensemble import ExtraTreesClassifier

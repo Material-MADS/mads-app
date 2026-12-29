@@ -28,7 +28,7 @@ jobs:
           python-version: '3.11'
           enable-cache: true
       - run: uv sync --locked
-      - name: Check for banned imports
+      - name: Lint
         run: uv run ruff check .
       - name: Check for missing migrations
         run: uv run python manage.py has_missing_migrations

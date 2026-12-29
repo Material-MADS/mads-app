@@ -25,7 +25,6 @@ from django.urls import reverse
 from common.models import OwnedResourceModel
 from jsonfield import JSONField
 
-import uuid
 
 #-------------------------------------------------------------------------------------------------
 

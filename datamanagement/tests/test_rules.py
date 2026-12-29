@@ -24,7 +24,6 @@ from django.contrib.auth.models import Group
 
 import rules
 
-import datamanagement.rules as my_rules
 from datamanagement.models import DataSource
 
 #-------------------------------------------------------------------------------------------------

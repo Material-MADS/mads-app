@@ -24,12 +24,9 @@ import numpy as np
 import pandas as pd
 
 #Gaussian Process Regression
-from sklearn.model_selection import cross_val_score
 from sklearn.model_selection import train_test_split
 from sklearn.gaussian_process import GaussianProcessRegressor
-from sklearn.gaussian_process import kernels as sk_kern
-from sklearn.gaussian_process.kernels import ConstantKernel, RBF, WhiteKernel, DotProduct, Matern
-from sklearn.preprocessing import StandardScaler
+from sklearn.gaussian_process.kernels import ConstantKernel, RBF, WhiteKernel, DotProduct
 from scipy.stats import norm
 
 from . import limits

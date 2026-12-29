@@ -67,9 +67,16 @@ dev = [
 ]
 
 [tool.ruff.lint]
-# Only the banned imports, and no blanket noqa that would hide them, for
-# now. The full rule set comes with the update of the lint and format tools.
-select = ["PGH004", "TID251"]
+# Likely mistakes (ruff's default rules), the banned imports below, and no
+# blanket noqa that would hide them.
+select = ["E4", "E7", "E9", "F", "PGH004", "TID251"]
+[tool.ruff.lint.per-file-ignores]
+# "== True": the settings of a view come as JSON, and a text or a number there
+# is not True but would count as true.
+"analysis/api/utils/catalyst_gene.py" = ["E712"]
+"analysis/api/utils/mlp.py" = ["E712"]
+"analysis/api/utils/scatter3D.py" = ["E712"]
+"analysis/api/utils/scikit_image_manip.py" = ["E712"]
 
 [tool.ruff.lint.flake8-tidy-imports.banned-api]
 # Removed in Django 4.0 (#131).

@@ -16,8 +16,6 @@
 #-------------------------------------------------------------------------------------------------
 # Import required Libraries
 #-------------------------------------------------------------------------------------------------
-from colorsys import hsv_to_rgb
-from ctypes import resize
 import logging
 import numpy as np
 from PIL import Image
@@ -438,11 +436,11 @@ def get_scikit_image_manip(data):
                 imgStrStart = "data:image/jpeg;base64,"
                 try:
                     PIL_image.save(output_bytes, 'JPEG') # Note JPG is not a vaild type here
-                except:
+                except Exception:
                     try:
                         PIL_image.save(output_bytes, 'PNG')
                         imgStrStart = "data:image/png;base64,"
-                    except:
+                    except Exception:
                         logger.info("An exception occurred when saving image")
                 bytes_data = output_bytes.getvalue()
 

@@ -18,8 +18,6 @@
 #-------------------------------------------------------------------------------------------------
 # Import required Libraries
 #-------------------------------------------------------------------------------------------------
-from django.utils.html import mark_safe
-from django import forms
 
 import django_tables2 as tables
 from django_tables2.utils import A
@@ -31,14 +29,11 @@ from crispy_forms.layout import ButtonHolder, Field, Fieldset, Layout, Submit
 from crequest.middleware import CrequestMiddleware
 from bs4 import BeautifulSoup
 
-from common.helpers import OwnedResourceModelTable
-from common.helpers import OwnedResourceModelFilter
 
 from .models import DataSource
 
 from markdown import markdown
 
-import os
 
 import logging
 

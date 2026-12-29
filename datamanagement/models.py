@@ -28,16 +28,14 @@ from django.conf import settings
 
 from private_storage.fields import PrivateFileField
 
-import uuid  # Required for unique book instance
 import os
 
 import logging
-logger = logging.getLogger(__name__)
 
-from common.models import IndexedTimeStampedModel
 from common.models import OwnedResourceModel
 from common.helpers import get_csv_dimensions
-from users.models import User
+
+logger = logging.getLogger(__name__)
 
 #-------------------------------------------------------------------------------------------------
 

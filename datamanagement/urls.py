@@ -19,10 +19,7 @@
 from django.urls import path, re_path
 from . import views
 from datamanagement.api import views as views2
-from .models import DataSource
-from .helpers import DataSourceFilter
 
-from django_filters.views import FilterView
 
 #-------------------------------------------------------------------------------------------------
 
