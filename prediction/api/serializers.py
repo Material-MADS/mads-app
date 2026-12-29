@@ -18,11 +18,11 @@
 # -------------------------------------------------------------------------------------------------
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
+import logging
+
 from rest_framework import serializers
 
 from ..models import PretrainedModel
-
-import logging
 
 logger = logging.getLogger(__name__)
 

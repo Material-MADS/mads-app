@@ -19,10 +19,9 @@
 # -------------------------------------------------------------------------------------------------
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
-from django_tables2 import SingleTableView
-from django_tables2 import RequestConfig
 from crispy_forms.helper import FormHelper
 from django_filters import FilterSet
+from django_tables2 import RequestConfig, SingleTableView
 
 # -------------------------------------------------------------------------------------------------
 

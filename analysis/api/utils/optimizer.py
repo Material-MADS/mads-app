@@ -19,19 +19,20 @@
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
 import logging
+import multiprocessing as mp
+import re
+import time
+
 import numpy as np
-from doptools.optimizer import launch_study, calculate_descriptor_table, get_raw_model
+import pandas as pd
+from chython import smiles
 from doptools.chem.solvents import available_solvents
 from doptools.cli.plotter import prepare_classification_plot
-from chython import smiles
-import pandas as pd
+from doptools.optimizer import calculate_descriptor_table, get_raw_model, launch_study
 from scipy.sparse import csr_matrix
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import MinMaxScaler, LabelEncoder
 from sklearn.feature_selection import VarianceThreshold
-import re
-import multiprocessing as mp
-import time
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import LabelEncoder, MinMaxScaler
 
 from .limits import CV_REPEATS, CV_SPLITS, DESCRIPTOR_ARGS, N_ESTIMATORS, TRIALS, bounded_int
 

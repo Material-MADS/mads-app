@@ -17,14 +17,15 @@
 # -------------------------------------------------------------------------------------------------
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
-import tempfile
-import os
-from ase.io import read, write
 import base64
-from ase import Atoms
-from ase.cell import Cell
-from ase.atom import Atom
+import os
+import tempfile
 from io import BytesIO, StringIO
+
+from ase import Atoms
+from ase.atom import Atom
+from ase.cell import Cell
+from ase.io import read, write
 
 from .limits import ase_download_format, ase_upload_format
 

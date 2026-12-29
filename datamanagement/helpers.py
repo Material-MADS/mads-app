@@ -19,23 +19,20 @@
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
 
-import django_tables2 as tables
-from django_tables2.utils import A
+import logging
+
 import django_filters
+import django_tables2 as tables
+from bs4 import BeautifulSoup
+from crequest.middleware import CrequestMiddleware
 from crispy_forms.helper import FormHelper
 
 # accessibility = tables.Column(accessor="accessibility",
 from crispy_forms.layout import ButtonHolder, Field, Fieldset, Layout, Submit
-from crequest.middleware import CrequestMiddleware
-from bs4 import BeautifulSoup
-
-
-from .models import DataSource
-
+from django_tables2.utils import A
 from markdown import markdown
 
-
-import logging
+from .models import DataSource
 
 logger = logging.getLogger(__name__)
 

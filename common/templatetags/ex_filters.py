@@ -19,14 +19,14 @@
 # -------------------------------------------------------------------------------------------------
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
+import re
+
+import markdown
 from django import template
 from django.utils.safestring import mark_safe
-import markdown
-from markdownx.utils import markdownify
-from markdownx.settings import MARKDOWNX_MARKDOWN_EXTENSIONS, MARKDOWNX_MARKDOWN_EXTENSION_CONFIGS
 from markdown.extensions import Extension
-
-import re
+from markdownx.settings import MARKDOWNX_MARKDOWN_EXTENSION_CONFIGS, MARKDOWNX_MARKDOWN_EXTENSIONS
+from markdownx.utils import markdownify
 
 # -------------------------------------------------------------------------------------------------
 

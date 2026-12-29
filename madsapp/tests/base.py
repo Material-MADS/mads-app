@@ -12,7 +12,6 @@ from datamanagement.models import DataSource
 from prediction.models import PretrainedModel
 from users.models import User
 
-
 PASSWORD = "smoke-test-password"
 
 CSV_CONTENT = b"x,y\n1,2\n2,4\n3,6\n4,8\n"

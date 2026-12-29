@@ -17,15 +17,15 @@
 # -------------------------------------------------------------------------------------------------
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
-import numpy as np
-import pandas as pd
 import copy
 
+import numpy as np
+import pandas as pd
+from sklearn.metrics import mean_squared_error
+from sklearn.model_selection import cross_validate, train_test_split
 from sklearn.neural_network import MLPRegressor
-from sklearn.model_selection import train_test_split, cross_validate
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
-from sklearn.metrics import mean_squared_error
 
 from .limits import LAYER_SIZE, MAX_ITER, N_LAYERS, bounded_int
 

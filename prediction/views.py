@@ -19,31 +19,26 @@
 # -------------------------------------------------------------------------------------------------
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
+import logging
+
+import pandas as pd
 from django import forms
 from django.contrib import messages
 from django.db.models import Q
-from django.shortcuts import render
-
-from django.views.generic import DetailView
-from django.views.generic import DeleteView
-from django.views.generic import UpdateView
-from django.views.generic.edit import ModelFormMixin
-from django.urls import reverse_lazy
 from django.http import HttpResponse
-
+from django.shortcuts import render
+from django.urls import reverse_lazy
+from django.views.generic import DeleteView, DetailView, UpdateView
+from django.views.generic.edit import ModelFormMixin
 from django_filters.views import FilterView
 from django_tables2.views import SingleTableMixin
 from rules.contrib.views import PermissionRequiredMixin
 
 from common.helpers import OwnedResourceModelFilter
-from .forms import PredictionForm
-from .forms import PretrainedModelForm
 
-from .models import ModelNotLoadable, PredictionInputError, PretrainedModel
+from .forms import PredictionForm, PretrainedModelForm
 from .helpers import PretrainedModelTable
-
-import pandas as pd
-import logging
+from .models import ModelNotLoadable, PredictionInputError, PretrainedModel
 
 logger = logging.getLogger(__name__)
 # -------------------------------------------------------------------------------------------------

@@ -19,10 +19,10 @@
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
 import logging
+
 import numpy as np
 import pandas as pd
-from sklearn.ensemble import RandomForestClassifier
-from sklearn.ensemble import RandomForestRegressor
+from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
 from sklearn.model_selection import train_test_split
 
 logger = logging.getLogger(__name__)

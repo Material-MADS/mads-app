@@ -16,6 +16,7 @@
 # =================================================================================================
 
 import logging
+
 from chython import smiles
 from chython.algorithms import depict as DEPICT
 

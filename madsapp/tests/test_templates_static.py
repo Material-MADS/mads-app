@@ -12,7 +12,6 @@ from django.test import SimpleTestCase
 
 from .test_appctl import REPO_ROOT
 
-
 STATIC_TAG = re.compile(r"""{%\s*static\s+(['"])(?P<path>.+?)\1""")
 
 

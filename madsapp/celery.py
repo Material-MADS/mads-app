@@ -19,9 +19,11 @@
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
 from __future__ import absolute_import
+
 import os
-from django.apps import apps
+
 from celery import Celery
+from django.apps import apps
 
 # -------------------------------------------------------------------------------------------------
 

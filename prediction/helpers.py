@@ -18,18 +18,15 @@
 # -------------------------------------------------------------------------------------------------
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
-from django.utils.html import format_html
+import logging
 
 import django_tables2 as tables
+from crequest.middleware import CrequestMiddleware
 from crispy_forms.helper import FormHelper
 from crispy_forms.layout import ButtonHolder, Field, Fieldset, Layout, Submit
-from crequest.middleware import CrequestMiddleware
-
+from django.utils.html import format_html
 
 from .models import PretrainedModel
-
-
-import logging
 
 logger = logging.getLogger(__name__)
 

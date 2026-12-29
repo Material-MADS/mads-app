@@ -18,11 +18,10 @@
 # -------------------------------------------------------------------------------------------------
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
-from django.test import TestCase
+import rules
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
-
-import rules
+from django.test import TestCase
 
 from datamanagement.models import DataSource
 

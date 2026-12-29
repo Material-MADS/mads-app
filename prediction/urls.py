@@ -23,6 +23,7 @@ from rest_framework.routers import DefaultRouter
 
 from . import views
 from .api import views as api_views
+
 # -------------------------------------------------------------------------------------------------
 
 router = DefaultRouter()

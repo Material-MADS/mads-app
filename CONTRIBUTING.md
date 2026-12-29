@@ -93,7 +93,10 @@ Use the template. It asks for:
 - Run them locally as described in the README.
 - Use generated or published data in tests and fixtures, never unpublished
   research data or users' files.
-- `.pre-commit-config.yaml` is out of date and not used; rely on CI.
+- Run `make fix` before a commit and `make check` before a push. They format
+  the code and run the same checks as CI, except the browser smoke tests and
+  the tests on PostgreSQL. Some Python tests need Linux tools and fail on
+  macOS; `make lint` runs only the quick checks without tests.
 
 ## Database migrations
 

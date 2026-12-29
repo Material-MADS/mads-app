@@ -1,5 +1,3 @@
-# pylint: skip-file
-
 # =================================================================================================
 # Project: CADS/MADS - An Integrated Web-based Visual Platform for Materials Informatics
 #          Hokkaido University (2018)
@@ -26,10 +24,9 @@ import getpass
 import shlex
 from subprocess import PIPE  # nosec
 
+import psutil
 from django.core.management.base import BaseCommand
 from django.utils import autoreload
-
-import psutil
 
 # -------------------------------------------------------------------------------------------------
 

@@ -5,14 +5,13 @@ changes one of them, decide whether the change is intended before editing it.
 """
 
 import json
-import uuid
 import re
+import uuid
 
 from django.conf import settings
 from django.urls import reverse
 
 from .base import PASSWORD, SmokeTestCase
-
 
 OWNER, OTHER, ANONYMOUS = "owner", "other", "anonymous"
 
