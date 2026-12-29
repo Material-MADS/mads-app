@@ -90,7 +90,7 @@ function startDrag(event, rootNode, id) {
 
   // Create a ghost element
   const ghostElement = originalElement.clone();
-  $(rootNode.current).append(ghostElement);
+  ghostElement.appendTo(rootNode.current);
 
   var verticalScrollbarValue =
     document.documentElement.scrollTop || document.body.scrollTop;
@@ -126,9 +126,7 @@ function startDrag(event, rootNode, id) {
     if (dropLocation && dropLocation.id === 'largerArea_' + id) {
       // If dropped over the larger area, create a proper duplicate
       const duplicate = originalElement.clone();
-      $(rootNode.current)
-        .find('#largerArea_' + id)
-        .append(duplicate);
+      duplicate.appendTo($(rootNode.current).find('#largerArea_' + id));
 
       // Assign a unique ID to the duplicated element
       const objectId = `object${thisComponent[id].objectIdCounter++}`;
@@ -328,9 +326,7 @@ function duplicateElement(event, rootNode, id) {
     const newDuplicate = clickedElement.clone();
     const newObjectId = `object${thisComponent[id].objectIdCounter++}`;
     newDuplicate.attr('id', newObjectId);
-    $(rootNode.current)
-      .find('#largerArea_' + id)
-      .append(newDuplicate);
+    newDuplicate.appendTo($(rootNode.current).find('#largerArea_' + id));
 
     // Check boundaries
     const maxX =
@@ -377,7 +373,7 @@ function openSettingsForm(event, rootNode, id) {
 
     // Create a modal overlay
     const overlay = $('<div class="modal-overlay"></div>');
-    $('body').append(overlay);
+    overlay.appendTo('body');
 
     const thisObjTemplateId = parseInt(clickedElement[0].dataset.templateId);
     const thisObjParams = thisComponent[id].allParams[thisObjTemplateId];
@@ -434,7 +430,7 @@ function openSettingsForm(event, rootNode, id) {
       </div>
     `);
 
-    $('body').append(modal);
+    modal.appendTo('body');
 
     modal.find('#cancelSettingsButton_' + id).on('click', cancelSettings);
     modal.find('#submitSettingsButton_' + id).on('click', function () {

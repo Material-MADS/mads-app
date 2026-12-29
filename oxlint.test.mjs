@@ -38,6 +38,53 @@ const CASES = [
     'export default (B) => new B.HoverTool({ tooltips: "<b>@a</b>" });',
     'no-restricted-syntax',
   ],
+  ['l.js', 'export default (x) => $("#a").html(x);', 'no-restricted-syntax'],
+  [
+    'm.js',
+    'export default (x) => $("#a").find("p").append(x.name);',
+    'no-restricted-syntax',
+  ],
+  [
+    'n.js',
+    'export default (el, x) => { el["innerHTML"] = x; };',
+    'no-restricted-syntax',
+  ],
+  [
+    'o.js',
+    'export default (el, x) => { el.outerHTML = x; };',
+    'no-restricted-syntax',
+  ],
+  [
+    'p.js',
+    'export default (el, x) => el.insertAdjacentHTML("beforeend", x);',
+    'no-restricted-syntax',
+  ],
+  [
+    'r.js',
+    'export default (read) => $("#a").html(read());',
+    'no-restricted-syntax',
+  ],
+  [
+    's.js',
+    'export default (x) => $("#a").append(x.read());',
+    'no-restricted-syntax',
+  ],
+  [
+    't.js',
+    'export default (el, x) => el.insertAdjacentHTML("beforeend", `<b>${x}</b>`);',
+    'no-restricted-syntax',
+  ],
+  // Removed from React in version 17 or later
+  [
+    'u.jsx',
+    "import { Component } from 'react'; export default class A extends Component { componentWillMount = () => {}; }",
+    'no-restricted-syntax',
+  ],
+  [
+    'q.jsx',
+    "import { Component } from 'react'; export default class A extends Component { componentWillMount() {} }",
+    'no-restricted-syntax',
+  ],
   // Tools that must not end up in the app
   ['g.js', "import '@storybook/react';", 'no-restricted-imports'],
   ['h.js', "import 'postcss-x';", 'no-restricted-imports'],
@@ -53,6 +100,14 @@ const ALLOWED = [
   [
     'ok-a.js',
     'export default (el, x) => { el.innerHTML = ""; el.textContent = x; $("#a").text(x); };',
+  ],
+  [
+    'ok-c.js',
+    'export default (el) => { $("#a").html("<b>a</b>").append($("<p>")); $("#a").append(document.createElement("p")); el.append(el.a); el.insertAdjacentHTML("beforeend", "<b>a</b>"); $("#a").append($("#b").clone()); };',
+  ],
+  [
+    'ok-d.js',
+    "import { html, sanitizeHtml } from './safeHtml'; export default (x) => { $('#a').html(html`<b>${x}</b>`); $('#a').html(sanitizeHtml(x)); };",
   ],
   ['ok-b.stories.jsx', "import '@storybook/react'; module.hot.accept();"],
 ];

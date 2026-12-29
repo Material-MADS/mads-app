@@ -24,6 +24,10 @@
     ],
     // Workspaces and data sources come from other users, so a value put into
     // HTML must be escaped or sanitized (componentSupport/safeHtml.js).
+    // Not found: a value in a variable that is passed to $() or as tooltips of a
+    // HoverTool, and target.append(value) when target is a variable, because the
+    // same method of a DOM element is safe. Add elements to a jQuery object with
+    // element.appendTo(target).
     "eslint-js/no-restricted-syntax": [
       "error",
       {
@@ -31,7 +35,7 @@
         "message": "Show values as text, or use the helpers in componentSupport/safeHtml.js."
       },
       {
-        "selector": "AssignmentExpression[left.property.name='innerHTML'][right.type!='Literal']",
+        "selector": "AssignmentExpression[right.type!='Literal'] > MemberExpression.left:matches([property.name=/^(inner|outer)HTML$/], [property.value=/^(inner|outer)HTML$/])",
         "message": "Show values as text, or use the helpers in componentSupport/safeHtml.js."
       },
       {
@@ -41,6 +45,22 @@
       {
         "selector": "CallExpression[callee.property.name=/^(html|append|prepend|after|before)$/] > BinaryExpression",
         "message": "Show values as text, or use the helpers in componentSupport/safeHtml.js."
+      },
+      {
+        "selector": "CallExpression[callee.property.name='html'] > :matches(Identifier, MemberExpression, ConditionalExpression, LogicalExpression, CallExpression:not([callee.name=/^([$]|sanitize.*)$/]):not([callee.property.name=/^(clone|createElement)$/])).arguments",
+        "message": "Show values as text, or use the helpers in componentSupport/safeHtml.js."
+      },
+      {
+        "selector": "CallExpression[callee.property.name=/^(append|prepend|after|before)$/][callee.object.type='CallExpression'] > :matches(Identifier, MemberExpression, ConditionalExpression, LogicalExpression, CallExpression:not([callee.name=/^([$]|sanitize.*)$/]):not([callee.property.name=/^(clone|createElement)$/])).arguments",
+        "message": "Show values as text, or use the helpers in componentSupport/safeHtml.js."
+      },
+      {
+        "selector": "CallExpression[callee.property.name='insertAdjacentHTML'][arguments.1.type!='Literal']",
+        "message": "Show values as text, or use the helpers in componentSupport/safeHtml.js."
+      },
+      {
+        "selector": ":matches(MethodDefinition, PropertyDefinition)[key.name=/^componentWill(Mount|ReceiveProps|Update)$/]",
+        "message": "React removes this method; use componentDidMount or componentDidUpdate."
       },
       {
         "selector": "NewExpression[callee.property.name='HTMLTemplateFormatter'][arguments.length>0]",
