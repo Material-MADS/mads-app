@@ -1,4 +1,4 @@
-#=================================================================================================
+# =================================================================================================
 # Project: CADS/MADS - An Integrated Web-based Visual Platform for Materials Informatics
 #          Hokkaido University (2018)
 #          Last Update: Q3 2023
@@ -13,18 +13,18 @@
 #         interact with the 'datamanagement' interface of the website. (DB & server Python methods)
 # ------------------------------------------------------------------------------------------------
 # References: rest framework libs and 'datamanagement' folder's 'rules'
-#=================================================================================================
+# =================================================================================================
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 # Import required Libraries
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 from rest_framework import permissions
 import rules
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 class IsOwnerOrReadOnly(permissions.BasePermission):
     """
     Custom permission to only allow owners of an object to edit it.
@@ -34,8 +34,10 @@ class IsOwnerOrReadOnly(permissions.BasePermission):
         # Read permissions are allowed following rule 'can_read_datasource',
 
         if request.method in permissions.SAFE_METHODS:
-            return rules.test_rule('can_read_datasource', request.user, obj)
+            return rules.test_rule("can_read_datasource", request.user, obj)
 
         # Write permissions are only allowed to the owner of the snippet.
         return obj.owner == request.user
-#-------------------------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------------------------

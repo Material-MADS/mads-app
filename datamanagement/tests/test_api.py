@@ -1,4 +1,4 @@
-#=================================================================================================
+# =================================================================================================
 # Project: CADS/MADS - An Integrated Web-based Visual Platform for Materials Informatics
 #          Hokkaido University (2018)
 #          Last Update: Q3 2023
@@ -13,11 +13,11 @@
 # ------------------------------------------------------------------------------------------------
 # References: Django platform libraries, rest framework libs and 'datamanagement'-folder's
 #             'models' and 'api'
-#=================================================================================================
+# =================================================================================================
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 # Import required Libraries
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 import json
 from django.test import TestCase
 from django.urls import reverse
@@ -27,27 +27,31 @@ from rest_framework.test import APIClient
 
 from datamanagement.models import DataSource
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 
 User = get_user_model()
 
-#-------------------------------------------------------------------------------------------------
-class DataSourceAPITests(TestCase):
 
+# -------------------------------------------------------------------------------------------------
+class DataSourceAPITests(TestCase):
     def setUp(self):
         print(User)
 
-        User.objects.get_or_create(email='test@example.com', password='xxxyyyzzz', is_superuser=True, is_staff=True)
+        User.objects.get_or_create(
+            email="test@example.com", password="xxxyyyzzz", is_superuser=True, is_staff=True
+        )
         # user.is_superuser=True
         # user.is_staff=True
         # user.save()
-        DataSource.objects.get_or_create(name='A Name', owner=User.objects.get(email='test@example.com'))
+        DataSource.objects.get_or_create(
+            name="A Name", owner=User.objects.get(email="test@example.com")
+        )
 
     def test_list(self):
-        url = reverse('datamanagement:datasource_rest_api')
+        url = reverse("datamanagement:datasource_rest_api")
 
         client = APIClient()
-        user = User.objects.get(email='test@example.com')
+        user = User.objects.get(email="test@example.com")
 
         client.force_authenticate(user=user)
         # client.login(username='test@example.com', password='xxxyyyzzz')
@@ -57,4 +61,6 @@ class DataSourceAPITests(TestCase):
         self.assertEquals(response.status_code, 200)
         data = json.loads(response.content)
         self.assertEquals(len(data), 1)
-#-------------------------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------------------------

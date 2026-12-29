@@ -1,4 +1,4 @@
-#=================================================================================================
+# =================================================================================================
 # Project: CADS/MADS - An Integrated Web-based Visual Platform for Materials Informatics
 #          Hokkaido University (2018)
 #          Last Update: Q3 2023
@@ -14,15 +14,12 @@
 # ------------------------------------------------------------------------------------------------
 # References: Django platform libraries and rest framework libs and 'datamanagement' folder's
 #             'models', and api's 'serializers' and 'permissions'
-#=================================================================================================
+# =================================================================================================
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 # Import required Libraries
-#-------------------------------------------------------------------------------------------------
-from rest_framework.generics import (
-    ListCreateAPIView,
-    RetrieveUpdateDestroyAPIView
-)
+# -------------------------------------------------------------------------------------------------
+from rest_framework.generics import ListCreateAPIView, RetrieveUpdateDestroyAPIView
 from rest_framework import permissions
 from rest_framework.views import APIView
 
@@ -30,35 +27,37 @@ from ..models import DataSource
 from .serializers import DataSourceSerializer
 from .permissions import IsOwnerOrReadOnly
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 class DataSourceFilteredLookupMixin(object):
-
     def get_queryset(self):
         return DataSource.visible_to(self.request.user)
-#-------------------------------------------------------------------------------------------------
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------------------------
 class DataSourceCreateAPIView(
     # PermissionRequiredMixin,
     DataSourceFilteredLookupMixin,
-    ListCreateAPIView
+    ListCreateAPIView,
 ):
     # permission_required = 'datamanagement.list_datasources'
     # queryset = DataSource.objects.all()
-    permission_classes = (permissions.IsAuthenticatedOrReadOnly, )
+    permission_classes = (permissions.IsAuthenticatedOrReadOnly,)
     serializer_class = DataSourceSerializer
-    lookup_field = 'id'
-#-------------------------------------------------------------------------------------------------
+    lookup_field = "id"
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------------------------
 class DataSourceRetrieveUpdateDestroyAPIView(
-    DataSourceFilteredLookupMixin,
-    RetrieveUpdateDestroyAPIView
+    DataSourceFilteredLookupMixin, RetrieveUpdateDestroyAPIView
 ):
     # queryset = DataSource.objects.all()
     # permission_required = 'datamanagement.change_datasource'
@@ -67,14 +66,14 @@ class DataSourceRetrieveUpdateDestroyAPIView(
         IsOwnerOrReadOnly,
     )
     serializer_class = DataSourceSerializer
-    lookup_field = 'id'
-#-------------------------------------------------------------------------------------------------
+    lookup_field = "id"
 
 
-#-------------------------------------------------------------------------------------------------
-class DataSourceContentsAPIView(
-    APIView
-):
+# -------------------------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------------------------
+class DataSourceContentsAPIView(APIView):
     permission_classes = (
         permissions.IsAuthenticatedOrReadOnly,
         IsOwnerOrReadOnly,
@@ -85,5 +84,7 @@ class DataSourceContentsAPIView(
         Return the content of a datasource.
         """
         # content =
-        return ''
-#-------------------------------------------------------------------------------------------------
+        return ""
+
+
+# -------------------------------------------------------------------------------------------------

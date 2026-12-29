@@ -1,11 +1,11 @@
-#=================================================================================================
+# =================================================================================================
 # Project: CADS/MADS - An Integrated Web-based Visual Platform for Materials Informatics
 #          Hokkaido University (2018)
 #          Last Update: Q3 2023
 # ________________________________________________________________________________________________
-# Authors:Yoshiki Hasukawa (Student Developer, Component Design and Editor of Feature Assignment 
-#         Code) [2024] 
-#         Fernando Garcia-Escobar, (Developer Of Feature Assignment Code) [2024] 
+# Authors:Yoshiki Hasukawa (Student Developer, Component Design and Editor of Feature Assignment
+#         Code) [2024]
+#         Fernando Garcia-Escobar, (Developer Of Feature Assignment Code) [2024]
 #         Mikael Nicander Kuwahara (Lead Developer) [2021-]
 # _______________________________________________________________________________________________
 # Description: Serverside (Django) rest api utils for the 'Analysis' page involving
@@ -15,12 +15,12 @@
 #         allows serverside work for the 'Feature Assignment' component.
 # ------------------------------------------------------------------------------------------------
 # References: logging, numpy libs
-#=================================================================================================
+# =================================================================================================
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 # Import required Libraries
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 import logging
 import time
 import numpy as np
@@ -28,39 +28,39 @@ import pandas as pd
 import json
 
 logger = logging.getLogger(__name__)
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 def get_feature_assignment(data):
     # logger.info(data)
     result = {}
     start_time = round(time.time(), 2)
 
-    #common dataset loading
-    dataset = data['data']
-    conversion_method = data['view']['settings']['conversionMethod']
-    target_columns_list = data['view']['settings']['targetColumns']
-    catalyst = data['view']['settings']['catalyst']
+    # common dataset loading
+    dataset = data["data"]
+    conversion_method = data["view"]["settings"]["conversionMethod"]
+    target_columns_list = data["view"]["settings"]["targetColumns"]
+    catalyst = data["view"]["settings"]["catalyst"]
 
     input_df = pd.DataFrame(dataset)
 
-    #load periodic table information
+    # load periodic table information
     ref_df = pd.read_json(json.dumps(periodic_table))
-    ref_df.set_index('index', inplace=True)
-    ref_dict = ref_df.T.to_dict(orient = 'list')
+    ref_df.set_index("index", inplace=True)
+    ref_dict = ref_df.T.to_dict(orient="list")
 
-    #If Avalilable, Create Dataframe Of Targets
+    # If Avalilable, Create Dataframe Of Targets
     if len(target_columns_list) != 0 and target_columns_list:
         target_df = input_df[target_columns_list]
-        target_df.fillna('None', inplace=True)
+        target_df.fillna("None", inplace=True)
         # logger.info(targets)
 
     # Simple Average Main Script-------------------------------------------------------------------
-    if conversion_method == 'Simple Average':
-        #create dataframe of catalsyt
+    if conversion_method == "Simple Average":
+        # create dataframe of catalsyt
         df = input_df[catalyst]
-        df.fillna('None', inplace=True)
+        df.fillna("None", inplace=True)
 
         # Separation of catalyst components and composition segments into arrays.
 
@@ -68,8 +68,8 @@ def get_feature_assignment(data):
 
         # Information dimension setup.
         no_rows, no_columns = catalysts.shape
-        no_properties = len(ref_dict['None'])
-        try :
+        no_properties = len(ref_dict["None"])
+        try:
             """
             The vectorized catalyst rows are flattened to be converted to the properties taken from the 
             Periodic Table reference dictionary, then reshaped a row-column shape like catalyst list, 
@@ -77,8 +77,10 @@ def get_feature_assignment(data):
             tridimensional array is then added/collapsed over the 'column' axis, addint all the different 
             properties for each catalyst at once. And, check the error
             """
-            converted_elements = np.array([ref_dict[x] for x in catalysts.flatten()]).reshape(no_rows, no_columns, no_properties)
-            elements_number = np.array([len([y for y in x if y != 'None']) for x in catalysts])
+            converted_elements = np.array([ref_dict[x] for x in catalysts.flatten()]).reshape(
+                no_rows, no_columns, no_properties
+            )
+            elements_number = np.array([len([y for y in x if y != "None"]) for x in catalysts])
             if 0 in elements_number:
                 raise ValueError()
             """ 
@@ -90,44 +92,50 @@ def get_feature_assignment(data):
             The converted catalyst array is added in the direction of each catalyst's components, 
             and then divided by the number of elements in the row to calculate the simple average.
             """
-            averaged_array = np.divide(converted_elements.sum(axis = 1), no_elements)
-            averaged_array = np.around(averaged_array, decimals = 4)
+            averaged_array = np.divide(converted_elements.sum(axis=1), no_elements)
+            averaged_array = np.around(averaged_array, decimals=4)
         except Exception:
-            result['status'] = 'error'
-            result['detail'] = "Detected elements that cannot be referenced. Please check the input requirements format. Especially, is Element Name of catalyst component correct? If there is no element, assume None. Or there may be rows that are all None in listed."
+            result["status"] = "error"
+            result["detail"] = (
+                "Detected elements that cannot be referenced. Please check the input requirements format. Especially, is Element Name of catalyst component correct? If there is no element, assume None. Or there may be rows that are all None in listed."
+            )
             return result
 
     # Simple Average Main Script ------------------------------------------------------------------------------
     # Weighted Average (Format A) Main Script------------------------------------------------------------------
-    elif conversion_method == 'Weighted Average (Format A)':
-        df = input_df[catalyst] #This is DataFrame of catalyst compositions
+    elif conversion_method == "Weighted Average (Format A)":
+        df = input_df[catalyst]  # This is DataFrame of catalyst compositions
         df.fillna(0, inplace=True)
         # logger.info(df)
 
-        try :
+        try:
             # Conversion of the catalysts' components into their respective properties.
             catalyst_components_converted = np.array([ref_dict[x] for x in df.columns.to_numpy()])
             # logger.info(catalyst_components_converted.shape)
-            # Dot product between the catalyst compositions and the converted components. 
+            # Dot product between the catalyst compositions and the converted components.
             # Each row's components' properties are automatically added.
             averaged_array = np.dot(df.values, catalyst_components_converted)
             # logger.info(averaged_array.shape)
         except KeyError:
-            result['status'] = 'error'
-            result['detail'] = "Detected elements that cannot be referenced in columns. Please check format. Especially, is Element Name of catalyst component correct?"
+            result["status"] = "error"
+            result["detail"] = (
+                "Detected elements that cannot be referenced in columns. Please check format. Especially, is Element Name of catalyst component correct?"
+            )
             return result
         except TypeError:
-            result['status'] = 'error'
-            result['detail'] = "can't multiply sequence by non-int of type 'float'. Please enter a number for Catalyst Compositions."
+            result["status"] = "error"
+            result["detail"] = (
+                "can't multiply sequence by non-int of type 'float'. Please enter a number for Catalyst Compositions."
+            )
             return result
     # Weighted Average (Format A) Main Script------------------------------------------------------------------
     # Weighted Average (Format B) Main Script------------------------------------------------------------------
-    else :
+    else:
         df = input_df[catalyst]
-        df.fillna('None', inplace=True)
+        df.fillna("None", inplace=True)
         catalysts = df.values
 
-        df_catalyst_compositions = input_df[data['view']['settings']['compositionColumns']]
+        df_catalyst_compositions = input_df[data["view"]["settings"]["compositionColumns"]]
         df_catalyst_compositions.fillna(0, inplace=True)
         catalyst_compositions = df_catalyst_compositions.values
 
@@ -135,9 +143,9 @@ def get_feature_assignment(data):
 
         no_rows, no_columns = catalysts.shape
 
-        no_properties = len(ref_dict['None'])
+        no_properties = len(ref_dict["None"])
 
-        try :
+        try:
             """
             The vectorized catalyst rows are flattened to be converted to the properties taken from the Periodic 
             Table reference dictionary, then reshaped a row-column shape like catalyst list, 
@@ -145,55 +153,71 @@ def get_feature_assignment(data):
             This tridimensional array is then added/collapsed over the 'column' axis, addint all the different
             properties for each catalyst at once.
             """
-            converted_elements = np.array([ref_dict[x] for x in catalysts.flatten()]).reshape(no_rows, no_columns, no_properties)
+            converted_elements = np.array([ref_dict[x] for x in catalysts.flatten()]).reshape(
+                no_rows, no_columns, no_properties
+            )
             """
             The catalyst composition matrix is extended to a third dimension the size of 
             the number of Periodic Table properties the catalysts were converted
             into, to compatibilize the dimensions in the multiplication of the converted elements with the compositions.
             """
-            extended_catalyst_compositions = np.repeat(catalyst_compositions, no_properties).reshape(no_rows, no_columns, no_properties)
+            extended_catalyst_compositions = np.repeat(
+                catalyst_compositions, no_properties
+            ).reshape(no_rows, no_columns, no_properties)
             """
             The matrices / arrays are then multiplied and added in the catalyst components (orginal dataset columns') axis,
             to complete the weighted averagecomputation.
             """
-            averaged_array = np.multiply(converted_elements, extended_catalyst_compositions).sum(axis = 1)
+            averaged_array = np.multiply(converted_elements, extended_catalyst_compositions).sum(
+                axis=1
+            )
         except KeyError:
-            result['status'] = 'error'
-            result['detail'] = "Detected elements that cannot be referenced. Please check format. Especially, is Element Name of catalyst component correct? If there is no element, assume None."
+            result["status"] = "error"
+            result["detail"] = (
+                "Detected elements that cannot be referenced. Please check format. Especially, is Element Name of catalyst component correct? If there is no element, assume None."
+            )
             return result
         except TypeError:
-            result['status'] = 'error'
-            result['detail'] = "can't multiply sequence by non-int of type 'float'. Please enter a number for Catalyst Compositions."
+            result["status"] = "error"
+            result["detail"] = (
+                "can't multiply sequence by non-int of type 'float'. Please enter a number for Catalyst Compositions."
+            )
             return result
     # Weighted Average (Format B) Main Script------------------------------------------------------------------
 
     if len(target_columns_list) != 0 and target_columns_list:
-        output_df = pd.concat([df, pd.DataFrame(averaged_array, columns = ref_df.columns.tolist()), target_df], axis = 1)
-    else :
-        output_df = pd.concat([df, pd.DataFrame(averaged_array, columns = ref_df.columns.tolist())], axis = 1)
+        output_df = pd.concat(
+            [df, pd.DataFrame(averaged_array, columns=ref_df.columns.tolist()), target_df], axis=1
+        )
+    else:
+        output_df = pd.concat(
+            [df, pd.DataFrame(averaged_array, columns=ref_df.columns.tolist())], axis=1
+        )
     # logger.info(output_df)
 
-    #Header List and Cell Data For View Table of VisComp
+    # Header List and Cell Data For View Table of VisComp
     header = output_df.columns
-    data = output_df.T.to_dict(orient='list')
+    data = output_df.T.to_dict(orient="list")
     # logger.info(headers)
     # logger.info(data)
 
-    result['header'] = header
-    result['data'] = data
+    result["header"] = header
+    result["data"] = data
 
     end_time = round(time.time(), 2)
-    logger.info(f'Runtime is {end_time - start_time} s')
+    logger.info(f"Runtime is {end_time - start_time} s")
     # result['status'] = 'error'
     # result['detail'] = 'duck'
     return result
-#-------------------------------------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------------------------------------
 
 # If Custom Error Message is needed use the following:
 # result['status'] = 'error'
 # result['detail'] = "This is the Custom Error Message"
 
-#Periodic Data
+# Periodic Data
 periodic_table = [
     {
         "index": "None",
@@ -254,7 +278,7 @@ periodic_table = [
         "vdw_radius_mm3": "0",
         "vdw_radius_uff": "0",
         "sound_velocity": "0",
-        "Polarizability": "0"
+        "Polarizability": "0",
     },
     {
         "index": "H",
@@ -315,7 +339,7 @@ periodic_table = [
         "vdw_radius_mm3": "162",
         "vdw_radius_uff": "288.6",
         "sound_velocity": "1270",
-        "Polarizability": "0.666793"
+        "Polarizability": "0.666793",
     },
     {
         "index": "He",
@@ -376,7 +400,7 @@ periodic_table = [
         "vdw_radius_mm3": "153",
         "vdw_radius_uff": "236.2",
         "sound_velocity": "970",
-        "Polarizability": "0.2050519"
+        "Polarizability": "0.2050519",
     },
     {
         "index": "Li",
@@ -437,7 +461,7 @@ periodic_table = [
         "vdw_radius_mm3": "255",
         "vdw_radius_uff": "245.1",
         "sound_velocity": "6000",
-        "Polarizability": "24.33"
+        "Polarizability": "24.33",
     },
     {
         "index": "Be",
@@ -498,7 +522,7 @@ periodic_table = [
         "vdw_radius_mm3": "223",
         "vdw_radius_uff": "274.5",
         "sound_velocity": "13000",
-        "Polarizability": "5.6"
+        "Polarizability": "5.6",
     },
     {
         "index": "B",
@@ -559,7 +583,7 @@ periodic_table = [
         "vdw_radius_mm3": "215",
         "vdw_radius_uff": "408.3",
         "sound_velocity": "16200",
-        "Polarizability": "3.03"
+        "Polarizability": "3.03",
     },
     {
         "index": "C",
@@ -620,7 +644,7 @@ periodic_table = [
         "vdw_radius_mm3": "204",
         "vdw_radius_uff": "385.1",
         "sound_velocity": "18350",
-        "Polarizability": "1.67"
+        "Polarizability": "1.67",
     },
     {
         "index": "N",
@@ -681,7 +705,7 @@ periodic_table = [
         "vdw_radius_mm3": "193",
         "vdw_radius_uff": "366",
         "sound_velocity": "333.6",
-        "Polarizability": "1.1"
+        "Polarizability": "1.1",
     },
     {
         "index": "O",
@@ -742,7 +766,7 @@ periodic_table = [
         "vdw_radius_mm3": "182",
         "vdw_radius_uff": "350",
         "sound_velocity": "317.5",
-        "Polarizability": "0.802"
+        "Polarizability": "0.802",
     },
     {
         "index": "F",
@@ -803,7 +827,7 @@ periodic_table = [
         "vdw_radius_mm3": "171",
         "vdw_radius_uff": "336.4",
         "sound_velocity": "2826.915883",
-        "Polarizability": "0.557"
+        "Polarizability": "0.557",
     },
     {
         "index": "Ne",
@@ -864,7 +888,7 @@ periodic_table = [
         "vdw_radius_mm3": "160",
         "vdw_radius_uff": "324.3",
         "sound_velocity": "936",
-        "Polarizability": "0.39432"
+        "Polarizability": "0.39432",
     },
     {
         "index": "Na",
@@ -925,7 +949,7 @@ periodic_table = [
         "vdw_radius_mm3": "270",
         "vdw_radius_uff": "298.3",
         "sound_velocity": "3200",
-        "Polarizability": "24.11"
+        "Polarizability": "24.11",
     },
     {
         "index": "Mg",
@@ -986,7 +1010,7 @@ periodic_table = [
         "vdw_radius_mm3": "243",
         "vdw_radius_uff": "302.1",
         "sound_velocity": "4602",
-        "Polarizability": "10.6"
+        "Polarizability": "10.6",
     },
     {
         "index": "Al",
@@ -1047,7 +1071,7 @@ periodic_table = [
         "vdw_radius_mm3": "236",
         "vdw_radius_uff": "449.9",
         "sound_velocity": "5100",
-        "Polarizability": "6.8"
+        "Polarizability": "6.8",
     },
     {
         "index": "Si",
@@ -1108,7 +1132,7 @@ periodic_table = [
         "vdw_radius_mm3": "229",
         "vdw_radius_uff": "429.5",
         "sound_velocity": "2200",
-        "Polarizability": "5.53"
+        "Polarizability": "5.53",
     },
     {
         "index": "P",
@@ -1169,7 +1193,7 @@ periodic_table = [
         "vdw_radius_mm3": "222",
         "vdw_radius_uff": "414.7",
         "sound_velocity": "4050.74287",
-        "Polarizability": "3.63"
+        "Polarizability": "3.63",
     },
     {
         "index": "S",
@@ -1230,7 +1254,7 @@ periodic_table = [
         "vdw_radius_mm3": "215",
         "vdw_radius_uff": "403.5",
         "sound_velocity": "3826.473598",
-        "Polarizability": "2.9"
+        "Polarizability": "2.9",
     },
     {
         "index": "Cl",
@@ -1291,7 +1315,7 @@ periodic_table = [
         "vdw_radius_mm3": "207",
         "vdw_radius_uff": "394.7",
         "sound_velocity": "206",
-        "Polarizability": "2.18"
+        "Polarizability": "2.18",
     },
     {
         "index": "Ar",
@@ -1352,7 +1376,7 @@ periodic_table = [
         "vdw_radius_mm3": "199",
         "vdw_radius_uff": "386.8",
         "sound_velocity": "319",
-        "Polarizability": "1.6411"
+        "Polarizability": "1.6411",
     },
     {
         "index": "K",
@@ -1413,7 +1437,7 @@ periodic_table = [
         "vdw_radius_mm3": "309",
         "vdw_radius_uff": "381.2",
         "sound_velocity": "2000",
-        "Polarizability": "43.06"
+        "Polarizability": "43.06",
     },
     {
         "index": "Ca",
@@ -1474,7 +1498,7 @@ periodic_table = [
         "vdw_radius_mm3": "281",
         "vdw_radius_uff": "339.9",
         "sound_velocity": "3810",
-        "Polarizability": "25"
+        "Polarizability": "25",
     },
     {
         "index": "Sc",
@@ -1535,7 +1559,7 @@ periodic_table = [
         "vdw_radius_mm3": "261",
         "vdw_radius_uff": "329.5",
         "sound_velocity": "5050.913351",
-        "Polarizability": "17.8"
+        "Polarizability": "17.8",
     },
     {
         "index": "Ti",
@@ -1596,7 +1620,7 @@ periodic_table = [
         "vdw_radius_mm3": "239",
         "vdw_radius_uff": "317.5",
         "sound_velocity": "4140",
-        "Polarizability": "14.6"
+        "Polarizability": "14.6",
     },
     {
         "index": "V",
@@ -1657,7 +1681,7 @@ periodic_table = [
         "vdw_radius_mm3": "229",
         "vdw_radius_uff": "314.4",
         "sound_velocity": "4560",
-        "Polarizability": "12.4"
+        "Polarizability": "12.4",
     },
     {
         "index": "Cr",
@@ -1718,7 +1742,7 @@ periodic_table = [
         "vdw_radius_mm3": "225",
         "vdw_radius_uff": "302.3",
         "sound_velocity": "5940",
-        "Polarizability": "11.6"
+        "Polarizability": "11.6",
     },
     {
         "index": "Mn",
@@ -1779,7 +1803,7 @@ periodic_table = [
         "vdw_radius_mm3": "224",
         "vdw_radius_uff": "296.1",
         "sound_velocity": "5150",
-        "Polarizability": "9.4"
+        "Polarizability": "9.4",
     },
     {
         "index": "Fe",
@@ -1840,7 +1864,7 @@ periodic_table = [
         "vdw_radius_mm3": "223",
         "vdw_radius_uff": "291.2",
         "sound_velocity": "4910",
-        "Polarizability": "8.4"
+        "Polarizability": "8.4",
     },
     {
         "index": "Co",
@@ -1901,7 +1925,7 @@ periodic_table = [
         "vdw_radius_mm3": "223",
         "vdw_radius_uff": "287.2",
         "sound_velocity": "4720",
-        "Polarizability": "7.5"
+        "Polarizability": "7.5",
     },
     {
         "index": "Ni",
@@ -1962,7 +1986,7 @@ periodic_table = [
         "vdw_radius_mm3": "222",
         "vdw_radius_uff": "283.4",
         "sound_velocity": "4970",
-        "Polarizability": "6.8"
+        "Polarizability": "6.8",
     },
     {
         "index": "Cu",
@@ -2023,7 +2047,7 @@ periodic_table = [
         "vdw_radius_mm3": "226",
         "vdw_radius_uff": "349.5",
         "sound_velocity": "3570",
-        "Polarizability": "6.2"
+        "Polarizability": "6.2",
     },
     {
         "index": "Zn",
@@ -2084,7 +2108,7 @@ periodic_table = [
         "vdw_radius_mm3": "229",
         "vdw_radius_uff": "276.3",
         "sound_velocity": "3700",
-        "Polarizability": "5.75"
+        "Polarizability": "5.75",
     },
     {
         "index": "Ga",
@@ -2145,7 +2169,7 @@ periodic_table = [
         "vdw_radius_mm3": "246",
         "vdw_radius_uff": "438.3",
         "sound_velocity": "2740",
-        "Polarizability": "8.12"
+        "Polarizability": "8.12",
     },
     {
         "index": "Ge",
@@ -2206,7 +2230,7 @@ periodic_table = [
         "vdw_radius_mm3": "244",
         "vdw_radius_uff": "428",
         "sound_velocity": "5400",
-        "Polarizability": "5.84"
+        "Polarizability": "5.84",
     },
     {
         "index": "As",
@@ -2267,7 +2291,7 @@ periodic_table = [
         "vdw_radius_mm3": "236",
         "vdw_radius_uff": "423",
         "sound_velocity": "3638.678266",
-        "Polarizability": "4.31"
+        "Polarizability": "4.31",
     },
     {
         "index": "Se",
@@ -2328,7 +2352,7 @@ periodic_table = [
         "vdw_radius_mm3": "229",
         "vdw_radius_uff": "420.5",
         "sound_velocity": "3350",
-        "Polarizability": "3.77"
+        "Polarizability": "3.77",
     },
     {
         "index": "Br",
@@ -2389,7 +2413,7 @@ periodic_table = [
         "vdw_radius_mm3": "222",
         "vdw_radius_uff": "418.9",
         "sound_velocity": "2467.612558",
-        "Polarizability": "3.05"
+        "Polarizability": "3.05",
     },
     {
         "index": "Kr",
@@ -2450,7 +2474,7 @@ periodic_table = [
         "vdw_radius_mm3": "215",
         "vdw_radius_uff": "414.1",
         "sound_velocity": "1120",
-        "Polarizability": "2.4844"
+        "Polarizability": "2.4844",
     },
     {
         "index": "Rb",
@@ -2511,7 +2535,7 @@ periodic_table = [
         "vdw_radius_mm3": "325",
         "vdw_radius_uff": "411.4",
         "sound_velocity": "1300",
-        "Polarizability": "47.24"
+        "Polarizability": "47.24",
     },
     {
         "index": "Sr",
@@ -2572,7 +2596,7 @@ periodic_table = [
         "vdw_radius_mm3": "300",
         "vdw_radius_uff": "364.1",
         "sound_velocity": "4504.232052",
-        "Polarizability": "27.6"
+        "Polarizability": "27.6",
     },
     {
         "index": "Y",
@@ -2633,7 +2657,7 @@ periodic_table = [
         "vdw_radius_mm3": "271",
         "vdw_radius_uff": "334.5",
         "sound_velocity": "3300",
-        "Polarizability": "22.7"
+        "Polarizability": "22.7",
     },
     {
         "index": "Zr",
@@ -2694,7 +2718,7 @@ periodic_table = [
         "vdw_radius_mm3": "254",
         "vdw_radius_uff": "312.4",
         "sound_velocity": "3800",
-        "Polarizability": "17.9"
+        "Polarizability": "17.9",
     },
     {
         "index": "Nb",
@@ -2755,7 +2779,7 @@ periodic_table = [
         "vdw_radius_mm3": "243",
         "vdw_radius_uff": "316.5",
         "sound_velocity": "3480",
-        "Polarizability": "15.7"
+        "Polarizability": "15.7",
     },
     {
         "index": "Mo",
@@ -2816,7 +2840,7 @@ periodic_table = [
         "vdw_radius_mm3": "239",
         "vdw_radius_uff": "305.2",
         "sound_velocity": "6190",
-        "Polarizability": "12.8"
+        "Polarizability": "12.8",
     },
     {
         "index": "Tc",
@@ -2877,7 +2901,7 @@ periodic_table = [
         "vdw_radius_mm3": "236",
         "vdw_radius_uff": "299.8",
         "sound_velocity": "5395.118683",
-        "Polarizability": "11.4"
+        "Polarizability": "11.4",
     },
     {
         "index": "Ru",
@@ -2938,7 +2962,7 @@ periodic_table = [
         "vdw_radius_mm3": "234",
         "vdw_radius_uff": "296.3",
         "sound_velocity": "5970",
-        "Polarizability": "9.6"
+        "Polarizability": "9.6",
     },
     {
         "index": "Rh",
@@ -2999,7 +3023,7 @@ periodic_table = [
         "vdw_radius_mm3": "234",
         "vdw_radius_uff": "292.9",
         "sound_velocity": "4700",
-        "Polarizability": "8.6"
+        "Polarizability": "8.6",
     },
     {
         "index": "Pd",
@@ -3060,7 +3084,7 @@ periodic_table = [
         "vdw_radius_mm3": "237",
         "vdw_radius_uff": "289.9",
         "sound_velocity": "3070",
-        "Polarizability": "4.8"
+        "Polarizability": "4.8",
     },
     {
         "index": "Ag",
@@ -3121,7 +3145,7 @@ periodic_table = [
         "vdw_radius_mm3": "243",
         "vdw_radius_uff": "314.8",
         "sound_velocity": "2600",
-        "Polarizability": "6.78"
+        "Polarizability": "6.78",
     },
     {
         "index": "Cd",
@@ -3182,7 +3206,7 @@ periodic_table = [
         "vdw_radius_mm3": "250",
         "vdw_radius_uff": "284.8",
         "sound_velocity": "2310",
-        "Polarizability": "7.36"
+        "Polarizability": "7.36",
     },
     {
         "index": "In",
@@ -3243,7 +3267,7 @@ periodic_table = [
         "vdw_radius_mm3": "264",
         "vdw_radius_uff": "446.3",
         "sound_velocity": "1215",
-        "Polarizability": "10.2"
+        "Polarizability": "10.2",
     },
     {
         "index": "Sn",
@@ -3304,7 +3328,7 @@ periodic_table = [
         "vdw_radius_mm3": "259",
         "vdw_radius_uff": "439.2",
         "sound_velocity": "2500",
-        "Polarizability": "6.28"
+        "Polarizability": "6.28",
     },
     {
         "index": "Sb",
@@ -3365,7 +3389,7 @@ periodic_table = [
         "vdw_radius_mm3": "252",
         "vdw_radius_uff": "442",
         "sound_velocity": "3420",
-        "Polarizability": "6.6"
+        "Polarizability": "6.6",
     },
     {
         "index": "Te",
@@ -3426,7 +3450,7 @@ periodic_table = [
         "vdw_radius_mm3": "244",
         "vdw_radius_uff": "447",
         "sound_velocity": "2610",
-        "Polarizability": "5.5"
+        "Polarizability": "5.5",
     },
     {
         "index": "I",
@@ -3487,7 +3511,7 @@ periodic_table = [
         "vdw_radius_mm3": "236",
         "vdw_radius_uff": "450",
         "sound_velocity": "3289.214936",
-        "Polarizability": "5.35"
+        "Polarizability": "5.35",
     },
     {
         "index": "Xe",
@@ -3548,7 +3572,7 @@ periodic_table = [
         "vdw_radius_mm3": "228",
         "vdw_radius_uff": "440.4",
         "sound_velocity": "1090",
-        "Polarizability": "4.044"
+        "Polarizability": "4.044",
     },
     {
         "index": "Cs",
@@ -3609,7 +3633,7 @@ periodic_table = [
         "vdw_radius_mm3": "344",
         "vdw_radius_uff": "451.7",
         "sound_velocity": "2177.277969",
-        "Polarizability": "59.42"
+        "Polarizability": "59.42",
     },
     {
         "index": "Ba",
@@ -3670,7 +3694,7 @@ periodic_table = [
         "vdw_radius_mm3": "307",
         "vdw_radius_uff": "370.3",
         "sound_velocity": "1620",
-        "Polarizability": "39.7"
+        "Polarizability": "39.7",
     },
     {
         "index": "La",
@@ -3731,7 +3755,7 @@ periodic_table = [
         "vdw_radius_mm3": "278",
         "vdw_radius_uff": "352.2",
         "sound_velocity": "2475",
-        "Polarizability": "31.1"
+        "Polarizability": "31.1",
     },
     {
         "index": "Ce",
@@ -3792,7 +3816,7 @@ periodic_table = [
         "vdw_radius_mm3": "274",
         "vdw_radius_uff": "355.6",
         "sound_velocity": "2100",
-        "Polarizability": "29.6"
+        "Polarizability": "29.6",
     },
     {
         "index": "Pr",
@@ -3853,7 +3877,7 @@ periodic_table = [
         "vdw_radius_mm3": "273",
         "vdw_radius_uff": "360.6",
         "sound_velocity": "2280",
-        "Polarizability": "28.2"
+        "Polarizability": "28.2",
     },
     {
         "index": "Nd",
@@ -3914,7 +3938,7 @@ periodic_table = [
         "vdw_radius_mm3": "273",
         "vdw_radius_uff": "357.5",
         "sound_velocity": "2330",
-        "Polarizability": "31.4"
+        "Polarizability": "31.4",
     },
     {
         "index": "Pm",
@@ -3975,7 +3999,7 @@ periodic_table = [
         "vdw_radius_mm3": "272",
         "vdw_radius_uff": "354.7",
         "sound_velocity": "3933.27919",
-        "Polarizability": "30.1"
+        "Polarizability": "30.1",
     },
     {
         "index": "Sm",
@@ -4036,7 +4060,7 @@ periodic_table = [
         "vdw_radius_mm3": "271",
         "vdw_radius_uff": "352",
         "sound_velocity": "2130",
-        "Polarizability": "28.8"
+        "Polarizability": "28.8",
     },
     {
         "index": "Eu",
@@ -4097,7 +4121,7 @@ periodic_table = [
         "vdw_radius_mm3": "294",
         "vdw_radius_uff": "349.3",
         "sound_velocity": "2865.150655",
-        "Polarizability": "27.7"
+        "Polarizability": "27.7",
     },
     {
         "index": "Gd",
@@ -4158,7 +4182,7 @@ periodic_table = [
         "vdw_radius_mm3": "271",
         "vdw_radius_uff": "336.8",
         "sound_velocity": "2680",
-        "Polarizability": "23.5"
+        "Polarizability": "23.5",
     },
     {
         "index": "Tb",
@@ -4219,7 +4243,7 @@ periodic_table = [
         "vdw_radius_mm3": "270",
         "vdw_radius_uff": "345.1",
         "sound_velocity": "2620",
-        "Polarizability": "25.5"
+        "Polarizability": "25.5",
     },
     {
         "index": "Dy",
@@ -4280,7 +4304,7 @@ periodic_table = [
         "vdw_radius_mm3": "290",
         "vdw_radius_uff": "342.8",
         "sound_velocity": "2710",
-        "Polarizability": "24.5"
+        "Polarizability": "24.5",
     },
     {
         "index": "Ho",
@@ -4341,7 +4365,7 @@ periodic_table = [
         "vdw_radius_mm3": "267",
         "vdw_radius_uff": "340.9",
         "sound_velocity": "2760",
-        "Polarizability": "23.6"
+        "Polarizability": "23.6",
     },
     {
         "index": "Er",
@@ -4402,7 +4426,7 @@ periodic_table = [
         "vdw_radius_mm3": "267",
         "vdw_radius_uff": "339.1",
         "sound_velocity": "2830",
-        "Polarizability": "22.7"
+        "Polarizability": "22.7",
     },
     {
         "index": "Tm",
@@ -4463,7 +4487,7 @@ periodic_table = [
         "vdw_radius_mm3": "267",
         "vdw_radius_uff": "337.4",
         "sound_velocity": "4494.936929",
-        "Polarizability": "21.8"
+        "Polarizability": "21.8",
     },
     {
         "index": "Yb",
@@ -4524,7 +4548,7 @@ periodic_table = [
         "vdw_radius_mm3": "279",
         "vdw_radius_uff": "335.5",
         "sound_velocity": "1590",
-        "Polarizability": "20.9"
+        "Polarizability": "20.9",
     },
     {
         "index": "Lu",
@@ -4585,7 +4609,7 @@ periodic_table = [
         "vdw_radius_mm3": "265",
         "vdw_radius_uff": "364",
         "sound_velocity": "4119.860704",
-        "Polarizability": "21.9"
+        "Polarizability": "21.9",
     },
     {
         "index": "Hf",
@@ -4646,7 +4670,7 @@ periodic_table = [
         "vdw_radius_mm3": "253",
         "vdw_radius_uff": "314.1",
         "sound_velocity": "3010",
-        "Polarizability": "16.2"
+        "Polarizability": "16.2",
     },
     {
         "index": "Ta",
@@ -4707,7 +4731,7 @@ periodic_table = [
         "vdw_radius_mm3": "243",
         "vdw_radius_uff": "317",
         "sound_velocity": "3400",
-        "Polarizability": "13.1"
+        "Polarizability": "13.1",
     },
     {
         "index": "W",
@@ -4768,7 +4792,7 @@ periodic_table = [
         "vdw_radius_mm3": "239",
         "vdw_radius_uff": "309.6",
         "sound_velocity": "5174",
-        "Polarizability": "11.1"
+        "Polarizability": "11.1",
     },
     {
         "index": "Re",
@@ -4829,7 +4853,7 @@ periodic_table = [
         "vdw_radius_mm3": "237",
         "vdw_radius_uff": "295.4",
         "sound_velocity": "4700",
-        "Polarizability": "9.7"
+        "Polarizability": "9.7",
     },
     {
         "index": "Os",
@@ -4890,7 +4914,7 @@ periodic_table = [
         "vdw_radius_mm3": "235",
         "vdw_radius_uff": "312",
         "sound_velocity": "4940",
-        "Polarizability": "8.5"
+        "Polarizability": "8.5",
     },
     {
         "index": "Ir",
@@ -4951,7 +4975,7 @@ periodic_table = [
         "vdw_radius_mm3": "236",
         "vdw_radius_uff": "284",
         "sound_velocity": "4825",
-        "Polarizability": "7.6"
+        "Polarizability": "7.6",
     },
     {
         "index": "Pt",
@@ -5012,7 +5036,7 @@ periodic_table = [
         "vdw_radius_mm3": "239",
         "vdw_radius_uff": "275.4",
         "sound_velocity": "2680",
-        "Polarizability": "6.5"
+        "Polarizability": "6.5",
     },
     {
         "index": "Au",
@@ -5073,7 +5097,7 @@ periodic_table = [
         "vdw_radius_mm3": "243",
         "vdw_radius_uff": "329.3",
         "sound_velocity": "1740",
-        "Polarizability": "5.8"
+        "Polarizability": "5.8",
     },
     {
         "index": "Hg",
@@ -5134,7 +5158,7 @@ periodic_table = [
         "vdw_radius_mm3": "253",
         "vdw_radius_uff": "270.5",
         "sound_velocity": "1407",
-        "Polarizability": "5.02"
+        "Polarizability": "5.02",
     },
     {
         "index": "Tl",
@@ -5195,7 +5219,7 @@ periodic_table = [
         "vdw_radius_mm3": "259",
         "vdw_radius_uff": "434.7",
         "sound_velocity": "818",
-        "Polarizability": "7.6"
+        "Polarizability": "7.6",
     },
     {
         "index": "Pb",
@@ -5256,7 +5280,7 @@ periodic_table = [
         "vdw_radius_mm3": "274",
         "vdw_radius_uff": "429.7",
         "sound_velocity": "1260",
-        "Polarizability": "6.98"
+        "Polarizability": "6.98",
     },
     {
         "index": "Bi",
@@ -5317,7 +5341,7 @@ periodic_table = [
         "vdw_radius_mm3": "266",
         "vdw_radius_uff": "437",
         "sound_velocity": "1790",
-        "Polarizability": "7.4"
+        "Polarizability": "7.4",
     },
     {
         "index": "Po",
@@ -5378,7 +5402,7 @@ periodic_table = [
         "vdw_radius_mm3": "259",
         "vdw_radius_uff": "470.9",
         "sound_velocity": "3106.852008",
-        "Polarizability": "6.8"
+        "Polarizability": "6.8",
     },
     {
         "index": "At",
@@ -5439,7 +5463,7 @@ periodic_table = [
         "vdw_radius_mm3": "251",
         "vdw_radius_uff": "475",
         "sound_velocity": "3852.278359",
-        "Polarizability": "6"
+        "Polarizability": "6",
     },
     {
         "index": "Rn",
@@ -5500,7 +5524,7 @@ periodic_table = [
         "vdw_radius_mm3": "243",
         "vdw_radius_uff": "476.5",
         "sound_velocity": "2710.612715",
-        "Polarizability": "5.3"
+        "Polarizability": "5.3",
     },
     {
         "index": "Fr",
@@ -5561,7 +5585,7 @@ periodic_table = [
         "vdw_radius_mm3": "364",
         "vdw_radius_uff": "490",
         "sound_velocity": "2864.360861",
-        "Polarizability": "48.6"
+        "Polarizability": "48.6",
     },
     {
         "index": "Ra",
@@ -5622,7 +5646,7 @@ periodic_table = [
         "vdw_radius_mm3": "327",
         "vdw_radius_uff": "367.7",
         "sound_velocity": "4596.620587",
-        "Polarizability": "38.3"
+        "Polarizability": "38.3",
     },
     {
         "index": "Ac",
@@ -5683,7 +5707,7 @@ periodic_table = [
         "vdw_radius_mm3": "308",
         "vdw_radius_uff": "347.8",
         "sound_velocity": "3633.642953",
-        "Polarizability": "32.1"
+        "Polarizability": "32.1",
     },
     {
         "index": "Th",
@@ -5744,7 +5768,7 @@ periodic_table = [
         "vdw_radius_mm3": "274",
         "vdw_radius_uff": "339.6",
         "sound_velocity": "2490",
-        "Polarizability": "32.1"
+        "Polarizability": "32.1",
     },
     {
         "index": "Pa",
@@ -5805,7 +5829,7 @@ periodic_table = [
         "vdw_radius_mm3": "264",
         "vdw_radius_uff": "342.4",
         "sound_velocity": "5621.547555",
-        "Polarizability": "25.4"
+        "Polarizability": "25.4",
     },
     {
         "index": "U",
@@ -5866,7 +5890,7 @@ periodic_table = [
         "vdw_radius_mm3": "252",
         "vdw_radius_uff": "339.5",
         "sound_velocity": "3155",
-        "Polarizability": "24.9"
+        "Polarizability": "24.9",
     },
     {
         "index": "Np",
@@ -5927,7 +5951,7 @@ periodic_table = [
         "vdw_radius_mm3": "252",
         "vdw_radius_uff": "342.4",
         "sound_velocity": "2999.089592",
-        "Polarizability": "24.8"
+        "Polarizability": "24.8",
     },
     {
         "index": "Pu",
@@ -5988,6 +6012,6 @@ periodic_table = [
         "vdw_radius_mm3": "252",
         "vdw_radius_uff": "342.4",
         "sound_velocity": "2260",
-        "Polarizability": "24.5"
-    }
+        "Polarizability": "24.5",
+    },
 ]

@@ -1,4 +1,4 @@
-#=================================================================================================
+# =================================================================================================
 # Project: CADS/MADS - An Integrated Web-based Visual Platform for Materials Informatics
 #          Hokkaido University (2018)
 #          Last Update: Q3 2023
@@ -11,11 +11,11 @@
 # Notes: It exposes the WSGI callable as a module-level variable named `application`.
 # ------------------------------------------------------------------------------------------------
 # References: Django
-#=================================================================================================
+# =================================================================================================
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 # Import required Libraries
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 from django.conf import settings
 from django.urls import include, path, re_path
 from django.contrib import admin
@@ -28,86 +28,84 @@ from markdownx import urls as markdownx
 
 from users import views
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 urlpatterns = [
-
-    re_path(r'^admin/', admin.site.urls),
-
-
-    re_path(r'^jsreverse/$', django_js_reverse.views.urls_js, name='js_reverse'),
+    re_path(r"^admin/", admin.site.urls),
+    re_path(r"^jsreverse/$", django_js_reverse.views.urls_js, name="js_reverse"),
     # Users upload these files, so the browser must save them, not open them.
     # The storage finds its URL by this name.
     re_path(
-        r'^private-media/(?P<path>.*)$',
-        PrivateStorageView.as_view(content_disposition='attachment'),
-        name='serve_private_file',
+        r"^private-media/(?P<path>.*)$",
+        PrivateStorageView.as_view(content_disposition="attachment"),
+        name="serve_private_file",
     ),
-
     # url(r'^$', TemplateView.as_view(template_name='exampleapp/itworks.html'), name='test'),
-    re_path(r'^$', TemplateView.as_view(template_name='index.html'), name='home'),
-
+    re_path(r"^$", TemplateView.as_view(template_name="index.html"), name="home"),
     # markdownx
-    re_path(r'^markdownx/', include(markdownx)),
-
+    re_path(r"^markdownx/", include(markdownx)),
     # Terms of services
-    path('terms/', TemplateView.as_view(template_name='tos.html'), name='terms'),
+    path("terms/", TemplateView.as_view(template_name="tos.html"), name="terms"),
 ]
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 
 # from other apps
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 urlpatterns += [
-    re_path(r'^datamanagement/', include('datamanagement.urls', 'datamanagement')),
-    re_path(r'^analysis/', include(('analysis.urls', 'analysis'),)),
-    re_path(r'^prediction/', include(('prediction.urls', 'prediction'))),
-    re_path(r'^docs-static/', include(('docs.urls', 'docs'))),
-    re_path(r'^more/', include(('more.urls', 'more'))),
+    re_path(r"^datamanagement/", include("datamanagement.urls", "datamanagement")),
+    re_path(
+        r"^analysis/",
+        include(
+            ("analysis.urls", "analysis"),
+        ),
+    ),
+    re_path(r"^prediction/", include(("prediction.urls", "prediction"))),
+    re_path(r"^docs-static/", include(("docs.urls", "docs"))),
+    re_path(r"^more/", include(("more.urls", "more"))),
     # url(r'^docs/', include(('docs.urls', 'docs'))),
 ]
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 
 # Add Django site authentication urls (for login, logout, password management)
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 urlpatterns += [
-    re_path(r'^accounts/', include('django.contrib.auth.urls')),
+    re_path(r"^accounts/", include("django.contrib.auth.urls")),
 ]
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 
 # For signup function
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 if not settings.DISABLE_SIGNUP:
     urlpatterns += [
-        re_path(r'^signup/$', views.signup, name='signup'),
-        path('activate/<slug:uidb64>/<token>/',  views.activate, name='activate'),
+        re_path(r"^signup/$", views.signup, name="signup"),
+        path("activate/<slug:uidb64>/<token>/", views.activate, name="activate"),
     ]
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 
 # for api authentication
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 urlpatterns += [
-    re_path(r'^api-auth/', include('rest_framework.urls',
-                               namespace='rest_framework')),
+    re_path(r"^api-auth/", include("rest_framework.urls", namespace="rest_framework")),
 ]
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 
 # Customize the Admin Interface
-#-------------------------------------------------------------------------------------------------
-admin.site.site_header = 'CADS Django Administration'
-admin.site.site_title = 'CADS Admin'
-admin.site.index_title = 'CADS Admin'
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
+admin.site.site_header = "CADS Django Administration"
+admin.site.site_title = "CADS Admin"
+admin.site.index_title = "CADS Admin"
+# -------------------------------------------------------------------------------------------------
 
-#-------------------------------------------------------------------------------------------------
+# -------------------------------------------------------------------------------------------------
 if settings.DEBUG:
     import debug_toolbar
+
     urlpatterns = [
-        re_path(r'^__debug__/', include(debug_toolbar.urls)),
+        re_path(r"^__debug__/", include(debug_toolbar.urls)),
     ] + urlpatterns
 
 if settings.DEBUG:
-    urlpatterns += static(settings.MEDIA_URL,
-                          document_root=settings.MEDIA_ROOT)
-#-------------------------------------------------------------------------------------------------
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+# -------------------------------------------------------------------------------------------------
