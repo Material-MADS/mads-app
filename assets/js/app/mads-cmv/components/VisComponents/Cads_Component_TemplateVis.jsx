@@ -63,19 +63,17 @@ export default function Cads_Component_Template({
     $(rootNode.current).empty();
 
     $(rootNode.current).append(
-      html` <div class="compBody">
-        <div
-          className="main"
-          id="outputContainer${id}"
-          style="
+      html`
+      <div class="compBody">
+        <div className="main" id="outputContainer${id}" style="
           position: relative;
           border: solid black 1px;
           padding: 10px;
           font-weight: bold;
           font-size: 20px;
           width: ${internalOptions.extent.width};
-        "
-        ></div>
+        ">
+        </div>
         <div>Server Say: ${data.content}</div>
       </div>`
     );
@@ -95,9 +93,7 @@ export default function Cads_Component_Template({
 
       outputContainer.html(html`
         <h1 class="compH1Style">Choice: ${whatChoice}</h1>
-        <p>
-          We are going to do something else, that is related to ${whatParameter}
-        </p>
+        <p>We are going to do something else, that is related to ${whatParameter}</p>
       `);
     } else {
       outputContainer.html(html`

@@ -613,9 +613,8 @@ export default function NetworkAnalysis({
 
         // Set Tooltip contents
         tooltip.html(html`
-          <font size="3"><b>《 ${node.id}》</b></font
-          ><br />
-          <strong>Link count</strong> ${linkCount}<br />
+          <font size="3"><b>《 ${node.id}》</b></font><br>
+          <strong>Link count</strong> ${linkCount}<br>
           <strong>Link to:</strong> ${linkTargets}
         `);
 

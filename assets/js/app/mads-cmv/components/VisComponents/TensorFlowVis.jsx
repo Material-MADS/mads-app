@@ -428,19 +428,17 @@ export default function TensorFlow({
     camObjDetect.CLASS_NAMES = [];
 
     $(rootNode.current).append(
-      html` <div class="tfBody">
-        <div
-          className="main"
-          id="outputContainer${id}"
-          style="
+      html`
+      <div class="tfBody">
+        <div className="main" id="outputContainer${id}" style="
           position: relative;
           border: solid black 1px;
           padding: 10px;
           font-weight: bold;
           font-size: 20px;
           width: ${internalOptions.extent.width};
-        "
-        ></div>
+        ">
+        </div>
       </div>`
     );
 
@@ -468,8 +466,7 @@ export default function TensorFlow({
         <video class="tfvideo" id="webcam${id}" autoplay></video>
 
         <div>
-          <button class="tfbutton" id="enableCam${id}">Enable Webcam</button
-          >${trusted(classButtonsHtmlStr)}
+          <button class="tfbutton" id="enableCam${id}">Enable Webcam</button>${trusted(classButtonsHtmlStr)}
           <button class="tfbutton" id="train${id}">Train &amp; Predict!</button>
           <button class="tfbutton" id="reset${id}">Reset</button>
         </div>
@@ -478,22 +475,10 @@ export default function TensorFlow({
 
         <ol class="tfol">
           <li>First enable webcam and allow access when asked.</li>
-          <li>
-            Now find an object, point cam at it, click and hold gather class 1
-            data button to gather at least 30 samples.
-          </li>
-          <li>
-            Repeat for class 2 with a different object of interest. Get similar
-            number of samples.
-          </li>
-          <li>
-            Click train and predict and wait while the model is trained live in
-            your browser. No data is sent to server.
-          </li>
-          <li>
-            Once trained you will see live predictions appear above the video
-            for what it thinks it sees.
-          </li>
+          <li>Now find an object, point cam at it, click and hold gather class 1 data button to gather at least 30 samples.</li>
+          <li>Repeat for class 2 with a different object of interest. Get similar number of samples.</li>
+          <li>Click train and predict and wait while the model is trained live in your browser. No data is sent to server.</li>
+          <li>Once trained you will see live predictions appear above the video for what it thinks it sees.</li>
         </ol>
       `);
 
@@ -587,6 +572,7 @@ export default function TensorFlow({
             <img src="" id="tfimage${id}" />
             <div id="prediction${id}" class="image-prediction"></div>
           </section>
+
         </main>
       `);
 
@@ -603,7 +589,9 @@ export default function TensorFlow({
 
       imgClassify.loadMobileNet();
     } else {
-      outputContainer.html(html` <h1 class="tfh1">TensorFlow</h1> `);
+      outputContainer.html(html`
+        <h1 class="tfh1">TensorFlow</h1>
+      `);
     }
   };
 
