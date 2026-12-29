@@ -134,6 +134,4 @@ jobs:
           cache-dependency-path: pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm lint
-      # Not blocking until the whole code is formatted once.
       - run: pnpm format:check
-        continue-on-error: true
