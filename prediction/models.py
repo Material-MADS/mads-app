@@ -159,7 +159,6 @@ class PretrainedModel(OwnedResourceModel):
         if 'input_type' not in self.metadata.keys() or not self.metadata['input_type'] or self.metadata['input_type'] == "descriptors_values":
             for key, value in inports.items():
                 inputs.append(float(value))
-            logger.info(inputs)
             out = model.predict([inputs])
             outport = out[0]
             return outport

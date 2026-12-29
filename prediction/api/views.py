@@ -37,6 +37,7 @@ from rest_framework.views import APIView
 from rest_framework.parsers import JSONParser
 from rest_framework import status
 import joblib
+import sklearn
 from sklearn.pipeline import Pipeline
 from doptools import ComplexFragmentor
 
@@ -61,6 +62,22 @@ def build_model(data):
         return get_model(data)
     except ValueError as error:
         raise ParseError(str(error)) from error
+
+
+def new_metadata(view_settings):
+    """Describe the inputs and outputs of a model, and what it was made with.
+
+    Models are pickles, which only the scikit-learn version that saved them
+    reads for sure, so the version is kept with the model.
+    """
+    columns = view_settings['newValues']
+    is_optimizer = view_settings['view']['type'] in ('optimizer', 'optimizerClassification')
+    return {
+        'inports': [{'name': c} for c in columns['featureColumns']],
+        'outports': [{'name': columns['targetColumn']}],
+        'input_type': 'SMILES' if is_optimizer else 'descriptors_values',
+        'versions': {'scikit-learn': sklearn.__version__},
+    }
 #-------------------------------------------------------------------------------------------------
 
 
@@ -135,20 +152,8 @@ class PretrainedModelAPIViewSet(
 
         data = request.data
 
-        ##
-        # metadata: inports, outports
-        # form: inputs, outputs
-        metadata = {}
-        metadata['inports'] = []
-        metadata['outports'] = []
-
-        # metadata
         viewSettings = data['viewSettings']
-        for c in viewSettings['newValues']['featureColumns']:
-            metadata['inports'].append({'name': c})
-        metadata['outports'].append({'name': viewSettings['newValues']['targetColumn']})
-        metadata['input_type'] = "SMILES" if (viewSettings['view']['type'] in ['optimizer', 'optimizerClassification']) \
-                                 else "descriptors_values"
+        metadata = new_metadata(viewSettings)
 
         pm = PretrainedModel()
         pm.name = data['name']
@@ -158,7 +163,6 @@ class PretrainedModelAPIViewSet(
         arg_get_model = {'data': viewSettings['data'],
                          'view': viewSettings['view'], }
         if 'params' in viewSettings['view'].keys():  # for optimizer component
-            print("Dispo:", data)
             description = "Predicts: " + str(viewSettings['view']['settings']['targetColumn'])
             if 'label encoding' in viewSettings['view']['params']:
                 labels = viewSettings['view']['params'].pop('label encoding')
@@ -204,20 +208,8 @@ class PretrainedModelAPIViewSet(
         logger.info('update model')
         data = request.data
 
-        ##
-        # metadata: inports, outports
-        # form: inputs, outputs
-        metadata = {}
-        metadata['inports'] = []
-        metadata['outports'] = []
-
-        # metadata
         viewSettings = data['viewSettings']
-        for c in viewSettings['newValues']['featureColumns']:
-            metadata['inports'].append({'name': c})
-        metadata['outports'].append({'name': viewSettings['newValues']['targetColumn']})
-        metadata['input_type'] = "SMILES" if (viewSettings['view']['type'] in ['optimizer', 'optimizerClassification']) \
-            else "descriptors_values"
+        metadata = new_metadata(viewSettings)
 
         pm = self.get_object()
         pm.name = data['name']
@@ -228,7 +220,6 @@ class PretrainedModelAPIViewSet(
         arg_get_model = {'data': viewSettings['data'],
                          'view': viewSettings['view'], }
         if 'params' in viewSettings['view'].keys():  # for optimizer component
-            print("Dispo:", data)
             description = "Predicts: " + str(viewSettings['view']['settings']['targetColumn'])
             if 'label encoding' in viewSettings['view']['params']:
                 labels = viewSettings['view']['params'].pop('label encoding')

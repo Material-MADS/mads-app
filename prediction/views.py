@@ -215,7 +215,6 @@ class PretrainedModelDetailView(PermissionRequiredMixin, ModelFormMixin, DetailV
         except ModelNotLoadable as error:
             form.add_error(None, str(error))
             return self.form_invalid(form)
-        logger.info(out)
         self.inputs = form.cleaned_data
         self.outputs = out
         if as_csv and not coloratom and type(out) is pd.DataFrame:
