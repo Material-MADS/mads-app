@@ -8,7 +8,11 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   // A smoke test that only passes on a second try is a finding, not a pass.
   retries: 0,
-  workers: 2,
+  // Tests do not depend on each other, also not within a file.
+  fullyParallel: true,
+  // The CI runner has four cores. The app runs on the same machine, and
+  // locally it may be emulated, so use fewer there.
+  workers: process.env.CI ? 4 : 2,
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
     ...devices['Desktop Chrome'],
