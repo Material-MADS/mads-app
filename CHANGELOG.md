@@ -1,5 +1,37 @@
 # Changelog
 
+## [2.2.1](https://github.com/Material-MADS/mads-app/compare/v2.2.0...v2.2.1) (2026-12-30)
+
+
+### Bug fixes
+
+* add Cancel to the settings of data sources and prediction models ([#264](https://github.com/Material-MADS/mads-app/issues/264)) ([ec4398a](https://github.com/Material-MADS/mads-app/commit/ec4398a37c9be88678e1e3ea1a493d74a63db3f8))
+* answer 404 for missing prediction models and lint Python with ruff ([#246](https://github.com/Material-MADS/mads-app/issues/246)) ([29ef8aa](https://github.com/Material-MADS/mads-app/commit/29ef8aab5d72ff0e2a6a8c54d77caf1002e36417))
+* ask before leaving a workspace with unsaved changes, and add Cancel to its settings ([#262](https://github.com/Material-MADS/mads-app/issues/262)) ([ee9ed87](https://github.com/Material-MADS/mads-app/commit/ee9ed872155798bd388e52cd6917f887effcfcfa))
+* download the file of an ASE view without changing the workspace ([#263](https://github.com/Material-MADS/mads-app/issues/263)) ([1d07d3e](https://github.com/Material-MADS/mads-app/commit/1d07d3ec8c0cdfdc8fa9802afd8daa551acdc6d0))
+* keep the HTML in template strings as written ([#250](https://github.com/Material-MADS/mads-app/issues/250)) ([290314e](https://github.com/Material-MADS/mads-app/commit/290314e9aeeee30f036e1f311687e9d8c4748121))
+* keep the views in place when they become movable, and show where they are dropped ([#261](https://github.com/Material-MADS/mads-app/issues/261)) ([668da3f](https://github.com/Material-MADS/mads-app/commit/668da3f534df858c576fc0664731e9af67c5e5b3))
+* name the data source in network charts and call hooks outside of try ([#245](https://github.com/Material-MADS/mads-app/issues/245)) ([d5a9124](https://github.com/Material-MADS/mads-app/commit/d5a91242861828fdec21d1d4381cf712aac0229d))
+* remember the data source of a node graph ([#252](https://github.com/Material-MADS/mads-app/issues/252)) ([1dc42be](https://github.com/Material-MADS/mads-app/commit/1dc42be4fdb01efab774e078bf70c707bc28c255))
+* show images in the custom view and set valid node sizes in the network view ([#255](https://github.com/Material-MADS/mads-app/issues/255)) ([dd0e914](https://github.com/Material-MADS/mads-app/commit/dd0e914772fde4d2e4fcc97aba5f3663fc3bf229))
+
+
+### Performance
+
+* show large data sources faster ([#260](https://github.com/Material-MADS/mads-app/issues/260)) ([6d4000f](https://github.com/Material-MADS/mads-app/commit/6d4000f988593d4ae6b6c75b923bab10c447ae66))
+
+
+### Build and dependencies
+
+* add make check and make fix, sort the Python imports with ruff ([#249](https://github.com/Material-MADS/mads-app/issues/249)) ([4c6db00](https://github.com/Material-MADS/mads-app/commit/4c6db0092ca4f1483b0972c89bc4f3ad7eba1a2f))
+* check the JavaScript with oxlint instead of ESLint 7 ([#243](https://github.com/Material-MADS/mads-app/issues/243)) ([d2228b7](https://github.com/Material-MADS/mads-app/commit/d2228b77528f267786ab5de8832e0921d22b9af2))
+* format the JavaScript with oxfmt instead of Prettier 2 ([#247](https://github.com/Material-MADS/mads-app/issues/247)) ([bff3654](https://github.com/Material-MADS/mads-app/commit/bff36548441fae31535c04f8f3b23ca9ec5e4527))
+* format the Python code with ruff ([#248](https://github.com/Material-MADS/mads-app/issues/248)) ([d043f63](https://github.com/Material-MADS/mads-app/commit/d043f634345fb79c3ab37aa5d018d133e2477815))
+* update React to version 18 ([#257](https://github.com/Material-MADS/mads-app/issues/257)) ([b80a951](https://github.com/Material-MADS/mads-app/commit/b80a95151cd62cf33be3665529ee8d732080b65d))
+* update semantic-ui-react, redux-form and react-redux to versions that support React 18 ([#256](https://github.com/Material-MADS/mads-app/issues/256)) ([b7408c7](https://github.com/Material-MADS/mads-app/commit/b7408c701a60e5480f15400b2cba48da2b62161d))
+* upgrade Storybook to version 10 and test every story ([#253](https://github.com/Material-MADS/mads-app/issues/253)) ([0f63c0b](https://github.com/Material-MADS/mads-app/commit/0f63c0b1fb29cd4d59780ce1d4d28d9079db9932))
+* upgrade Storybook to version 11 ([#258](https://github.com/Material-MADS/mads-app/issues/258)) ([fbd2256](https://github.com/Material-MADS/mads-app/commit/fbd2256a6e2dc4a53e982fdd2000cb528224a3af))
+
 ## [2.2.0](https://github.com/Material-MADS/mads-app/compare/v2.1.2...v2.2.0) (2026-12-29)
 
 
