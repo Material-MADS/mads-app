@@ -8,6 +8,11 @@ const stories = Object.values(JSON.parse(readFileSync(index, 'utf8')).entries);
 const CONTENT = {
   'catalystgene--table': (root) =>
     expect(root.locator('.slick-row')).toHaveCount(3),
+  'customvc--image-view-example': async (root) => {
+    await expect(root.getByText('Image in a Custom View')).toBeVisible();
+    // The ID of the view: two views must not share their annotations.
+    await expect(root.locator('#CadsWSUserImagecustom-image')).toBeVisible();
+  },
   'imageview--with-small-base-64-image-data': (root) =>
     expect(root.getByText('Cute Image')).toBeVisible(),
   'networkanalysis--with-small-data': (root) =>
@@ -36,6 +41,11 @@ for (const { id, title, name } of stories) {
       if (title === 'TensorFlow' && error.message === 'Failed to fetch') return;
       errors.push(error.message);
     });
+    // D3 sets what it is given, only the browser reports a wrong attribute.
+    page.on('console', (message) => {
+      if (/^Error: <\w+> attribute /.test(message.text()))
+        errors.push(message.text());
+    });
     // The tests must not depend on other sites.
     await page.route(
       (url) => url.origin !== baseURL,
@@ -56,5 +66,7 @@ for (const { id, title, name } of stories) {
     const root = page.locator('#storybook-root');
     await expect(root.locator('> *').first()).toBeAttached();
     await CONTENT[id]?.(root);
+    // Errors that came while the content was checked
+    expect(errors).toEqual([]);
   });
 }
