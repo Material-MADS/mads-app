@@ -186,9 +186,6 @@ overrides:
   lodash-es: ^4.17.23
   d3-color@3: ^3.1.1
 
-patchedDependencies:
-  redux-form@8.3.7: 508249cb8fd677cafa60d91e42f455144042251e34fc84bfc203751323efcdac
-
 importers:
 
   .:
@@ -287,8 +284,8 @@ importers:
         specifier: ^2.0.0
         version: 2.0.0(react-dom@17.0.2(react@17.0.2))(react@17.0.2)
       react-redux:
-        specifier: ^7.2.4
-        version: 7.2.4(react-dom@17.0.2(react@17.0.2))(react@17.0.2)
+        specifier: ^8.1.3
+        version: 8.1.3(@types/react@17.0.18)(react-dom@17.0.2(react@17.0.2))(react@17.0.2)(redux@4.1.1)
       react-resizable:
         specifier: ^3.0.4
         version: 3.0.4(react-dom@17.0.2(react@17.0.2))(react@17.0.2)
@@ -299,8 +296,8 @@ importers:
         specifier: ^4.1.0
         version: 4.1.1
       redux-form:
-        specifier: ^8.3.7
-        version: 8.3.7(patch_hash=508249cb8fd677cafa60d91e42f455144042251e34fc84bfc203751323efcdac)(immutable@3.8.4)(react-redux@7.2.4(react-dom@17.0.2(react@17.0.2))(react@17.0.2))(react@17.0.2)(redux@4.1.1)
+        specifier: ^8.3.10
+        version: 8.3.10(immutable@3.8.4)(react-redux@8.1.3(@types/react@17.0.18)(react-dom@17.0.2(react@17.0.2))(react@17.0.2)(redux@4.1.1))(react@17.0.2)(redux@4.1.1)
       redux-logger:
         specifier: ^3.0.6
         version: 3.0.6
@@ -314,8 +311,8 @@ importers:
         specifier: 2.4.1
         version: 2.4.1
       semantic-ui-react:
-        specifier: ^2.0.3
-        version: 2.0.3(react-dom@17.0.2(react@17.0.2))(react@17.0.2)
+        specifier: ^2.1.5
+        version: 2.1.5(react-dom@17.0.2(react@17.0.2))(react@17.0.2)
       three:
         specifier: ^0.175.0
         version: 0.175.0
@@ -661,17 +658,17 @@ packages:
       '@noble/hashes':
         optional: true
 
-  '@fluentui/react-component-event-listener@0.51.7':
-    resolution: {integrity: sha512-NjVm+crN0T9A7vITL8alZeHnuV8zi2gos0nezU/2YOxaUAB9E4zKiPxt/6k5U50rJs/gj8Nu45iXxnjO41HbZg==}
+  '@fluentui/react-component-event-listener@0.63.1':
+    resolution: {integrity: sha512-gSMdOh6tI3IJKZFqxfQwbTpskpME0CvxdxGM2tdglmf6ZPVDi0L4+KKIm+2dN8nzb8Ya1A8ZT+Ddq0KmZtwVQg==}
     peerDependencies:
-      react: ^16.8.0 || ^17
-      react-dom: ^16.8.0 || ^17
+      react: ^16.8.0 || ^17 || ^18
+      react-dom: ^16.8.0 || ^17 || ^18
 
-  '@fluentui/react-component-ref@0.51.7':
-    resolution: {integrity: sha512-CX27jVJYaFoBCWpuWAizQZ2se137ku1dmDyn8sw+ySNJa+kkQf7LnMydiPW5K7cRdUSqUJW3eS4EjKRvVAx8xA==}
+  '@fluentui/react-component-ref@0.63.1':
+    resolution: {integrity: sha512-8MkXX4+R3i80msdbD4rFpEB4WWq2UDvGwG386g3ckIWbekdvN9z2kWAd9OXhRGqB7QeOsoAGWocp6gAMCivRlw==}
     peerDependencies:
-      react: ^16.8.0 || ^17
-      react-dom: ^16.8.0 || ^17
+      react: ^16.8.0 || ^17 || ^18
+      react-dom: ^16.8.0 || ^17 || ^18
 
   '@icons/material@0.2.4':
     resolution: {integrity: sha512-QPcGmICAPbGLGb6F/yNf/KzKqvFx8z5qx3D1yFqVAjoFmXK35EgyW+cJ57Te3CNsmzblwtzakLGFqHPqrfb4Tw==}
@@ -1357,11 +1354,11 @@ packages:
       rollup:
         optional: true
 
-  '@semantic-ui-react/event-stack@3.1.2':
-    resolution: {integrity: sha512-Yd0Qf7lPCIjzJ9bZYfurlNu2RDXT6KKSyubHfYK3WjRauhxCsq6Fk2LMRI9DEvShoEU+AsLSv3NGkqXAcVp0zg==}
+  '@semantic-ui-react/event-stack@3.1.3':
+    resolution: {integrity: sha512-FdTmJyWvJaYinHrKRsMLDrz4tTMGdFfds299Qory53hBugiDvGC0tEJf+cHsi5igDwWb/CLOgOiChInHwq8URQ==}
     peerDependencies:
-      react: ^16.0.0 || ^17.0.0
-      react-dom: ^16.0.0 || ^17.0.0
+      react: ^16.0.0 || ^17.0.0 || ^18.0.0
+      react-dom: ^16.0.0 || ^17.0.0 || ^18.0.0
 
   '@storybook/builder-vite@10.6.11':
     resolution: {integrity: sha512-gwhR+iz3QZ8l/Bu6Ehyv6DrIbFMfJqMhyzjKulX0nY/xaM+sVEVmMCMtuODLtKmbLQ7A/Wd/qzeaIphdiOG8SQ==}
@@ -1568,9 +1565,6 @@ packages:
   '@types/quill@1.3.10':
     resolution: {integrity: sha512-IhW3fPW+bkt9MLNlycw8u8fWb7oO7W5URC9MfZYHBlA24rex9rs23D5DETChu1zvgVdc5ka64ICjJOgQMr6Shw==}
 
-  '@types/react-redux@7.1.18':
-    resolution: {integrity: sha512-9iwAsPyJ9DLTRH+OFeIrm9cAbIj1i2ANL3sKQFATqnPWRbg+jEFXyZOKHiQK/N86pNRXbb4HRxAxo0SIX1XwzQ==}
-
   '@types/react@17.0.18':
     resolution: {integrity: sha512-YTLgu7oS5zvSqq49X5Iue5oAbVGhgPc5Au29SJC4VeE17V6gASoOxVkUDy9pXFMRFxCWCD9fLeweNFizo3UzOg==}
 
@@ -1591,6 +1585,9 @@ packages:
 
   '@types/trusted-types@2.0.7':
     resolution: {integrity: sha512-ScaPdn1dQczgbl0QFTeTOmVHFULt394XJgOQNoyVhZ6r2vLnMLJfBPd53SB52T/3G36VI1/g2MZaX0cwDuXsfw==}
+
+  '@types/use-sync-external-store@0.0.3':
+    resolution: {integrity: sha512-EwmlvuaxPNej9+T4v5AuBPJa2x2UOJVdjCtDHgcDqitUeOtjnJKJ+apYjVcAoBEMjKW1VVFGZLUb5+qqa09XFA==}
 
   '@types/yargs-parser@20.2.1':
     resolution: {integrity: sha512-7tFImggNeNBVMsn0vLrpn1H1uPrUBdnARPTpZoitY37ZrdJREzf7I16tMrlK3hen349gr1NYh8CmZQa7CTG6Aw==}
@@ -3438,11 +3435,15 @@ packages:
   react-is@17.0.2:
     resolution: {integrity: sha512-w2GsyukL62IJnlaff/nRegPQR94C/XXamvMWmSHRJ4y7Ts/4ocGRmTHvOs8PSE6pB3dWOrD/nueuU5sduBsQ4w==}
 
-  react-popper@2.2.5:
-    resolution: {integrity: sha512-kxGkS80eQGtLl18+uig1UIf9MKixFSyPxglsgLBxlYnyDf65BiY9B3nZSc6C9XUNDgStROB0fMQlTEz1KxGddw==}
+  react-is@18.3.1:
+    resolution: {integrity: sha512-/LLMVyas0ljjAtoYiPqYiL8VWXzUUdThrmU5+n20DZv+a+ClRoevUzw5JxU+Ieh5/c87ytoTBV9G1FiKfNJdmg==}
+
+  react-popper@2.3.0:
+    resolution: {integrity: sha512-e1hj8lL3uM+sgSR4Lxzn5h1GxBlpa4CQz0XLF8kx4MDrDRWY0Ena4c97PUeSX9i5W3UAfDP0z0FXCTQkoXUl3Q==}
     peerDependencies:
       '@popperjs/core': ^2.0.0
-      react: ^16.8.0 || ^17
+      react: ^16.8.0 || ^17 || ^18
+      react-dom: ^16.8.0 || ^17 || ^18
 
   react-quill@2.0.0:
     resolution: {integrity: sha512-4qQtv1FtCfLgoD3PXAur5RyxuUbPXQGOHgTlFie3jtxp43mXDtzCKaOgQ3mLyZfi1PUlyjycfivKelFhy13QUg==}
@@ -3450,16 +3451,25 @@ packages:
       react: ^16 || ^17 || ^18
       react-dom: ^16 || ^17 || ^18
 
-  react-redux@7.2.4:
-    resolution: {integrity: sha512-hOQ5eOSkEJEXdpIKbnRyl04LhaWabkDPV+Ix97wqQX3T3d2NQ8DUblNXXtNMavc7DpswyQM6xfaN4HQDKNY2JA==}
+  react-redux@8.1.3:
+    resolution: {integrity: sha512-n0ZrutD7DaX/j9VscF+uTALI3oUPa/pO4Z3soOBIjuRn/FzVu6aehhysxZCLi6y7duMf52WNZGMl7CtuK5EnRw==}
     peerDependencies:
-      react: ^16.8.3 || ^17
-      react-dom: '*'
-      react-native: '*'
+      '@types/react': ^16.8 || ^17.0 || ^18.0
+      '@types/react-dom': ^16.8 || ^17.0 || ^18.0
+      react: ^16.8 || ^17.0 || ^18.0
+      react-dom: ^16.8 || ^17.0 || ^18.0
+      react-native: '>=0.59'
+      redux: ^4 || ^5.0.0-beta.0
     peerDependenciesMeta:
+      '@types/react':
+        optional: true
+      '@types/react-dom':
+        optional: true
       react-dom:
         optional: true
       react-native:
+        optional: true
+      redux:
         optional: true
 
   react-resizable@3.0.4:
@@ -3490,13 +3500,13 @@ packages:
     resolution: {integrity: sha512-6tDA8g98We0zd0GvVeMT9arEOnTw9qM03L9cJXaCjrip1OO764RDBLBfrB4cwzNGDj5OA5ioymC9GkizgWJDUg==}
     engines: {node: '>=8'}
 
-  redux-form@8.3.7:
-    resolution: {integrity: sha512-CUv6z5Gpog3shB3Ptsd+x6dmeQ1AzIlx1Tniri3j7Gf+oBBtLrD7dHMLOcTbJKsaEwG49SB/z1Pik3Hy04mNcQ==}
+  redux-form@8.3.10:
+    resolution: {integrity: sha512-Eeog8dJYUxCSZI/oBoy7VkprvMjj1lpUnHa3LwjVNZvYDNeiRZMoZoaAT+6nlK2YQ4aiBopKUMiLe4ihUOHCGg==}
     engines: {node: '>=8.10'}
     peerDependencies:
       immutable: ^3.8.4
-      react: ^16.4.2
-      react-redux: ^6.0.1 || ^7.0.0
+      react: ^16.4.2 || ^17.0.0 || ^18.0.0
+      react-redux: ^6.0.1 || ^7.0.0 || ^8.0.0
       redux: ^3.7.2 || ^4.0.0
     peerDependenciesMeta:
       immutable:
@@ -3602,11 +3612,11 @@ packages:
   semantic-ui-css@2.4.1:
     resolution: {integrity: sha512-Pkp0p9oWOxlH0kODx7qFpIRYpK1T4WJOO4lNnpNPOoWKCrYsfHqYSKgk5fHfQtnWnsAKy7nLJMW02bgDWWFZFg==}
 
-  semantic-ui-react@2.0.3:
-    resolution: {integrity: sha512-a0hGN6XXw64sRSKwWqMCKSI/AGLohxNeWuErS39eswvBbUnLjBij8ZoEdiqDiz/PuWpwYIRjgmQVrut+7h3b2g==}
+  semantic-ui-react@2.1.5:
+    resolution: {integrity: sha512-nIqmmUNpFHfovEb+RI2w3E2/maZQutd8UIWyRjf1SLse+XF51hI559xbz/sLN3O6RpLjr/echLOOXwKCirPy3Q==}
     peerDependencies:
-      react: ^16.8.0 || ^17.0.0
-      react-dom: ^16.8.0 || ^17.0.0
+      react: ^16.8.0 || ^17.0.0 || ^18.0.0
+      react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0
 
   semver@6.3.2:
     resolution: {integrity: sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==}
@@ -4371,13 +4381,13 @@ snapshots:
 
   '@exodus/bytes@1.16.0': {}
 
-  '@fluentui/react-component-event-listener@0.51.7(react-dom@17.0.2(react@17.0.2))(react@17.0.2)':
+  '@fluentui/react-component-event-listener@0.63.1(react-dom@17.0.2(react@17.0.2))(react@17.0.2)':
     dependencies:
       '@babel/runtime': 7.29.20
       react: 17.0.2
       react-dom: 17.0.2(react@17.0.2)
 
-  '@fluentui/react-component-ref@0.51.7(react-dom@17.0.2(react@17.0.2))(react@17.0.2)':
+  '@fluentui/react-component-ref@0.63.1(react-dom@17.0.2(react@17.0.2))(react@17.0.2)':
     dependencies:
       '@babel/runtime': 7.29.20
       react: 17.0.2
@@ -4793,7 +4803,7 @@ snapshots:
       estree-walker: 2.0.2
       picomatch: 4.0.7
 
-  '@semantic-ui-react/event-stack@3.1.2(react-dom@17.0.2(react@17.0.2))(react@17.0.2)':
+  '@semantic-ui-react/event-stack@3.1.3(react-dom@17.0.2(react@17.0.2))(react@17.0.2)':
     dependencies:
       exenv: 1.2.2
       prop-types: 15.8.1
@@ -5058,13 +5068,6 @@ snapshots:
     dependencies:
       parchment: 1.1.4
 
-  '@types/react-redux@7.1.18':
-    dependencies:
-      '@types/hoist-non-react-statics': 3.3.1
-      '@types/react': 17.0.18
-      hoist-non-react-statics: 3.3.2
-      redux: 4.1.1
-
   '@types/react@17.0.18':
     dependencies:
       '@types/prop-types': 15.7.4
@@ -5085,6 +5088,8 @@ snapshots:
 
   '@types/trusted-types@2.0.7':
     optional: true
+
+  '@types/use-sync-external-store@0.0.3': {}
 
   '@types/yargs-parser@20.2.1': {}
 
@@ -7167,10 +7172,13 @@ snapshots:
 
   react-is@17.0.2: {}
 
-  react-popper@2.2.5(@popperjs/core@2.9.3)(react@17.0.2):
+  react-is@18.3.1: {}
+
+  react-popper@2.3.0(@popperjs/core@2.9.3)(react-dom@17.0.2(react@17.0.2))(react@17.0.2):
     dependencies:
       '@popperjs/core': 2.9.3
       react: 17.0.2
+      react-dom: 17.0.2(react@17.0.2)
       react-fast-compare: 3.2.0
       warning: 4.0.3
 
@@ -7182,17 +7190,19 @@ snapshots:
       react: 17.0.2
       react-dom: 17.0.2(react@17.0.2)
 
-  react-redux@7.2.4(react-dom@17.0.2(react@17.0.2))(react@17.0.2):
+  react-redux@8.1.3(@types/react@17.0.18)(react-dom@17.0.2(react@17.0.2))(react@17.0.2)(redux@4.1.1):
     dependencies:
       '@babel/runtime': 7.29.20
-      '@types/react-redux': 7.1.18
+      '@types/hoist-non-react-statics': 3.3.1
+      '@types/use-sync-external-store': 0.0.3
       hoist-non-react-statics: 3.3.2
-      loose-envify: 1.4.0
-      prop-types: 15.8.1
       react: 17.0.2
-      react-is: 16.13.1
+      react-is: 18.3.1
+      use-sync-external-store: 1.7.0(react@17.0.2)
     optionalDependencies:
+      '@types/react': 17.0.18
       react-dom: 17.0.2(react@17.0.2)
+      redux: 4.1.1
 
   react-resizable@3.0.4(react-dom@17.0.2(react@17.0.2))(react@17.0.2):
     dependencies:
@@ -7242,7 +7252,7 @@ snapshots:
       indent-string: 4.0.0
       strip-indent: 3.0.0
 
-  redux-form@8.3.7(patch_hash=508249cb8fd677cafa60d91e42f455144042251e34fc84bfc203751323efcdac)(immutable@3.8.4)(react-redux@7.2.4(react-dom@17.0.2(react@17.0.2))(react@17.0.2))(react@17.0.2)(redux@4.1.1):
+  redux-form@8.3.10(immutable@3.8.4)(react-redux@8.1.3(@types/react@17.0.18)(react-dom@17.0.2(react@17.0.2))(react@17.0.2)(redux@4.1.1))(react@17.0.2)(redux@4.1.1):
     dependencies:
       '@babel/runtime': 7.29.20
       es6-error: 4.1.1
@@ -7253,7 +7263,7 @@ snapshots:
       prop-types: 15.8.1
       react: 17.0.2
       react-is: 16.13.1
-      react-redux: 7.2.4(react-dom@17.0.2(react@17.0.2))(react@17.0.2)
+      react-redux: 8.1.3(@types/react@17.0.18)(react-dom@17.0.2(react@17.0.2))(react@17.0.2)(redux@4.1.1)
       redux: 4.1.1
     optionalDependencies:
       immutable: 3.8.4
@@ -7405,13 +7415,13 @@ snapshots:
     dependencies:
       jquery: 3.6.0
 
-  semantic-ui-react@2.0.3(react-dom@17.0.2(react@17.0.2))(react@17.0.2):
+  semantic-ui-react@2.1.5(react-dom@17.0.2(react@17.0.2))(react@17.0.2):
     dependencies:
       '@babel/runtime': 7.29.20
-      '@fluentui/react-component-event-listener': 0.51.7(react-dom@17.0.2(react@17.0.2))(react@17.0.2)
-      '@fluentui/react-component-ref': 0.51.7(react-dom@17.0.2(react@17.0.2))(react@17.0.2)
+      '@fluentui/react-component-event-listener': 0.63.1(react-dom@17.0.2(react@17.0.2))(react@17.0.2)
+      '@fluentui/react-component-ref': 0.63.1(react-dom@17.0.2(react@17.0.2))(react@17.0.2)
       '@popperjs/core': 2.9.3
-      '@semantic-ui-react/event-stack': 3.1.2(react-dom@17.0.2(react@17.0.2))(react@17.0.2)
+      '@semantic-ui-react/event-stack': 3.1.3(react-dom@17.0.2(react@17.0.2))(react@17.0.2)
       clsx: 1.1.1
       keyboard-key: 1.1.0
       lodash: 4.18.1
@@ -7420,7 +7430,7 @@ snapshots:
       react: 17.0.2
       react-dom: 17.0.2(react@17.0.2)
       react-is: 17.0.2
-      react-popper: 2.2.5(@popperjs/core@2.9.3)(react@17.0.2)
+      react-popper: 2.3.0(@popperjs/core@2.9.3)(react-dom@17.0.2(react@17.0.2))(react@17.0.2)
       shallowequal: 1.1.0
 
   semver@6.3.2: {}

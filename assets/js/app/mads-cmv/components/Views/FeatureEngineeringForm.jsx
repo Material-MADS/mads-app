@@ -225,10 +225,8 @@ const FeatureEngineeringForm = (props) => {
     id,
   } = props;
 
-  const { views, dataset } = useSelector((state) => ({
-    views: state.views,
-    dataset: state.dataset,
-  }));
+  const views = useSelector((state) => state.views);
+  const dataset = useSelector((state) => state.dataset);
   const idCPC = views
     .filter((view) => view.name === 'FeatureAssignment')
     .map((view) => view.id);

@@ -21,7 +21,6 @@ WORKDIR /usr/src/app
 # The version must match "packageManager" in package.json.
 RUN npm install --global pnpm@12.30.1
 COPY ./package.json ./pnpm-lock.yaml ./pnpm-workspace.yaml /usr/src/app/
-COPY ./patches /usr/src/app/patches
 RUN pnpm install --frozen-lockfile --ignore-scripts
 
 COPY ./vite.config.mjs /usr/src/app/
