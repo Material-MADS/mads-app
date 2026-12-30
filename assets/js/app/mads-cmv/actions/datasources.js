@@ -104,13 +104,15 @@ export const selectDataSource = (id) => ({
 
 // Combined action creators
 //-------------------------------------------------------------------------------------------------
-export const fetchDataSourceContent = (id) => (dispatch) => {
+export const fetchDataSourceContent = (id) => (dispatch, getState) => {
   dispatch(requestDataSourceContent());
   return api.datasources
     .fetchDataSourceContent(id)
     .then((res) => res.json())
     .then((json) => {
       dispatch(receiveDataSourceContent(json));
+      // The user may have selected other data while this was loading
+      if (getState().dataSources.selectedDataSource !== id) return;
       dispatch(updateMainDataset(json));
     })
     .catch((err) => dispatch(getDataSourceContentFailure(err)));

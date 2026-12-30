@@ -8,7 +8,7 @@ import { DATASOURCES_SUCCESS, selectDataSource } from '../../actions';
 import { dataSources } from '../../reducers';
 import NodeGraph from './NodeGraphVis';
 
-const data = { linkList: [{ sn: 'Pt', tn: 'Ni', lw: 1 }] };
+const data = { linkList: [{ sn: 'Pt', tn: 'Ni', lw: 1 }], dataSource: 'a' };
 const options = {
   title: 'Graph',
   extent: { width: 300, height: 300 },
@@ -122,7 +122,7 @@ describe('NodeGraph', () => {
 
     // The user makes the chart again, from the new data.
     const linkList = [{ sn: 'Fe', tn: 'Co', lw: 1 }];
-    rerender(chart({ data: { linkList } }));
+    rerender(chart({ data: { linkList, dataSource: 'b' } }));
     wait();
     expect(nodes()).toEqual(['Fe', 'Co']);
     expect(container.textContent).toContain("Node Graph for 'Catalysts' data");
@@ -154,6 +154,39 @@ describe('NodeGraph', () => {
     expect(nodes()).toHaveLength(9);
     expect(nodes()).not.toContain('Pt');
     expect(container.textContent).not.toContain('Node Graph for');
+  });
+
+  it('shows the graph again when the user selects its data again', () => {
+    receive();
+    select('a');
+    const { container } = show();
+    wait();
+    select('b');
+    wait();
+    select('a');
+    wait();
+    expect(nodes()).toEqual(['Pt', 'Ni']);
+    expect(container.textContent).toContain("Node Graph for 'Alloys' data");
+  });
+
+  it('starts with the sample graph if other data is selected', () => {
+    receive();
+    select('b');
+    const { container } = show();
+    wait();
+    expect(nodes()).toHaveLength(9);
+    expect(container.textContent).not.toContain('Node Graph for');
+  });
+
+  it('shows links that do not say where they are from', () => {
+    receive();
+    select('b');
+    show();
+    wait();
+    cleanup();
+    render(chart({ data: { linkList: data.linkList } }));
+    wait();
+    expect(nodes()).toEqual(['Pt', 'Ni']);
   });
 
   it('keeps the title of the sample graph if the data changes at once', () => {

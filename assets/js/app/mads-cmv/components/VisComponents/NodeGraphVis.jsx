@@ -750,10 +750,15 @@ export default function NodeGraph({
   const selectedDataSource = useSelector(
     (state) => state.dataSources.selectedDataSource
   );
-  const shownDataSource = useRef(selectedDataSource);
   const dataSourceName = useDataSourceName();
+  // The links belong to the data source they were made from. Show the sample
+  // graph while another one is selected.
+  const linkList =
+    internalData.dataSource === undefined ||
+    internalData.dataSource == selectedDataSource
+      ? internalData.linkList
+      : undefined;
   const shownLinks = useRef(); // undefined for the sample graph
-  const outdatedLinks = useRef(); // made from a data source that is no longer selected
   const keyListeners = useRef();
   const [selectedAttr, setSelectedAttr] = useState({
     size: 20,
@@ -902,10 +907,7 @@ export default function NodeGraph({
 
   // Create the VizComp based on the incomming parameters
   const createChart = async () => {
-    const linkList =
-      internalData.linkList === outdatedLinks.current
-        ? undefined
-        : internalData.linkList;
+    if (g.current && shownLinks.current !== linkList) g.current.clear();
     shownLinks.current = linkList;
     $(rootNode.current).empty();
 
@@ -1370,27 +1372,13 @@ export default function NodeGraph({
     };
   }, []);
 
-  // The data of the chart belongs to the data source it was made with, so show
-  // the sample graph when the user selects another one.
-  useEffect(() => {
-    if (
-      shownDataSource.current &&
-      shownDataSource.current !== selectedDataSource
-    ) {
-      if (g.current) g.current.clear();
-      outdatedLinks.current = internalData.linkList;
-      createChart();
-    }
-    shownDataSource.current = selectedDataSource;
-  }, [selectedDataSource]);
-
   // The list of data sources may arrive after the chart was drawn
   useEffect(showDataSourceName, [dataSourceName]);
 
   // Recreate the chart if the data and settings change
   useEffect(() => {
     createChart();
-  }, [data, options, colorTags]);
+  }, [data, linkList, options, colorTags]);
 
   // Event handler for the toggle pinned/stable nodes button
   useEffect(() => {
