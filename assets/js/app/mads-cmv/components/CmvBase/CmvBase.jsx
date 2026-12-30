@@ -56,6 +56,7 @@ export default function CmvBase({
   views,
   actions,
   dataset,
+  selectedDataSource,
   selection,
   colorTags,
   userInfo,
@@ -191,6 +192,7 @@ export default function CmvBase({
           freeMobilityEnabled={mobilityEnabling}
           view={view}
           dataset={dataset}
+          selectedDataSource={selectedDataSource}
           selection={selection}
           colorTags={colorTags}
           removeView={actions.removeViewData}

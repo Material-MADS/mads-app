@@ -25,6 +25,7 @@ import { createLogger } from 'redux-logger';
 import * as workspaceActions from './actions/workspace';
 import App from './containers/MadsApp';
 import * as reducers from './reducers';
+import { nameDataSourceOfGraphs } from './operations/workspace';
 import generalSettings from '../../configSettings';
 import advisorApi from './advisorApi';
 import $ from 'jquery';
@@ -46,7 +47,7 @@ const appReducer = combineReducers(reducers);
 //-------------------------------------------------------------------------------------------------
 const rootReducer = (state, action) => {
   if (action.type === workspaceActions.WORKSPACE_STATE_RESET) {
-    const workspace = action.workspace.contents;
+    const workspace = nameDataSourceOfGraphs(action.workspace.contents);
     state = {
       ...state,
       colorTags: workspace.colorTags,

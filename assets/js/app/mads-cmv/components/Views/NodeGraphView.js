@@ -10,16 +10,13 @@
 // Notes: 'NodeGraph' is a network visualization component that displays an interactive node - link
 //        graph.
 // ------------------------------------------------------------------------------------------------
-// References: 3rd party lodash libs, Internal ViewWrapper & Form Utility Support,
+// References: Internal ViewWrapper & Form Utility Support,
 //             Internal NodeGraph & NodeGraphForm libs,
 =================================================================================================*/
 
 //-------------------------------------------------------------------------------------------------
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
-import _ from 'lodash';
-import { DataFrame } from 'pandas-js';
-
 import withCommandInterface from './ViewWrapper';
 import convertExtentValues from './FormUtils';
 
@@ -37,7 +34,8 @@ export default class NodeGraphView extends withCommandInterface(
 ) {
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
-    const { id, view, updateView, colorTags, actions, dataset } = this.props;
+    const { id, updateView, colorTags, dataset, selectedDataSource } =
+      this.props;
     if (dataset == undefined) {
       throw 'No data to work with';
     }
@@ -69,7 +67,7 @@ export default class NodeGraphView extends withCommandInterface(
       return newDataObj;
     });
 
-    newValues['data'] = { linkList: data };
+    newValues['data'] = { linkList: data, dataSource: selectedDataSource };
     newValues = convertExtentValues(newValues);
 
     // actions.sendRequestViewUpdate(view, newValues,  newValues["data"]);
