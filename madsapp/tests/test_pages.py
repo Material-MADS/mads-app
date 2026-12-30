@@ -128,6 +128,24 @@ class PageSmokeTests(SmokeTestCase):
                     response = self.client.get(reverse(name, kwargs=missing))
                     self.assertEqual(response.status_code, 404)
 
+    def test_settings_pages_lead_back_without_saving(self):
+        self.login_as(OWNER)
+        for item, edit, detail in [
+            (
+                self.datasource,
+                "datamanagement:datasource-update",
+                "datamanagement:datasource-detail",
+            ),
+            (self.workspace, "analysis:workspace-update", "analysis:workspace-detail"),
+            (self.pmodel, "prediction:model-update", "prediction:model-detail"),
+        ]:
+            with self.subTest(page=edit):
+                response = self.client.get(reverse(edit, kwargs={"id": item.id}))
+                url = reverse(detail, kwargs={"id": item.id})
+                self.assertContains(
+                    response, f'<a class="ui button" href="{url}">Cancel</a>', html=True
+                )
+
     def test_api_docs_page_is_gone(self):
         # DRF removed CoreAPI, which built this page, in 3.17 (#202).
         self.client.force_login(self.owner)
