@@ -29,6 +29,7 @@ import * as loadingActions from './loading';
 export const ADD_VIEW = 'ADD_VIEW';
 export const REMOVE_VIEW = 'REMOVE_VIEW';
 export const UPDATE_VIEW = 'UPDATE_VIEW';
+export const UPDATE_LAYOUT = 'UPDATE_LAYOUT';
 
 export const VIEW_UPDATE_REMOTE_REQUEST = 'VIEW_UPDATE_REMOTE_REQUEST';
 export const VIEW_UPDATE_REMOTE_SUCCESS = 'VIEW_UPDATE_REMOTE_SUCCESS';
@@ -62,6 +63,15 @@ export const updateView = (id, settings) => {
 //-------------------------------------------------------------------------------------------------
 
 //-------------------------------------------------------------------------------------------------
+// The layout is a list of positions from react-grid-layout; "i" is the ID of the view.
+//-------------------------------------------------------------------------------------------------
+export const updateLayout = (layout) => ({
+  type: UPDATE_LAYOUT,
+  layout,
+});
+//-------------------------------------------------------------------------------------------------
+
+//-------------------------------------------------------------------------------------------------
 export const requestViewUpdateRemote = (id, view) => {
   return {
     type: VIEW_UPDATE_REMOTE_REQUEST,
@@ -89,14 +99,23 @@ export const requestViewUpdateRemoteFailure = (error) => ({
 //-------------------------------------------------------------------------------------------------
 
 //-------------------------------------------------------------------------------------------------
+// Stores the settings of the view and calculates its data with them.
+//-------------------------------------------------------------------------------------------------
 export const sendRequestViewUpdate = (view, values, data) => (dispatch) => {
+  dispatch(updateView(view.id, values));
+  return dispatch(requestViewData(view, values, data));
+};
+//-------------------------------------------------------------------------------------------------
+
+//-------------------------------------------------------------------------------------------------
+// Calculates the data of the view with these values, but does not store them as its settings.
+//-------------------------------------------------------------------------------------------------
+export const requestViewData = (view, values, data) => (dispatch) => {
   dispatch(requestViewUpdateRemote());
-  view.settings = values;
-  dispatch(updateView(values));
   dispatch(loadingActions.setLoadingState(true));
 
   return api.views
-    .sendRequestViewUpdate(view, data)
+    .sendRequestViewUpdate({ ...view, settings: values }, data)
     .then((res) => {
       dispatch(receiveViewUpdateRemote(res.data));
       dispatch(datasetActions.addDatasetView(view.id, res.data));

@@ -69,7 +69,7 @@ export default function ASE({ data, options, id, actions }) {
         options: { ...internalOptions },
       },
     };
-    actions.sendRequestViewUpdate(view, newValues, data);
+    actions.requestViewData(view, newValues, data);
   }
 
   // Initiation of the VizComp

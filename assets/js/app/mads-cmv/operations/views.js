@@ -16,16 +16,14 @@
 //-------------------------------------------------------------------------------------------------
 // Available model Operations
 //-------------------------------------------------------------------------------------------------
-const getUpdatedViewsState = (state, id, settings) => {
-  const newState = [...state];
+const getUpdatedViewsState = (state, id, settings) =>
+  state.map((view) => (view.id === id ? { ...view, settings } : view));
 
-  const target = newState.find((v) => v.id === id);
-  if (target) {
-    target.settings = settings;
-  }
-
-  return newState;
-};
+const getMovedViewsState = (state, layout) =>
+  state.map((view) => ({
+    ...view,
+    rgl: layout.find((item) => item.i === String(view.id)),
+  }));
 //-------------------------------------------------------------------------------------------------
 
-export default { getUpdatedViewsState };
+export default { getUpdatedViewsState, getMovedViewsState };
