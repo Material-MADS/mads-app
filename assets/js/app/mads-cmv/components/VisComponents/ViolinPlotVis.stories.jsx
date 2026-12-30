@@ -19,7 +19,6 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
-import { storiesOf } from '@storybook/react';
 
 import _ from 'lodash';
 
@@ -2529,19 +2528,32 @@ const options4 = {
 //-------------------------------------------------------------------------------------------------
 // Adding the various stories configured above to the storybook environment.
 //-------------------------------------------------------------------------------------------------
-const stories = storiesOf('Violin Plot', module);
-stories
-  .add('...empty', () => <ViolinPlotVis />)
-  .add('...Single Basic Violin', () => (
-    <ViolinPlotVis data={data} options={options} />
-  ))
-  .add('...Multiple Violins', () => (
-    <ViolinPlotVis data={data} options={options2} />
-  ))
-  .add('...Grouped Multiple Violins', () => (
-    <ViolinPlotVis data={data} options={options3} />
-  ))
-  .add('...Split Grouped Multiple Violins', () => (
-    <ViolinPlotVis data={data} options={options4} />
-  ));
+export default {
+  title: 'Violin Plot',
+};
+
+export const Empty = {
+  name: '...empty',
+  render: () => <ViolinPlotVis />,
+};
+
+export const SingleBasicViolin = {
+  name: '...Single Basic Violin',
+  render: () => <ViolinPlotVis data={data} options={options} />,
+};
+
+export const MultipleViolins = {
+  name: '...Multiple Violins',
+  render: () => <ViolinPlotVis data={data} options={options2} />,
+};
+
+export const GroupedMultipleViolins = {
+  name: '...Grouped Multiple Violins',
+  render: () => <ViolinPlotVis data={data} options={options3} />,
+};
+
+export const SplitGroupedMultipleViolins = {
+  name: '...Split Grouped Multiple Violins',
+  render: () => <ViolinPlotVis data={data} options={options4} />,
+};
 //-------------------------------------------------------------------------------------------------

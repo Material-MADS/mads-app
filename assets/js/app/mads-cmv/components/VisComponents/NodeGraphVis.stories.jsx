@@ -18,7 +18,6 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
-import { storiesOf } from '@storybook/react';
 
 import NodeGraph from './NodeGraphVis';
 
@@ -34,6 +33,12 @@ import NodeGraph from './NodeGraphVis';
 //-------------------------------------------------------------------------------------------------
 // Adding the various stories configured above to the storybook environment.
 //-------------------------------------------------------------------------------------------------
-const stories = storiesOf('NodeGraph', module);
-stories.add('...Super Simple Basic', () => <NodeGraph />);
+export default {
+  title: 'NodeGraph',
+};
+
+export const SuperSimpleBasic = {
+  name: '...Super Simple Basic',
+  render: () => <NodeGraph id="1" />,
+};
 //-------------------------------------------------------------------------------------------------

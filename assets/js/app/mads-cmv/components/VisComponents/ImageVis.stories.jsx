@@ -18,7 +18,6 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
-import { storiesOf } from '@storybook/react';
 
 import localTestImg from './testdata/DoD.jpg';
 
@@ -143,16 +142,33 @@ const IVDPack = getImageViewDataPack();
 //-------------------------------------------------------------------------------------------------
 // Adding the various stories configured above to the storybook environment.
 //-------------------------------------------------------------------------------------------------
-const stories = storiesOf('ImageView', module);
-stories
-  .add('...empty', () => <ImageView />)
-  .add('...with small base64 image data', () => (
-    <ImageView data={testData} options={testOptions} />
-  ))
-  .add('...with medium local file image', () => (
-    <ImageView data={localFileData} options={localFileOptions} />
-  ))
-  .add('...with large online file image', () => (
-    <ImageView data={IVDPack.data} options={IVDPack.options} />
-  ));
+export default {
+  title: 'ImageView',
+  // The data for the stories of CustomVC
+  excludeStories: /^get/,
+};
+
+export const Empty = {
+  name: '...empty',
+  render: () => <ImageView id="1" />,
+};
+
+export const WithSmallBase64ImageData = {
+  name: '...with small base64 image data',
+  render: () => <ImageView id="2" data={testData} options={testOptions} />,
+};
+
+export const WithMediumLocalFileImage = {
+  name: '...with medium local file image',
+  render: () => (
+    <ImageView id="3" data={localFileData} options={localFileOptions} />
+  ),
+};
+
+export const WithLargeOnlineFileImage = {
+  name: '...with large online file image',
+  render: () => (
+    <ImageView id="4" data={IVDPack.data} options={IVDPack.options} />
+  ),
+};
 //-------------------------------------------------------------------------------------------------

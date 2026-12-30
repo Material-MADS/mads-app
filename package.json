@@ -14,8 +14,9 @@
     "format": "oxfmt assets/js e2e .storybook \"*.{js,mjs}\"",
     "format:check": "oxfmt --check assets/js e2e .storybook \"*.{js,mjs}\"",
     "coverage": "vitest run --coverage",
-    "storybook": "start-storybook -p 9001 -c .storybook -s ./assets/vendors",
-    "build-storybook": "build-storybook -c .storybook"
+    "storybook": "storybook dev -p 9001",
+    "build-storybook": "storybook build",
+    "test:storybook": "pnpm -C e2e exec playwright test -c storybook.config.js"
   },
   "dependencies": {
     "3dmol": "3.0.0",
@@ -63,27 +64,17 @@
     "vivagraphjs": "^0.12.0"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.21",
-    "@babel/plugin-proposal-class-properties": "^7.14.5",
-    "@babel/plugin-transform-runtime": "^7.14.5",
-    "@babel/preset-env": "^7.14.7",
-    "@babel/preset-react": "7.14.5",
-    "@storybook/addon-actions": "^6.3.2",
-    "@storybook/addon-controls": "^6.3.2",
-    "@storybook/addon-docs": "^6.3.2",
-    "@storybook/addon-postcss": "^2.0.0",
-    "@storybook/react": "^v6.3.2",
+    "@storybook/react-vite": "10.6.11",
     "@testing-library/react": "^12.0.0",
     "@vitejs/plugin-react": "6.3.1",
     "@vitest/coverage-v8": "5.1.2",
-    "ajv": "^8.20.0",
     "autoprefixer": "^10.2.6",
-    "babel-loader": "^8.2.2",
     "jsdom": "31.3.0",
     "oxfmt": "0.85.0",
     "oxlint": "1.100.0",
     "oxlint-plugin-eslint": "1.100.0",
     "postcss": "^8.5.35",
+    "storybook": "10.6.11",
     "vite": "8.4.4",
     "vitest": "5.1.2"
   },

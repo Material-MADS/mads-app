@@ -20,8 +20,7 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
-import { storiesOf } from '@storybook/react';
-import { action } from '@storybook/addon-actions';
+import { action } from 'storybook/actions';
 
 import ParCoordsPlot from './ParCoordsVis';
 import ColorTag from '../../models/ColorTag';
@@ -49,32 +48,59 @@ const foods = [
 //-------------------------------------------------------------------------------------------------
 // Adding the various stories configured above to the storybook environment.
 //-------------------------------------------------------------------------------------------------
-const stories = storiesOf('ParCoord', module);
-stories
-  .add('empty bar chart', () => <ParCoordsPlot />)
-  .add('with simple data', () => <ParCoordsPlot data={foods} />)
-  .add('with extent', () => (
+export default {
+  title: 'ParCoord',
+};
+
+export const EmptyBarChart = {
+  name: 'empty bar chart',
+  render: () => <ParCoordsPlot id="1" />,
+};
+
+export const WithSimpleData = {
+  name: 'with simple data',
+  render: () => <ParCoordsPlot id="2" data={foods} />,
+};
+
+export const WithExtent = {
+  name: 'with extent',
+  render: () => (
     <ParCoordsPlot
+      id="3"
       data={foods}
       options={{ extent: { width: 1000, height: 400 } }}
       onSelectedIndicesChange={action('selected_change')}
     />
-  ))
-  .add('with axes', () => (
-    <ParCoordsPlot data={foods} axes={['name', 'protein']} />
-  ))
-  .add('with ColorTags', () => {
+  ),
+};
+
+export const WithAxes = {
+  name: 'with axes',
+  render: () => (
+    <ParCoordsPlot id="4" data={foods} axes={['name', 'protein']} />
+  ),
+};
+
+export const WithColorTags = {
+  name: 'with ColorTags',
+  render: () => {
     const cTag = new ColorTag({
       color: 'red',
       itemIndices: [0, 1, 2],
     });
-    return <ParCoordsPlot data={foods} colorTags={[cTag]} />;
-  })
-  .add('with selection', () => (
+    return <ParCoordsPlot id="5" data={foods} colorTags={[cTag]} />;
+  },
+};
+
+export const WithSelection = {
+  name: 'with selection',
+  render: () => (
     <ParCoordsPlot
+      id="6"
       data={foods}
       selectedIndices={[0, 1, 2]}
       onSelectedIndicesChange={action('selected_change')}
     />
-  ));
+  ),
+};
 //-------------------------------------------------------------------------------------------------

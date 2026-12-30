@@ -19,8 +19,7 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
-import { storiesOf } from '@storybook/react';
-import { action } from '@storybook/addon-actions';
+import { action } from 'storybook/actions';
 
 import Table from './TableVis';
 import ColorTag from '../../models/ColorTag';
@@ -33,43 +32,72 @@ import bData from './testdata/response-ex';
 //-------------------------------------------------------------------------------------------------
 // Adding the various stories configured above to the storybook environment.
 //-------------------------------------------------------------------------------------------------
-const stories = storiesOf('Table', module);
-stories
-  .add('empty table', () => <Table />)
-  .add('with data', () => (
+export default {
+  title: 'Table',
+};
+
+export const EmptyTable = {
+  name: 'empty table',
+  render: () => <Table />,
+};
+
+export const WithData = {
+  name: 'with data',
+  render: () => (
     <Table data={data} onSelectedIndicesChange={action('selected_change')} />
-  ))
-  .add('with bigger data', () => (
+  ),
+};
+
+export const WithBiggerData = {
+  name: 'with bigger data',
+  render: () => (
     <Table
       data={bData.data}
       onSelectedIndicesChange={action('selected_change')}
     />
-  ))
-  .add('with selection', () => (
+  ),
+};
+
+export const WithSelection = {
+  name: 'with selection',
+  render: () => (
     <Table
       data={bData.data}
       selectedIndices={[0, 1, 2]}
       onSelectedIndicesChange={action('selected_change')}
     />
-  ))
-  .add('with extent', () => (
+  ),
+};
+
+export const WithExtent = {
+  name: 'with extent',
+  render: () => (
     <Table
       data={bData.data}
       options={{ extent: { width: 400, height: 400 } }}
       onSelectedIndicesChange={action('selected_change')}
     />
-  ))
-  .add('with ColorTags', () => {
+  ),
+};
+
+export const WithColorTags = {
+  name: 'with ColorTags',
+  render: () => {
     const cTag = new ColorTag({
       color: 'red',
       itemIndices: [49, 16, 45, 47, 20, 11, 4, 13, 12, 14, 38, 27, 23, 51, 33],
     });
     return <Table data={bData.data} colorTags={[cTag]} />;
-  })
-  .add('with columns', () => (
+  },
+};
+
+export const WithColumns = {
+  name: 'with columns',
+  render: () => (
     <Table
       data={bData.data}
       columns={['Formation Energy (eV)', 'Band Gap (eV)', 'Volume']}
     />
-  ));
+  ),
+};
 //-------------------------------------------------------------------------------------------------

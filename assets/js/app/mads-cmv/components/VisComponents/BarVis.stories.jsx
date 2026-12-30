@@ -20,8 +20,7 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
-import { storiesOf } from '@storybook/react';
-import { action } from '@storybook/addon-actions';
+import { action } from 'storybook/actions';
 
 import BarChart from './BarVis';
 
@@ -179,34 +178,56 @@ const cfMappings = { dimension: 'dimension', measures: ['measures'] };
 //-------------------------------------------------------------------------------------------------
 // Adding the various stories configured above to the storybook environment.
 //-------------------------------------------------------------------------------------------------
-const stories = storiesOf('BarChart', module);
-stories
-  .add('empty bar chart', () => <BarChart />)
-  .add('with simple data specified with x axis', () => (
+export default {
+  title: 'BarChart',
+  // The data for the stories of CustomVC
+  excludeStories: /^get/,
+};
+
+export const EmptyBarChart = {
+  name: 'empty bar chart',
+  render: () => <BarChart />,
+};
+
+export const WithSimpleDataSpecifiedWithXAxis = {
+  name: 'with simple data specified with x axis',
+  render: () => (
     <BarChart
       data={barChartDataPack.data}
       mappings={barChartDataPack.mappings}
       options={barChartDataPack.options}
       onSelectedIndicesChange={barChartDataPack.onSelectedIndicesChange}
     />
-  ))
-  .add('same as above with transposed data', () => (
+  ),
+};
+
+export const SameAsAboveWithTransposedData = {
+  name: 'same as above with transposed data',
+  render: () => (
     <BarChart
       data={barChartDataPackTransposed.data}
       mappings={barChartDataPackTransposed.mappings}
       options={barChartDataPackTransposed.options}
       // onSelectedIndicesChange = { barChartDataPackTransposed.onSelectedIndicesChange }
     />
-  ))
-  .add('with simple data specified with x axis (2 measures)', () => (
+  ),
+};
+
+export const WithSimpleDataSpecifiedWithXAxis2Measures = {
+  name: 'with simple data specified with x axis (2 measures)',
+  render: () => (
     <BarChart
       data={barChartDataPack.data}
       mappings={{ dimension: 'fruits', measures: ['2015', '2016'] }}
       options={{ legendLocation: 'top_left' }}
       onSelectedIndicesChange={action('selected_change')}
     />
-  ))
-  .add('with simple data specified with x axis (4 measures)', () => (
+  ),
+};
+
+export const WithSimpleDataSpecifiedWithXAxis4Measures = {
+  name: 'with simple data specified with x axis (4 measures)',
+  render: () => (
     <BarChart
       data={data02}
       mappings={{
@@ -216,8 +237,12 @@ stories
       options={{ legendLocation: 'top_left' }}
       onSelectedIndicesChange={action('selected_change')}
     />
-  ))
-  .add('with simple data (features)', () => (
+  ),
+};
+
+export const WithSimpleDataFeatures = {
+  name: 'with simple data (features)',
+  render: () => (
     <BarChart
       data={data03}
       mappings={{ dimension: 'features', measures: ['importance'] }}
@@ -229,8 +254,12 @@ stories
       }}
       onSelectedIndicesChange={action('selected_change')}
     />
-  ))
-  .add('with simple data (features2)', () => (
+  ),
+};
+
+export const WithSimpleDataFeatures2 = {
+  name: 'with simple data (features2)',
+  render: () => (
     <BarChart
       data={data04}
       mappings={{ dimension: 'features', measures: ['importance'] }}
@@ -242,8 +271,12 @@ stories
       }}
       onSelectedIndicesChange={action('selected_change')}
     />
-  ))
-  .add('with simple data (features2) with barColor', () => (
+  ),
+};
+
+export const WithSimpleDataFeatures2WithBarColor = {
+  name: 'with simple data (features2) with barColor',
+  render: () => (
     <BarChart
       data={data04}
       mappings={{ dimension: 'features', measures: ['importance'] }}
@@ -256,8 +289,12 @@ stories
       }}
       onSelectedIndicesChange={action('selected_change')}
     />
-  ))
-  .add('with large file filled with many values', () => (
+  ),
+};
+
+export const WithLargeFileFilledWithManyValues = {
+  name: 'with large file filled with many values',
+  render: () => (
     <BarChart
       data={cfData}
       mappings={cfMappings}
@@ -269,5 +306,6 @@ stories
       }}
       onSelectedIndicesChange={action('selected_change')}
     />
-  ));
+  ),
+};
 //-------------------------------------------------------------------------------------------------

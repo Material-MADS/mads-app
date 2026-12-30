@@ -37,6 +37,9 @@ npm-debug.log
 # Frontend build (Vite)
 /assets/bundles/*
 
+# Storybook build
+/storybook-static/
+
 # General
 /venv/
 /env/

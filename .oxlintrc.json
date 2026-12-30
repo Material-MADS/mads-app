@@ -17,7 +17,7 @@
       "error",
       {
         "patterns": [
-          {"group":["@storybook/*"],"message":"Import Storybook only in *.stories.js files."},
+          {"group":["storybook","storybook/*","@storybook/*"],"message":"Import Storybook only in *.stories.js files."},
           {"group":["postcss","postcss-*"],"message":"postcss is a build tool; the app must not import it."}
         ]
       }
@@ -96,7 +96,6 @@
   "overrides": [
     {
       "files": ["**/*.stories.js", "**/*.stories.jsx"],
-      "globals": { "module": "readonly" },
       "rules": { "no-restricted-imports": "off" }
     }
   ]

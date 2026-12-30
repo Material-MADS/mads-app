@@ -18,7 +18,6 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
-import { storiesOf } from '@storybook/react';
 
 import FeatureEngineering from './FeatureEngineeringVis';
 //-------------------------------------------------------------------------------------------------
@@ -33,16 +32,26 @@ import FeatureEngineering from './FeatureEngineeringVis';
 //-------------------------------------------------------------------------------------------------
 // Adding the various stories configured above to the storybook environment.
 //-------------------------------------------------------------------------------------------------
-const stories = storiesOf('FeatureEngineering', module);
-stories
-  .add('...Empty', () => <FeatureEngineering />)
-  .add('...With Something', () => (
+export default {
+  title: 'FeatureEngineering',
+};
+
+export const Empty = {
+  name: '...Empty',
+  render: () => <FeatureEngineering id="1" />,
+};
+
+export const WithSomething = {
+  name: '...With Something',
+  render: () => (
     <FeatureEngineering
+      id="2"
       data={{}}
       options={{
         something: 'Something',
         anotherThing: 7,
       }}
     />
-  ));
+  ),
+};
 //-------------------------------------------------------------------------------------------------

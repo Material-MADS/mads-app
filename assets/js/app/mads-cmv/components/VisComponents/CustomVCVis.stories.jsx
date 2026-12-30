@@ -23,7 +23,6 @@ import React from 'react';
 
 // Storybook libraries
 //---------------------------------------------
-import { storiesOf } from '@storybook/react';
 
 // Main Base Visual Component
 //----------------------------
@@ -113,63 +112,106 @@ scatter3DDataPack.options['VisComp'] = 'Scatter3D';
 //-------------------------------------------------------------------------------------------------
 // Adding the various stories configured above to the storybook environment.
 //-------------------------------------------------------------------------------------------------
-const stories = storiesOf('CustomVC', module);
-stories
-  .add('...empty', () => <CustomVC />)
-  .add('...PieChart Example', () => (
+export default {
+  title: 'CustomVC',
+};
+
+export const Empty = {
+  name: '...empty',
+  render: () => <CustomVC />,
+};
+
+export const PieChartExample = {
+  name: '...PieChart Example',
+  render: () => (
     <CustomVC
       data={pieDataPack.data}
       mappings={pieDataPack.mappings}
       options={pieDataPack.options}
     />
-  ))
-  .add('...BarChart Example', () => (
+  ),
+};
+
+export const BarChartExample = {
+  name: '...BarChart Example',
+  render: () => (
     <CustomVC
       data={barChartDataPack.data}
       mappings={barChartDataPack.mappings}
       options={barChartDataPack.options}
       onSelectedIndicesChange={barChartDataPack.onSelectedIndicesChange}
     />
-  ))
-  .add('...LineChart Example', () => (
+  ),
+};
+
+export const LineChartExample = {
+  name: '...LineChart Example',
+  render: () => (
     <CustomVC
       data={lineChartDataPack.data}
       options={lineChartDataPack.options}
     />
-  ))
-  .add('...HeatMap Example', () => (
+  ),
+};
+
+export const HeatMapExample = {
+  name: '...HeatMap Example',
+  render: () => (
     <CustomVC data={heatMapDataPack.data} options={heatMapDataPack.options} />
-  ))
-  .add('...ImageView Example', () => (
+  ),
+};
+
+export const ImageViewExample = {
+  name: '...ImageView Example',
+  render: () => (
     <CustomVC
       data={imageViewDataPack.data}
       options={imageViewDataPack.options}
     />
-  ))
-  .add('...Molecule3D Example', () => (
+  ),
+};
+
+export const Molecule3DExample = {
+  name: '...Molecule3D Example',
+  render: () => (
     <CustomVC data={mol3DDataPack.data} options={mol3DDataPack['options']} />
-  ))
-  .add('...Periodic Table Example', () => (
-    <CustomVC options={periodicTableElementDataPack.options} />
-  ))
-  .add('...QuadBarChart Example', () => (
+  ),
+};
+
+export const PeriodicTableExample = {
+  name: '...Periodic Table Example',
+  render: () => <CustomVC options={periodicTableElementDataPack.options} />,
+};
+
+export const QuadBarChartExample = {
+  name: '...QuadBarChart Example',
+  render: () => (
     <CustomVC
       data={quadBarDataPack.data}
       mappings={quadBarDataPack.mappings}
       options={quadBarDataPack.options}
     />
-  ))
-  .add('...Scatter Example', () => (
+  ),
+};
+
+export const ScatterExample = {
+  name: '...Scatter Example',
+  render: () => (
     <CustomVC
       data={scatterDataPack.data}
       mappings={scatterDataPack.mappings}
       options={scatterDataPack.options}
     />
-  ))
-  .add('...Scatter3D Example', () => (
+  ),
+};
+
+export const Scatter3DExample = {
+  name: '...Scatter3D Example',
+  render: () => (
     <CustomVC
       data={scatter3DDataPack.data}
       options={scatter3DDataPack.options}
     />
-  ));
+  ),
+};
 //-------------------------------------------------------------------------------------------------

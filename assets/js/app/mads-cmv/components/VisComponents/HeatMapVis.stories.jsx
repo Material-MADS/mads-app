@@ -18,8 +18,7 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
-import { storiesOf } from '@storybook/react';
-import { action } from '@storybook/addon-actions';
+import { action } from 'storybook/actions';
 
 import * as jz from 'jeezy';
 import * as chroma from 'chroma-js';
@@ -131,7 +130,6 @@ const SFSDPack = getHeatMapDataPack(sampleFileData);
 // Chemical File Sample Data
 //=========================================
 import chemData from './testdata/chem';
-import { check } from 'prettier';
 const cData = { xData: [], yData: [], heatVal: [] };
 chemData.data.forEach((item) => {
   cData.xData.push(item.Temperature + '');
@@ -229,21 +227,40 @@ const pcOptions = {
 //-------------------------------------------------------------------------------------------------
 // Adding the various stories configured above to the storybook environment.
 //-------------------------------------------------------------------------------------------------
-const stories = storiesOf('HeatMap', module);
-stories
-  .add('...empty', () => <HeatMap />)
-  .add('...with small data', () => (
+export default {
+  title: 'HeatMap',
+  // The data for the stories of CustomVC
+  excludeStories: /^get/,
+};
+
+export const Empty = {
+  name: '...empty',
+  render: () => <HeatMap />,
+};
+
+export const WithSmallData = {
+  name: '...with small data',
+  render: () => (
     <HeatMap
       data={osData}
       mappings={{ xData: 'season', yData: 'time', heatVal: 'temp' }}
       options={osOptions}
     />
-  ))
-  .add('...with file data', () => (
-    <HeatMap data={SFSDPack.data} options={SFSDPack.options} />
-  ))
-  .add('...with chem data', () => <HeatMap data={cData} options={cOptions} />)
-  .add('...Pairwise Correlation Matrix', () => (
-    <HeatMap data={pcData} options={pcOptions} />
-  ));
+  ),
+};
+
+export const WithFileData = {
+  name: '...with file data',
+  render: () => <HeatMap data={SFSDPack.data} options={SFSDPack.options} />,
+};
+
+export const WithChemData = {
+  name: '...with chem data',
+  render: () => <HeatMap data={cData} options={cOptions} />,
+};
+
+export const PairwiseCorrelationMatrix = {
+  name: '...Pairwise Correlation Matrix',
+  render: () => <HeatMap data={pcData} options={pcOptions} />,
+};
 //-------------------------------------------------------------------------------------------------

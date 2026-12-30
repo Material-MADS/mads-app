@@ -18,7 +18,6 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
-import { storiesOf } from '@storybook/react';
 
 import TensorFlow from './TensorFlowVis';
 
@@ -34,25 +33,40 @@ import TensorFlow from './TensorFlowVis';
 //-------------------------------------------------------------------------------------------------
 // Adding the various stories configured above to the storybook environment.
 //-------------------------------------------------------------------------------------------------
-const stories = storiesOf('TensorFlow', module);
-stories
-  .add('...Empty', () => <TensorFlow />)
-  .add('...WebCam Object Detection', () => (
+export default {
+  title: 'TensorFlow',
+};
+
+export const Empty = {
+  name: '...Empty',
+  render: () => <TensorFlow id="1" />,
+};
+
+export const WebCamObjectDetection = {
+  name: '...WebCam Object Detection',
+  render: () => (
     <TensorFlow
+      id="2"
       options={{
         tfMode: 'WebCam Object Detection',
         modeArgs: { arg1: 2 },
       }}
     />
-  ))
-  .add('...Image Classification', () => (
+  ),
+};
+
+export const ImageClassification = {
+  name: '...Image Classification',
+  render: () => (
     <TensorFlow
+      id="3"
       options={{
         tfMode: 'Image Classification',
         modeArgs: { arg1: 'Dog Breeds' },
       }}
     />
-  ));
+  ),
+};
 // .add('...with medium local file image', () => (
 //   <ImageView
 //     data = { localFileData }

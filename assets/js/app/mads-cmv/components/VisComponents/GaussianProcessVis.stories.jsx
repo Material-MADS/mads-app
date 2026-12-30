@@ -20,7 +20,6 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
-import { storiesOf } from '@storybook/react';
 import _ from 'lodash';
 import GaussianProcess from './GaussianProcessVis';
 
@@ -125,6 +124,12 @@ import GaussianProcess from './GaussianProcessVis';
 //-------------------------------------------------------------------------------------------------
 // Adding the various stories configured above to the storybook environment.
 //-------------------------------------------------------------------------------------------------
-const stories = storiesOf('GaussianProcess', module);
-stories.add('...empty', () => <GaussianProcess />);
+export default {
+  title: 'GaussianProcess',
+};
+
+export const Empty = {
+  name: '...empty',
+  render: () => <GaussianProcess />,
+};
 //-------------------------------------------------------------------------------------------------

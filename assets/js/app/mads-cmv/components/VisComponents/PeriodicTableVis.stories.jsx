@@ -19,7 +19,6 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
-import { storiesOf } from '@storybook/react';
 
 import PeriodicTable from './PeriodicTableVis';
 
@@ -28,6 +27,12 @@ import PeriodicTable from './PeriodicTableVis';
 //-------------------------------------------------------------------------------------------------
 // Adding the story configured above to the storybook environment.
 //-------------------------------------------------------------------------------------------------
-const stories = storiesOf('PeriodicTable', module);
-stories.add('...standard', () => <PeriodicTable />);
+export default {
+  title: 'PeriodicTable',
+};
+
+export const Standard = {
+  name: '...standard',
+  render: () => <PeriodicTable />,
+};
 //-------------------------------------------------------------------------------------------------

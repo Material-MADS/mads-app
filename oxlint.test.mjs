@@ -87,6 +87,7 @@ const CASES = [
   ],
   // Tools that must not end up in the app
   ['g.js', "import '@storybook/react';", 'no-restricted-imports'],
+  ['v.js', "import 'storybook/actions';", 'no-restricted-imports'],
   ['h.js', "import 'postcss-x';", 'no-restricted-imports'],
   ['i.js', 'export default () => missing();', 'no-undef'],
   ['j.jsx', 'export default () => <Missing />;', 'jsx-no-undef'],
@@ -109,7 +110,7 @@ const ALLOWED = [
     'ok-d.js',
     "import { html, sanitizeHtml } from './safeHtml'; export default (x) => { $('#a').html(html`<b>${x}</b>`); $('#a').html(sanitizeHtml(x)); };",
   ],
-  ['ok-b.stories.jsx', "import '@storybook/react'; module.hot.accept();"],
+  ['ok-b.stories.jsx', "import 'storybook/actions';"],
 ];
 
 const root = import.meta.dirname;

@@ -17,7 +17,6 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
-import { storiesOf } from '@storybook/react';
 
 import Cadsies from './CadsiesVis';
 
@@ -79,9 +78,22 @@ const options2 = {
 //-------------------------------------------------------------------------------------------------
 // Adding the various stories configured above to the storybook environment.
 //-------------------------------------------------------------------------------------------------
-const stories = storiesOf('Cadsies', module);
-stories
-  .add('...Empty', () => <Cadsies />)
-  .add('...With a few Cadsies', () => <Cadsies data={data} options={options} />)
-  .add('...With demo data', () => <Cadsies options={options2} />);
+export default {
+  title: 'Cadsies',
+};
+
+export const Empty = {
+  name: '...Empty',
+  render: () => <Cadsies id="1" />,
+};
+
+export const WithAFewCadsies = {
+  name: '...With a few Cadsies',
+  render: () => <Cadsies id="2" data={data} options={options} />,
+};
+
+export const WithDemoData = {
+  name: '...With demo data',
+  render: () => <Cadsies id="3" options={options2} />,
+};
 //-------------------------------------------------------------------------------------------------

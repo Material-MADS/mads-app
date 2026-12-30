@@ -19,7 +19,6 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
-import { storiesOf } from '@storybook/react';
 
 import _ from 'lodash';
 
@@ -42,10 +41,17 @@ const theOptions = {};
 //-------------------------------------------------------------------------------------------------
 // Adding the various stories configured above to the storybook environment.
 //-------------------------------------------------------------------------------------------------
-const stories = storiesOf('GapMinder', module);
-stories
-  .add('...empty', () => <GapMinder />)
-  .add('...with file data', () => (
-    <GapMinder data={theData} options={theOptions} />
-  ));
+export default {
+  title: 'GapMinder',
+};
+
+export const Empty = {
+  name: '...empty',
+  render: () => <GapMinder />,
+};
+
+export const WithFileData = {
+  name: '...with file data',
+  render: () => <GapMinder data={theData} options={theOptions} />,
+};
 //-------------------------------------------------------------------------------------------------
