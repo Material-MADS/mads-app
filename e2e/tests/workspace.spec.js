@@ -75,6 +75,52 @@ test('a histogram is calculated on the server, saved and restored', async ({
   });
 });
 
+test('leaving a workspace with changes that are not saved asks first', async ({
+  userPage: page,
+}) => {
+  const workspace = new WorkspacePage(page);
+  const setting = page.getByRole('button', { name: 'Setting', exact: true });
+  // Stays on the page when "stay", and leaves it otherwise.
+  let stay = true;
+  let questions = 0;
+  page.on('dialog', async (dialog) => {
+    expect(dialog.type()).toBe('beforeunload');
+    questions += 1;
+    if (stay) await dialog.dismiss();
+    else await dialog.accept();
+  });
+
+  await workspace.openNew();
+  await workspace.selectDataSource(DATA_SOURCE);
+  await workspace.addView('Table');
+  await workspace.save(`E2E ${randomUUID()}`);
+  const url = page.url();
+
+  await test.step('no question after saving, and Cancel leads back', async () => {
+    await setting.click();
+    await expect(page).toHaveURL(`${url}edit/`);
+    await page.getByRole('link', { name: 'Cancel' }).click();
+    await expect(page).toHaveURL(url);
+    await expect(workspace.views).toHaveCount(1);
+    expect(questions).toBe(0);
+  });
+
+  await test.step('a question when a view was added', async () => {
+    await workspace.addView('Scatter');
+    await setting.click();
+    await expect.poll(() => questions).toBe(1);
+    await expect(page).toHaveURL(url);
+    await expect(workspace.views).toHaveCount(2);
+  });
+
+  await test.step('leaving anyway', async () => {
+    stay = false;
+    await setting.click();
+    await expect(page).toHaveURL(`${url}edit/`);
+    expect(questions).toBe(2);
+  });
+});
+
 // Workspaces saved before the views could be moved, and views that were
 // never moved, have no position ("rgl"). Such a workspace once opened as an
 // empty page: sorting the views by position read rgl.y of undefined.

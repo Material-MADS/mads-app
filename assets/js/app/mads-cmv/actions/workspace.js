@@ -20,6 +20,7 @@
 import isEqual from 'lodash/isEqual';
 import api from '../api';
 import Workspace from '../models/Workspace';
+import { workspaceContents } from '../operations/workspace';
 import { updateMainDataset } from './dataset';
 import * as messageActions from './message';
 import * as loadingActions from './loading';
@@ -34,6 +35,7 @@ export const WORKSPACE_INFO_SUCCESS = 'WORKSPACE_INFO_SUCCESS';
 export const WORKSPACE_INFO_FAILURE = 'WORKSPACE_INFO_FAILURE';
 
 export const WORKSPACE_STATE_RESET = 'WORKSPACE_STATE_RESET';
+export const WORKSPACE_SAVED = 'WORKSPACE_SAVED';
 
 //-------------------------------------------------------------------------------------------------
 
@@ -55,6 +57,13 @@ const receiveWorkspaceInfo = (data) => ({
 const getWorkspaceInfoFailure = (error) => ({
   type: WORKSPACE_INFO_FAILURE,
   error,
+});
+//-------------------------------------------------------------------------------------------------
+
+//-------------------------------------------------------------------------------------------------
+const workspaceSaved = (contents) => ({
+  type: WORKSPACE_SAVED,
+  contents,
 });
 //-------------------------------------------------------------------------------------------------
 
@@ -211,18 +220,13 @@ export const saveWorkspace =
   (name, overwrite, id) => async (dispatch, getState) => {
     const state = getState();
     const workspace = new Workspace({ name });
-    const contents = {
-      colorTags: state.colorTags,
-      dataSources: state.dataSources,
-      dataset: state.dataset,
-      selection: state.selection,
-      views: state.views,
-    };
+    const contents = workspaceContents(state);
     workspace.contents = contents;
 
     if (overwrite) {
       const updatedWorkspace = await updateWorkspace(id, { contents });
       dispatch(receiveWorkspaceInfo(updatedWorkspace));
+      dispatch(workspaceSaved(contents));
       dispatch(
         messageActions.setMessage({
           header: 'Info',
@@ -237,6 +241,7 @@ export const saveWorkspace =
     // create new workspace
     const createdWorkspace = await createNewWorkspace(workspace);
     dispatch(receiveWorkspaceInfo(createdWorkspace));
+    dispatch(workspaceSaved(contents));
     dispatch(
       messageActions.setMessage({
         header: 'Info',
