@@ -25,6 +25,7 @@ import { createLogger } from 'redux-logger';
 import * as workspaceActions from './actions/workspace';
 import App from './containers/MadsApp';
 import * as reducers from './reducers';
+import { sortViews } from './operations/layout';
 import { nameDataSourceOfGraphs } from './operations/workspace';
 import generalSettings from '../../configSettings';
 import advisorApi from './advisorApi';
@@ -57,7 +58,7 @@ const rootReducer = (state, action) => {
       },
       dataset: workspace.dataset,
       selection: workspace.selection,
-      views: workspace.views,
+      views: sortViews(workspace.views),
     };
   }
 
