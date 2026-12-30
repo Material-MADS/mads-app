@@ -40,6 +40,18 @@ test('views can be dragged to another place', async ({ userPage: page }) => {
   const handle = (id) => page.locator(`[id="${id}"] .the-drag-handle`).first();
 
   await expect.poll(order).toBe('1 2 3');
+  // Where the buttons of a view are, from its left edge
+  const buttons = () =>
+    page.locator('[id="1"] .view-container').evaluate((view) =>
+      [...view.querySelectorAll(':scope > button')].map((button) => ({
+        icon: button.querySelector('i').className,
+        x: Math.round(
+          button.getBoundingClientRect().x - view.getBoundingClientRect().x
+        ),
+      }))
+    );
+  const buttonsBefore = await buttons();
+  expect(buttonsBefore).toHaveLength(3);
   // Nothing jumps when the views become movable, also when all are in one row,
   // where small differences add up. "Farthest" is how many pixels
   // any view is away from its place, in any frame of the first second.
@@ -69,6 +81,10 @@ test('views can be dragged to another place', async ({ userPage: page }) => {
     return result;
   });
   expect(farthest).toBeLessThan(5);
+  // The handle comes last, so that no other button moves.
+  const buttonsAfter = await buttons();
+  expect(buttonsAfter.slice(0, 3)).toEqual(buttonsBefore);
+  expect(buttonsAfter[3].icon).toContain('arrows alternate');
   await page.setViewportSize(viewport);
   await expect(handle(1)).toBeVisible();
   await expect.poll(overlaps).toBe(0);
