@@ -533,20 +533,6 @@ export default function withCommandInterface(
             size="small"
           />
 
-          {freeMobilityEnabled && (
-            <Popup
-              trigger={
-                <Button
-                  className="the-drag-handle"
-                  size="mini"
-                  icon="arrows alternate"
-                />
-              }
-              content="Move"
-              size="small"
-            />
-          )}
-
           <Popup
             trigger={
               <Button
@@ -634,6 +620,21 @@ export default function withCommandInterface(
               );
             }
           })}
+
+          {/* Last, so that the other buttons stay where they are */}
+          {freeMobilityEnabled && (
+            <Popup
+              trigger={
+                <Button
+                  className="the-drag-handle"
+                  size="mini"
+                  icon="arrows alternate"
+                />
+              }
+              content="Move"
+              size="small"
+            />
+          )}
 
           <DevStage stage={devStage} version={version} />
 

@@ -19,7 +19,7 @@
 //-------------------------------------------------------------------------------------------------
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import ResizeObserver from 'rc-resize-observer';
 import PropTypes from 'prop-types';
 
@@ -30,22 +30,26 @@ import { config } from '../Views/ViewCatalog';
 
 import { createNewId } from '../compUtils';
 import createView from '../Views/factory';
+import {
+  COLUMNS,
+  GAP,
+  dropView,
+  ROW_HEIGHT,
+  isPlaced,
+  placeViews,
+  resizedExtent,
+  resizedUnits,
+  sortViews,
+  sizeInUnits,
+} from '../../operations/layout';
 
 import './style.css';
 
-import { Responsive, WidthProvider } from 'react-grid-layout';
+import ReactGridLayout, { WidthProvider } from 'react-grid-layout';
 import 'react-grid-layout/css/styles.css';
 import 'react-resizable/css/styles.css';
 
-const ResponsiveGridLayout = WidthProvider(Responsive);
-
-//-------------------------------------------------------------------------------------------------
-// Component Global Variables
-//-------------------------------------------------------------------------------------------------
-let gridUnitWidth,
-  gridUnitHeight = 100;
-const border = { borderWidth: '1px', borderStyle: 'dashed' };
-let sortNeedsUpdate;
+const GridLayout = WidthProvider(ReactGridLayout);
 
 //-------------------------------------------------------------------------------------------------
 
@@ -62,33 +66,119 @@ export default function CmvBase({
   userInfo,
   showMessage,
 }) {
-  const [layout, setLayout] = useState([]);
-  const [borderVisibility, setBorderVisibility] = useState(false);
+  const gridArea = useRef(null);
   const [mobilityEnabling, setMobilityEnabling] = useState(false);
 
-  const handleBVClick = (e) => {
-    setBorderVisibility(!borderVisibility);
+  const columnWidth = () => gridArea.current.offsetWidth / COLUMNS;
+
+  // The room that every view takes now
+  const measureViews = () =>
+    Object.fromEntries(
+      views.map(({ id }) => {
+        const { offsetWidth: width = 0, offsetHeight: height = 0 } =
+          gridArea.current.querySelector(`[id="${id}"] > .view-container`) ??
+          {};
+        return [id, sizeInUnits({ width, height }, columnWidth())];
+      })
+    );
+
+  // The first positions of the grid. They are not in the store yet when it is
+  // drawn: that would first draw all charts again, which are then made anew.
+  const [start, setStart] = useState(null);
+  const startLayout = start?.views === views ? start.layout : null;
+
+  const startMoving = () => {
+    setStart({ views, layout: placeViews(views, measureViews()) });
+    setMobilityEnabling(true);
   };
 
+  // The grid only shows the positions that the views have in the store. It
+  // takes them again, also when they are the same as before, when this changes.
+  const [revision, setRevision] = useState(0);
+
+  const storedSizes = () =>
+    Object.fromEntries(
+      views.map(({ id, rgl }) => [id, { w: rgl.w, h: rgl.h }])
+    );
+
+  const showLayout = (layout) => {
+    actions.updateLayout(layout);
+    setRevision((n) => n + 1);
+  };
+
+  // Keep the first positions. Later, place a view that was added, and close the
+  // gap of one that was removed.
+  useLayoutEffect(() => {
+    if (!mobilityEnabling) return;
+    if (startLayout) {
+      actions.updateLayout(startLayout);
+      return;
+    }
+    const sorted = [
+      ...sortViews(views.filter(isPlaced)),
+      ...views.filter((view) => !isPlaced(view)),
+    ];
+    const sizes = Object.fromEntries(
+      views.map(({ id, rgl }) => [id, { w: rgl?.w ?? 300, h: rgl?.h ?? 300 }])
+    );
+    const layout = placeViews(sorted, sizes);
+    const isMoved = ({ id, rgl }) => {
+      const { x, y } = layout.find(({ i }) => i === id);
+      return x !== rgl?.x || y !== rgl?.y;
+    };
+    if (views.some(isMoved)) actions.updateLayout(layout);
+  }, [views, mobilityEnabling, startLayout, actions]);
+
+  // The charts change their size when they are drawn or get new settings, and
+  // the columns when the window does. A chart is small until it is drawn, so
+  // wait until the sizes stay the same.
+  const makeRoom = useRef(null);
+  makeRoom.current = () => {
+    if (!mobilityEnabling || !views.every(isPlaced)) return;
+    const sizes = measureViews();
+    if (
+      views.some(
+        ({ id, rgl }) => rgl.w !== sizes[id].w || rgl.h !== sizes[id].h
+      )
+    )
+      actions.updateLayout(placeViews(sortViews(views), sizes));
+  };
+  const roomTimer = useRef(null);
+  const sizeChanged = () => {
+    clearTimeout(roomTimer.current);
+    roomTimer.current = setTimeout(() => makeRoom.current(), 300);
+  };
+  useEffect(() => () => clearTimeout(roomTimer.current), []);
+
+  // The grid first puts all views at the top left. Do not show how they move
+  // from there to their places.
+  const [animated, setAnimated] = useState(false);
+  useEffect(() => {
+    setAnimated(false);
+    if (!mobilityEnabling) return undefined;
+    const timer = setTimeout(() => setAnimated(true), 500);
+    return () => clearTimeout(timer);
+  }, [mobilityEnabling]);
+
+  const stopMoving = () => {
+    actions.sortViews();
+    setMobilityEnabling(false);
+  };
+
+  // Some charts only draw themselves again when they are made again.
   const tellWSSomething = (msg) => {
     if (msg.reloadWS) {
-      setMobilityEnabling(true);
+      // Not at once: the charts ask for this while they are being drawn.
       setTimeout(() => {
-        setMobilityEnabling(false);
-      }, 100);
+        if (!mobilityEnabling) startMoving();
+        setTimeout(stopMoving, 100);
+      });
     }
   };
 
-  const handleMEClick = (e) => {
-    if (mobilityEnabling) {
-      sortNeedsUpdate = true;
-    }
-    setMobilityEnabling(!mobilityEnabling);
-  };
-
-  const layoutHasChanged = (newLayout) => {
-    actions.updateLayout(newLayout);
-    setLayout(newLayout);
+  const handleMEClick = () => {
+    if (mobilityEnabling) stopMoving();
+    else startMoving();
   };
 
   const duplicateView = (id, view) => {
@@ -97,91 +187,76 @@ export default function CmvBase({
     const newId = createNewId(views);
     const newView = createView(view.type, newId, newSettings);
     actions.addView(newView, index);
+    if (mobilityEnabling) {
+      // Next to the original, and the others after it
+      const shown = sortViews(views);
+      shown.splice(shown.findIndex((v) => v.id === id) + 1, 0, newView);
+      const sizes = measureViews();
+      sizes[newId] = sizes[id];
+      actions.updateLayout(placeViews(shown, sizes));
+    }
   };
 
-  const resizeWasDone = (
-    newLayout,
-    gridItemBeforeResize,
-    gridItemAfterResize
-  ) => {
-    const theActiveView = views.find((v) => v.id == gridItemAfterResize.i);
-    const newSettings = {
-      ...theActiveView.settings,
-      options: {
-        ...theActiveView.settings.options,
-        extent: {
-          width: parseInt(
-            gridItemAfterResize.w * gridUnitWidth - gridUnitWidth / 2
-          ),
-          height: parseInt(
-            gridItemAfterResize.h * gridUnitHeight - gridUnitHeight / 2
-          ),
-        },
-      },
-    };
-    actions.updateView(gridItemAfterResize.i, newSettings);
-    layoutHasChanged(newLayout);
-  };
-
-  const componentInnerSizeChanged = (eventValues, eventElement) => {
-    const theLayoutItem = layout.find(
-      (e) => e.i == eventElement.parentElement.id
+  // Shows where the view would go. It changes the page and not the state, so
+  // that the charts are not drawn again.
+  const markDrop = ({ id, side } = {}) => {
+    [...gridArea.current.querySelectorAll('[data-drop]')].forEach((marked) =>
+      marked.removeAttribute('data-drop')
     );
-    if (gridUnitWidth == undefined) {
-      gridUnitWidth = parseInt(
-        eventElement.parentElement.clientWidth / theLayoutItem.w
-      );
-    }
-
-    let newGUSize = { w: 0, h: 0 };
-    for (var i = 1; i <= 30; i++) {
-      if (newGUSize.w == 0 && gridUnitWidth * i > eventValues.width) {
-        newGUSize.w = i;
-      }
-      if (newGUSize.h == 0 && gridUnitHeight * i > eventValues.height) {
-        newGUSize.h = i;
-      }
-      if (newGUSize.w > 0 && newGUSize.h > 0) {
-        break;
-      }
-    }
-
-    if (newGUSize.w != theLayoutItem.w || newGUSize.h != theLayoutItem.h) {
-      const theLayoutIndex = layout.findIndex(
-        (e) => e.i == eventElement.parentElement.id
-      );
-      let newLayout = layout.map((item) => ({ ...item }));
-      newLayout[theLayoutIndex].w = newGUSize.w;
-      newLayout[theLayoutIndex].h = newGUSize.h;
-      layoutHasChanged(newLayout);
-    }
+    if (id)
+      gridArea.current
+        .querySelector(`[id="${id}"].react-grid-item`)
+        ?.setAttribute('data-drop', side);
   };
 
-  // A view that was never moved, or saved before views could be moved, has
-  // no position; like the layout below, treat it as the top left.
-  const byPosition = (a, b) =>
-    (a.rgl?.y ?? 0) - (b.rgl?.y ?? 0) || (a.rgl?.x ?? 0) - (b.rgl?.x ?? 0);
-  if (sortNeedsUpdate == undefined && views.length > 0) {
-    sortNeedsUpdate = false;
-    views.sort(byPosition);
-  }
-  if (sortNeedsUpdate) {
-    sortNeedsUpdate = false;
-    views.sort(byPosition);
-  }
+  const viewIsDragged = (layout, itemBefore, item) =>
+    markDrop(dropView(views, item.i, item));
+
+  const viewWasDropped = (layout, itemBefore, item) => {
+    markDrop();
+    showLayout(placeViews(dropView(views, item.i, item).views, storedSizes()));
+  };
+
+  const resizeWasDone = (newLayout, itemBefore, itemAfter) => {
+    const { settings } = views.find((v) => v.id === itemAfter.i);
+    const { w, h } = resizedUnits(itemBefore, itemAfter, columnWidth());
+    const extent = resizedExtent(
+      settings.options?.extent,
+      {
+        width: itemBefore.w * columnWidth() - GAP,
+        height: itemBefore.h * ROW_HEIGHT - GAP,
+      },
+      [(w - itemBefore.w) * columnWidth(), (h - itemBefore.h) * ROW_HEIGHT]
+    );
+    actions.updateView(itemAfter.i, {
+      ...settings,
+      options: { ...settings.options, extent },
+    });
+    showLayout(
+      placeViews(sortViews(views), {
+        ...storedSizes(),
+        [itemAfter.i]: { w, h },
+      })
+    );
+  };
+
+  const gridItem = (view) => ({
+    x: 0,
+    y: 0,
+    w: 300,
+    h: 300,
+    minW: 150,
+    minH: 150,
+    ...(startLayout?.find(({ i }) => i === view.id) ?? view.rgl),
+    ...view.rglRules,
+    i: view.id,
+    revision,
+  });
 
   const viewContainers = views.map((view) => {
     const componentDef = config.find((c) => view.type === c.type);
     if (componentDef) {
       const View = componentDef.component;
-
-      const theRGL =
-        view.rgl !== undefined && view.rgl.x !== undefined
-          ? view.rgl
-          : { x: 0, y: 0, w: 2, h: 2 };
-      if (view.rglRules && view.rglRules.isResizable !== undefined) {
-        theRGL['isResizable'] = view.rglRules.isResizable;
-      }
 
       const getTheViewDom = () => (
         <View
@@ -213,17 +288,9 @@ export default function CmvBase({
       );
 
       return (
-        <div
-          id={view.id}
-          style={{
-            ...border,
-            borderColor: borderVisibility ? 'gray' : 'transparent',
-          }}
-          key={view.id}
-          data-grid={theRGL}
-        >
+        <div id={view.id} key={view.id}>
           {mobilityEnabling ? (
-            <ResizeObserver onResize={componentInnerSizeChanged}>
+            <ResizeObserver onResize={sizeChanged}>
               {getTheViewDom()}
             </ResizeObserver>
           ) : (
@@ -248,18 +315,6 @@ export default function CmvBase({
         </Button>
         {mobilityEnabling && (
           <div style={{ display: 'inline' }}>
-            <Button
-              toggle
-              active={borderVisibility}
-              onClick={handleBVClick}
-              style={{
-                marginTop: '5px',
-                marginLeft: '0px',
-                marginRight: '20px',
-              }}
-            >
-              Show Border
-            </Button>
             <AddViewButton views={views} userInfo={userInfo} />
           </div>
         )}
@@ -267,31 +322,38 @@ export default function CmvBase({
 
       <div className="ui divider" />
 
-      <div className={!mobilityEnabling ? 'base-container' : ''}>
-        {mobilityEnabling ? (
-          <ResponsiveGridLayout
-            rowHeight={gridUnitHeight}
-            className="layout"
-            layouts={{ lg: layout }}
-            compactType={'horizontal'}
-            style={{
-              ...border,
-              borderColor: borderVisibility ? 'blue' : 'transparent',
-            }}
-            // isResizable={true}
-            onLayoutChange={layoutHasChanged}
-            onResizeStop={resizeWasDone}
-            draggableHandle={'.the-drag-handle'}
-          >
-            {viewContainers}
-          </ResponsiveGridLayout>
-        ) : (
-          viewContainers
-        )}
-        {!mobilityEnabling && (
-          <AddViewButton views={views} userInfo={userInfo} />
-        )}
-      </div>
+      <ResizeObserver onResize={sizeChanged}>
+        <div
+          ref={gridArea}
+          className={mobilityEnabling ? 'grid-container' : 'base-container'}
+        >
+          {mobilityEnabling ? (
+            <GridLayout
+              cols={COLUMNS}
+              rowHeight={ROW_HEIGHT}
+              margin={[0, 0]}
+              className={`layout ${animated ? '' : 'still'}`}
+              measureBeforeMount
+              layout={views.map(gridItem)}
+              // The others stay where they are until the view is dropped.
+              allowOverlap
+              preventCollision
+              onDrag={viewIsDragged}
+              onDragStop={viewWasDropped}
+              // isResizable={true}
+              onResizeStop={resizeWasDone}
+              draggableHandle={'.the-drag-handle'}
+            >
+              {viewContainers}
+            </GridLayout>
+          ) : (
+            viewContainers
+          )}
+          {!mobilityEnabling && (
+            <AddViewButton views={views} userInfo={userInfo} />
+          )}
+        </div>
+      </ResizeObserver>
     </div>
   );
 }

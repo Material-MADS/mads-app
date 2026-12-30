@@ -22,8 +22,11 @@ const getUpdatedViewsState = (state, id, settings) =>
 const getMovedViewsState = (state, layout) =>
   state.map((view) => ({
     ...view,
-    rgl: layout.find((item) => item.i === String(view.id)),
+    rgl: layout.find((item) => item.i === view.id) ?? view.rgl,
   }));
 //-------------------------------------------------------------------------------------------------
 
-export default { getUpdatedViewsState, getMovedViewsState };
+export default {
+  getUpdatedViewsState,
+  getMovedViewsState,
+};

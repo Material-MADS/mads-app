@@ -16,8 +16,15 @@
 //-------------------------------------------------------------------------------------------------
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
-import { ADD_VIEW, REMOVE_VIEW, UPDATE_LAYOUT, UPDATE_VIEW } from '../actions';
+import {
+  ADD_VIEW,
+  REMOVE_VIEW,
+  SORT_VIEWS,
+  UPDATE_LAYOUT,
+  UPDATE_VIEW,
+} from '../actions';
 import operations from '../operations/views';
+import { sortViews } from '../operations/layout';
 
 //-------------------------------------------------------------------------------------------------
 
@@ -40,6 +47,8 @@ function views(state = [], action) {
       return operations.getUpdatedViewsState(state, action.id, action.settings);
     case UPDATE_LAYOUT:
       return operations.getMovedViewsState(state, action.layout);
+    case SORT_VIEWS:
+      return sortViews(state);
     default:
       return state;
   }

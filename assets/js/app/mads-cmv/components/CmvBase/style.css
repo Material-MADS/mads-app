@@ -27,6 +27,80 @@
 /*-----------------------------------------------------------------------------------------------*/
 
 /*-----------------------------------------------------------------------------------------------*/
+/* The margin of .base-container, so that the views stand at the same place */
+.grid-container {
+  margin: 5px;
+}
+
+.layout.still,
+.layout.still .react-grid-item {
+  transition: none;
+}
+
+/* The line below shows the place better. */
+.layout .react-grid-placeholder {
+  display: none;
+}
+
+/* A drag that starts at a handle would select the text of the views it passes,
+   like the cells of a table. */
+.the-drag-handle,
+.react-resizable-handle {
+  user-select: none;
+}
+
+/* The charts do not react to the mouse while a view is dragged or resized,
+   also not Plotly, which has rules of its own for its layers. The grid sets its
+   classes only after the first move, ":active" is there from the start. */
+.layout:is(
+    :has(> .resizing, > .react-draggable-dragging),
+    :has(.the-drag-handle:active, .react-resizable-handle:active)
+  )
+  .view-container,
+.layout:is(
+    :has(> .resizing, > .react-draggable-dragging),
+    :has(.the-drag-handle:active, .react-resizable-handle:active)
+  )
+  .view-container
+  * {
+  pointer-events: none !important;
+}
+
+.layout:has(> .react-draggable-dragging) {
+  cursor: move;
+}
+
+.layout:has(> .resizing) {
+  cursor: se-resize;
+}
+
+/* The new size of a view that is resized */
+.react-grid-item.resizing::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 2px solid #2185d0;
+  pointer-events: none;
+}
+
+/* The place where a view that is dragged goes */
+.react-grid-item[data-drop]::before {
+  content: '';
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: -2px;
+  width: 4px;
+  background: #2185d0;
+}
+
+.react-grid-item[data-drop='after']::before {
+  left: auto;
+  right: -2px;
+}
+/*-----------------------------------------------------------------------------------------------*/
+
+/*-----------------------------------------------------------------------------------------------*/
 .view-container {
   display: inline-block;
   flex: auto;

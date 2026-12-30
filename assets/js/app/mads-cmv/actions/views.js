@@ -30,6 +30,7 @@ export const ADD_VIEW = 'ADD_VIEW';
 export const REMOVE_VIEW = 'REMOVE_VIEW';
 export const UPDATE_VIEW = 'UPDATE_VIEW';
 export const UPDATE_LAYOUT = 'UPDATE_LAYOUT';
+export const SORT_VIEWS = 'SORT_VIEWS';
 
 export const VIEW_UPDATE_REMOTE_REQUEST = 'VIEW_UPDATE_REMOTE_REQUEST';
 export const VIEW_UPDATE_REMOTE_SUCCESS = 'VIEW_UPDATE_REMOTE_SUCCESS';
@@ -69,6 +70,12 @@ export const updateLayout = (layout) => ({
   type: UPDATE_LAYOUT,
   layout,
 });
+//-------------------------------------------------------------------------------------------------
+
+//-------------------------------------------------------------------------------------------------
+// Puts the views in the order of their positions.
+//-------------------------------------------------------------------------------------------------
+export const sortViews = () => ({ type: SORT_VIEWS });
 //-------------------------------------------------------------------------------------------------
 
 //-------------------------------------------------------------------------------------------------
