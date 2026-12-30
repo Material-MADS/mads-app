@@ -36,11 +36,17 @@ describe('MessagePanel', () => {
     expect(onConfirm).not.toHaveBeenCalled();
   });
 
-  it('asks before it loads changed data', () => {
+  it('loads changed data only after a yes', () => {
     const { onDismiss, onConfirm } = show({ type: 'workspace-data-changed' });
     click('Yes, load updated data');
     expect(onConfirm).toHaveBeenCalledOnce();
+    expect(onDismiss).not.toHaveBeenCalled();
+  });
+
+  it('keeps the data after a no', () => {
+    const { onDismiss, onConfirm } = show({ type: 'workspace-data-changed' });
     click('No');
     expect(onDismiss).toHaveBeenCalledOnce();
+    expect(onConfirm).not.toHaveBeenCalled();
   });
 });
