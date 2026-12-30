@@ -39,6 +39,7 @@ import { getMol3DDataPack } from './Molecule3DVis.stories';
 import { getQuadBarDataPack } from './QuadBarChartVis.stories';
 import { getScatterDataPack } from './ScatterVis.stories';
 import { getScatter3DDataPack } from './Scatter3DVis.stories';
+import localTestImg from './testdata/DoD.jpg';
 
 // PieChart Example
 //=========================================
@@ -68,11 +69,9 @@ heatMapDataPack.options['VisComp'] = 'HeatMap';
 //=========================================
 const imageViewDataPack = getImageViewDataPack();
 imageViewDataPack.options['VisComp'] = 'ImageView';
-imageViewDataPack.options.title = 'The Ultimate Award';
-imageViewDataPack.options.caption =
-  'Getting one of these should make anyone happy';
-imageViewDataPack.data.data =
-  'https://upload.wikimedia.org/wikipedia/en/e/ed/Nobel_Prize.png';
+imageViewDataPack.options.title = 'Image in a Custom View';
+imageViewDataPack.options.caption = 'An image file of this project';
+imageViewDataPack.options.imgData = localTestImg;
 //=========================================
 
 // Molecule3D Example
@@ -165,6 +164,7 @@ export const ImageViewExample = {
   name: '...ImageView Example',
   render: () => (
     <CustomVC
+      id="custom-image"
       data={imageViewDataPack.data}
       options={imageViewDataPack.options}
     />

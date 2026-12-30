@@ -80,6 +80,7 @@ const availableComponents = {
 // configured into any of the exisiting stand alone visual components and more.
 //----------------------------------------------------------------------------------
 export default function CustomVC({
+  id,
   data,
   mappings,
   options,
@@ -127,6 +128,7 @@ export default function CustomVC({
       ? availableComponents[internalOptions.VisComp]
       : emptyCustomVC;
   let params = {
+    id,
     data,
     mappings,
     options,

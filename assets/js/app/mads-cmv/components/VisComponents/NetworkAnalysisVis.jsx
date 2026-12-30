@@ -376,9 +376,7 @@ export default function NetworkAnalysis({
         )
         .enter()
         .append('circle')
-        .attr('r', (d) =>
-          internalData.centralityType == '' ? 8 : (d) => sizeScale(d.centrality)
-        ) // Sizes Nodes based on Centrality
+        // Sizes Nodes based on Centrality
         .attr('r', (d) => {
           if (internalData.isPetriNet && d.id.includes('+')) {
             return sizeScale(d.centrality) * 0.6;
