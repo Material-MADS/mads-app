@@ -17,7 +17,7 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
-import { render } from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import { createStore, combineReducers, applyMiddleware, compose } from 'redux';
 import { Provider } from 'react-redux';
 import thunk from 'redux-thunk';
@@ -78,11 +78,10 @@ advisorApi.configureStore(store);
 $(() => {
   const target = document.getElementById('mads-cmv');
   if (target) {
-    render(
+    createRoot(target).render(
       <Provider store={store}>
         <App />
-      </Provider>,
-      target
+      </Provider>
     );
   }
 });

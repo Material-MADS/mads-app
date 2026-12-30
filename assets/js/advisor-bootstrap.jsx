@@ -1,5 +1,5 @@
 import React from 'react';
-import ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import AdvisorStandalone from './app/mads-cmv/containers/AdvisorStandalone';
 import advisorApi from './app/mads-cmv/advisorApi';
 import configSettings from './configSettings';
@@ -116,7 +116,7 @@ function mountIfNeeded() {
 
   const root = ensureRoot();
   try {
-    ReactDOM.render(<AdvisorStandalone />, root);
+    createRoot(root).render(<AdvisorStandalone />);
     if (typeof window !== 'undefined') {
       window.CadsAdvisor = advisorApi;
       window[ADVISOR_BOOTSTRAPPED] = true;
