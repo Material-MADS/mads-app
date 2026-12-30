@@ -38,6 +38,19 @@ describe('views', () => {
     const next = reducers.views(state, actions.updateView('b', { bins: 5 }));
     expect(next).not.toBe(state);
     expect(next.map((view) => view.settings)).toEqual([{}, { bins: 5 }]);
+    expect(state[1].settings).toEqual({});
+    expect(next[0]).toBe(state[0]);
+  });
+
+  it('moves the views', () => {
+    const state = [new View({ id: 'a' }), new View({ id: 'b' })];
+    const layout = [
+      { i: 'b', x: 1, y: 0, w: 3, h: 2 },
+      { i: 'a', x: 0, y: 0, w: 1, h: 2 },
+    ];
+    const next = reducers.views(state, actions.updateLayout(layout));
+    expect(next.map((view) => view.rgl)).toEqual([layout[1], layout[0]]);
+    expect(state.map((view) => view.rgl)).toEqual([{}, {}]);
   });
 });
 

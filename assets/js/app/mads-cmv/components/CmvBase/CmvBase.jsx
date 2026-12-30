@@ -87,9 +87,7 @@ export default function CmvBase({
   };
 
   const layoutHasChanged = (newLayout) => {
-    views.map((view) => {
-      view.rgl = newLayout.find((e) => e.i == view.id);
-    });
+    actions.updateLayout(newLayout);
     setLayout(newLayout);
   };
 

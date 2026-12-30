@@ -2,8 +2,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import api from '../api';
 import {
   addDatasetView,
+  requestViewData,
   sendRequestViewUpdate,
   setLoadingState,
+  updateView,
   viewUpdateErrorMessage,
 } from '.';
 
@@ -31,7 +33,8 @@ describe('viewUpdateErrorMessage', () => {
 });
 
 describe('sendRequestViewUpdate', () => {
-  const view = { id: 'v1', settings: {} };
+  // Frozen like the state of Redux should be: writing to it throws.
+  const view = Object.freeze({ id: 'v1', settings: Object.freeze({}) });
   let dispatched;
   // Runs the actions that are functions, as redux-thunk does.
   const dispatch = (action) =>
@@ -50,9 +53,20 @@ describe('sendRequestViewUpdate', () => {
       { id: 'v1', settings: { bins: 5 } },
       { x: [1, 3] }
     );
+    expect(dispatched).toContainEqual(updateView('v1', { bins: 5 }));
     expect(dispatched).toContainEqual(addDatasetView('v1', { mean: 2 }));
     expect(dispatched).toContainEqual(setLoadingState(true));
     expect(dispatched.at(-1)).toEqual(setLoadingState(false));
+  });
+
+  it('can leave the settings of the view as they are', async () => {
+    const send = vi
+      .spyOn(api.views, 'sendRequestViewUpdate')
+      .mockResolvedValue({ data: { file: 'x' } });
+    await dispatch(requestViewData(view, { bins: 5 }, {}));
+    expect(send).toHaveBeenCalledWith({ id: 'v1', settings: { bins: 5 } }, {});
+    expect(dispatched).toContainEqual(addDatasetView('v1', { file: 'x' }));
+    expect(dispatched.map(({ type }) => type)).not.toContain('UPDATE_VIEW');
   });
 
   it('shows why it failed and stops loading', async () => {
