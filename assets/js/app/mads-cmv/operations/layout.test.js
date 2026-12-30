@@ -3,6 +3,7 @@ import {
   COLUMNS,
   dropView,
   placeViews,
+  resizedUnits,
   sizeInUnits,
   sortViews,
 } from './layout';
@@ -85,5 +86,28 @@ describe('dropView', () => {
     ['d', 150, 60],
   ])('leaves %s where it is after a small move', (id, x, y) => {
     expect(ids(dropView(views, id, { x, y }).views)).toBe('abcd');
+  });
+});
+
+describe('resizedUnits', () => {
+  const before = { w: 400, h: 300 };
+
+  it('takes the new size', () => {
+    expect(resizedUnits(before, { w: 380, h: 350 }, 1.5)).toEqual({
+      w: 380,
+      h: 350,
+    });
+  });
+
+  // The grid rounds the size that was not changed to whole columns or rows.
+  it('ignores what the grid rounds', () => {
+    expect(resizedUnits(before, { w: 401, h: 350 }, 1.5)).toEqual({
+      w: 400,
+      h: 350,
+    });
+    expect(resizedUnits(before, { w: 380, h: 298 }, 1.5)).toEqual({
+      w: 380,
+      h: 300,
+    });
   });
 });

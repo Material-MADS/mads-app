@@ -107,17 +107,24 @@ export const dropView = (views, droppedId, { x, y }) => {
 //-------------------------------------------------------------------------------------------------
 // The size setting of a chart after its view, which has the given size, was made larger by this
 // many pixels. The setting is 0 or missing when the chart chooses its size itself.
-// Less than 3 pixels is only how the grid rounds a size that was not changed.
 //-------------------------------------------------------------------------------------------------
 export const resizedExtent = (extent, viewSize, [moreWidth, moreHeight]) => {
   const changed = (old, shown, more) =>
-    Math.abs(more) >= 3
-      ? Math.max(Math.round((Number(old) || shown) + more), 50)
-      : old;
+    more ? Math.max(Math.round((Number(old) || shown) + more), 50) : old;
   return {
     ...extent,
     width: changed(extent?.width, viewSize.width, moreWidth),
     height: changed(extent?.height, viewSize.height, moreHeight),
   };
 };
+//-------------------------------------------------------------------------------------------------
+
+//-------------------------------------------------------------------------------------------------
+// The columns and rows of a view after it was resized. Less than 3 pixels is only how the grid
+// rounds a size that was not changed.
+//-------------------------------------------------------------------------------------------------
+export const resizedUnits = (before, after, columnWidth) => ({
+  w: Math.abs(after.w - before.w) * columnWidth < 3 ? before.w : after.w,
+  h: Math.abs(after.h - before.h) * ROW_HEIGHT < 3 ? before.h : after.h,
+});
 //-------------------------------------------------------------------------------------------------

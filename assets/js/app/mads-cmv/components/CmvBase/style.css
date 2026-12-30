@@ -43,6 +43,30 @@
   display: none;
 }
 
+/* The charts do not react to the mouse while a view is dragged or resized,
+   also not Plotly, which has rules of its own for its layers. */
+.layout:has(> .resizing, > .react-draggable-dragging) .view-container,
+.layout:has(> .resizing, > .react-draggable-dragging) .view-container * {
+  pointer-events: none !important;
+}
+
+.layout:has(> .react-draggable-dragging) {
+  cursor: move;
+}
+
+.layout:has(> .resizing) {
+  cursor: se-resize;
+}
+
+/* The new size of a view that is resized */
+.react-grid-item.resizing::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 2px solid #2185d0;
+  pointer-events: none;
+}
+
 /* The place where a view that is dragged goes */
 .react-grid-item[data-drop]::before {
   content: '';

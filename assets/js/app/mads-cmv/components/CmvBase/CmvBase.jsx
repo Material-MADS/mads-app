@@ -39,6 +39,7 @@ import {
   isPlaced,
   placeViews,
   resizedExtent,
+  resizedUnits,
   sortViews,
   sizeInUnits,
 } from '../../operations/layout';
@@ -220,22 +221,19 @@ export default function CmvBase({
 
   const resizeWasDone = (newLayout, itemBefore, itemAfter) => {
     const { settings } = views.find((v) => v.id === itemAfter.i);
+    const { w, h } = resizedUnits(itemBefore, itemAfter, columnWidth());
     const extent = resizedExtent(
       settings.options?.extent,
       {
         width: itemBefore.w * columnWidth() - GAP,
         height: itemBefore.h * ROW_HEIGHT - GAP,
       },
-      [
-        (itemAfter.w - itemBefore.w) * columnWidth(),
-        (itemAfter.h - itemBefore.h) * ROW_HEIGHT,
-      ]
+      [(w - itemBefore.w) * columnWidth(), (h - itemBefore.h) * ROW_HEIGHT]
     );
     actions.updateView(itemAfter.i, {
       ...settings,
       options: { ...settings.options, extent },
     });
-    const { w, h } = itemAfter;
     showLayout(
       placeViews(sortViews(views), {
         ...storedSizes(),

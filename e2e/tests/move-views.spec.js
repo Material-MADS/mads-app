@@ -107,6 +107,44 @@ test('views can be dragged to another place', async ({ userPage: page }) => {
   await expect.poll(overlaps).toBe(0);
   await expect.poll(order).toBe('2 1 3');
 
+  // The charts do not react to the mouse while a view is resized or dragged.
+  await page.evaluate(() => {
+    window.reactions = 0;
+    document.addEventListener(
+      'mousemove',
+      ({ target }) => {
+        if (target.closest?.('.view-container')) window.reactions += 1;
+      },
+      true
+    );
+  });
+  const reactions = async (locator, dx, dy) => {
+    await locator.hover();
+    const { x, y, width, height } = await locator.boundingBox();
+    const [startX, startY] = [x + width / 2, y + height / 2];
+    await page.evaluate(() => (window.reactions = 0));
+    await page.mouse.down();
+    await page.mouse.move(startX + dx, startY + dy, { steps: 20 });
+    const count = await page.evaluate(() => window.reactions);
+    // Back to the start, so that nothing changes
+    await page.mouse.move(startX, startY, { steps: 5 });
+    await page.mouse.up();
+    return count;
+  };
+  // Plotly has a rule like this one.
+  await page.addStyleTag({
+    content: '.view-container canvas { pointer-events: all; }',
+  });
+  const resizeHandle = page.locator('[id="2"] > .react-resizable-handle');
+  expect(await reactions(resizeHandle, 300, -100)).toBe(0);
+  expect(await reactions(handle(2), 300, 100)).toBe(0);
+  await expect.poll(order).toBe('2 1 3');
+  // Afterwards they do again.
+  await expect(page.locator('[id="2"] .view-container')).toHaveCSS(
+    'pointer-events',
+    'auto'
+  );
+
   // A copy that is made meanwhile stays next to its original.
   await page.locator('[id="2"] button:has(i.copy)').click();
   await expect(handle(4)).toBeVisible();

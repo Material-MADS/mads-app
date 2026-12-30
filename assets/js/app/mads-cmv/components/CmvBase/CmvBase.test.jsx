@@ -86,15 +86,12 @@ it.each([
   });
 });
 
-// The grid rounds the size that was not changed to whole columns or rows.
-it.each([0, 1.6, -1.6])(
-  'leaves the size that was not changed (%s pixels)',
-  (rounding) => {
-    expect(
-      resizedExtent({ width: 0, height: 270 }, { width: 390, height: 290 }, [
-        rounding,
-        -50,
-      ])
-    ).toEqual({ width: 0, height: 220 });
-  }
-);
+it('leaves the size that was not changed', () => {
+  expect(
+    resizedExtent(
+      { width: 0, height: 270 },
+      { width: 390, height: 290 },
+      [0, -50]
+    )
+  ).toEqual({ width: 0, height: 220 });
+});
