@@ -23,6 +23,7 @@ export { default as selection } from './selection';
 export { default as colorTags } from './colorTags';
 export { default as userInfo } from './userInfo';
 export { default as workspaceInfo } from './workspaceInfo';
+export { default as savedContents } from './savedContents';
 export { default as message } from './message';
 export { default as advisor } from './advisor';
 export { default as loading } from './loading';

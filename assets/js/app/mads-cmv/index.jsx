@@ -26,7 +26,11 @@ import * as workspaceActions from './actions/workspace';
 import App from './containers/MadsApp';
 import * as reducers from './reducers';
 import { sortViews } from './operations/layout';
-import { nameDataSourceOfGraphs } from './operations/workspace';
+import {
+  hasUnsavedChanges,
+  nameDataSourceOfGraphs,
+  workspaceContents,
+} from './operations/workspace';
 import generalSettings from '../../configSettings';
 import advisorApi from './advisorApi';
 import $ from 'jquery';
@@ -60,6 +64,7 @@ const rootReducer = (state, action) => {
       selection: workspace.selection,
       views: sortViews(workspace.views),
     };
+    state.savedContents = workspaceContents(state);
   }
 
   return appReducer(state, action);
@@ -73,6 +78,11 @@ const store = createStore(
 );
 
 advisorApi.configureStore(store);
+
+// The browser asks whether to leave the page.
+window.addEventListener('beforeunload', (event) => {
+  if (hasUnsavedChanges(store.getState())) event.preventDefault();
+});
 //-------------------------------------------------------------------------------------------------
 
 //-------------------------------------------------------------------------------------------------
