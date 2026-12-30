@@ -53,11 +53,6 @@ import 'react-resizable/css/styles.css';
 const GridLayout = WidthProvider(ReactGridLayout);
 
 //-------------------------------------------------------------------------------------------------
-// Component Global Variables
-//-------------------------------------------------------------------------------------------------
-const border = { borderWidth: '1px', borderStyle: 'dashed' };
-
-//-------------------------------------------------------------------------------------------------
 
 //-------------------------------------------------------------------------------------------------
 // The Component Function
@@ -73,12 +68,7 @@ export default function CmvBase({
   showMessage,
 }) {
   const gridArea = useRef(null);
-  const [borderVisibility, setBorderVisibility] = useState(false);
   const [mobilityEnabling, setMobilityEnabling] = useState(false);
-
-  const handleBVClick = (e) => {
-    setBorderVisibility(!borderVisibility);
-  };
 
   const columnWidth = () => gridArea.current.offsetWidth / COLUMNS;
 
@@ -290,14 +280,7 @@ export default function CmvBase({
       );
 
       return (
-        <div
-          id={view.id}
-          style={{
-            ...border,
-            borderColor: borderVisibility ? 'gray' : 'transparent',
-          }}
-          key={view.id}
-        >
+        <div id={view.id} key={view.id}>
           {mobilityEnabling ? (
             <ResizeObserver onResize={sizeChanged}>
               {getTheViewDom()}
@@ -324,18 +307,6 @@ export default function CmvBase({
         </Button>
         {mobilityEnabling && (
           <div style={{ display: 'inline' }}>
-            <Button
-              toggle
-              active={borderVisibility}
-              onClick={handleBVClick}
-              style={{
-                marginTop: '5px',
-                marginLeft: '0px',
-                marginRight: '20px',
-              }}
-            >
-              Show Border
-            </Button>
             <AddViewButton views={views} userInfo={userInfo} />
           </div>
         )}
@@ -361,10 +332,6 @@ export default function CmvBase({
               preventCollision
               onDrag={viewIsDragged}
               onDragStop={viewWasDropped}
-              style={{
-                ...border,
-                borderColor: borderVisibility ? 'blue' : 'transparent',
-              }}
               // isResizable={true}
               onResizeStop={resizeWasDone}
               draggableHandle={'.the-drag-handle'}

@@ -38,8 +38,8 @@ const item = (i, x, w, h) => ({ i, x, y: 0, w, h });
 
 it.each([
   ['with a size', { width: 380, height: 270 }, { width: 480, height: 320 }],
-  // The pie chart starts like this: the view is 388 x 288 pixels.
-  ['without a size', { width: 0, height: 0 }, { width: 488, height: 338 }],
+  // The pie chart starts like this: the view is 390 x 290 pixels.
+  ['without a size', { width: 0, height: 0 }, { width: 490, height: 340 }],
 ])('resizes a view %s and keeps its settings', (_, extent, expected) => {
   // jsdom has no layout. A column is 1 pixel wide.
   const size = (name, ofView, ofGrid) =>
@@ -48,8 +48,8 @@ it.each([
       .mockImplementation(function () {
         return this.className === 'view-container' ? ofView : ofGrid;
       });
-  size('offsetWidth', 388, 1200);
-  size('offsetHeight', 288, 600);
+  size('offsetWidth', 390, 1200);
+  size('offsetHeight', 290, 600);
   const store = createStore(
     combineReducers(reducers),
     {

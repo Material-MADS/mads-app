@@ -17,7 +17,7 @@
 // The height of a row and the space between two views are in pixels.
 export const COLUMNS = 1200;
 export const ROW_HEIGHT = 1;
-export const GAP = 12;
+export const GAP = 10;
 
 //-------------------------------------------------------------------------------------------------
 // The columns and rows that a view of this size (in pixels) needs

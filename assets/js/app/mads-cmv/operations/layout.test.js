@@ -15,7 +15,7 @@ describe('sizeInUnits', () => {
   it('leaves room around the view', () => {
     expect(sizeInUnits({ width: 402, height: 430 }, 6)).toEqual({
       w: 69,
-      h: 442,
+      h: 440,
     });
   });
 

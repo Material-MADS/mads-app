@@ -27,10 +27,9 @@
 /*-----------------------------------------------------------------------------------------------*/
 
 /*-----------------------------------------------------------------------------------------------*/
-/* With the border of the grid the margin of .base-container, so that the views
-   stand at the same place */
+/* The margin of .base-container, so that the views stand at the same place */
 .grid-container {
-  margin: 4px;
+  margin: 5px;
 }
 
 .layout.still,
@@ -44,9 +43,19 @@
 }
 
 /* The charts do not react to the mouse while a view is dragged or resized,
-   also not Plotly, which has rules of its own for its layers. */
-.layout:has(> .resizing, > .react-draggable-dragging) .view-container,
-.layout:has(> .resizing, > .react-draggable-dragging) .view-container * {
+   also not Plotly, which has rules of its own for its layers. The grid sets its
+   classes only after the first move, ":active" is there from the start. */
+.layout:is(
+    :has(> .resizing, > .react-draggable-dragging),
+    :has(.the-drag-handle:active, .react-resizable-handle:active)
+  )
+  .view-container,
+.layout:is(
+    :has(> .resizing, > .react-draggable-dragging),
+    :has(.the-drag-handle:active, .react-resizable-handle:active)
+  )
+  .view-container
+  * {
   pointer-events: none !important;
 }
 
