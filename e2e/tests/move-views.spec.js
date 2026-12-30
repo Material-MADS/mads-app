@@ -86,6 +86,8 @@ test('views can be dragged to another place', async ({ userPage: page }) => {
   expect(buttonsAfter.slice(0, 3)).toEqual(buttonsBefore);
   expect(buttonsAfter[3].icon).toContain('arrows alternate');
   await page.setViewportSize(viewport);
+  // The views are placed again a moment after the window has changed.
+  await page.waitForTimeout(1000);
   await expect(handle(1)).toBeVisible();
   await expect.poll(overlaps).toBe(0);
   await expect.poll(order).toBe('1 2 3');
@@ -190,4 +192,32 @@ test('views can be dragged to another place', async ({ userPage: page }) => {
   await page.waitForTimeout(1000);
   await expect.poll(overlaps).toBe(0);
   await expect.poll(order).toBe('2 1 4 3');
+});
+
+test('resizing a view over a table does not select its text', async ({
+  userPage: page,
+}) => {
+  await page.setViewportSize({ width: 1000, height: 1200 });
+  const workspace = new WorkspacePage(page);
+  await workspace.openNew();
+  await workspace.selectDataSource('E2E data');
+  for (const name of ['Bar', 'Table']) await workspace.addView(name);
+  await page.getByRole('button', { name: 'Enable Mobility' }).click();
+
+  // The table is below the chart.
+  const handle = page.locator('[id="1"] > .react-resizable-handle');
+  await handle.hover();
+  const { x, y } = await handle.boundingBox();
+  const row = await page.locator('[id="2"] .slick-row').nth(5).boundingBox();
+  expect(row.y).toBeGreaterThan(y);
+  await page.mouse.down();
+  // Look at every step: the selection comes and goes with the position.
+  const selected = new Set();
+  for (let step = 1; step <= 25; step += 1) {
+    await page.mouse.move(x - 2 * step, y + 10 * step);
+    selected.add(await page.evaluate(() => String(getSelection()).trim()));
+  }
+  await expect(page.locator('.react-grid-item.resizing')).toBeVisible();
+  expect([...selected]).toEqual(['']);
+  await page.mouse.up();
 });

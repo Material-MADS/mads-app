@@ -42,6 +42,13 @@
   display: none;
 }
 
+/* A drag that starts at a handle would select the text of the views it passes,
+   like the cells of a table. */
+.the-drag-handle,
+.react-resizable-handle {
+  user-select: none;
+}
+
 /* The charts do not react to the mouse while a view is dragged or resized,
    also not Plotly, which has rules of its own for its layers. The grid sets its
    classes only after the first move, ":active" is there from the start. */
