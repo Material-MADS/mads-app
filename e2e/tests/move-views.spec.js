@@ -221,3 +221,20 @@ test('resizing a view over a table does not select its text', async ({
   expect([...selected]).toEqual(['']);
   await page.mouse.up();
 });
+
+// Plotly draws a little later than the page. It threw an error when the view
+// was made again before that; the fixture fails the test on such an error.
+test('a chart of Plotly is drawn once when it becomes movable', async ({
+  userPage: page,
+}) => {
+  const workspace = new WorkspacePage(page);
+  await workspace.openNew();
+  await workspace.selectDataSource('E2E data');
+  const view = await workspace.addView('Violin Plot');
+  await expect(view.locator('.main-svg').first()).toBeVisible();
+  await page.getByRole('button', { name: 'Enable Mobility' }).click();
+  await expect(view.locator('.the-drag-handle')).toBeVisible();
+  await expect(view.locator('.main-svg').first()).toBeVisible();
+  // Long enough for the late error
+  await page.waitForTimeout(500);
+});

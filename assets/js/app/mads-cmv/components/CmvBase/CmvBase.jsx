@@ -20,7 +20,6 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { flushSync } from 'react-dom';
 import ResizeObserver from 'rc-resize-observer';
 import PropTypes from 'prop-types';
 
@@ -83,9 +82,13 @@ export default function CmvBase({
       })
     );
 
+  // The first positions of the grid. They are not in the store yet when it is
+  // drawn: that would first draw all charts again, which are then made anew.
+  const [start, setStart] = useState(null);
+  const startLayout = start?.views === views ? start.layout : null;
+
   const startMoving = () => {
-    // The grid must not be drawn before it knows the positions.
-    flushSync(() => actions.updateLayout(placeViews(views, measureViews())));
+    setStart({ views, layout: placeViews(views, measureViews()) });
     setMobilityEnabling(true);
   };
 
@@ -103,9 +106,14 @@ export default function CmvBase({
     setRevision((n) => n + 1);
   };
 
-  // Place a view that was added, and close the gap of one that was removed.
+  // Keep the first positions. Later, place a view that was added, and close the
+  // gap of one that was removed.
   useLayoutEffect(() => {
     if (!mobilityEnabling) return;
+    if (startLayout) {
+      actions.updateLayout(startLayout);
+      return;
+    }
     const sorted = [
       ...sortViews(views.filter(isPlaced)),
       ...views.filter((view) => !isPlaced(view)),
@@ -119,7 +127,7 @@ export default function CmvBase({
       return x !== rgl?.x || y !== rgl?.y;
     };
     if (views.some(isMoved)) actions.updateLayout(layout);
-  }, [views, mobilityEnabling, actions]);
+  }, [views, mobilityEnabling, startLayout, actions]);
 
   // The charts change their size when they are drawn or get new settings, and
   // the columns when the window does. A chart is small until it is drawn, so
@@ -239,7 +247,7 @@ export default function CmvBase({
     h: 300,
     minW: 150,
     minH: 150,
-    ...view.rgl,
+    ...(startLayout?.find(({ i }) => i === view.id) ?? view.rgl),
     ...view.rglRules,
     i: view.id,
     revision,
