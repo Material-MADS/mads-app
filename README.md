@@ -104,7 +104,7 @@ The platform helps material scientists design new materials with:
 - Look at the charts and other visualization components on their own, without Django, in
   Storybook. Their examples are the `*.stories.jsx` files next to the code:
   ```shell
-  pnpm storybook         # opens http://localhost:9001
+  pnpm storybook         # then open http://localhost:9001
   ```
   The tests open every story in Chrome and fail when one of them has an error. CI runs them too:
   ```shell
