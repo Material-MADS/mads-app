@@ -163,7 +163,8 @@ let table = $('#example').dataTable({
     "data": data,
     "columns": columns,
     "columnDefs": [{ "targets": "_all", "render": $.fn.dataTable.render.text() }],
-    'drawCallback': () => { }
+    // Make a row when its page is opened. All at once is slow for a large file.
+    "deferRender": true
 });
 
 $("#isLoading").hide();
@@ -194,18 +195,14 @@ $('#selectAllButton')
 selected = $('#selectedColumns').on('change', () => {
     const values = selected.val().split(',');
 
-    table.DataTable().columns().flatten().each(index => {
-        const column = table.DataTable().column(index);
-        const name = column.dataSrc();
-        if (name === 'index') {
-            column.visible(true);  // 'index' is always visible!!!
-        }
-        else if (values.includes(name)) {
-            column.visible(true);
-        } else {
-            column.visible(false);
-        }
+    // "false": measure the table once at the end, not after every column.
+    const api = table.api();
+    api.columns().every(function () {
+        const name = this.dataSrc();
+        // 'index' is always visible!!!
+        this.visible(name === 'index' || values.includes(name), false);
     });
+    api.columns.adjust();
 });
 });
 </script>
