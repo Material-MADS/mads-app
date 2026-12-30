@@ -99,6 +99,7 @@
 <div class="ui four column grid">
     <div class="column">
         <button class="ui button" type="submit">Save</button>
+        <a class="ui button" href="{% url 'datamanagement:datasource-detail' datasource.id %}">Cancel</a>
         <a class="ui red button" href="{% url 'datamanagement:datasource-delete' datasource.id %}">Delete</a>
     </div>
 </div>
