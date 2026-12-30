@@ -23,8 +23,6 @@ import renderAtoms3D from './componentSupport/renderAtoms3D.js';
 
 import './Cads_Component_TemplateVisStyles.css';
 import $ from 'jquery';
-import convertExtentValues from '../Views/FormUtils';
-import ASEView from '../Views/AseView.js';
 import { html } from './componentSupport/safeHtml';
 
 //-------------------------------------------------------------------------------------------------
@@ -49,29 +47,6 @@ const defaultOptions = {
 // This Visualization Component Creation Method
 //-------------------------------------------------------------------------------------------------
 export default function ASE({ data, options, id, actions }) {
-  async function handleSubmit(values) {
-    let newValues = { options: { ...values } };
-    let data = { content: 'No' };
-    newValues = convertExtentValues(newValues);
-    const value = newValues.options.anotherThing;
-    newValues.options.anotherThing = isNaN(Number(value)) ? 0 : Number(value);
-    const view = {
-      id: '1',
-      name: 'ASE',
-      type: 'ase',
-      component: ASEView, // Reactコンポーネントかラッパー関数
-      deps: [],
-      filter: [],
-      properties: {},
-      rgl: {},
-      rglRules: {},
-      settings: {
-        options: { ...internalOptions },
-      },
-    };
-    actions.requestViewData(view, newValues, data);
-  }
-
   // Initiation of the VizComp
   const rootNode = useRef(null);
   const uid = 'id' + id;
@@ -374,33 +349,27 @@ export default function ASE({ data, options, id, actions }) {
     setElement('');
   };
 
-  const handleDownload = () => {
-    if (!viewerRef.current) return;
-    if (!internalOptions.download) internalOptions.download = {};
-    internalOptions.download.cell = viewerRef.current.getCell();
-    internalOptions.download.atoms = viewerRef.current.getNumbers();
-    internalOptions.download.positions = viewerRef.current.getPositions();
-    internalOptions.download.pbc = viewerRef.current.getPBC();
-    internalOptions.download.format = format;
-    internalOptions.something = 'download';
-    handleSubmit(internalOptions);
+  const handleDownload = async () => {
+    const viewer = viewerRef.current;
+    if (!viewer) return;
     setDownloadForm(false);
+    const file = await actions.requestViewFile(
+      { id, type: 'ase' },
+      {
+        options: {
+          something: 'download',
+          download: {
+            cell: viewer.getCell(),
+            atoms: viewer.getNumbers(),
+            positions: viewer.getPositions(),
+            pbc: viewer.getPBC(),
+            format,
+          },
+        },
+      }
+    );
+    if (file) saveFile(base64ToBlob(file), `${filename}.${format}`);
   };
-
-  if (data.file) {
-    const blob = base64ToBlob(data.file);
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename + '.' + format;
-    document.body.appendChild(a);
-    setTimeout(() => {
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      data.file = false;
-    }, 0);
-  }
 
   const [fileOpen, setFileOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
@@ -1051,6 +1020,17 @@ export default function ASE({ data, options, id, actions }) {
   );
 }
 //-------------------------------------------------------------------------------------------------
+
+function saveFile(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
 
 function base64ToBlob(base64, mimeType = 'application/octet-stream') {
   const byteCharacters = atob(base64);

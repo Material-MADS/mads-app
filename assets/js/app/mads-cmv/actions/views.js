@@ -110,14 +110,26 @@ export const requestViewUpdateRemoteFailure = (error) => ({
 //-------------------------------------------------------------------------------------------------
 export const sendRequestViewUpdate = (view, values, data) => (dispatch) => {
   dispatch(updateView(view.id, values));
-  return dispatch(requestViewData(view, values, data));
+  return dispatch(
+    calculate(view, values, data, (result) => {
+      dispatch(datasetActions.addDatasetView(view.id, result));
+    })
+  );
 };
 //-------------------------------------------------------------------------------------------------
 
 //-------------------------------------------------------------------------------------------------
-// Calculates the data of the view with these values, but does not store them as its settings.
+// Asks the server for a file made with these values. Returns its content in base64, or undefined
+// if that failed. The workspace stays the same: neither the values nor the file are stored.
 //-------------------------------------------------------------------------------------------------
-export const requestViewData = (view, values, data) => (dispatch) => {
+export const requestViewFile = (view, values) =>
+  calculate(view, values, {}, ({ file }) => file);
+//-------------------------------------------------------------------------------------------------
+
+//-------------------------------------------------------------------------------------------------
+// Returns what useResult makes of the result, or shows why the calculation failed.
+//-------------------------------------------------------------------------------------------------
+const calculate = (view, values, data, useResult) => (dispatch) => {
   dispatch(requestViewUpdateRemote());
   dispatch(loadingActions.setLoadingState(true));
 
@@ -125,7 +137,7 @@ export const requestViewData = (view, values, data) => (dispatch) => {
     .sendRequestViewUpdate({ ...view, settings: values }, data)
     .then((res) => {
       dispatch(receiveViewUpdateRemote(res.data));
-      dispatch(datasetActions.addDatasetView(view.id, res.data));
+      return useResult(res.data);
       // dispatch(loadingActions.setLoadingState(false));
     })
     .catch((err) => {

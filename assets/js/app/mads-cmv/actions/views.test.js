@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import api from '../api';
 import {
   addDatasetView,
-  requestViewData,
+  requestViewFile,
   sendRequestViewUpdate,
   setLoadingState,
   updateView,
@@ -59,16 +59,6 @@ describe('sendRequestViewUpdate', () => {
     expect(dispatched.at(-1)).toEqual(setLoadingState(false));
   });
 
-  it('can leave the settings of the view as they are', async () => {
-    const send = vi
-      .spyOn(api.views, 'sendRequestViewUpdate')
-      .mockResolvedValue({ data: { file: 'x' } });
-    await dispatch(requestViewData(view, { bins: 5 }, {}));
-    expect(send).toHaveBeenCalledWith({ id: 'v1', settings: { bins: 5 } }, {});
-    expect(dispatched).toContainEqual(addDatasetView('v1', { file: 'x' }));
-    expect(dispatched.map(({ type }) => type)).not.toContain('UPDATE_VIEW');
-  });
-
   it('shows why it failed and stops loading', async () => {
     vi.spyOn(console, 'dir').mockImplementation(() => {});
     vi.spyOn(api.views, 'sendRequestViewUpdate').mockRejectedValue(
@@ -81,5 +71,34 @@ describe('sendRequestViewUpdate', () => {
       })
     );
     expect(dispatched.at(-1)).toEqual(setLoadingState(false));
+  });
+  it('returns a file and stores nothing', async () => {
+    const send = vi
+      .spyOn(api.views, 'sendRequestViewUpdate')
+      .mockResolvedValue({ data: { file: 'x' } });
+    const values = { options: { something: 'download' } };
+    expect(await dispatch(requestViewFile(view, values))).toBe('x');
+    expect(send).toHaveBeenCalledWith({ id: 'v1', settings: values }, {});
+    const types = dispatched.map(({ type }) => type);
+    expect(types).not.toContain(updateView('v1', {}).type);
+    expect(types).not.toContain(addDatasetView('v1', {}).type);
+    expect(dispatched.at(-1)).toEqual(setLoadingState(false));
+  });
+
+  it('returns no file when it failed', async () => {
+    vi.spyOn(console, 'dir').mockImplementation(() => {});
+    vi.spyOn(api.views, 'sendRequestViewUpdate').mockRejectedValue(
+      refused(400, 'Unsupported file format')
+    );
+    expect(await dispatch(requestViewFile(view, {}))).toBeUndefined();
+    expect(dispatched).toContainEqual(
+      expect.objectContaining({
+        message: {
+          header: '',
+          content: 'Unsupported file format',
+          type: 'error',
+        },
+      })
+    );
   });
 });
