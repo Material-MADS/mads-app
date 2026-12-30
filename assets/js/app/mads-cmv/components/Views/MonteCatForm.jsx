@@ -174,10 +174,8 @@ const MonteCatForm = (props) => {
     change,
   } = props;
 
-  const { views, dataset } = useSelector((state) => ({
-    views: state.views,
-    dataset: state.dataset,
-  }));
+  const views = useSelector((state) => state.views);
+  const dataset = useSelector((state) => state.dataset);
   const idFE = views
     .filter((view) => view.name === 'FeatureEngineering')
     .map((view) => view.id);
