@@ -20,8 +20,7 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
-import { storiesOf } from '@storybook/react';
-import { action } from '@storybook/addon-actions';
+import { action } from 'storybook/actions';
 
 import QuadBarChart from './QuadBarChartVis';
 
@@ -56,6 +55,14 @@ const QBDPack = getQuadBarDataPack();
 //-------------------------------------------------------------------------------------------------
 // Adding the various stories configured above to the storybook environment.
 //-------------------------------------------------------------------------------------------------
-const stories = storiesOf('QuadBarChart', module);
-stories.add('empty bar chart', () => <QuadBarChart />);
+export default {
+  title: 'QuadBarChart',
+  // The data for the stories of CustomVC
+  excludeStories: /^get/,
+};
+
+export const EmptyBarChart = {
+  name: 'empty bar chart',
+  render: () => <QuadBarChart />,
+};
 //-------------------------------------------------------------------------------------------------

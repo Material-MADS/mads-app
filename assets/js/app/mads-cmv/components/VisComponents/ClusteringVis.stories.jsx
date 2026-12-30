@@ -20,8 +20,7 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
-import { storiesOf } from '@storybook/react';
-import { action } from '@storybook/addon-actions';
+import { action } from 'storybook/actions';
 
 import ClusteringVis from './ClusteringVis';
 
@@ -37,6 +36,12 @@ import ClusteringVis from './ClusteringVis';
 //-------------------------------------------------------------------------------------------------
 // Adding the various stories configured above to the storybook environment.
 //-------------------------------------------------------------------------------------------------
-const stories = storiesOf('ClusteringVis', module);
-stories.add('Empty Clustering', () => <ClusteringVis />);
+export default {
+  title: 'ClusteringVis',
+};
+
+export const EmptyClustering = {
+  name: 'Empty Clustering',
+  render: () => <ClusteringVis />,
+};
 //-------------------------------------------------------------------------------------------------

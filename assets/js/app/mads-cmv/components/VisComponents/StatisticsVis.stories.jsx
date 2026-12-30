@@ -18,8 +18,7 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
-import { storiesOf } from '@storybook/react';
-import { action } from '@storybook/addon-actions';
+import { action } from 'storybook/actions';
 
 import StatisticsVis from './StatisticsVis';
 
@@ -81,8 +80,17 @@ const testData = {
 //-------------------------------------------------------------------------------------------------
 // Adding the various stories configured above to the storybook environment.
 //-------------------------------------------------------------------------------------------------
-const stories = storiesOf('StatisticsVis', module);
-stories
-  .add('empty table', () => <StatisticsVis />)
-  .add('with data', () => <StatisticsVis data={testData} />);
+export default {
+  title: 'StatisticsVis',
+};
+
+export const EmptyTable = {
+  name: 'empty table',
+  render: () => <StatisticsVis id="1" />,
+};
+
+export const WithData = {
+  name: 'with data',
+  render: () => <StatisticsVis id="2" data={testData} />,
+};
 //-------------------------------------------------------------------------------------------------

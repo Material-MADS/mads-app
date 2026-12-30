@@ -27,4 +27,5 @@ nginx
 private_media
 mediafiles
 docs-static
+storybook-static
 db.sqlite3

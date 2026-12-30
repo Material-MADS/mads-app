@@ -17,7 +17,6 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
-import { storiesOf } from '@storybook/react';
 
 import ASE from './ASEVis';
 
@@ -33,16 +32,26 @@ import ASE from './ASEVis';
 //-------------------------------------------------------------------------------------------------
 // Adding the various stories configured above to the storybook environment.
 //-------------------------------------------------------------------------------------------------
-const stories = storiesOf('ASE', module);
-stories
-  .add('...Empty', () => <ASE />)
-  .add('...With Something', () => (
+export default {
+  title: 'ASE',
+};
+
+export const Empty = {
+  name: '...Empty',
+  render: () => <ASE id="1" />,
+};
+
+export const WithSomething = {
+  name: '...With Something',
+  render: () => (
     <ASE
+      id="2"
       data={{}}
       options={{
         something: 'Something',
         anotherThing: 7,
       }}
     />
-  ));
+  ),
+};
 //-------------------------------------------------------------------------------------------------

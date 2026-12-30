@@ -18,7 +18,6 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
-import { storiesOf } from '@storybook/react';
 
 import FeatureAssignment from './FeatureAssignmentVis';
 
@@ -34,16 +33,26 @@ import FeatureAssignment from './FeatureAssignmentVis';
 //-------------------------------------------------------------------------------------------------
 // Adding the various stories configured above to the storybook environment.
 //-------------------------------------------------------------------------------------------------
-const stories = storiesOf('FeatureAssignment', module);
-stories
-  .add('...Empty', () => <FeatureAssignment />)
-  .add('...With Something', () => (
+export default {
+  title: 'FeatureAssignment',
+};
+
+export const Empty = {
+  name: '...Empty',
+  render: () => <FeatureAssignment id="1" />,
+};
+
+export const WithSomething = {
+  name: '...With Something',
+  render: () => (
     <FeatureAssignment
+      id="2"
       data={{}}
       options={{
         something: 'Something',
         anotherThing: 7,
       }}
     />
-  ));
+  ),
+};
 //-------------------------------------------------------------------------------------------------

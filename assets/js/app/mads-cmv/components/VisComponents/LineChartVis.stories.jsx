@@ -19,7 +19,6 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
-import { storiesOf } from '@storybook/react';
 
 import LineChart from './LineChartVis';
 
@@ -141,19 +140,38 @@ const cOptions = {
 //-------------------------------------------------------------------------------------------------
 // Adding the various stories configured above to the storybook environment.
 //-------------------------------------------------------------------------------------------------
-const stories = storiesOf('LineChart', module);
-stories
-  .add('...empty', () => <LineChart />)
-  .add('...with small data', () => (
+export default {
+  title: 'LineChart',
+  // The data for the stories of CustomVC
+  excludeStories: /^get/,
+};
+
+export const Empty = {
+  name: '...empty',
+  render: () => <LineChart />,
+};
+
+export const WithSmallData = {
+  name: '...with small data',
+  render: () => (
     <LineChart data={osData} mappings={osMappings} options={osOptions} />
-  ))
-  .add('...with small multiple data', () => (
+  ),
+};
+
+export const WithSmallMultipleData = {
+  name: '...with small multiple data',
+  render: () => (
     <LineChart data={osmData} mappings={osMappings} options={osmOptions} />
-  ))
-  .add('...with a sin(x) curve data', () => (
-    <LineChart data={SCDPack.data} options={SCDPack.options} />
-  ))
-  .add('...with small chemical data', () => (
-    <LineChart data={cData} options={cOptions} />
-  ));
+  ),
+};
+
+export const WithASinXCurveData = {
+  name: '...with a sin(x) curve data',
+  render: () => <LineChart data={SCDPack.data} options={SCDPack.options} />,
+};
+
+export const WithSmallChemicalData = {
+  name: '...with small chemical data',
+  render: () => <LineChart data={cData} options={cOptions} />,
+};
 //-------------------------------------------------------------------------------------------------

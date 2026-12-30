@@ -19,8 +19,7 @@
 //-------------------------------------------------------------------------------------------------
 // Load required libraries
 import React from 'react';
-import { storiesOf } from '@storybook/react';
-import { action } from '@storybook/addon-actions';
+import { action } from 'storybook/actions';
 
 import Scatter from './ScatterVis';
 import ColorTag from '../../models/ColorTag';
@@ -55,10 +54,20 @@ const SDPack = getScatterDataPack();
 //-------------------------------------------------------------------------------------------------
 // Adding the various stories configured above to the storybook environment.
 //-------------------------------------------------------------------------------------------------
-const stories = storiesOf('Scatter', module);
-stories
-  .add('empty scatter plot', () => <Scatter />)
-  .add('with data', () => {
+export default {
+  title: 'Scatter',
+  // The data for the stories of CustomVC
+  excludeStories: /^get/,
+};
+
+export const EmptyScatterPlot = {
+  name: 'empty scatter plot',
+  render: () => <Scatter />,
+};
+
+export const WithData = {
+  name: 'with data',
+  render: () => {
     const cTag = new ColorTag({
       color: 'red',
       itemIndices: [0, 10],
@@ -74,15 +83,23 @@ stories
         colorTags={[cTag]}
       />
     );
-  })
-  .add('with bigger data', () => (
+  },
+};
+
+export const WithBiggerData = {
+  name: 'with bigger data',
+  render: () => (
     <Scatter
       data={SDPack.data}
       mappings={SDPack.mappings}
       onSelectedIndicesChange={SDPack.onSelectedIndicesChange}
     />
-  ))
-  .add('with selection', () => (
+  ),
+};
+
+export const WithSelection = {
+  name: 'with selection',
+  render: () => (
     <Scatter
       data={bData.data}
       mappings={{
@@ -92,8 +109,12 @@ stories
       selectedIndices={[0, 1, 2]}
       onSelectedIndicesChange={action('selected_change')}
     />
-  ))
-  .add('with extent', () => (
+  ),
+};
+
+export const WithExtent = {
+  name: 'with extent',
+  render: () => (
     <Scatter
       data={bData.data}
       mappings={{
@@ -103,8 +124,12 @@ stories
       options={{ extent: { width: 800, height: 400 } }}
       onSelectedIndicesChange={action('selected_change')}
     />
-  ))
-  .add('with ColorTags', () => {
+  ),
+};
+
+export const WithColorTags = {
+  name: 'with ColorTags',
+  render: () => {
     const cTag = new ColorTag({
       color: 'red',
       itemIndices: [49, 16, 45, 47, 20, 11, 4, 13, 12, 14, 38, 27, 23, 51, 33],
@@ -120,8 +145,12 @@ stories
         colorTags={[cTag]}
       />
     );
-  })
-  .add('with color column', () => (
+  },
+};
+
+export const WithColorColumn = {
+  name: 'with color column',
+  render: () => (
     <Scatter
       data={bData.data}
       mappings={{
@@ -131,8 +160,12 @@ stories
       }}
       options={{ extent: { width: 400, height: 400 } }}
     />
-  ))
-  .add('with color column 2', () => (
+  ),
+};
+
+export const WithColorColumn2 = {
+  name: 'with color column 2',
+  render: () => (
     <Scatter
       data={data2.data}
       mappings={{
@@ -142,5 +175,6 @@ stories
       }}
       options={{ extent: { width: 400, height: 400 } }}
     />
-  ));
+  ),
+};
 //-------------------------------------------------------------------------------------------------

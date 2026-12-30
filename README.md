@@ -101,6 +101,17 @@ The platform helps material scientists design new materials with:
   ```
   `pnpm lint` checks the code with oxlint (`.oxlintrc.json`). CI runs both.
 
+- Look at the charts and other visualization components on their own, without Django, in
+  Storybook. Their examples are the `*.stories.jsx` files next to the code:
+  ```shell
+  pnpm storybook         # opens http://localhost:9001
+  ```
+  The tests open every story in Chrome and fail when one of them has an error. CI runs them too:
+  ```shell
+  pnpm -C e2e install
+  pnpm build-storybook && pnpm test:storybook
+  ```
+
 - Run the browser smoke tests. They start an app image with an empty database, click through
   the main features in Chrome (log in, draw a chart, calculate on the server, save a workspace)
   and remove the containers again:

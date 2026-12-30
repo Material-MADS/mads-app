@@ -19,7 +19,6 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
-import { storiesOf } from '@storybook/react';
 
 import _ from 'lodash';
 
@@ -143,14 +142,29 @@ const cData_options = {
 //-------------------------------------------------------------------------------------------------
 // Adding the various stories configured above to the storybook environment.
 //-------------------------------------------------------------------------------------------------
-const stories = storiesOf('Scatter3D', module);
-stories
-  .add('...empty', () => <Scatter3D />)
-  .add('...with small data', () => <Scatter3D data={data} options={opts} />)
-  .add('...with file data', () => (
-    <Scatter3D data={S3DDPack.data} options={S3DDPack.options} />
-  ))
-  .add('...with Large numerical chem data', () => (
-    <Scatter3D data={cData} options={cData_options} />
-  ));
+export default {
+  title: 'Scatter3D',
+  // The data for the stories of CustomVC
+  excludeStories: /^get/,
+};
+
+export const Empty = {
+  name: '...empty',
+  render: () => <Scatter3D />,
+};
+
+export const WithSmallData = {
+  name: '...with small data',
+  render: () => <Scatter3D data={data} options={opts} />,
+};
+
+export const WithFileData = {
+  name: '...with file data',
+  render: () => <Scatter3D data={S3DDPack.data} options={S3DDPack.options} />,
+};
+
+export const WithLargeNumericalChemData = {
+  name: '...with Large numerical chem data',
+  render: () => <Scatter3D data={cData} options={cData_options} />,
+};
 //-------------------------------------------------------------------------------------------------

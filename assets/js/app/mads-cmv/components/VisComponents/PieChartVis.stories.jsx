@@ -19,7 +19,6 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
-import { storiesOf } from '@storybook/react';
 
 import _ from 'lodash';
 
@@ -123,17 +122,31 @@ numericchemdata.data.forEach((item) => {
 //-------------------------------------------------------------------------------------------------
 // Adding the various stories configured above to the storybook environment.
 //-------------------------------------------------------------------------------------------------
-const stories = storiesOf('PieChart', module);
-stories
-  .add('...empty', () => <PieChart />)
-  .add('...with small data', () => (
+export default {
+  title: 'PieChart',
+  // The data for the stories of CustomVC
+  excludeStories: /^get/,
+};
+
+export const Empty = {
+  name: '...empty',
+  render: () => <PieChart />,
+};
+
+export const WithSmallData = {
+  name: '...with small data',
+  render: () => (
     <PieChart
       data={STDPack.data}
       mappings={STDPack.mappings}
       options={STDPack.options}
     />
-  ))
-  .add('...with file data', () => (
+  ),
+};
+
+export const WithFileData = {
+  name: '...with file data',
+  render: () => (
     <PieChart
       data={sgData}
       options={{
@@ -141,8 +154,12 @@ stories
           'The composition of all categories in the column of SpaceGroup in small sample Material Data',
       }}
     />
-  ))
-  .add('...with bigger file data', () => (
+  ),
+};
+
+export const WithBiggerFileData = {
+  name: '...with bigger file data',
+  render: () => (
     <PieChart
       data={bsgData}
       options={{
@@ -150,8 +167,12 @@ stories
           'The composition of all categories in the column of SpaceGroup in larger sample Material Data',
       }}
     />
-  ))
-  .add('...with numerical chem data', () => (
+  ),
+};
+
+export const WithNumericalChemData = {
+  name: '...with numerical chem data',
+  render: () => (
     <PieChart
       data={cData}
       options={{
@@ -159,5 +180,6 @@ stories
           'The composition of 10 categories in the column of CH4-Conversion% in sample Material Data',
       }}
     />
-  ));
+  ),
+};
 //-------------------------------------------------------------------------------------------------

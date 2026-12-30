@@ -19,7 +19,6 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
-import { storiesOf } from '@storybook/react';
 
 import _ from 'lodash';
 
@@ -100,14 +99,29 @@ const opts02 = {
 //-------------------------------------------------------------------------------------------------
 // Adding the various stories configured above to the storybook environment.
 //-------------------------------------------------------------------------------------------------
-const stories = storiesOf('Molecule3D', module);
-stories
-  .add('...empty', () => <Molecule3D />)
-  .add('...with small data', () => <Molecule3D data={MDPack.data} />)
-  .add('...with larger data', () => (
-    <Molecule3D data={data02} options={opts01} />
-  ))
-  .add('...with some custom settings', () => (
-    <Molecule3D data={data03} options={opts02} />
-  ));
+export default {
+  title: 'Molecule3D',
+  // The data for the stories of CustomVC
+  excludeStories: /^get/,
+};
+
+export const Empty = {
+  name: '...empty',
+  render: () => <Molecule3D />,
+};
+
+export const WithSmallData = {
+  name: '...with small data',
+  render: () => <Molecule3D data={MDPack.data} />,
+};
+
+export const WithLargerData = {
+  name: '...with larger data',
+  render: () => <Molecule3D data={data02} options={opts01} />,
+};
+
+export const WithSomeCustomSettings = {
+  name: '...with some custom settings',
+  render: () => <Molecule3D data={data03} options={opts02} />,
+};
 //-------------------------------------------------------------------------------------------------

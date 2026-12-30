@@ -17,7 +17,6 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
-import { storiesOf } from '@storybook/react';
 
 import Cads_Component_Template from './Cads_Component_TemplateVis';
 
@@ -33,16 +32,26 @@ import Cads_Component_Template from './Cads_Component_TemplateVis';
 //-------------------------------------------------------------------------------------------------
 // Adding the various stories configured above to the storybook environment.
 //-------------------------------------------------------------------------------------------------
-const stories = storiesOf('Cads_Component_Template', module);
-stories
-  .add('...Empty', () => <Cads_Component_Template />)
-  .add('...With Something', () => (
+export default {
+  title: 'Cads_Component_Template',
+};
+
+export const Empty = {
+  name: '...Empty',
+  render: () => <Cads_Component_Template id="1" />,
+};
+
+export const WithSomething = {
+  name: '...With Something',
+  render: () => (
     <Cads_Component_Template
+      id="2"
       data={{}}
       options={{
         something: 'Something',
         anotherThing: 7,
       }}
     />
-  ));
+  ),
+};
 //-------------------------------------------------------------------------------------------------

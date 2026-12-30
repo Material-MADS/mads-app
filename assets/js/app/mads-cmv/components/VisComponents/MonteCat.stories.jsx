@@ -18,7 +18,6 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
-import { storiesOf } from '@storybook/react';
 
 import MonteCat from './MonteCatVis';
 
@@ -34,16 +33,26 @@ import MonteCat from './MonteCatVis';
 //-------------------------------------------------------------------------------------------------
 // Adding the various stories configured above to the storybook environment.
 //-------------------------------------------------------------------------------------------------
-const stories = storiesOf('MonteCat', module);
-stories
-  .add('...Empty', () => <MonteCat />)
-  .add('...With Something', () => (
+export default {
+  title: 'MonteCat',
+};
+
+export const Empty = {
+  name: '...Empty',
+  render: () => <MonteCat id="1" />,
+};
+
+export const WithSomething = {
+  name: '...With Something',
+  render: () => (
     <MonteCat
+      id="2"
       data={{}}
       options={{
         something: 'Something',
         anotherThing: 7,
       }}
     />
-  ));
+  ),
+};
 //-------------------------------------------------------------------------------------------------
