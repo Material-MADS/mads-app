@@ -71,12 +71,16 @@ line-length = 100
 exclude = ["**/migrations/**"]
 
 [tool.ruff.lint]
-# Likely mistakes (ruff's default rules), sorted imports, the banned imports
-# below, and no blanket noqa that would hide them.
-select = ["E4", "E7", "E9", "F", "I", "PGH004", "TID251"]
+# Likely mistakes (ruff's default rules), sorted imports, log values passed as
+# arguments (G), no print (T20), the banned imports below, and no blanket noqa
+# that would hide them.
+select = ["E4", "E7", "E9", "F", "G", "I", "PGH004", "T20", "TID251"]
 [tool.ruff.lint.per-file-ignores]
 # Released migrations are not changed.
 "**/migrations/**" = ["I001"]
+# Commands whose output a person reads.
+"e2e/seed.py" = ["T201"]
+"manage.py" = ["T201"]
 # "== True": the settings of a view come as JSON, and a text or a number there
 # is not True but would count as true.
 "analysis/api/utils/catalyst_gene.py" = ["E712"]

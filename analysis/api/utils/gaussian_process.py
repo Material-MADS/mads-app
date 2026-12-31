@@ -18,7 +18,6 @@
 # -------------------------------------------------------------------------------------------------
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
-import logging
 import math
 
 import numpy as np
@@ -29,8 +28,6 @@ from sklearn.gaussian_process.kernels import RBF, ConstantKernel, DotProduct, Wh
 from sklearn.model_selection import train_test_split
 
 from . import limits
-
-logger = logging.getLogger(__name__)
 
 # -------------------------------------------------------------------------------------------------
 
@@ -188,7 +185,6 @@ def get_gaussian_process(data):
             values.append(i)
 
         data["bayesian_optimization"] = {"header_values": header_values, "values": values}
-        # logger.info(data)
 
         result = data
 

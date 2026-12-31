@@ -18,7 +18,6 @@
 # -------------------------------------------------------------------------------------------------
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
-import logging
 
 from django import forms
 from django.contrib.auth.models import Group
@@ -26,8 +25,6 @@ from django.contrib.auth.models import Group
 from users.models import User
 
 from .models import Workspace
-
-logger = logging.getLogger(__name__)
 
 # -------------------------------------------------------------------------------------------------
 

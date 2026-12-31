@@ -144,7 +144,7 @@ def get_scikit_image_manip(data):
                 except ImageTooLarge:
                     raise
                 except Exception as e:
-                    logger.info("Histogram matching failed: %s", e)
+                    logger.warning("Histogram matching failed: %s", type(e).__name__)
             else:
                 logger.info("Histogram matching enabled but no reference image provided")
 
@@ -500,8 +500,10 @@ def get_scikit_image_manip(data):
                     try:
                         PIL_image.save(output_bytes, "PNG")
                         imgStrStart = "data:image/png;base64,"
-                    except Exception:
-                        logger.info("An exception occurred when saving image")
+                    except Exception as e:
+                        logger.warning(
+                            "The edited image could not be written: %s", type(e).__name__
+                        )
                 bytes_data = output_bytes.getvalue()
 
             new_image_string = imgStrStart + str(base64.b64encode(bytes_data), "utf-8")

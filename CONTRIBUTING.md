@@ -98,6 +98,16 @@ Use the template. It asks for:
   the tests on PostgreSQL. Some Python tests need Linux tools and fail on
   macOS; `make lint` runs only the quick checks without tests.
 
+## Logging
+
+- Write an English sentence that makes sense alone in the log, and pass the
+  values as arguments: `logger.info("Optimizer finished in %.2f s", seconds)`.
+- Log a failure as `warning` or `error`, with its cause.
+- Never log users' data: no names, column names, file names or contents. An ID
+  is enough. If the text of an exception may quote the data, log only its type:
+  `type(error).__name__`.
+- Use a logger, not `print`.
+
 ## Database migrations
 
 - Never edit a migration that has been released; add a new one.

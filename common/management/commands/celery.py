@@ -55,7 +55,7 @@ def restart_celery():
 # -------------------------------------------------------------------------------------------------
 class Command(BaseCommand):
     def handle(self, *args, **kwargs):
-        print("Starting celery worker with autoreload")
+        self.stdout.write("Starting celery worker with autoreload")
         autoreload.main(restart_celery)
 
 

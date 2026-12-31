@@ -120,8 +120,8 @@ class LogTests(SavedModelTestCase):
         with server_output() as output:
             model = self.save(self.optimized())
             self.save(self.optimized(), model)
-        self.assertIn("create new model", output.getvalue())
-        self.assertIn("update model", output.getvalue())
+        self.assertIn(f"Created prediction model {model.id}", output.getvalue())
+        self.assertIn(f"Updated prediction model {model.id}", output.getvalue())
         self.assertNotIn(SECRET, output.getvalue())
 
     def test_predicting_does_not_log_the_values(self):

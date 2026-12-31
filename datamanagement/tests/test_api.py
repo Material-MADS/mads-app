@@ -35,8 +35,6 @@ User = get_user_model()
 # -------------------------------------------------------------------------------------------------
 class DataSourceAPITests(TestCase):
     def setUp(self):
-        print(User)
-
         User.objects.get_or_create(
             email="test@example.com", password="xxxyyyzzz", is_superuser=True, is_staff=True
         )
@@ -56,7 +54,6 @@ class DataSourceAPITests(TestCase):
         client.force_authenticate(user=user)
         # client.login(username='test@example.com', password='xxxyyyzzz')
 
-        print(url)
         response = client.get(url)
         self.assertEquals(response.status_code, 200)
         data = json.loads(response.content)

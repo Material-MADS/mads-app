@@ -129,12 +129,9 @@ class DataSourceForm(forms.ModelForm):
             # file is on the memory
             mime_type = mime.from_buffer(file.read())
 
-        logger.info(mime_type)
         if mime_type not in supported_file_types:
-            logger.warning(mime_type)
+            logger.warning("Upload refused: the file type %s is not supported", mime_type)
             raise forms.ValidationError(f'The filetype "{mime_type}" is not supported.')
-
-        logger.info("file is cleaned")
 
         return file
 

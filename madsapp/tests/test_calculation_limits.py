@@ -363,6 +363,9 @@ class RowLimitTests(CalculationTestCase):
 
 
 class ImageLimitTests(SmokeTestCase):
+    LOGGER = "analysis.api.utils.scikit_image_manip"
+    # The text of an error can hold a part of the image.
+    SECRET = "bytes of the image"
     # Every edit the view offers, except the one used here.
     OFF = (
         "CVSegmentationEnabled",
@@ -439,6 +442,27 @@ class ImageLimitTests(SmokeTestCase):
     def test_an_image_pillow_itself_refuses_gets_400(self):
         with mock.patch.object(Image, "MAX_IMAGE_PIXELS", 10):
             self.assertEqual(self.edit(self.image(11, 10)).status_code, 400)
+
+    def test_failed_histogram_matching_is_a_warning_with_its_cause(self):
+        with mock.patch("skimage.exposure.match_histograms", side_effect=ValueError(self.SECRET)):
+            with self.assertLogs(self.LOGGER, "WARNING") as logs:
+                self.edit(
+                    self.image(10, 10),
+                    matchHistogramEnabled=True,
+                    matchHistogramReferenceData=self.image(10, 10),
+                )
+        self.assertEqual(len(logs.output), 1)
+        self.assertIn("ValueError", logs.output[0])
+        self.assertNotIn(self.SECRET, logs.output[0])
+
+    def test_an_image_that_cannot_be_written_is_a_warning_with_its_cause(self):
+        image = self.image(10, 10)
+        with mock.patch.object(Image.Image, "save", side_effect=OSError(self.SECRET)):
+            with self.assertLogs(self.LOGGER, "WARNING") as logs:
+                self.edit(image)
+        self.assertEqual(len(logs.output), 1)
+        self.assertIn("OSError", logs.output[0])
+        self.assertNotIn(self.SECRET, logs.output[0])
 
 
 class AseDownloadTests(SmokeTestCase):

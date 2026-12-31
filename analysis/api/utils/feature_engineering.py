@@ -19,12 +19,10 @@
 # -------------------------------------------------------------------------------------------------
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
-import logging
 
 import numpy as np
 import pandas as pd
 
-logger = logging.getLogger(__name__)
 # -------------------------------------------------------------------------------------------------
 
 # -------------------------------------------------------------------------------------------------
@@ -85,7 +83,6 @@ def inverse_ln(descriptor):
 
 # -------------------------------------------------------------------------------------------------
 def get_feature_engineering(data):
-    # logger.info(data)
     result = {}
 
     # Dataset loading
@@ -111,10 +108,8 @@ def get_feature_engineering(data):
                 "could not convert string to float. Data contains strings. Please enter a numerical value."
             )
             return result
-        # logger.info(descriptors)
 
         targets = df[target_columns_list]
-        # logger.info(targets)
     else:
         columns_list = data["view"]["settings"]["propertyConversionDS"]["header"]
         data_dict = data["view"]["settings"]["propertyConversionDS"]["data"]
@@ -129,7 +124,6 @@ def get_feature_engineering(data):
     descriptors.drop(
         columns=[x for x in descriptors.loc[:, descriptors.nunique() == 1].columns], inplace=True
     )
-    # logger.info(descriptors)
 
     first_order_descriptors = {
         "x": [simple_value],
@@ -165,7 +159,6 @@ def get_feature_engineering(data):
     first_order_descriptors = pd.DataFrame(
         np.array(descriptor_placeholder_list).T, columns=descriptor_placeholder_names
     ).round(8)
-    # logger.info(first_order_descriptors)
 
     # Dropping invariant columns
 
@@ -185,19 +178,15 @@ def get_feature_engineering(data):
     first_order_descriptors.dropna(axis=1, inplace=True)
 
     first_order_descriptors = pd.concat([first_order_descriptors, targets], axis=1)
-    # logger.info(first_order_descriptors)
 
     # Header List and Cell Data For View Table of VisComp
     header = first_order_descriptors.columns
     result["header"] = header
     data = first_order_descriptors.T.to_dict(orient="list")
     result["data"] = data
-    # logger.info(header)
-    # logger.info(data)
 
     result["base_descriptors"] = descriptor_columns_list
 
-    # logger.info(run_time)
     return result
 
 

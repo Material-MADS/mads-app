@@ -18,21 +18,17 @@
 # -------------------------------------------------------------------------------------------------
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
-import logging
 
 import numpy as np
 import pandas as pd
 
 from .limits import BINS, bounded_int
 
-logger = logging.getLogger(__name__)
-
 # -------------------------------------------------------------------------------------------------
 
 
 # -------------------------------------------------------------------------------------------------
 def get_histogram(data):
-    # logger.info(data)
     dummy_value = 999999999999
     x = data["data"]
     bins = bounded_int(data["view"]["settings"]["bins"], "bins", BINS)
@@ -54,8 +50,6 @@ def get_histogram(data):
     for i in range(edge_count - 1):
         left = bin_edges[i]
         right = bin_edges[i + 1]
-        # logger.info(left)
-        # logger.info(right)
         ids = []
         if i == edge_count - 2:
             ids = list(np.where((left <= x_array) & (x_array <= right))[0])
@@ -86,7 +80,6 @@ def get_histograms(data):
                 target_data["data"] = df[i]
                 target_data["view"]["settings"]["bins"] = data["view"]["settings"]["bins"]
                 result["data"][count] = get_histogram(target_data)
-                # logger.info(result["data"][count])
                 count += 1
     result["columns"] = selected_columns
 

@@ -16,7 +16,6 @@
 # -------------------------------------------------------------------------------------------------
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
-import logging
 
 from django.contrib.auth import login
 from django.contrib.sites.shortcuts import get_current_site
@@ -31,7 +30,6 @@ from .forms import SignupForm
 from .models import User
 from .tokens import account_activation_token
 
-logger = logging.getLogger(__name__)
 # -------------------------------------------------------------------------------------------------
 
 

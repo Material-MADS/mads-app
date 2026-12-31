@@ -15,12 +15,9 @@
 # References: logging, pandas and chython libs
 # =================================================================================================
 
-import logging
 
 from chython import smiles
 from chython.algorithms import depict as DEPICT
-
-logger = logging.getLogger(__name__)
 
 
 def get_mol_svg(data):
