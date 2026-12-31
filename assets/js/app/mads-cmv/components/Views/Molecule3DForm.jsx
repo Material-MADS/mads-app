@@ -25,7 +25,6 @@ import { Button, Form } from 'semantic-ui-react';
 
 import Input from '../FormFields/Input';
 import inputTrad from '../FormFields/inputTraditional';
-import TextArea from '../FormFields/TextArea';
 
 import lookUpMolecule, { canLookUp, compoundUrl } from './pubChem';
 

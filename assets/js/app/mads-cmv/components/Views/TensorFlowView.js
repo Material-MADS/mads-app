@@ -17,7 +17,6 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import withCommandInterface from './ViewWrapper';
-import convertExtentValues from './FormUtils';
 
 import TensorFlow from '../VisComponents/TensorFlowVis';
 import TensorFlowForm from './TensorFlowForm';

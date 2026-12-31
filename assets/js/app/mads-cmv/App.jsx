@@ -18,14 +18,7 @@
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
 import PropTypes from 'prop-types';
-import {
-  Button,
-  Menu,
-  Dimmer,
-  Loader,
-  Image,
-  Segment,
-} from 'semantic-ui-react';
+import { Menu, Dimmer, Loader } from 'semantic-ui-react';
 import DataSourceSelector from './containers/DataSourceSelector';
 import CmvBase from './containers/CmvBase';
 import ActionPanel from './containers/ActionPanel';

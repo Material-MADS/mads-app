@@ -19,10 +19,9 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React, { useEffect, useRef } from 'react';
-import { useSelector } from 'react-redux';
 import PropTypes from 'prop-types';
 
-import _, { forEach } from 'lodash';
+import _ from 'lodash';
 import $ from 'jquery';
 import Plotly from 'plotly.js/lib/core';
 import PlotlyViolin from 'plotly.js/lib/violin';

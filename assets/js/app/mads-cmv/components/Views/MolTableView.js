@@ -24,8 +24,6 @@ import convertExtentValues from './FormUtils';
 import MolTable from '../VisComponents/MolTableVis';
 import MolTableForm from './MolTableForm';
 
-import { DataFrame } from 'pandas-js';
-
 //-------------------------------------------------------------------------------------------------
 
 //-------------------------------------------------------------------------------------------------

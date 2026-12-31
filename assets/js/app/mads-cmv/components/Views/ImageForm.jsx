@@ -19,15 +19,13 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React, { useState } from 'react';
-import { Field, reduxForm, change } from 'redux-form';
+import { Field, reduxForm } from 'redux-form';
 import { Button, Form, Icon, Popup, Label } from 'semantic-ui-react';
 
 import SemanticDropdown from '../FormFields/Dropdown';
 import Input from '../FormFields/Input';
 import inputTrad from '../FormFields/inputTraditional';
 import SemCheckbox from '../FormFields/Checkbox';
-
-import _, { values } from 'lodash';
 
 import noImg from '../VisComponents/images/noimage.jpg';
 import blockedImg from '../VisComponents/images/blockedImg.png';

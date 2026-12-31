@@ -19,10 +19,8 @@
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
 import { Field, reduxForm } from 'redux-form';
-import { Form, Label, Input } from 'semantic-ui-react';
+import { Form } from 'semantic-ui-react';
 
-import MultiSelectDropdown from '../FormFields/MultiSelectDropdown';
-import SemanticDropdown from '../FormFields/Dropdown';
 import SemanticInput from '../FormFields/Input';
 
 //-------------------------------------------------------------------------------------------------

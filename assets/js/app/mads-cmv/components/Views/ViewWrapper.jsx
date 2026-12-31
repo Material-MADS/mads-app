@@ -28,7 +28,6 @@ import {
   ModalContent,
   ModalActions,
   Header,
-  Image,
   Icon,
 } from 'semantic-ui-react';
 

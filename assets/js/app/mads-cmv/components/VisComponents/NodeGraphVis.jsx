@@ -19,7 +19,7 @@
 //-------------------------------------------------------------------------------------------------
 import React, { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { Popup, Button } from 'semantic-ui-react';
+import { Popup } from 'semantic-ui-react';
 
 import Viva from 'vivagraphjs';
 import ngraphPath from 'ngraph.path';

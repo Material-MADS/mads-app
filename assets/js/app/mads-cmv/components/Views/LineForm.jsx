@@ -33,7 +33,7 @@ import SemCheckbox from '../FormFields/Checkbox';
 
 import * as allPal from '@bokeh/bokehjs/build/js/lib/api/palettes';
 
-import { cmMax, colorMapOptions, getDropdownOptions } from './FormUtils';
+import { cmMax, colorMapOptions } from './FormUtils';
 
 //-------------------------------------------------------------------------------------------------
 

@@ -17,7 +17,6 @@
 //-------------------------------------------------------------------------------------------------
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
-import _ from 'lodash';
 
 import withCommandInterface from './ViewWrapper';
 import convertExtentValues from './FormUtils';

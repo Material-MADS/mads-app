@@ -96,6 +96,12 @@ const CASES = [
     "import { useRef } from 'react'; export default (a) => { if (a) useRef(); };",
     'rules-of-hooks',
   ],
+  [
+    'w.jsx',
+    "import { Label } from 'semantic-ui-react'; export default 1;",
+    'no-unused-imports',
+  ],
+  ['x.js', "import _ from 'lodash'; export default 1;", 'no-unused-imports'],
 ];
 const ALLOWED = [
   [
@@ -111,6 +117,10 @@ const ALLOWED = [
     "import { html, sanitizeHtml } from './safeHtml'; export default (x) => { $('#a').html(html`<b>${x}</b>`); $('#a').html(sanitizeHtml(x)); };",
   ],
   ['ok-b.stories.jsx', "import 'storybook/actions';"],
+  [
+    'ok-e.jsx',
+    "import './a.css'; import React, { useState as state } from 'react'; import * as UI from 'semantic-ui-react'; import { Button } from 'semantic-ui-react'; import A from './A'; export { A }; export default function B() { return <UI.Label a={state()}><Button /><React.Fragment /></UI.Label>; }",
+  ],
 ];
 
 const root = import.meta.dirname;

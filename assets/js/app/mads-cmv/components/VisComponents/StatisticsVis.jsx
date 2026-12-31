@@ -18,12 +18,9 @@
 //-------------------------------------------------------------------------------------------------
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
-import React, { Component, useState, useEffect, useRef } from 'react';
-import PropTypes from 'prop-types';
+import React, { Component } from 'react';
 
 import { DataFrame } from 'pandas-js';
-import deepEqual from 'deep-equal';
-import _ from 'lodash';
 import * as Bokeh from '@bokeh/bokehjs';
 
 import $ from 'jquery';

@@ -24,14 +24,12 @@
 import React, { Component } from 'react';
 import { Card } from 'semantic-ui-react';
 import PropTypes from 'prop-types';
-import ColorTag from '../../models/ColorTag';
 
 import { DataFrame } from 'pandas-js';
 import * as Bokeh from '@bokeh/bokehjs';
 import deepEqual from 'deep-equal';
-import _, { find } from 'lodash';
+import _ from 'lodash';
 
-import gPalette from 'google-palette';
 import { Category10 } from '@bokeh/bokehjs/build/js/lib/api/palettes';
 import { Greys9 } from '@bokeh/bokehjs/build/js/lib/api/palettes';
 const Category10_10 = Category10.Category10_10;

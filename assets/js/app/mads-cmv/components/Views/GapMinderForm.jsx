@@ -17,19 +17,13 @@
 //-------------------------------------------------------------------------------------------------
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
-import React, { useState } from 'react';
+import React from 'react';
 import { Field, reduxForm } from 'redux-form';
 import { Form } from 'semantic-ui-react';
 
-import MultiSelectDropdown from '../FormFields/MultiSelectDropdown';
-import SemanticDropdown from '../FormFields/Dropdown';
-import SemCheckbox from '../FormFields/Checkbox';
 import Input from '../FormFields/Input';
 
 import _ from 'lodash';
-import * as allPal from '@bokeh/bokehjs/build/js/lib/api/palettes';
-
-import { getDropdownOptions } from './FormUtils';
 
 //-------------------------------------------------------------------------------------------------
 

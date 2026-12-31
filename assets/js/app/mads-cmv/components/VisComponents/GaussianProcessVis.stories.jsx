@@ -20,7 +20,6 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
-import _ from 'lodash';
 import GaussianProcess from './GaussianProcessVis';
 
 //-------------------------------------------------------------------------------------------------

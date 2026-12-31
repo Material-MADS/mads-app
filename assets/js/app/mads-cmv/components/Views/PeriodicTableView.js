@@ -19,7 +19,6 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import withCommandInterface from './ViewWrapper';
-import convertExtentValues from './FormUtils';
 
 import PeriodicTableChart from '../VisComponents/PeriodicTableVis';
 import PeriodicTableForm from './PeriodicTableForm';

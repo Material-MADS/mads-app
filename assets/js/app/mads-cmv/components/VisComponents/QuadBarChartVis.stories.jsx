@@ -20,7 +20,6 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
-import { action } from 'storybook/actions';
 
 import QuadBarChart from './QuadBarChartVis';
 

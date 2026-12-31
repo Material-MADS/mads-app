@@ -18,7 +18,7 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React, { useState, useEffect, useRef } from 'react';
-import { Popup, Modal, Button, Input } from 'semantic-ui-react';
+import { Popup, Modal, Button } from 'semantic-ui-react';
 import PropTypes from 'prop-types';
 
 import * as d3 from 'd3';
@@ -27,8 +27,6 @@ import numeric from 'numeric';
 
 import './NetworkAnalysisVisStyles.css';
 
-import _ from 'lodash';
-import $ from 'jquery';
 import { html } from './componentSupport/safeHtml';
 
 //-------------------------------------------------------------------------------------------------

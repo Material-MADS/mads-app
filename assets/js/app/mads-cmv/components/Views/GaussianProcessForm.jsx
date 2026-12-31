@@ -18,27 +18,17 @@
 //-------------------------------------------------------------------------------------------------
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
-import React, { useRef, useState } from 'react';
-import { connect } from 'react-redux';
-import {
-  Field,
-  reduxForm,
-  FieldArray,
-  getFormValues,
-  getFormInitialValues,
-} from 'redux-form';
-import { Form, Button, Modal, Popup, Grid } from 'semantic-ui-react';
+import React, { useState } from 'react';
+import { Field, reduxForm, FieldArray } from 'redux-form';
+import { Form, Button, Popup, Grid } from 'semantic-ui-react';
 
 import SemanticDropdown from '../FormFields/Dropdown';
 import Input from '../FormFields/Input';
 
 import { DataFrame } from 'pandas-js';
-import _, { forEach } from 'lodash';
-import inputTrad from '../FormFields/inputTraditional';
 import $ from 'jquery';
 
 import api from '../../api';
-import { count, html } from 'd3';
 
 //-------------------------------------------------------------------------------------------------
 
