@@ -101,4 +101,13 @@ describe('sendRequestViewUpdate', () => {
       })
     );
   });
+
+  it.each([
+    [true, () => Promise.resolve({ data: {} })],
+    [false, () => Promise.reject(new Error('Network Error'))],
+  ])('returns %s for its success', async (success, answer) => {
+    vi.spyOn(console, 'dir').mockImplementation(() => {});
+    vi.spyOn(api.views, 'sendRequestViewUpdate').mockImplementation(answer);
+    expect(await dispatch(sendRequestViewUpdate(view, {}, {}))).toBe(success);
+  });
 });

@@ -128,9 +128,14 @@ export default class OptimizerView extends withCommandInterface(
       data = dataset[this.props.id].data.data;
       view['params'] = dataset[this.props.id]['params'];
       tmpViewParams = { view, newValues, data };
-      const a = await actions.saveModel(name, tmpViewParams, overwrite, id);
+      const isStored = await actions.saveModel(
+        name,
+        tmpViewParams,
+        overwrite,
+        id
+      );
       actions.setLoadingState(false);
-      this.close();
+      if (isStored) this.close();
     } else {
       actions.showMessage({
         header: 'MODEL NOT OPTIMIZED',

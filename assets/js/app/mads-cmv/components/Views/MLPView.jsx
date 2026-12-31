@@ -52,29 +52,17 @@ class MLP_Base_Component extends withCommandInterface(
           ? this.getColumnOptionArray()
           : [];
 
-      this.props.customSubmit(values, currentColumns);
+      const { newValues, data } = this.props.customSubmit(
+        values,
+        currentColumns
+      );
+      this.calculateModel(newValues, data);
     }
   };
 
   // Manages Save Model Requests
   handleModelSave = (name, overwrite, id) => {
-    const { actions, saveParams, dataset } = this.props;
-
-    if (
-      dataset[this.props.id] &&
-      this.formReference &&
-      typeof this.formReference.submit === 'function'
-    ) {
-      if (!this.submitForm()) return;
-      actions.saveModel(name, saveParams, overwrite, id);
-    }
-    // else {
-    //   actions.showMessage({
-    //     header: 'THE MODEL CANNOT BE SAVED',
-    //     content: 'The model is not regressed yet. Please submit the form to run the regression before saving the model.',
-    //     type: 'error',
-    //   });
-    // }
+    this.submitAndSaveModel(name, overwrite, id);
   };
 
   composeSubmittingData = (values) => {};
@@ -300,20 +288,9 @@ const MLP_Component_View = (props) => {
     setNewValues(updatedValues);
     setVersion((v) => v + 1);
 
-    actions.sendRequestViewUpdate(view, updatedValues, data);
+    return { newValues: updatedValues, data };
     //----------------------------------------------------------
   };
-
-  const tmpViewParamsList = { view, newValues: newValues, data: processedData };
-
-  const tmpViewParams = useMemo(() => {
-    const currentValues = newValues || view.settings || {};
-    return {
-      view,
-      newValues: currentValues,
-      data: processedData,
-    };
-  }, [view, processedData, newValues]);
 
   return (
     <MLP_Base_Component
@@ -321,7 +298,6 @@ const MLP_Component_View = (props) => {
       ref={formRef}
       customSubmit={mlpHandleSubmit}
       data={processedData}
-      saveParams={tmpViewParams}
     />
   );
 };

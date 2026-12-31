@@ -60,6 +60,11 @@ export class WorkspacePage {
   /** Save the model of a machine learning view, from its settings dialog. */
   async saveModel(view, name) {
     await this.openSettings(view);
+    await this.saveModelInSettings(name);
+  }
+
+  /** The same, when the settings dialog is open already. It is closed then. */
+  async saveModelInSettings(name) {
     await this.dialog.getByRole('button', { name: 'Save model' }).click();
     // The name dialog opens on top of the settings dialog.
     const nameDialog = this.page.locator('.ui.modal.visible').last();

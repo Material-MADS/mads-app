@@ -102,16 +102,12 @@ export default class ClassificationView extends withCommandInterface(
 
     newValues = convertExtentValues(newValues);
 
-    this.tmpViewParams = { view, newValues, data };
-    actions.sendRequestViewUpdate(view, newValues, data);
+    this.calculateModel(newValues, data);
   };
 
   // Manages Save Model Requests
   handleModelSave = (name, overwrite, id) => {
-    const { actions } = this.props;
-
-    if (!this.submitForm()) return;
-    actions.saveModel(name, this.tmpViewParams, overwrite, id);
+    this.submitAndSaveModel(name, overwrite, id);
   };
 
   // Manages data changes in the view

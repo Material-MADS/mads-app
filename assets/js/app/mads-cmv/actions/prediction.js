@@ -17,7 +17,9 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import api from '../api';
+import { setLoadingState } from './loading';
 import * as messageActions from './message';
+import { viewUpdateErrorMessage } from './views';
 
 //-------------------------------------------------------------------------------------------------
 
@@ -47,35 +49,36 @@ const updateModel = async (id, model) => {
 //-------------------------------------------------------------------------------------------------
 
 //-------------------------------------------------------------------------------------------------
+// Returns whether the model was stored.
 export const saveModel =
-  (name, viewSettings, overwrite, id) => async (dispatch, getState) => {
-    const model = { name };
-    const metadata = {};
-    model.metadata = metadata;
-    model.viewSettings = viewSettings;
+  (name, viewSettings, overwrite, id) => async (dispatch) => {
+    const model = { name, metadata: {}, viewSettings };
+    let isStored = true;
+    let message = {
+      header: 'Info',
+      content: 'The model is stored.',
+      type: 'info',
+    };
 
-    if (overwrite) {
-      const updatedModel = await updateModel(id, model);
-      dispatch(
-        messageActions.setMessage({
-          header: 'Info',
-          content: 'The model is stored.',
-          type: 'info',
-        })
-      );
-      dispatch(messageActions.setMessageOpen(true));
-      return;
+    dispatch(setLoadingState(true));
+    try {
+      if (overwrite) {
+        await updateModel(id, model);
+      } else {
+        await createNewModel(model);
+      }
+    } catch (error) {
+      console.error(error);
+      isStored = false;
+      message = {
+        header: 'Error',
+        content: `The model is not stored. ${viewUpdateErrorMessage(error)}`,
+        type: 'error',
+      };
     }
-
-    // create new model
-    const createdModel = await createNewModel(model);
-    dispatch(
-      messageActions.setMessage({
-        header: 'Info',
-        content: 'The model is stored.',
-        type: 'info',
-      })
-    );
+    dispatch(setLoadingState(false));
+    dispatch(messageActions.setMessage(message));
     dispatch(messageActions.setMessageOpen(true));
+    return isStored;
   };
 //-------------------------------------------------------------------------------------------------
