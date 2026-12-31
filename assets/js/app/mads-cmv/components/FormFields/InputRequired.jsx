@@ -19,7 +19,6 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
-import PropTypes from 'prop-types';
 import { Form, Input } from 'semantic-ui-react';
 
 //-------------------------------------------------------------------------------------------------

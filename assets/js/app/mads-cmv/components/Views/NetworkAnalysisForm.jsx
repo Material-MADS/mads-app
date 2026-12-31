@@ -20,25 +20,13 @@
 //-------------------------------------------------------------------------------------------------
 import React, { useState } from 'react';
 import { Field, reduxForm } from 'redux-form';
-import {
-  Form,
-  Popup,
-  Dropdown,
-  Container,
-  Header,
-  Segment,
-} from 'semantic-ui-react';
+import { Form, Popup } from 'semantic-ui-react';
 
-import MultiSelectDropdown from '../FormFields/MultiSelectDropdown';
 import SemanticDropdown from '../FormFields/Dropdown';
 import SemCheckbox from '../FormFields/Checkbox';
 import Input from '../FormFields/Input';
 import inputTrad from '../FormFields/inputTraditional';
 
-import _ from 'lodash';
-import * as allPal from '@bokeh/bokehjs/build/js/lib/api/palettes';
-
-import { cmMax, colorMapOptions } from './FormUtils';
 import { getDropdownOptions } from './FormUtils';
 //-------------------------------------------------------------------------------------------------
 

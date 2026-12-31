@@ -22,7 +22,6 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React, { useState } from 'react';
-import PropTypes from 'prop-types';
 import { Form, Button, ButtonGroup } from 'semantic-ui-react';
 
 //-------------------------------------------------------------------------------------------------

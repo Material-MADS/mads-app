@@ -18,7 +18,6 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
-import { action } from 'storybook/actions';
 
 import * as jz from 'jeezy';
 import * as chroma from 'chroma-js';

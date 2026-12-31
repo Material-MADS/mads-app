@@ -21,7 +21,6 @@
 //-------------------------------------------------------------------------------------------------
 import React, { useEffect, useRef } from 'react';
 import useDataSourceName from './componentSupport/useDataSourceName';
-import { Card } from 'semantic-ui-react';
 import PropTypes from 'prop-types';
 
 import _ from 'lodash';

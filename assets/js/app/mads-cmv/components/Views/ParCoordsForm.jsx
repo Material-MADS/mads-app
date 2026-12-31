@@ -20,7 +20,7 @@
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
 import { Field, reduxForm } from 'redux-form';
-import { Form, Label } from 'semantic-ui-react';
+import { Form } from 'semantic-ui-react';
 
 import MultiSelectDropdown from '../FormFields/MultiSelectDropdown';
 import Input from '../FormFields/Input';

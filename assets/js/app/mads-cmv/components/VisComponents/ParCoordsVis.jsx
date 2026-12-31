@@ -19,14 +19,14 @@
 //-------------------------------------------------------------------------------------------------
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import { Header } from 'semantic-ui-react';
 
 import deepEqual from 'deep-equal';
 import 'parcoord-es/dist/parcoords.css';
 import ParCoords from 'parcoord-es';
-import { Series, DataFrame } from 'pandas-js';
+import { DataFrame } from 'pandas-js';
 
 import { Category10 } from '@bokeh/bokehjs/build/js/lib/api/palettes';
 import { Greys9 } from '@bokeh/bokehjs/build/js/lib/api/palettes';

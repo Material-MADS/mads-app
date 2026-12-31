@@ -25,8 +25,7 @@ import convertExtentValues from './FormUtils';
 
 import MLP_Component from '../VisComponents/MLPVis';
 import MLP_Component_Form from './MLPForm';
-import _, { set } from 'lodash';
-import React, { useState, useRef, useEffect, useMemo } from 'react';
+import React, { useState, useRef, useMemo } from 'react';
 //-------------------------------------------------------------------------------------------------
 
 const settings = {

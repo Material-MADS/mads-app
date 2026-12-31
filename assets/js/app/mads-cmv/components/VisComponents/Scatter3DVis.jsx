@@ -23,7 +23,6 @@ import useDataSourceName from './componentSupport/useDataSourceName';
 import PropTypes from 'prop-types';
 
 import _ from 'lodash';
-import $ from 'jquery';
 import Plotly from 'plotly.js/lib/core';
 import PlotlyScatter3d from 'plotly.js/lib/scatter3d';
 import PlotlyGroupby from 'plotly.js/lib/groupby';

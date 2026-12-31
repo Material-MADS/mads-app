@@ -5,7 +5,6 @@ import thunk from 'redux-thunk';
 import { Provider } from 'react-redux';
 import { afterEach, expect, it, vi } from 'vitest';
 import '../../../../jquery-global';
-import * as Actions from '../../actions';
 import CmvBase from '../../containers/CmvBase';
 import { resizedExtent } from '../../operations/layout';
 import View from '../../models/View';

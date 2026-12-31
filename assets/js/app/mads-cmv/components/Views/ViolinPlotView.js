@@ -17,8 +17,6 @@
 //-------------------------------------------------------------------------------------------------
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
-import { DataFrame } from 'pandas-js';
-import _ from 'lodash';
 
 import withCommandInterface from './ViewWrapper';
 import convertExtentValues from './FormUtils';

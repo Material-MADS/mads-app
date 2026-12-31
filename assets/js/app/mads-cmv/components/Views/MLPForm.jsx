@@ -26,7 +26,7 @@ import React, {
   forwardRef,
   useImperativeHandle,
 } from 'react';
-import { Field, reduxForm, change, formValueSelector } from 'redux-form';
+import { Field, reduxForm, formValueSelector } from 'redux-form';
 import { useSelector } from 'react-redux';
 
 import {
@@ -41,17 +41,13 @@ import {
 
 import SemanticDropdown from '../FormFields/Dropdown';
 import Input from '../FormFields/Input';
-import inputTrad from '../FormFields/inputTraditional';
 import SemCheckbox from '../FormFields/Checkbox';
 
 import { getDropdownOptions } from './FormUtils';
 import MultiSelectDropdown from '../FormFields/MultiSelectDropdown';
-import { input } from '@tensorflow/tfjs';
 import ModelNameForm from './ModelNameForm';
 
-import _, { initial } from 'lodash';
 import api from '../../api';
-import { event } from 'jquery';
 //-------------------------------------------------------------------------------------------------
 
 //-------------------------------------------------------------------------------------------------

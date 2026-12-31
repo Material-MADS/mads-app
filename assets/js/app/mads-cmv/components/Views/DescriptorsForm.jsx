@@ -21,14 +21,11 @@
 //-------------------------------------------------------------------------------------------------
 import React, { useState, useRef } from 'react';
 import { Field, reduxForm } from 'redux-form';
-import { Button, Confirm, Form, Modal } from 'semantic-ui-react';
+import { Form } from 'semantic-ui-react';
 
 import MultiSelectDropdown from '../FormFields/MultiSelectDropdown';
 import SemanticDropdown from '../FormFields/Dropdown';
 import Input from '../FormFields/Input';
-import ModelNameForm from './ModelNameForm';
-
-import api from '../../api';
 
 //-------------------------------------------------------------------------------------------------
 

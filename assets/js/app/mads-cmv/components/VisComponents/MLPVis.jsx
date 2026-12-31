@@ -21,11 +21,8 @@
 //-------------------------------------------------------------------------------------------------
 import React, { useState, useEffect, useRef, memo } from 'react';
 import PropTypes from 'prop-types';
-import { DataFrame, Series } from 'pandas-js';
 
-import ColorTag from '../../models/ColorTag';
-
-import { Card, Accordion } from 'semantic-ui-react';
+import { Card } from 'semantic-ui-react';
 import * as Bokeh from '@bokeh/bokehjs';
 import deepEqual from 'deep-equal';
 
@@ -33,7 +30,6 @@ import { Category10 } from '@bokeh/bokehjs/build/js/lib/api/palettes';
 import { Greys9 } from '@bokeh/bokehjs/build/js/lib/api/palettes';
 const Category10_10 = Category10.Category10_10;
 
-import $ from 'jquery';
 import _ from 'lodash';
 //-------------------------------------------------------------------------------------------------
 

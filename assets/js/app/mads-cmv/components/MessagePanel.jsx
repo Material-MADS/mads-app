@@ -20,7 +20,7 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React, { Component } from 'react';
-import { Button, Icon, Message, Modal } from 'semantic-ui-react';
+import { Button, Modal } from 'semantic-ui-react';
 
 //-------------------------------------------------------------------------------------------------
 

@@ -28,7 +28,6 @@ import _ from 'lodash';
 import * as Bokeh from '@bokeh/bokehjs';
 
 import * as allPal from '@bokeh/bokehjs/build/js/lib/api/palettes';
-import gPalette from 'google-palette';
 import { Category10 } from '@bokeh/bokehjs/build/js/lib/api/palettes';
 import { Greys9 } from '@bokeh/bokehjs/build/js/lib/api/palettes';
 import { tooltipField, tooltipText } from './componentSupport/bokehSupport';

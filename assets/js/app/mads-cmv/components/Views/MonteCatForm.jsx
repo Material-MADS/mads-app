@@ -21,8 +21,8 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React, { useState, useRef, useEffect } from 'react';
-import { Field, reduxForm, change } from 'redux-form';
-import { Button, Form, Popup, Checkbox, Header } from 'semantic-ui-react';
+import { Field, reduxForm } from 'redux-form';
+import { Button, Form, Popup, Checkbox } from 'semantic-ui-react';
 
 import SemanticDropdown from '../FormFields/Dropdown';
 import Input from '../FormFields/Input';

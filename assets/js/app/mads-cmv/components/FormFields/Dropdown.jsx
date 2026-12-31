@@ -19,9 +19,7 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
-import PropTypes from 'prop-types';
 import { Form, Dropdown } from 'semantic-ui-react';
-import { selection } from 'd3';
 
 //-------------------------------------------------------------------------------------------------
 

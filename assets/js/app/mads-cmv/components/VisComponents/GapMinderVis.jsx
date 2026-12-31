@@ -19,7 +19,6 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React, { useEffect, useRef } from 'react';
-import { useSelector } from 'react-redux';
 import PropTypes from 'prop-types';
 
 import _ from 'lodash';
@@ -28,8 +27,6 @@ import Plotly from 'plotly.js/lib/core';
 import PlotlyScatter from 'plotly.js/lib/scatter';
 
 Plotly.register([PlotlyScatter]);
-
-import * as allPal from '@bokeh/bokehjs/build/js/lib/api/palettes';
 
 import * as loadingActions from '../../actions/loading';
 

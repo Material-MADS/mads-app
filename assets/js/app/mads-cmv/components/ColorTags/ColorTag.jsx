@@ -17,8 +17,8 @@
 //-------------------------------------------------------------------------------------------------
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
-import React, { useState } from 'react';
-import { Button, Icon, SegmentInline } from 'semantic-ui-react';
+import React from 'react';
+import { Button, Icon } from 'semantic-ui-react';
 import { ChromePicker } from 'react-color';
 import reactCSS from 'reactcss';
 

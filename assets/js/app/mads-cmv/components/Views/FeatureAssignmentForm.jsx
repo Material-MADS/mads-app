@@ -20,16 +20,13 @@
 //-------------------------------------------------------------------------------------------------
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
-import { format } from 'd3';
 import React, { useState } from 'react';
-import { Field, reduxForm, change, formValueSelector } from 'redux-form';
-import { Button, Form, Popup, Label } from 'semantic-ui-react';
+import { Field, reduxForm } from 'redux-form';
+import { Form, Popup } from 'semantic-ui-react';
 
 import SemanticDropdown from '../FormFields/Dropdown';
 import MultiSelectDropdown from '../FormFields/MultiSelectDropdown';
 import Input from '../FormFields/Input';
-
-import { useSelector } from 'react-redux';
 
 import { getDropdownOptions } from './FormUtils';
 

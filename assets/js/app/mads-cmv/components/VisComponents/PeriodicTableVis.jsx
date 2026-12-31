@@ -22,9 +22,9 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 
 import * as Bokeh from '@bokeh/bokehjs';
-import _, { transform } from 'lodash';
+import _ from 'lodash';
 import $ from 'jquery';
-import { Series, DataFrame } from 'pandas-js';
+import { DataFrame } from 'pandas-js';
 
 //-------------------------------------------------------------------------------------------------
 

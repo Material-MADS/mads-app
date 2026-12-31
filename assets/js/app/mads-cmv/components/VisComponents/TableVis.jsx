@@ -27,7 +27,6 @@ import deepEqual from 'deep-equal';
 import _ from 'lodash';
 import * as Bokeh from '@bokeh/bokehjs';
 
-import api from '../../api';
 import {
   createCellFormatter,
   createTableColumn,

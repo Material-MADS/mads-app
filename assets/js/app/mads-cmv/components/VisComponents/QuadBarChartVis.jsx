@@ -25,7 +25,6 @@ import PropTypes from 'prop-types';
 
 import deepEqual from 'deep-equal';
 import * as Bokeh from '@bokeh/bokehjs';
-import _ from 'lodash';
 
 import { Category10 } from '@bokeh/bokehjs/build/js/lib/api/palettes';
 import { Greys9 } from '@bokeh/bokehjs/build/js/lib/api/palettes';

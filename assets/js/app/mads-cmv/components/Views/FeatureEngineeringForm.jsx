@@ -21,18 +21,16 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React, { useState, useEffect } from 'react';
-import { Field, reduxForm, change } from 'redux-form';
-import { Button, Dropdown, Form, Popup, Checkbox } from 'semantic-ui-react';
+import { Field, reduxForm } from 'redux-form';
+import { Form, Popup, Checkbox } from 'semantic-ui-react';
 
 import SemanticDropdown from '../FormFields/Dropdown';
 import MultiSelectDropdown from '../FormFields/MultiSelectDropdown';
 import Input from '../FormFields/Input';
-import inputTrad from '../FormFields/inputTraditional';
 
 import { getDropdownOptions } from './FormUtils';
 
 import { useSelector } from 'react-redux';
-import PeriodicTable from '../VisComponents/PeriodicTableVis';
 
 // import _, { values } from 'lodash';
 
