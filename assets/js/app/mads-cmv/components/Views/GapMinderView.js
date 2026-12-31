@@ -49,27 +49,9 @@ export default class GapMinderView extends withCommandInterface(
     updateView(id, newValues);
   };
 
-  // Manages data changes in the view
-  mapData = (dataset) => {
-    let data = {};
+  // The chart is drawn from the data in the settings
+  mapData = () => ({});
 
-    var dataFields = this.props.dataset.main.schema
-      ? this.props.dataset.main.schema.fields.map((a) => a.name)
-      : [];
-    var currUsedField = this.props.view.settings.options.requiredFields;
-
-    if (
-      dataFields.length > 0 &&
-      currUsedField != undefined &&
-      !dataFields.some((e) => e === currUsedField[0])
-    ) {
-      if (this.props.view.settings) {
-        this.props.view.settings.data = {};
-        this.props.view.settings.options = {};
-      }
-    }
-
-    return data;
-  };
+  getRequiredColumn = ({ options }) => options.requiredFields?.[0];
 }
 //-------------------------------------------------------------------------------------------------

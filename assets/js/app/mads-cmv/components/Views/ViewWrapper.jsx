@@ -344,14 +344,7 @@ export default function withCommandInterface(
   // The ViewWrapper Class
   class ViewWrapper extends React.Component {
     componentDidMount() {
-      if (this.props.view.settings.isDupli) {
-        this.props.view.settings.isDupli = false;
-        try {
-          this.handleSubmit(this.props.view.settings);
-        } catch (error) {
-          // No need to do something, just dont try again with this one
-        }
-      }
+      this.makeCopy();
 
       if (this.props.devStage != 'Stable Release') {
         this.props.actions.showMessage({
@@ -366,6 +359,23 @@ export default function withCommandInterface(
         });
       }
     }
+
+    componentDidUpdate() {
+      this.makeCopy();
+    }
+
+    // Make the chart of a duplicated view. Without its column, that waits until
+    // the data source is back.
+    makeCopy = () => {
+      const { settings: viewSettings } = this.props.view;
+      if (!viewSettings.isDupli || this.isColumnMissing()) return;
+      viewSettings.isDupli = false;
+      try {
+        this.handleSubmit(viewSettings);
+      } catch (error) {
+        // No need to do something, just dont try again with this one
+      }
+    };
 
     state = {
       propSheetOpen: false,
@@ -443,6 +453,58 @@ export default function withCommandInterface(
       return dataset.main.data;
     };
 
+    getRequiredColumn = (viewSettings) => {
+      // Note: override this if the view keeps its chart in the settings. The
+      // view is shown empty while the data source has no such column.
+      return undefined;
+    };
+
+    getEmptySettings = (viewSettings) => {
+      // Note: override this if the empty view needs other settings. The chart
+      // and the form write into what they get: copy what is kept.
+      const { mappings, options = {} } = viewSettings;
+      const { extent, requiredFields } = options;
+      return {
+        ...viewSettings,
+        ...(mappings && { mappings: { ...mappings } }),
+        data: {},
+        options: {
+          ...(extent && { extent }),
+          ...(requiredFields && { requiredFields }),
+        },
+      };
+    };
+
+    isColumnMissing = () => {
+      const { dataset, view } = this.props;
+      const column = this.getRequiredColumn(view.settings);
+      const fields = dataset.main.schema?.fields ?? [];
+      return (
+        column !== undefined &&
+        fields.length > 0 &&
+        !fields.some((f) => f.name === column)
+      );
+    };
+
+    // The settings for the chart and the form. The settings of the view itself
+    // stay as they are, so that the chart is back with its data source.
+    getShownSettings = () => {
+      const { settings: viewSettings } = this.props.view;
+      if (!this.isColumnMissing()) {
+        this.empty = undefined;
+        return viewSettings;
+      }
+      // The chart is drawn again when it gets other objects.
+      if (this.empty?.madeFrom !== viewSettings) {
+        this.empty = {
+          madeFrom: viewSettings,
+          // Submitting the form makes a copy that is still to be made.
+          settings: { ...this.getEmptySettings(viewSettings), isDupli: false },
+        };
+      }
+      return this.empty.settings;
+    };
+
     onSubmitClick = () => {
       this.formReference.submit();
 
@@ -485,6 +547,7 @@ export default function withCommandInterface(
       const { propSheetOpen } = this.state;
       const columnOptions = this.getColumnOptions();
       const data = this.mapData(dataset);
+      const shownSettings = this.getShownSettings();
       const selectionInternal = this.getSelection(selection);
 
       const tellWSSomething = (msg) => {
@@ -650,7 +713,7 @@ export default function withCommandInterface(
           <WrappedComponent
             data={data || []}
             {...settings}
-            {...view.settings}
+            {...shownSettings}
             properties={view.properties}
             selectedIndices={selectionInternal}
             id={view.id}
@@ -679,7 +742,7 @@ export default function withCommandInterface(
             <Modal.Content>
               <SettingForm
                 dataset={dataset}
-                initialValues={view.settings}
+                initialValues={shownSettings}
                 enableReinitialize
                 defaultOptions={defaultOptions}
                 ref={(form) => {
