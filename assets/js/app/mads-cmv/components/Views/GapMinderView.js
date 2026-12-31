@@ -52,6 +52,17 @@ export default class GapMinderView extends withCommandInterface(
   // The chart is drawn from the data in the settings
   mapData = () => ({});
 
-  getRequiredColumn = ({ options }) => options.requiredFields?.[0];
+  getRequiredColumn({ options }) {
+    return options.requiredFields?.[0];
+  }
+
+  getEmptySettings(settings) {
+    const { extent, requiredFields } = settings.options;
+    return {
+      ...super.getEmptySettings(settings),
+      data: {},
+      options: { extent, requiredFields },
+    };
+  }
 }
 //-------------------------------------------------------------------------------------------------

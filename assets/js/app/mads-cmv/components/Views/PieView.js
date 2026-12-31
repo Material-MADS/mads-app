@@ -32,6 +32,10 @@ import PieForm from './PieForm';
 // The View Class for this Visualization Component
 //-------------------------------------------------------------------------------------------------
 export default class PieView extends withCommandInterface(PieChart, PieForm) {
+  getRequiredColumn({ targetColumn }) {
+    return targetColumn;
+  }
+
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, view, updateView, colorTags, actions, dataset } = this.props;

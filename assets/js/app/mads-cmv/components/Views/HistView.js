@@ -45,6 +45,10 @@ export default class HistView extends withCommandInterface(
   HistForm,
   settings
 ) {
+  getRequiredColumn({ targetColumns }) {
+    return targetColumns?.[0];
+  }
+
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, view, updateView, colorTags, actions, dataset } = this.props;

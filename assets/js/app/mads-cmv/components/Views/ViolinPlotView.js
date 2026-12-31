@@ -52,6 +52,17 @@ export default class ViolinPlotView extends withCommandInterface(
   // The chart is drawn from the data in the settings
   mapData = () => ({});
 
-  getRequiredColumn = ({ options }) => options.numDataAxis;
+  getRequiredColumn({ options }) {
+    return options.numDataAxis;
+  }
+
+  getEmptySettings(settings) {
+    const { extent } = settings.options;
+    return {
+      ...super.getEmptySettings(settings),
+      data: {},
+      options: { extent },
+    };
+  }
 }
 //-------------------------------------------------------------------------------------------------

@@ -159,10 +159,11 @@ export default class PairwiseCorrelationView extends withCommandInterface(
 
   // The form drops the feature columns when all columns are selected. The range
   // of the chart has them too.
-  getRequiredColumn = ({ featureColumns, options }) =>
-    featureColumns?.[0] ?? options?.x_range?.[0];
+  getRequiredColumn({ featureColumns, options }) {
+    return featureColumns?.[0] ?? options?.x_range?.[0];
+  }
 
-  getEmptySettings = (settings) => {
+  getEmptySettings(settings) {
     const { x_range, y_range, ...options } = settings.options;
     return {
       ...settings,
@@ -170,6 +171,6 @@ export default class PairwiseCorrelationView extends withCommandInterface(
       selectAllColumns: false,
       options,
     };
-  };
+  }
 }
 //-------------------------------------------------------------------------------------------------

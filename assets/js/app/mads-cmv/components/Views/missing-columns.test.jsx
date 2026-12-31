@@ -2,6 +2,18 @@ import React from 'react';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { cloneDeep } from 'lodash';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import BarView from './BarView';
+import ClassificationView from './ClassificationView';
+import ClusteringView from './ClusteringView';
+import HeatMapView from './HeatMapView';
+import HistView from './HistView';
+import PieView from './PieView';
+import RegressionView from './RegressionView';
+import Scatter3DView from './Scatter3DView';
+import ScatterView from './ScatterView';
+import GaussianProcessView from './GaussianProcessView';
+import OptimizerView from './OptimizerView';
+import OptimizerClassificationView from './OptimizerClassificationView';
 import GapMinderView from './GapMinderView';
 import LineView from './LineView';
 import PairwiseCorrelationView from './PairwiseCorrelationView';
@@ -33,6 +45,29 @@ vi.mock('../VisComponents/LineChartVis', mocks.chart);
 vi.mock('../VisComponents/GapMinderVis', mocks.chart);
 vi.mock('../VisComponents/ViolinPlotVis', mocks.chart);
 vi.mock('../VisComponents/HeatMapVis', mocks.chart);
+vi.mock('../VisComponents/BarVis', mocks.chart);
+vi.mock('../VisComponents/ClassificationVis', mocks.chart);
+vi.mock('../VisComponents/ClusteringVis', mocks.chart);
+vi.mock('../VisComponents/QuadBarChartVis', mocks.chart);
+vi.mock('../VisComponents/PieChartVis', mocks.chart);
+vi.mock('../VisComponents/RegressionVis', mocks.chart);
+vi.mock('../VisComponents/Scatter3DVis', mocks.chart);
+vi.mock('../VisComponents/ScatterVis', mocks.chart);
+vi.mock('../VisComponents/GaussianProcessVis', mocks.chart);
+vi.mock('../VisComponents/OptimizerVis', mocks.chart);
+vi.mock('../VisComponents/OptimizerClassificationVis', mocks.chart);
+vi.mock('./BarForm', mocks.form);
+vi.mock('./ClassificationForm', mocks.form);
+vi.mock('./ClusteringForm', mocks.form);
+vi.mock('./HeatMapForm', mocks.form);
+vi.mock('./HistForm', mocks.form);
+vi.mock('./PieForm', mocks.form);
+vi.mock('./RegressionForm', mocks.form);
+vi.mock('./Scatter3DForm', mocks.form);
+vi.mock('./ScatterForm', mocks.form);
+vi.mock('./GaussianProcessForm', mocks.form);
+vi.mock('./OptimizerForm', mocks.form);
+vi.mock('./OptimizerClassificationForm', mocks.form);
 vi.mock('./LineForm', mocks.form);
 vi.mock('./GapMinderForm', mocks.form);
 vi.mock('./ViolinPlotForm', mocks.form);
@@ -184,4 +219,68 @@ it('two pairwise correlation views do not share their columns', () => {
   const settings = { ...cases[3][2], featureColumns: undefined };
   render(element(PairwiseCorrelationView, viewWith(settings), own));
   expect(got.chart.data).toEqual(correlations);
+});
+
+// The charts and the forms of these views clear what they get.
+it.each([
+  ['scatter', ScatterView, { mappings: { x: 'a', y: 'b' } }],
+  ['bar', BarView, { mappings: { dimension: 'a', measures: ['b'] }, data: {} }],
+  [
+    'transposed bar',
+    BarView,
+    {
+      // The dimension is the name of the group, not a column.
+      mappings: { dimension: 'group', measures: ['1'] },
+      transpose: { transposeEnabled: true, transposeSplitColumn: 'a' },
+      data: {},
+    },
+  ],
+  ['heat map', HeatMapView, { xData: 'a', yData: 'b', heatVal: 'b', data: {} }],
+  ['pie', PieView, { targetColumn: 'a' }],
+  ['histogram', HistView, { targetColumns: ['a'] }],
+  ['clustering', ClusteringView, { featureColumns: ['a'], mappings: {} }],
+  ['3D scatter', Scatter3DView, { targetColumn: 'a', mappings: {} }],
+  ['regression', RegressionView, { targetColumn: 'a', mappings: { x: 'a' } }],
+  [
+    'classification',
+    ClassificationView,
+    { targetColumn: 'a', mappings: { x: 'a', y: 'a--predicted' } },
+  ],
+  ['Gaussian process', GaussianProcessView, { targetColumn: 'a' }],
+  ['optimizer', OptimizerView, { targetColumn: 'a' }],
+  [
+    'optimizer (classification)',
+    OptimizerClassificationView,
+    { targetColumn: 'a' },
+  ],
+])(
+  'the chart and the form of a %s view get a copy of the settings without its columns',
+  (_, View, { transpose, ...ownSettings }) => {
+    const settings = {
+      ...ownSettings,
+      options: { title: 'Mine', extent, ...transpose },
+    };
+    const view = viewWith(settings);
+    const { container, rerender } = render(element(View, view, own));
+    expect(got.chart.options).toBe(view.settings.options);
+
+    rerender(element(View, view, other));
+    fireEvent.click(container.querySelector('button:has(i.configure)'));
+    expect(got.chart.options).not.toBe(view.settings.options);
+    expect(got.chart.options.extent).toEqual(extent);
+    if (settings.mappings)
+      expect(got.chart.mappings).not.toBe(view.settings.mappings);
+    expect(got.form).not.toBe(view.settings);
+    expect(view.settings).toEqual(settings);
+  }
+);
+
+it('a classification view without options is shown empty', () => {
+  const settings = { targetColumn: 'a', mappings: { x: 'a' } };
+  const view = viewWith(settings);
+  render(element(ClassificationView, view, other));
+  expect(got.chart.mappings).toEqual({ x: '', y: '' });
+  // The chart has its own default options.
+  expect(got.chart.options).toBeUndefined();
+  expect(view.settings).toEqual(settings);
 });

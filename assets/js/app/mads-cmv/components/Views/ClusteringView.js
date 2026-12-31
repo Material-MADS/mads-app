@@ -57,6 +57,10 @@ export default class ClusteringView extends withCommandInterface(
     updateSelection(selections);
   };
 
+  getRequiredColumn({ featureColumns }) {
+    return featureColumns?.[0];
+  }
+
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, view, colorTags, actions, dataset } = this.props;

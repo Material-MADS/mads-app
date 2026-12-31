@@ -35,6 +35,10 @@ export default class Scatter3DView extends withCommandInterface(
   Scatter3D,
   Scatter3DForm
 ) {
+  getRequiredColumn({ targetColumn, options }) {
+    return targetColumn || options?.axisTitles?.[0];
+  }
+
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, view, updateView, colorTags, actions, dataset } = this.props;

@@ -45,6 +45,10 @@ export default class OptimizerView extends withCommandInterface(
   OptimizerForm,
   settings
 ) {
+  getRequiredColumn({ targetColumn }) {
+    return targetColumn;
+  }
+
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, view, colorTags, actions, dataset, updateView } = this.props;

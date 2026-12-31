@@ -120,6 +120,17 @@ export default class LineView extends withCommandInterface(Line, LineForm) {
   // The chart is drawn from the data in the settings
   mapData = () => ({});
 
-  getRequiredColumn = ({ mappings }) => mappings.xData;
+  getRequiredColumn({ mappings }) {
+    return mappings.xData;
+  }
+
+  getEmptySettings(settings) {
+    const { extent } = settings.options;
+    return {
+      ...super.getEmptySettings(settings),
+      data: {},
+      options: { extent },
+    };
+  }
 }
 //-------------------------------------------------------------------------------------------------
