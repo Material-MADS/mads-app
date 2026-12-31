@@ -32,6 +32,10 @@ export default class NodeGraphView extends withCommandInterface(
   NodeGraph,
   NodeGraphForm
 ) {
+  getRequiredColumn({ sourceNodeColumn, targetNodeColumn }) {
+    return [sourceNodeColumn, targetNodeColumn];
+  }
+
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, updateView, colorTags, dataset, selectedDataSource } =

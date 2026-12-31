@@ -52,8 +52,8 @@ const errorValidate = (value, values, props, fieldName) => {
   let error = undefined;
 
   // Make sure the correct dataset is loaded
-  const testColumn1 = values.sourceNodeColumn;
-  if (testColumn1 && !props.columns.some((e) => e.value === testColumn1)) {
+  const nodeColumns = [values.sourceNodeColumn, values.targetNodeColumn];
+  if (nodeColumns.some((c) => c && !props.columns.some((e) => e.value === c))) {
     if (values.sourceNodeColumn) {
       values.sourceNodeColumn = undefined;
     }

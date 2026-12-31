@@ -3,10 +3,14 @@ import { cleanup, fireEvent, render } from '@testing-library/react';
 import { cloneDeep } from 'lodash';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import BarView from './BarView';
+import CatalystGeneView from './CatalystGeneView';
 import ClassificationView from './ClassificationView';
 import ClusteringView from './ClusteringView';
+import FeatureEngineeringView from './FeatureEngineeringView';
 import HeatMapView from './HeatMapView';
 import HistView from './HistView';
+import MonteCatView from './MonteCatView';
+import NodeGraphView from './NodeGraphView';
 import PieView from './PieView';
 import RegressionView from './RegressionView';
 import Scatter3DView from './Scatter3DView';
@@ -46,6 +50,10 @@ vi.mock('../VisComponents/GapMinderVis', mocks.chart);
 vi.mock('../VisComponents/ViolinPlotVis', mocks.chart);
 vi.mock('../VisComponents/HeatMapVis', mocks.chart);
 vi.mock('../VisComponents/BarVis', mocks.chart);
+vi.mock('../VisComponents/CatalystGeneVis', mocks.chart);
+vi.mock('../VisComponents/FeatureEngineeringVis', mocks.chart);
+vi.mock('../VisComponents/MonteCatVis', mocks.chart);
+vi.mock('../VisComponents/NodeGraphVis', mocks.chart);
 vi.mock('../VisComponents/ClassificationVis', mocks.chart);
 vi.mock('../VisComponents/ClusteringVis', mocks.chart);
 vi.mock('../VisComponents/QuadBarChartVis', mocks.chart);
@@ -57,6 +65,10 @@ vi.mock('../VisComponents/GaussianProcessVis', mocks.chart);
 vi.mock('../VisComponents/OptimizerVis', mocks.chart);
 vi.mock('../VisComponents/OptimizerClassificationVis', mocks.chart);
 vi.mock('./BarForm', mocks.form);
+vi.mock('./CatalystGeneForm', mocks.form);
+vi.mock('./FeatureEngineeringForm', mocks.form);
+vi.mock('./MonteCatForm', mocks.form);
+vi.mock('./NodeGraphForm', mocks.form);
 vi.mock('./ClassificationForm', mocks.form);
 vi.mock('./ClusteringForm', mocks.form);
 vi.mock('./HeatMapForm', mocks.form);
@@ -79,6 +91,7 @@ const source = (...columns) => ({
 });
 const own = source('year', 'country', 'a', 'b');
 const other = source('c', 'd');
+const all = source('a', 'b', 'c', 'd');
 const extent = { width: 510, height: 310 };
 const correlations = { xData: ['a'], yData: ['b'], heatVal: [1] };
 
@@ -253,6 +266,41 @@ it.each([
     OptimizerClassificationView,
     { targetColumn: 'a' },
   ],
+  [
+    'node graph (source)',
+    NodeGraphView,
+    { sourceNodeColumn: 'a', targetNodeColumn: 'c' },
+  ],
+  [
+    'node graph (target)',
+    NodeGraphView,
+    { sourceNodeColumn: 'c', targetNodeColumn: 'a' },
+  ],
+  // Their forms clear all columns when one of them is missing.
+  ['catalyst gene', CatalystGeneView, { featureColumns: ['c', 'a'] }],
+  [
+    'feature engineering (descriptors)',
+    FeatureEngineeringView,
+    {
+      selectedDataSource: 'Data Management',
+      descriptorColumns: ['c', 'a'],
+      targetColumns: ['d'],
+    },
+  ],
+  [
+    'feature engineering (targets)',
+    FeatureEngineeringView,
+    {
+      selectedDataSource: 'Data Management',
+      descriptorColumns: ['c'],
+      targetColumns: ['d', 'a'],
+    },
+  ],
+  [
+    'Monte Carlo',
+    MonteCatView,
+    { selectedDataSource: 'Data Management', targetColumn: 'a' },
+  ],
 ])(
   'the chart and the form of a %s view get a copy of the settings without its columns',
   (_, View, { transpose, ...ownSettings }) => {
@@ -261,7 +309,7 @@ it.each([
       options: { title: 'Mine', extent, ...transpose },
     };
     const view = viewWith(settings);
-    const { container, rerender } = render(element(View, view, own));
+    const { container, rerender } = render(element(View, view, all));
     expect(got.chart.options).toBe(view.settings.options);
 
     rerender(element(View, view, other));
@@ -283,4 +331,43 @@ it('a classification view without options is shown empty', () => {
   // The chart has its own default options.
   expect(got.chart.options).toBeUndefined();
   expect(view.settings).toEqual(settings);
+});
+
+it.each([
+  [
+    FeatureEngineeringView,
+    {
+      selectedDataSource: 'Feature Assignment Component',
+      descriptorColumns: ['x'],
+      targetColumns: ['y'],
+    },
+  ],
+  [
+    MonteCatView,
+    { selectedDataSource: 'Feature Engineering Component', targetColumn: 'x' },
+  ],
+])(
+  'the columns of another view are not looked for in the data source',
+  (View, settings) => {
+    const view = viewWith({ ...settings, options: { extent } });
+    render(element(View, view, own));
+    expect(got.chart.options).toBe(view.settings.options);
+  }
+);
+
+it('the form gets a new copy for each data source', () => {
+  // The form clears the column that this one lacks, but another one has it.
+  const view = viewWith({
+    selectedDataSource: 'Data Management',
+    descriptorColumns: ['a'],
+    targetColumns: ['c'],
+    options: { extent },
+  });
+  const { container, rerender } = render(
+    element(FeatureEngineeringView, view, source('d'))
+  );
+  fireEvent.click(container.querySelector('button:has(i.configure)'));
+  got.form.descriptorColumns = [];
+  rerender(element(FeatureEngineeringView, view, source('a')));
+  expect(got.form.descriptorColumns).toEqual(['a']);
 });

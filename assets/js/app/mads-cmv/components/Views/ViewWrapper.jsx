@@ -454,7 +454,8 @@ export default function withCommandInterface(
 
     getRequiredColumn(viewSettings) {
       // Note: override this if the view needs the columns it was made with. The
-      // view is shown empty while the data source has no such column.
+      // view is shown empty while the data source has no such column. Return a
+      // list if the form clears its values when any of several is missing.
       return undefined;
     }
 
@@ -472,12 +473,11 @@ export default function withCommandInterface(
 
     isColumnMissing = () => {
       const { dataset, view } = this.props;
-      const column = this.getRequiredColumn(view.settings);
+      const columns = [this.getRequiredColumn(view.settings)].flat();
       const fields = dataset.main.schema?.fields ?? [];
       return (
-        Boolean(column) &&
         fields.length > 0 &&
-        !fields.some((f) => f.name === column)
+        columns.some((c) => c && !fields.some((f) => f.name === c))
       );
     };
 
@@ -490,9 +490,14 @@ export default function withCommandInterface(
         return viewSettings;
       }
       // The chart is drawn again when it gets other objects.
-      if (this.empty?.madeFrom !== viewSettings) {
+      const { schema } = this.props.dataset.main;
+      if (
+        this.empty?.madeFrom !== viewSettings ||
+        this.empty.schema !== schema
+      ) {
         this.empty = {
           madeFrom: viewSettings,
+          schema,
           // Submitting the form makes a copy that is still to be made.
           settings: { ...this.getEmptySettings(viewSettings), isDupli: false },
         };
