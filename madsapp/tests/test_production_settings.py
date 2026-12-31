@@ -7,6 +7,7 @@ read the effective values in a separate process with the server's variables.
 import ast
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -39,6 +40,24 @@ REMOVED_SETTINGS = {
 }
 
 
+def run_in_production(code, **env):
+    """Run Python code with the production settings in a process of its own."""
+    child_env = {
+        key: value
+        for key, value in os.environ.items()
+        if key not in SERVER_ENV and key != "CSRF_TRUSTED_ORIGINS"
+    }
+    child_env.update(SERVER_ENV, **env)
+    return subprocess.run(
+        [sys.executable, "-c", code],
+        cwd=REPO_ROOT,
+        env=child_env,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+
+
 def production_settings(**env):
     code = (
         "import json, django; django.setup(); from django.conf import settings; "
@@ -47,20 +66,7 @@ def production_settings(**env):
         '"SESSION_COOKIE_SECURE": settings.SESSION_COOKIE_SECURE, '
         '"CSRF_COOKIE_SECURE": settings.CSRF_COOKIE_SECURE}))'
     )
-    child_env = {
-        key: value
-        for key, value in os.environ.items()
-        if key not in SERVER_ENV and key != "CSRF_TRUSTED_ORIGINS"
-    }
-    child_env.update(SERVER_ENV, **env)
-    result = subprocess.run(
-        [sys.executable, "-c", code],
-        cwd=REPO_ROOT,
-        env=child_env,
-        capture_output=True,
-        text=True,
-        check=True,
-    )
+    result = run_in_production(code, **env)
     return json.loads(result.stdout.strip().splitlines()[-1])
 
 
@@ -89,6 +95,38 @@ class ProductionSettingsTest(SimpleTestCase):
         settings = production_settings()
         self.assertIs(settings["SESSION_COOKIE_SECURE"], True)
         self.assertIs(settings["CSRF_COOKIE_SECURE"], True)
+
+
+# Two requests that log a line; the second one brings an ID of its own.
+LOG_TWO_REQUESTS = """
+import logging, django
+django.setup()
+from django.http import HttpResponse
+from django.test import RequestFactory
+from log_request_id.middleware import RequestIDMiddleware
+
+def view(request):
+    logging.getLogger("analysis").info("inside %s", request.path)
+    return HttpResponse()
+
+app = RequestIDMiddleware(view)
+app(RequestFactory().get("/first/"))
+app(RequestFactory().get("/second/", HTTP_X_REQUEST_ID="forged"))
+"""
+
+
+class RequestIdTest(SimpleTestCase):
+    def test_the_log_lines_of_a_request_share_an_id_made_by_the_server(self):
+        output = run_in_production(LOG_TWO_REQUESTS).stderr
+        ids = {}
+        for path in ("/first/", "/second/"):
+            lines = [line for line in output.splitlines() if path in line]
+            self.assertEqual(len(lines), 2, output)  # from the view and the middleware
+            found = {re.search(r"\] \[([^]]*)\] ", line)[1] for line in lines}
+            self.assertEqual(len(found), 1, output)
+            ids[path] = found.pop()
+            self.assertRegex(ids[path], r"^[0-9a-f]{32}$")
+        self.assertNotEqual(ids["/first/"], ids["/second/"])
 
 
 class RemovedSettingsTest(SimpleTestCase):

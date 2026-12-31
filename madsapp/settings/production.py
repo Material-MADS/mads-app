@@ -91,7 +91,8 @@ MIDDLEWARE.insert(  # insert RequestIDMiddleware on the top
     0, "log_request_id.middleware.RequestIDMiddleware"
 )
 
-LOG_REQUEST_ID_HEADER = "HTTP_X_REQUEST_ID"
+# No LOG_REQUEST_ID_HEADER: nginx sends no ID, and one from a client could be
+# anything. The app makes an ID for each request.
 LOG_REQUESTS = True
 
 LOGGING = {
