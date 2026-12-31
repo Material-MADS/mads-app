@@ -38,8 +38,6 @@ import PairwiseCorrelationForm from './PairwiseCorrelationForm';
 const settings = {
   options: { title: 'Pairwise Correlation' },
 };
-
-var fcMemory = [];
 //=======================
 //-------------------------------------------------------------------------------------------------
 
@@ -72,7 +70,6 @@ export default class PairwiseCorrelationView extends withCommandInterface(
       newValues.featureColumns = Object.keys(dataset.main.data[0]).filter(
         (col) => col != 'index'
       );
-      fcMemory = newValues.featureColumns;
     }
 
     var mask = [];
@@ -157,25 +154,22 @@ export default class PairwiseCorrelationView extends withCommandInterface(
   };
 
   // Manages data changes in the view
-  mapData = (dataset) => {
-    const { id } = this.props;
-    let data = {};
+  mapData = (dataset) =>
+    (!this.isColumnMissing() && dataset[this.props.id]) || {};
 
-    if (dataset[id]) {
-      const testColumn = this.props.view.settings.featureColumns
-        ? this.props.view.settings.featureColumns[0]
-        : fcMemory[0];
-      if (dataset.main.schema.fields.some((e) => e.name === testColumn)) {
-        data = dataset[id];
-      } else {
-        data['resetRequest'] = true;
-        fcMemory = [];
-        this.props.view.settings.featureColumns = [];
-        this.props.view.settings.selectAllColumns = false;
-      }
-    }
+  // The form drops the feature columns when all columns are selected. The range
+  // of the chart has them too.
+  getRequiredColumn = ({ featureColumns, options }) =>
+    featureColumns?.[0] ?? options?.x_range?.[0];
 
-    return data;
+  getEmptySettings = (settings) => {
+    const { x_range, y_range, ...options } = settings.options;
+    return {
+      ...settings,
+      featureColumns: [],
+      selectAllColumns: false,
+      options,
+    };
   };
 }
 //-------------------------------------------------------------------------------------------------

@@ -35,6 +35,15 @@ if not DataSource.objects.filter(name="E2E public data", owner=user).exists():
     source.save()
 
 
+# A data source without the columns of the others.
+if not DataSource.objects.filter(name="E2E other data", owner=user).exists():
+    source = DataSource(name="E2E other data", owner=user)
+    source.file = SimpleUploadedFile(
+        "e2e-other.csv", b"mass,volume\n1,2\n2,4\n3,5\n", content_type="text/csv"
+    )
+    source.save()
+
+
 # A public data source whose name, column and cell contain HTML. The pages must
 # show them as text (shared-content.spec.js).
 def markup(name):
