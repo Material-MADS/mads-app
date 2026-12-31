@@ -73,17 +73,6 @@ function createEmptyChart(options) {
 //-------------------------------------------------------------------------------------------------
 
 //-------------------------------------------------------------------------------------------------
-// Reset Key Props
-//-------------------------------------------------------------------------------------------------
-function resetKeyProps(compProps) {
-  compProps.options.title = defaultOptions.title;
-  compProps.options.x_range = [-1.0, 1.0];
-  compProps.options.y_range = [-1.0, 1.0];
-  delete compProps.data.xData;
-}
-//-------------------------------------------------------------------------------------------------
-
-//-------------------------------------------------------------------------------------------------
 // This Visualization Component Class
 //-------------------------------------------------------------------------------------------------
 
@@ -158,10 +147,6 @@ export default class HeatMap extends Component {
       if (v) {
         v.remove();
       }
-    }
-    if (this.props.appMsg && this.props.appMsg.resetRequest) {
-      resetKeyProps(this.props);
-      delete this.props.appMsg.resetRequest;
     }
     this.mainFigure = null;
     this.views = null;

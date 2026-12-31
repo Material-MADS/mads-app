@@ -33,6 +33,10 @@ export default class ScatterView extends withCommandInterface(
   Scatter,
   ScatterForm
 ) {
+  getRequiredColumn({ mappings }) {
+    return mappings?.x;
+  }
+
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, updateView, colorTags } = this.props;

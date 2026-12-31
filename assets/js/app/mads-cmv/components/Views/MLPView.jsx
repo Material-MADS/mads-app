@@ -42,6 +42,10 @@ class MLP_Base_Component extends withCommandInterface(
   MLP_Component_Form,
   settings
 ) {
+  getRequiredColumn({ targetColumn }) {
+    return targetColumn;
+  }
+
   handleSubmit = (values) => {
     if (this.props.customSubmit) {
       const currentColumns =
@@ -120,7 +124,14 @@ const MLP_Component_View = (props) => {
     const extractedData = {};
     const df = new DataFrame(dataset.main.data);
 
-    if (newValues && newValues.targetColumn) {
+    // Reading a column that another data source lacks throws an error.
+    const columns = (dataset.main.schema?.fields ?? []).map((f) => f.name);
+    if (
+      newValues?.targetColumn &&
+      [newValues.targetColumn, ...newValues.featureColumns].every((c) =>
+        columns.includes(c)
+      )
+    ) {
       // extract target column
       const targetName = newValues.targetColumn;
 

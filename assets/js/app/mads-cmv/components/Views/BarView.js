@@ -46,6 +46,31 @@ const getMedian = function (arr) {
 // The View Class for this Visualization Component
 //-------------------------------------------------------------------------------------------------
 export default class BarView extends withCommandInterface(Bar, BarForm) {
+  getRequiredColumn({ mappings, options }) {
+    // The dimension of a transposed chart is a name, not a column.
+    return options?.transposeEnabled
+      ? options.transposeSplitColumn
+      : mappings?.dimension;
+  }
+
+  getEmptySettings(settings) {
+    const {
+      title,
+      x_range,
+      y_range,
+      transposeGroup,
+      transposeGroupLabel,
+      transposeSplitColumn,
+      ...options
+    } = settings.options;
+    return {
+      ...settings,
+      data: {},
+      mappings: { ...settings.mappings, dimension: '', measures: [] },
+      options: { ...options, transposeEnabled: false, valCalcMethod: false },
+    };
+  }
+
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     if (values.mappings.measures.length == 0) {
@@ -166,30 +191,7 @@ export default class BarView extends withCommandInterface(Bar, BarForm) {
     updateView(id, newValues);
   };
 
-  // Manages data changes in the view
-  mapData = (dataset) => {
-    let data = {};
-
-    var dataFields = this.props.dataset.main.schema
-      ? this.props.dataset.main.schema.fields.map((a) => a.name)
-      : [];
-    var currUsedField = this.props.view.settings.mappings.dimension;
-    const isTransposed = !!(
-      this.props.view.settings.options &&
-      this.props.view.settings.options.transposeEnabled
-    );
-
-    if (
-      !isTransposed &&
-      dataFields.length > 0 &&
-      !dataFields.includes(currUsedField)
-    ) {
-      if (this.props.view.settings) {
-        this.props.view.settings['appMsg'] = { resetRequest: true };
-      }
-    }
-
-    return data;
-  };
+  // The chart is drawn from the data in the settings
+  mapData = () => ({});
 }
 //-------------------------------------------------------------------------------------------------

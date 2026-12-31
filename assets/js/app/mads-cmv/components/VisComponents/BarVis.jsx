@@ -74,24 +74,6 @@ function createEmptyChart(options, dataIsEmpty) {
 //-------------------------------------------------------------------------------------------------
 
 //-------------------------------------------------------------------------------------------------
-// Reset Key Props
-//-------------------------------------------------------------------------------------------------
-function resetKeyProps(compProps) {
-  compProps.options.title = defaultOptions.title;
-  delete compProps.options.x_range;
-  delete compProps.options.y_range;
-  compProps.options.transposeEnabled = false;
-  delete compProps.options.transposeGroup;
-  delete compProps.options.transposeGroupLabel;
-  delete compProps.options.transposeSplitColumn;
-  compProps.options.valCalcMethod = false;
-
-  compProps.mappings.dimension = '';
-  compProps.mappings.measures = [];
-}
-//-------------------------------------------------------------------------------------------------
-
-//-------------------------------------------------------------------------------------------------
 // This Visualization Component Creation Method
 //-------------------------------------------------------------------------------------------------
 export default class BokehBarChart extends Component {
@@ -164,10 +146,6 @@ export default class BokehBarChart extends Component {
       if (v) {
         v.remove();
       }
-    }
-    if (this.props.appMsg && this.props.appMsg.resetRequest) {
-      resetKeyProps(this.props);
-      delete this.props.appMsg.resetRequest;
     }
     this.mainFigure = null;
     this.views = null;

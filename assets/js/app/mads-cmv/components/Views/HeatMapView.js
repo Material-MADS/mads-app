@@ -32,6 +32,23 @@ import HeatMapForm from './HeatMapForm';
 // The View Class for this Visualization Component
 //-------------------------------------------------------------------------------------------------
 class HeatMapView extends withCommandInterface(HeatMap, HeatMapForm) {
+  getRequiredColumn({ xData }) {
+    return xData;
+  }
+
+  getEmptySettings(settings) {
+    const { title, x_range, y_range, toolTipTitles, ...options } =
+      settings.options;
+    return {
+      ...settings,
+      data: {},
+      xData: undefined,
+      yData: undefined,
+      heatVal: undefined,
+      options,
+    };
+  }
+
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, view, updateView, colorTags, actions, dataset } = this.props;
@@ -107,22 +124,8 @@ class HeatMapView extends withCommandInterface(HeatMap, HeatMapForm) {
     updateView(id, newValues);
   };
 
-  // Manages data changes in the view
-  mapData = (dataset) => {
-    var data = {};
-    var dataFields = this.props.dataset.main.schema
-      ? this.props.dataset.main.schema.fields.map((a) => a.name)
-      : [];
-    var currUsedField = this.props.view.settings.xData;
-
-    if (dataFields.length > 0 && !dataFields.some((e) => e === currUsedField)) {
-      if (this.props.view.settings) {
-        this.props.view.settings['appMsg'] = { resetRequest: true };
-      }
-    }
-
-    return data;
-  };
+  // The chart is drawn from the data in the settings
+  mapData = () => ({});
 }
 //-------------------------------------------------------------------------------------------------
 

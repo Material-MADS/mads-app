@@ -47,6 +47,20 @@ export default class ClassificationView extends withCommandInterface(
   ClassificationForm,
   settings
 ) {
+  getRequiredColumn({ targetColumn }) {
+    return targetColumn;
+  }
+
+  getEmptySettings(settings) {
+    // A view has no options until its form is submitted.
+    const { title, x_range, y_range, ...options } = settings.options ?? {};
+    return {
+      ...settings,
+      mappings: { ...settings.mappings, x: '', y: '' },
+      options: settings.options && options,
+    };
+  }
+
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, view, colorTags, actions, dataset, updateView } = this.props;
@@ -121,17 +135,6 @@ export default class ClassificationView extends withCommandInterface(
         item[pName] = yy[i];
         data.push(item);
       });
-    }
-
-    var dataFields = this.props.dataset.main.schema
-      ? this.props.dataset.main.schema.fields.map((a) => a.name)
-      : [];
-    var currUsedField = view.settings.targetColumn;
-
-    if (dataFields.length > 0 && !dataFields.some((e) => e === currUsedField)) {
-      if (this.props.view.settings) {
-        this.props.view.settings['appMsg'] = { resetRequest: true };
-      }
     }
 
     return data;

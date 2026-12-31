@@ -36,6 +36,10 @@ export default class GaussianProcessView extends withCommandInterface(
   GaussianProcess,
   GaussianProcessForm
 ) {
+  getRequiredColumn({ targetColumn }) {
+    return targetColumn;
+  }
+
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, view, updateView, colorTags, actions, dataset } = this.props;

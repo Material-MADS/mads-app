@@ -72,3 +72,75 @@ for (const name of Object.keys(configure)) {
     await expect.poll(drawn).toBe(true);
   });
 }
+
+// What the canvases of a view show, with the texts.
+const picture = (view) =>
+  view
+    .locator('canvas')
+    .evaluateAll((canvases) => canvases.map((c) => c.toDataURL()).join());
+
+const columns = {
+  Scatter: { 'mappings.x': ['temperature'], 'mappings.y': ['yield_c2'] },
+  Bar: {
+    'mappings.dimension': ['temperature'],
+    'mappings.measures': ['yield_c2'],
+  },
+  HeatMap: {
+    xData: ['temperature'],
+    yData: ['catalyst'],
+    heatVal: ['yield_c2'],
+  },
+  Pie: { targetColumn: ['catalyst'] },
+  Histogram: { targetColumns: ['yield_c2'] },
+  Regression: { featureColumns: ['temperature'], targetColumn: ['yield_c2'] },
+  MLP: {
+    metric: ['True vs Predict'],
+    featureColumns: ['temperature'],
+    targetColumn: ['yield_c2'],
+  },
+  Classification: {
+    featureColumns: ['temperature', 'yield_c2'],
+    targetColumn: ['catalyst'],
+  },
+};
+
+for (const [name, fields] of Object.entries(columns)) {
+  test(`a ${name} chart looks the same after another data source was selected`, async ({
+    userPage: page,
+  }) => {
+    const workspace = new WorkspacePage(page);
+    await workspace.openNew();
+    await workspace.selectDataSource('E2E data');
+    const view = await workspace.addView(name);
+    await expect(view.locator('canvas').first()).toBeVisible();
+    const sample = await picture(view);
+    await workspace.openSettings(view);
+    if (name === 'Regression' || name === 'Classification') {
+      const method = workspace.dialog.locator('[name="method"]');
+      await method.click();
+      await method.getByRole('option').first().click();
+    }
+    for (const [field, chosen] of Object.entries(fields))
+      await workspace.chooseColumns(field, chosen);
+    await workspace.submitSettings();
+    // The chart is complete when two pictures in a row are the same.
+    let last = sample;
+    await expect(async () => {
+      const now = await picture(view);
+      const same = now === last && now !== sample;
+      last = now;
+      expect(same).toBe(true);
+    }).toPass({ intervals: [1000], timeout: 30_000 });
+
+    for (let i = 0; i < 2; i += 1) {
+      await workspace.selectDataSource('E2E other data');
+      await expect.poll(async () => (await picture(view)) === last).toBe(false);
+      // Looking at the settings changes nothing.
+      await workspace.openSettings(view);
+      await workspace.dialog.getByRole('button', { name: 'Cancel' }).click();
+      await expect(workspace.dialog).toBeHidden();
+      await workspace.selectDataSource('E2E data');
+      await expect.poll(async () => (await picture(view)) === last).toBe(true);
+    }
+  });
+}

@@ -453,34 +453,30 @@ export default function withCommandInterface(
       return dataset.main.data;
     };
 
-    getRequiredColumn = (viewSettings) => {
-      // Note: override this if the view keeps its chart in the settings. The
+    getRequiredColumn(viewSettings) {
+      // Note: override this if the view needs the columns it was made with. The
       // view is shown empty while the data source has no such column.
       return undefined;
-    };
+    }
 
-    getEmptySettings = (viewSettings) => {
-      // Note: override this if the empty view needs other settings. The chart
-      // and the form write into what they get: copy what is kept.
-      const { mappings, options = {} } = viewSettings;
-      const { extent, requiredFields } = options;
+    // The settings for the chart and the form while the column is missing. Both
+    // write into what they get, so they get copies.
+    getEmptySettings(viewSettings) {
+      // Note: override this if the chart or the form does not clear itself.
+      const { mappings, options } = viewSettings;
       return {
         ...viewSettings,
         ...(mappings && { mappings: { ...mappings } }),
-        data: {},
-        options: {
-          ...(extent && { extent }),
-          ...(requiredFields && { requiredFields }),
-        },
+        ...(options && { options: { ...options } }),
       };
-    };
+    }
 
     isColumnMissing = () => {
       const { dataset, view } = this.props;
       const column = this.getRequiredColumn(view.settings);
       const fields = dataset.main.schema?.fields ?? [];
       return (
-        column !== undefined &&
+        Boolean(column) &&
         fields.length > 0 &&
         !fields.some((f) => f.name === column)
       );
