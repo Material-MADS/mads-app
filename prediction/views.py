@@ -19,7 +19,6 @@
 # -------------------------------------------------------------------------------------------------
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
-import logging
 
 import pandas as pd
 from django import forms
@@ -40,7 +39,6 @@ from .forms import PredictionForm, PretrainedModelForm
 from .helpers import PretrainedModelTable
 from .models import ModelNotLoadable, PredictionInputError, PretrainedModel
 
-logger = logging.getLogger(__name__)
 # -------------------------------------------------------------------------------------------------
 
 # -------------
@@ -199,9 +197,6 @@ class PretrainedModelDetailView(PermissionRequiredMixin, ModelFormMixin, DetailV
 
     def form_valid(self, form, as_csv: bool = False, coloratom: bool = False):
         # put logic here
-        logger.debug(form.fields)
-        logger.debug(form.cleaned_data)
-
         context = self.get_context_data(form=form)
 
         try:

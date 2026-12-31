@@ -18,7 +18,6 @@
 # -------------------------------------------------------------------------------------------------
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
-import logging
 
 from django import forms
 from django.contrib.auth.models import Group
@@ -27,8 +26,6 @@ from analysis.api.utils import limits
 from users.models import User
 
 from .models import PretrainedModel
-
-logger = logging.getLogger(__name__)
 
 # -------------------------------------------------------------------------------------------------
 
@@ -108,7 +105,6 @@ class PredictionForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
         pretrainedmodel = self.instance
         metadata = pretrainedmodel.metadata
-        logger.debug(self.instance)
         if (
             "input_type" not in metadata.keys()
             or not metadata["input_type"]

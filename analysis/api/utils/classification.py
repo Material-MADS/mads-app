@@ -18,7 +18,6 @@
 # -------------------------------------------------------------------------------------------------
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
-import logging
 
 import pandas as pd
 from sklearn.ensemble import (
@@ -33,14 +32,11 @@ from sklearn.svm import SVC
 
 from .limits import MAX_ITER, N_ESTIMATORS, bounded_int
 
-logger = logging.getLogger(__name__)
-
 # -------------------------------------------------------------------------------------------------
 
 
 # -------------------------------------------------------------------------------------------------
 def get_classification(data):
-    logger.info("AAAAAAAAAAAAAAAAAAAAAAAAAAAAa")
     feature_columns = data["view"]["settings"]["featureColumns"]
     target_column = data["view"]["settings"]["targetColumn"]
     method = data["view"]["settings"]["method"]

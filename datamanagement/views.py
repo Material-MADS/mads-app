@@ -18,7 +18,6 @@
 # -------------------------------------------------------------------------------------------------
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
-from logging import getLogger
 
 import rules
 from decouple import config
@@ -41,8 +40,6 @@ from common.helpers import get_contents_from_file
 from .forms import DataSourceForm
 from .helpers import DataSourceFilter, DataSourceFilterHelper, DataSourceTable
 from .models import DataSource
-
-logger = getLogger(__name__)
 
 # -------------------------------------------------------------------------------------------------
 
@@ -226,9 +223,6 @@ def get_data(request, id):
 
     if not rules.test_rule("can_read_datasource", request.user, target):
         return HttpResponseForbidden("Access denied.")
-
-    logger.info(request.user.id)
-    logger.info(target.name)
 
     contents, file_type, columns = get_contents_from_file(target.file)
 

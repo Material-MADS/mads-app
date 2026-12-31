@@ -18,7 +18,6 @@
 # -------------------------------------------------------------------------------------------------
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
-import logging
 
 import pandas as pd
 from sklearn.ensemble import ExtraTreesRegressor, RandomForestRegressor
@@ -31,7 +30,6 @@ from sklearn.svm import SVR
 from . import limits
 from .limits import MAX_ITER, N_ESTIMATORS, N_SPLITS, bounded_int, check_rows
 
-logger = logging.getLogger(__name__)
 # -------------------------------------------------------------------------------------------------
 
 

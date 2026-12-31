@@ -20,7 +20,6 @@
 # -------------------------------------------------------------------------------------------------
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
-import logging
 
 from django.db.models import Q
 from rest_framework import permissions, status, viewsets
@@ -37,8 +36,6 @@ from ..models import Workspace
 from .permissions import IsOwnerOrReadOnly
 from .serializers import WorkspaceSerializer, WorkspaceSimpleSerializer
 from .utils.processor import VIEW_TYPES, process_view
-
-logger = logging.getLogger(__name__)
 
 # -------------------------------------------------------------------------------------------------
 
@@ -104,36 +101,13 @@ class DataSourceContentsAPIView(RetrieveUpdateDestroyAPIView):
 
 
 # -------------------------------------------------------------------------------------------------
-class WorkspaceNewAPIView(APIView):
-    permission_classes = (
-        permissions.IsAuthenticatedOrReadOnly,
-        IsOwnerOrReadOnly,
-    )
-
-    def post(self, request, format=None):
-        val = request.session.get("test", None)
-        if val:
-            logger.debug(val)
-            request.session["test"] = request.data
-            return Response(val)
-
-        request.session["test"] = request.data
-        return Response("testtest")
-
-
-# -------------------------------------------------------------------------------------------------
-
-
-# -------------------------------------------------------------------------------------------------
 class WorkspaceAPIViewSet(
     WorkspaceFilteredLookupMixin,
     viewsets.ModelViewSet,
 ):
     """
     This viewset automatically provides `list`, `create`, `retrieve`,
-    `update` and `destroy` actions.
-
-    Additionally we also provide an extra `test` action.
+    `update` and `destroy` actions, and `owned` lists the user's own workspaces.
     """
 
     queryset = Workspace.objects.all()
@@ -154,73 +128,6 @@ class WorkspaceAPIViewSet(
 
         serializer = self.get_serializer(owned_workspaces, many=True)
         return Response(serializer.data)
-
-    @action(detail=True)
-    def test(self, request, *args, **kwargs):
-        logger.info("test")
-
-    @action(detail=False)
-    def test_new(self, request, *args, **kwargs):
-        logger.info("update the state")
-        data = request.session.get("temp_state")
-        if data is None:
-            return Response({"status": "error: empty model"}, status=500)
-        # workspace = Workspace
-        logger.info(data)
-        serializer = WorkspaceSerializer(data=data)
-
-        result = serializer.is_valid()
-        logger.info(result)
-        if result:
-            # ws = serializer.save()
-            ws = Workspace(serializer.validated_data)
-        logger.info(ws.id)
-
-        return Response({"status": "created"})
-
-    @action(detail=False)
-    def temp_update(self, request, *args, **kwargs):
-        logger.info("update the state")
-        data = request.session.get("temp_state")
-        if data is None:
-            return Response({"status": "error: empty model"}, status=500)
-        # workspace = Workspace
-        logger.info(data)
-        serializer = WorkspaceSerializer(data=data)
-        result = serializer.is_valid()
-        logger.info(result)
-        if result:
-            ws = serializer.save()
-        logger.info(ws)
-
-        return Response({"status": "created"})
-
-    @action(detail=False)
-    def clear(self, request, *args, **Kwargs):
-        logger.info(request.session.get("temp_state"))
-        del request.session["temp_state"]
-
-        return Response({"status": "test"})
-
-    @action(detail=False)
-    def save(self, request, *args, **Kwargs):
-        request.session.get("temp_state")
-        data = request.session.get("temp_state")
-        if data is None:
-            return Response({"status": "error: empty model"}, status=500)
-
-        logger.info(data)
-        serializer = WorkspaceSerializer(data=data)
-        result = serializer.is_valid()
-        logger.info(result)
-        if result:
-            serializer.save()
-        else:
-            logger.error("error")
-            logger.error(serializer.errors)
-            return Response({"status": "error: data is incorrect"}, status=500)
-
-        return Response({"status": "test"})
 
 
 # -------------------------------------------------------------------------------------------------

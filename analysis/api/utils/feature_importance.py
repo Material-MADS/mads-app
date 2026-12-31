@@ -18,14 +18,11 @@
 # -------------------------------------------------------------------------------------------------
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
-import logging
 
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
 from sklearn.model_selection import train_test_split
-
-logger = logging.getLogger(__name__)
 
 # -------------------------------------------------------------------------------------------------
 
@@ -37,8 +34,6 @@ def get_feature_importance(data):
 
     dataset = data["data"]
     df = pd.DataFrame(dataset)
-
-    # logger.info(df)
 
     df_train = df[train_columns]
     X = df_train.values
@@ -68,8 +63,6 @@ def get_feature_importance(data):
 
     result["features"] = features
     result["importance"] = importance
-
-    # logger.info(result)
 
     return result
 

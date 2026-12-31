@@ -57,9 +57,6 @@ def allow_custom_users(private_file):
 
     entries = DataSource.objects.filter(file=private_file.relative_name)
 
-    logger.info(len(entries))
-    # logger.info(entries[0].owner)
-
     if len(entries) == 0:
         return False  # no record for this file
 
@@ -98,10 +95,9 @@ def delete_previous_file(function):
         result = function(*args, **kwargs)
 
         # if the previous file exists, delete it.
-        if previous and previous.file.name != self.file.name:
-            logger.info(str(self.file))
-            logger.info(str(previous.file))
+        if previous and previous.file and previous.file.name != self.file.name:
             previous.file.delete(False)
+            logger.info("The previous file of data source %s is deleted", self.pk)
         return result
 
     return wrapper

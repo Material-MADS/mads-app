@@ -17,15 +17,12 @@
 # -------------------------------------------------------------------------------------------------
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
-import logging
 
 import pandas as pd
 
 # PCA
 from sklearn import decomposition
 from sklearn import preprocessing as preproc
-
-logger = logging.getLogger(__name__)
 
 # -------------------------------------------------------------------------------------------------
 

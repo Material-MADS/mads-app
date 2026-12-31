@@ -18,7 +18,6 @@
 # -------------------------------------------------------------------------------------------------
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
-import logging
 
 from .ase import get_ase
 from .cads_component_template import get_cads_component_template_stuff
@@ -46,8 +45,6 @@ from .scatter3D import get_scatter3D
 from .scikit_image_manip import get_scikit_image_manip
 from .smiles_table import get_mol_svg
 from .statistics import get_statistics
-
-logger = logging.getLogger(__name__)
 
 # -------------------------------------------------------------------------------------------------
 
@@ -90,7 +87,6 @@ VIEW_TYPES = frozenset(name for name in processor_map if not name.endswith("_mod
 
 # -------------------------------------------------------------------------------------------------
 def process_view(data):
-    # logger.info(data['view']['type'])
 
     check_request_rows(data)
     result = {"status": "error: data is incorrect"}
@@ -114,7 +110,6 @@ def process_view(data):
 
 # -------------------------------------------------------------------------------------------------
 def get_model(data):
-    # logger.info(data['view']['type'])
     check_request_rows(data)
     if data["view"]["type"] in ["optimizer", "optimizerClassification"]:
         data["view"]["type"] = "optimizer_model"

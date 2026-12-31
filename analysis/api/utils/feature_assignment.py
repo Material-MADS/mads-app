@@ -34,9 +34,8 @@ logger = logging.getLogger(__name__)
 
 # -------------------------------------------------------------------------------------------------
 def get_feature_assignment(data):
-    # logger.info(data)
     result = {}
-    start_time = round(time.time(), 2)
+    start_time = time.perf_counter()
 
     # common dataset loading
     dataset = data["data"]
@@ -55,7 +54,6 @@ def get_feature_assignment(data):
     if len(target_columns_list) != 0 and target_columns_list:
         target_df = input_df[target_columns_list]
         target_df.fillna("None", inplace=True)
-        # logger.info(targets)
 
     # Simple Average Main Script-------------------------------------------------------------------
     if conversion_method == "Simple Average":
@@ -107,16 +105,13 @@ def get_feature_assignment(data):
     elif conversion_method == "Weighted Average (Format A)":
         df = input_df[catalyst]  # This is DataFrame of catalyst compositions
         df.fillna(0, inplace=True)
-        # logger.info(df)
 
         try:
             # Conversion of the catalysts' components into their respective properties.
             catalyst_components_converted = np.array([ref_dict[x] for x in df.columns.to_numpy()])
-            # logger.info(catalyst_components_converted.shape)
             # Dot product between the catalyst compositions and the converted components.
             # Each row's components' properties are automatically added.
             averaged_array = np.dot(df.values, catalyst_components_converted)
-            # logger.info(averaged_array.shape)
         except KeyError:
             result["status"] = "error"
             result["detail"] = (
@@ -194,19 +189,15 @@ def get_feature_assignment(data):
         output_df = pd.concat(
             [df, pd.DataFrame(averaged_array, columns=ref_df.columns.tolist())], axis=1
         )
-    # logger.info(output_df)
 
     # Header List and Cell Data For View Table of VisComp
     header = output_df.columns
     data = output_df.T.to_dict(orient="list")
-    # logger.info(headers)
-    # logger.info(data)
 
     result["header"] = header
     result["data"] = data
 
-    end_time = round(time.time(), 2)
-    logger.info(f"Runtime is {end_time - start_time} s")
+    logger.info("Feature assignment finished in %.2f s", time.perf_counter() - start_time)
     # result['status'] = 'error'
     # result['detail'] = 'duck'
     return result

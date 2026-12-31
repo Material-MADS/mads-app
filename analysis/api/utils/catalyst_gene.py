@@ -19,7 +19,6 @@
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
 import itertools
-import logging
 import string
 
 import numpy as np
@@ -27,8 +26,6 @@ import pandas as pd
 from nltk import edit_distance
 from scipy.cluster.hierarchy import dendrogram, linkage
 from sklearn.preprocessing import MaxAbsScaler, MinMaxScaler, Normalizer, StandardScaler
-
-logger = logging.getLogger(__name__)
 
 # -------------------------------------------------------------------------------------------------
 

@@ -141,8 +141,6 @@ class PretrainedModelAPIViewSet(
 
     @action(detail=False, methods=["post"])
     def create_with_param(self, request, *args, **kwargs):
-        logger.info("create new model")
-
         data = request.data
 
         viewSettings = data["viewSettings"]
@@ -203,7 +201,6 @@ class PretrainedModelAPIViewSet(
                         metadata["input_spec"] += x[1].get_feature_names()
                     else:
                         metadata["input_spec"].append(x[0])
-        logger.info(model)
         with tempfile.TemporaryFile("w+b") as f:
             joblib.dump(model, f)
             f.seek(0)
@@ -212,12 +209,12 @@ class PretrainedModelAPIViewSet(
         serializer = PretrainedModelSerializer(pm)
         pm.metadata = metadata
         pm.save()
+        logger.info("Created prediction model %s", pm.id)
 
         return Response(serializer.data)
 
     @action(detail=True, methods=["post"])
     def update_with_param(self, request, *args, **kwargs):
-        logger.info("update model")
         data = request.data
 
         viewSettings = data["viewSettings"]
@@ -279,7 +276,6 @@ class PretrainedModelAPIViewSet(
                         metadata["input_spec"] += x[1].get_feature_names()
                     else:
                         metadata["input_spec"].append(x[0])
-        logger.info(model)
         with tempfile.TemporaryFile("w+b") as f:
             joblib.dump(model, f)
             f.seek(0)
@@ -289,6 +285,7 @@ class PretrainedModelAPIViewSet(
         serializer = PretrainedModelSerializer(pm)
         pm.metadata = metadata
         pm.save()
+        logger.info("Updated prediction model %s", pm.id)
 
         return Response(serializer.data)
 

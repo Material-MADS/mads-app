@@ -19,7 +19,6 @@
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
 
-import logging
 
 import django_filters
 import django_tables2 as tables
@@ -33,8 +32,6 @@ from django_tables2.utils import A
 from markdown import markdown
 
 from .models import DataSource
-
-logger = logging.getLogger(__name__)
 
 # -------------------------------------------------------------------------------------------------
 

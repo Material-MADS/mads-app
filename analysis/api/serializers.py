@@ -18,13 +18,10 @@
 # -------------------------------------------------------------------------------------------------
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
-import logging
 
 from rest_framework import serializers
 
 from ..models import ComponentInstance, VisComponent, Workspace
-
-logger = logging.getLogger(__name__)
 
 # -------------------------------------------------------------------------------------------------
 

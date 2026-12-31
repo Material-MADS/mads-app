@@ -17,7 +17,6 @@
 # -------------------------------------------------------------------------------------------------
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
-import logging
 
 import networkx as nx
 import networkx.algorithms.centrality as nxc
@@ -29,14 +28,11 @@ from networkx.algorithms.community import (
     louvain_communities,
 )
 
-logger = logging.getLogger(__name__)
-
 # -------------------------------------------------------------------------------------------------
 
 
 # -------------------------------------------------------------------------------------------------
 def get_network_analysis(data):
-    # logger.info(data)
 
     links = data["data"]["linkList"]
     df = pd.DataFrame(links)
@@ -79,9 +75,6 @@ def get_network_analysis(data):
             for node in community:
                 node_colors[node] = i
         colors = [node_colors[node] for node in G.nodes()]
-
-    # logger.info('node_colors')
-    # logger.info(node_colors)
 
     data["data"]["clusters"] = node_colors
 
@@ -127,8 +120,6 @@ def get_network_analysis(data):
     #     # 座標の取得
     #     pos = {node: (eigenvectors[i, 0], eigenvectors[i, 1]) for i, node in enumerate(G.nodes())}
     #     nodes = [{"id": node, "x": float(pos[node][0]), "y": float(pos[node][1])} for node in G.nodes()]
-    #     # logger.info(nodes)
-    #     # logger.info(data['data']['linkList']['lw'])
     #     links = [{"sn": u, "tn": v, 'lw': 1} for u, v in G.edges()]
 
     #     graph_data = {"nodes": nodes, "links": links}
