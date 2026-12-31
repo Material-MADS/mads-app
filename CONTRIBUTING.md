@@ -101,7 +101,7 @@ Use the template. It asks for:
 ## Logging
 
 - Write an English sentence that makes sense alone in the log, and pass the
-  values as arguments: `logger.info("Optimizer finished in %.2f s", seconds)`.
+  values as arguments: `logger.info("Created prediction model %s", model.id)`.
 - Log a failure as `warning` or `error`, with its cause.
 - Never log users' data: no names, column names, file names or contents. An ID
   is enough. If the text of an exception may quote the data, log only its type:

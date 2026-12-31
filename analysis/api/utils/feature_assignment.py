@@ -22,20 +22,16 @@
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
 import json
-import logging
-import time
 
 import numpy as np
 import pandas as pd
 
-logger = logging.getLogger(__name__)
 # -------------------------------------------------------------------------------------------------
 
 
 # -------------------------------------------------------------------------------------------------
 def get_feature_assignment(data):
     result = {}
-    start_time = time.perf_counter()
 
     # common dataset loading
     dataset = data["data"]
@@ -197,7 +193,6 @@ def get_feature_assignment(data):
     result["header"] = header
     result["data"] = data
 
-    logger.info("Feature assignment finished in %.2f s", time.perf_counter() - start_time)
     # result['status'] = 'error'
     # result['detail'] = 'duck'
     return result

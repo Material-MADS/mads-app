@@ -19,6 +19,7 @@
 # Import required Libraries
 # -------------------------------------------------------------------------------------------------
 
+from . import limits
 from .ase import get_ase
 from .cads_component_template import get_cads_component_template_stuff
 from .cadsies import get_cadsies_stuff
@@ -32,7 +33,6 @@ from .feature_engineering import get_feature_engineering
 from .feature_importance import get_feature_importance
 from .gaussian_process import get_gaussian_process
 from .histogram import get_histograms
-from .limits import check_request_rows
 from .mlp import get_mlp
 from .monte_cat import get_monte_cat
 from .network_analysis import get_network_analysis
@@ -45,6 +45,7 @@ from .scatter3D import get_scatter3D
 from .scikit_image_manip import get_scikit_image_manip
 from .smiles_table import get_mol_svg
 from .statistics import get_statistics
+from .timing import run_and_log
 
 # -------------------------------------------------------------------------------------------------
 
@@ -84,25 +85,34 @@ processor_map = {
 # prediction API (get_model below).
 VIEW_TYPES = frozenset(name for name in processor_map if not name.endswith("_model"))
 
+# These return the result and the fitted model.
+WITH_MODEL = frozenset(
+    ["regression", "classification", "optimizer", "optimizerClassification", "mlp"]
+)
+
 
 # -------------------------------------------------------------------------------------------------
 def process_view(data):
+    """Calculate a view."""
+    view_type = data["view"]["type"]
 
-    check_request_rows(data)
-    result = {"status": "error: data is incorrect"}
+    def calculate():
+        result = processor_map[view_type](data)
+        return result[0] if view_type in WITH_MODEL else result
 
-    if data["view"]["type"] in [
-        "regression",
-        "classification",
-        "optimizer",
-        "optimizerClassification",
-        "mlp",  # added this line => no attributeError(mlp.py), model save successful(MLPRegressor)
-    ]:
-        result, _ = processor_map[data["view"]["type"]](data)
-    else:
-        result = processor_map[data["view"]["type"]](data)
+    return _run("view", data, calculate)
 
-    return result
+
+def _run(task, data, calculate):
+    rows = limits.count_request_rows(data)
+    view_type = data["view"]["type"]
+    known = isinstance(view_type, str) and view_type in VIEW_TYPES
+
+    def check_and_calculate():
+        limits.check_rows(rows, limits.MAX_ROWS)
+        return calculate()
+
+    return run_and_log(task, view_type if known else "unknown", rows, check_and_calculate)
 
 
 # -------------------------------------------------------------------------------------------------
@@ -110,12 +120,15 @@ def process_view(data):
 
 # -------------------------------------------------------------------------------------------------
 def get_model(data):
-    check_request_rows(data)
-    if data["view"]["type"] in ["optimizer", "optimizerClassification"]:
-        data["view"]["type"] = "optimizer_model"
-    _, model = processor_map[data["view"]["type"]](data)
+    """Build the model to save for a view."""
 
-    return model
+    def calculate():
+        if data["view"]["type"] in ["optimizer", "optimizerClassification"]:
+            data["view"]["type"] = "optimizer_model"
+        _, model = processor_map[data["view"]["type"]](data)
+        return model
+
+    return _run("save-model", data, calculate)
 
 
 # -------------------------------------------------------------------------------------------------

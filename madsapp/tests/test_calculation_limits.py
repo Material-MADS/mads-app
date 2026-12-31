@@ -299,7 +299,7 @@ class RowLimitTests(CalculationTestCase):
                 with mock.patch.object(limits, "MAX_ROWS", 3):
                     self.assertRefused(self.post(view), "rows")
                 with mock.patch.object(limits, "MAX_ROWS", 4):
-                    limits.check_request_rows(view)  # does not raise
+                    self.assertEqual(limits.count_request_rows(view), 4)
 
     def test_tables_taken_from_another_view_are_counted(self):
         table = {"header": ["x", "y"], "data": {str(i): [i, i] for i in range(4)}}

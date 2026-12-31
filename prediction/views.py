@@ -33,6 +33,7 @@ from django_filters.views import FilterView
 from django_tables2.views import SingleTableMixin
 from rules.contrib.views import PermissionRequiredMixin
 
+from analysis.api.utils.timing import run_and_log
 from common.helpers import OwnedResourceModelFilter
 
 from .forms import PredictionForm, PretrainedModelForm
@@ -200,10 +201,7 @@ class PretrainedModelDetailView(PermissionRequiredMixin, ModelFormMixin, DetailV
         context = self.get_context_data(form=form)
 
         try:
-            if "input_type" in context["metadata"].keys():  # doptools optimizer
-                out = self.object.predict(form.cleaned_data, coloratom)
-            else:
-                out = self.object.predict(form.cleaned_data)
+            out = self.predict(form.cleaned_data, coloratom)
         except (ModelNotLoadable, PredictionInputError) as error:
             form.add_error(None, str(error))
             return self.form_invalid(form)
@@ -221,6 +219,14 @@ class PretrainedModelDetailView(PermissionRequiredMixin, ModelFormMixin, DetailV
             "value": out,
         }
         return self.render_to_response(context)
+
+    def predict(self, values, coloratom):
+        molecules = values.get("SMILES")
+        if isinstance(molecules, str):
+            kind, rows = "molecules", len(molecules.splitlines())
+        else:
+            kind, rows = "values", 1
+        return run_and_log("predict", kind, rows, lambda: self.object.predict(values, coloratom))
 
     def form_invalid(self, form):
         # put logic here
