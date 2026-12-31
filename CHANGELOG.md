@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.3.0](https://github.com/Material-MADS/mads-app/compare/v2.2.1...v2.3.0) (2026-12-31)
+
+
+### Features
+
+* log the type, rows and time of each calculation ([#270](https://github.com/Material-MADS/mads-app/issues/270)) ([754af09](https://github.com/Material-MADS/mads-app/commit/754af090426b0a048c80e337d8f08b55d5485ecb))
+
+
+### Bug fixes
+
+* keep the settings of four views when the data source lacks their columns ([#265](https://github.com/Material-MADS/mads-app/issues/265)) ([7ae418e](https://github.com/Material-MADS/mads-app/commit/7ae418ec42a006e0fcade62c9ad757db6e11ac2b))
+* keep the settings of the other views when the data source lacks their columns ([#267](https://github.com/Material-MADS/mads-app/issues/267)) ([c9981ea](https://github.com/Material-MADS/mads-app/commit/c9981eac75a1b61bcbde723c6a15ea8d587a274c))
+
 ## [2.2.1](https://github.com/Material-MADS/mads-app/compare/v2.2.0...v2.2.1) (2026-12-30)
 
 
