@@ -21,7 +21,6 @@
 import logging
 import multiprocessing as mp
 import re
-import time
 
 import numpy as np
 import pandas as pd
@@ -194,7 +193,6 @@ def smiles2mols(smiles_list):
 
 
 def get_model(data):
-    start_time = time.perf_counter()
     ml_method = data["view"]["settings"]["MLmethod"]
     if ml_method not in ["SVR", "RFR", "SVC", "RFC"]:  # "XGBR"]:
         raise ValueError("ML method not supported")
@@ -259,8 +257,7 @@ def get_model(data):
         )
     rebuild_trial = st.sort_values(by="score", ascending=False).iloc[0]
     logger.info(
-        "Optimizer finished in %.2f s: %s of %s trials done, the best is trial %s",
-        time.perf_counter() - start_time,
+        "Optimizer: %s of %s trials done, the best is trial %s",
         len(st),
         trials,
         rebuild_trial["trial"],

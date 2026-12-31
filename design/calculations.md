@@ -13,7 +13,9 @@ change to a task queue.
    to `analysis:analysis-view-update` (`analysis.api.views.ViewUpdateAPIs`).
 3. `process_view` in `analysis/api/utils/processor.py` picks the function for
    the view type from `processor_map` and runs it in the web request.
-4. The result is returned as JSON and drawn by the view's component.
+4. One log line tells what was calculated and how long it took (see
+   [below](#timing-in-the-log)).
+5. The result is returned as JSON and drawn by the view's component.
 
 The server does not read the data source again; it calculates on the data
 the browser sent.
@@ -33,6 +35,30 @@ the browser sent.
 - joblib files are pickles, which run code when loaded. They are safe only
   because the server writes every model file itself; users cannot upload
   model files. Keep it that way.
+
+## Timing in the log
+
+`run_and_log` in `analysis/api/utils/timing.py` writes one line when a
+calculation ends:
+
+```text
+Calculation done: task=view type=regression rows=150 seconds=0.412
+Calculation failed: task=view type=pie rows=20001 seconds=0.000 error=ValueError
+```
+
+- `task`: `view` (a view was calculated), `save-model` (a model was built to be
+  saved) or `predict` (a saved model made a prediction).
+- `type`: the view type, or `values` or `molecules` for a prediction. A type
+  that the server does not know is written as `unknown`.
+- `rows`: as counted for the limit of rows below. An image has no rows, so the
+  number says nothing there.
+- `seconds`: the time from start to end, which is longer when other
+  calculations run at the same time.
+- `error`: the type of the exception, or `returned` when the calculation
+  answered with an error.
+
+The line never holds names, values or the texts of errors. A calculation whose
+worker is stopped leaves no line.
 
 ## Limits of the current design
 

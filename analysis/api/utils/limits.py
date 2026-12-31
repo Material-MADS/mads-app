@@ -99,8 +99,8 @@ def check_rows(rows, limit, what="A calculation"):
         raise ValueError(f"{what} takes up to {limit} rows of data, not {rows}.")
 
 
-def check_request_rows(data):
-    """Raise ValueError if a calculation request holds too many rows."""
+def count_request_rows(data):
+    """Return the number of rows that a calculation request holds."""
     rows = count_rows(data.get("data"))
     # Tables made by another view arrive in the settings, keyed by row.
     settings = data["view"].get("settings")
@@ -109,7 +109,7 @@ def check_request_rows(data):
             table = settings.get(key)
             if isinstance(table, dict) and isinstance(table.get("data"), (dict, list)):
                 rows = max(rows, len(table["data"]))
-    check_rows(rows, MAX_ROWS)
+    return rows
 
 
 def count_rows(data):
