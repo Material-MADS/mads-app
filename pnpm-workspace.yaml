@@ -14,4 +14,4 @@ overrides:
   # through other packages; remove when those packages are updated.
   immutable@3: ^3.8.4
   lodash-es: ^4.17.23
-  d3-color@3: ^3.1.1
+  d3-color: ^3.1.1
