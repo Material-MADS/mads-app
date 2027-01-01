@@ -35,6 +35,10 @@ export default class CatalystGeneView extends withCommandInterface(
   CatalystGene,
   CatalystGeneForm
 ) {
+  getRequiredColumn({ featureColumns }) {
+    return featureColumns;
+  }
+
   handleSubmit = (values) => {
     const { id, view, updateView, colorTags, actions, dataset } = this.props;
     let newValues = { ...values };

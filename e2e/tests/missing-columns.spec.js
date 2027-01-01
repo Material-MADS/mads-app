@@ -144,3 +144,49 @@ for (const [name, fields] of Object.entries(columns)) {
     }
   });
 }
+
+const columnFields = {
+  NodeGraph: {
+    sourceNodeColumn: ['temperature'],
+    targetNodeColumn: ['yield_c2'],
+  },
+  FeatureEngineering: {
+    descriptorColumns: ['temperature'],
+    targetColumns: ['yield_c2'],
+    firstOrderDescriptors: ['x'],
+  },
+};
+for (const [name, fields] of Object.entries(columnFields)) {
+  test(`looking at the settings of a ${name} view keeps them while its columns are missing`, async ({
+    userPage: page,
+  }) => {
+    const workspace = new WorkspacePage(page);
+    await workspace.openNew();
+    await workspace.selectDataSource('E2E data');
+    const view = await workspace.addView(name);
+    await workspace.openSettings(view);
+    for (const [field, columns] of Object.entries(fields))
+      await workspace.chooseColumns(field, columns);
+    await workspace.submitSettings();
+
+    const look = async (check) => {
+      await workspace.openSettings(view);
+      await check();
+      await workspace.dialog.getByRole('button', { name: 'Cancel' }).click();
+      await expect(workspace.dialog).toBeHidden();
+    };
+    await workspace.selectDataSource('E2E other data');
+    await look(async () => {});
+    await workspace.selectDataSource('E2E data');
+    await look(async () => {
+      for (const [field, [column]] of Object.entries(fields))
+        // What is selected, not the options in the list.
+        await expect(
+          workspace.dialog
+            .locator(`[name="${field}"]`)
+            .locator('> .label, > .divider.text')
+            .first()
+        ).toHaveText(column);
+    });
+  });
+}

@@ -35,6 +35,11 @@ export default class MonteCatView extends withCommandInterface(
   MonteCat,
   MonteCatForm
 ) {
+  getRequiredColumn({ selectedDataSource, targetColumn }) {
+    // Otherwise the column is one of another view.
+    return selectedDataSource === 'Data Management' ? targetColumn : undefined;
+  }
+
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, view, updateView, colorTags, actions, dataset } = this.props;

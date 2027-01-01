@@ -36,6 +36,12 @@ export default class FeatureEngineeringView extends withCommandInterface(
   FeatureEngineering,
   FeatureEngineeringForm
 ) {
+  getRequiredColumn({ selectedDataSource, descriptorColumns, targetColumns }) {
+    // Otherwise the columns are those of another view.
+    if (selectedDataSource !== 'Data Management') return undefined;
+    return [...(descriptorColumns ?? []), ...(targetColumns ?? [])];
+  }
+
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, view, updateView, colorTags, actions, dataset } = this.props;
