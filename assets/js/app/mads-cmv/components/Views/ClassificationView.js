@@ -110,7 +110,7 @@ export default class ClassificationView extends withCommandInterface(
   handleModelSave = (name, overwrite, id) => {
     const { actions } = this.props;
 
-    this.formReference.submit();
+    if (!this.submitForm()) return;
     actions.saveModel(name, this.tmpViewParams, overwrite, id);
   };
 

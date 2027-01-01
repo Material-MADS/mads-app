@@ -500,10 +500,44 @@ export default function withCommandInterface(
       return this.empty.settings;
     };
 
-    onSubmitClick = () => {
-      this.formReference.submit();
+    // The form calls this with its values when they are valid.
+    onFormSubmit = (values) => {
+      try {
+        this.handleSubmit(values);
+        this.submitted = true;
+      } catch (error) {
+        this.props.actions.showMessage({
+          header: 'The settings cannot be used',
+          content: this.explainFailure(values, error),
+          type: 'error',
+        });
+      }
+    };
 
-      this.close();
+    explainFailure = (values, error) => {
+      const { targetColumn, solventColumn } = values;
+      const columns = this.getColumnOptionArray();
+      const missing = [targetColumn, solventColumn].filter(
+        (c) => c && !columns.includes(c)
+      );
+      if (missing.length === 0) {
+        console.error(error);
+        return 'The chart could not be made with these settings. Please check the selected columns.';
+      }
+      const names = missing.map((c) => `"${c}"`).join(', ');
+      return `The data source has no column ${names}. Please select another column, or the data source that the view was made with.`;
+    };
+
+    // Returns whether the settings were used. They are not if a field is wrong
+    // or if handleSubmit fails.
+    submitForm = () => {
+      this.submitted = false;
+      this.formReference.submit();
+      return this.submitted;
+    };
+
+    onSubmitClick = () => {
+      if (this.submitForm()) this.close();
     };
 
     onDeleteClick = (id) => {
@@ -743,7 +777,7 @@ export default function withCommandInterface(
                 ref={(form) => {
                   this.formReference = form;
                 }}
-                onSubmit={this.handleSubmit}
+                onSubmit={this.onFormSubmit}
                 columns={columnOptions}
                 targetId={id}
                 colorTags={colorTags}

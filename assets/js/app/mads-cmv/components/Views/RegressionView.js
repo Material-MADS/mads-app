@@ -102,7 +102,7 @@ export default class RegressionView extends withCommandInterface(
     const { actions } = this.props;
 
     // submit setting form
-    this.formReference.submit();
+    if (!this.submitForm()) return;
     actions.saveModel(name, this.tmpViewParams, overwrite, id);
   };
 

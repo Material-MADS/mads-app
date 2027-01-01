@@ -65,7 +65,7 @@ class MLP_Base_Component extends withCommandInterface(
       this.formReference &&
       typeof this.formReference.submit === 'function'
     ) {
-      this.formReference.submit();
+      if (!this.submitForm()) return;
       actions.saveModel(name, saveParams, overwrite, id);
     }
     // else {
