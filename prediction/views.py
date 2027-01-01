@@ -210,7 +210,13 @@ class PretrainedModelDetailView(PermissionRequiredMixin, ModelFormMixin, DetailV
         if as_csv and not coloratom and type(out) is pd.DataFrame:
             response = HttpResponse(content_type="text/csv")
             response["Content-Disposition"] = "attachment; filename=predictions.csv"
-            out.to_csv(path_or_buf=response)
+            # A row for each line, so that the file fits next to the user's list.
+            lines = len(form.cleaned_data["SMILES"].rstrip().splitlines())
+            # Gaps would turn whole numbers into floats.
+            whole = out.select_dtypes("integer").columns
+            out.astype(dict.fromkeys(whole, object)).reindex(range(lines)).to_csv(
+                path_or_buf=response
+            )
             return response
 
         context["inputs"] = form.cleaned_data
