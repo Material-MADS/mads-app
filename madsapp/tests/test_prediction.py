@@ -87,3 +87,81 @@ class PredictionTests(SmokeTestCase):
 
         response = self.client.post(self.url, {"SMILES": "CCO 1.5\nCCC"})
         self.assertEqual(list(response.context["outputs"]["value"]["Predicted"]), [7, 7])
+
+    def use_molecules(self):
+        self.pmodel.metadata = {
+            **self.pmodel.metadata,
+            "input_type": "SMILES",
+            "input_spec": ["SMILES"],
+        }
+        self.use_file(model_file(AnyMolecule()))
+
+    def test_no_readable_molecule_is_an_error(self):
+        self.use_molecules()
+        for button in ("predict", "predict_save", "predict_coloratom"):
+            with self.subTest(button):
+                with self.assertLogs("analysis.api.utils.timing", "WARNING") as logs:
+                    response = self.client.post(
+                        self.url, {"SMILES": "SecretSample\n???", button: "x"}
+                    )
+                self.assertContains(response, "None of the lines could be read")
+                self.assertNotContains(response, "Prediction result")
+                self.assertIn("Calculation failed: task=predict", logs.output[0])
+                self.assertNotIn("SecretSample", logs.output[0])
+
+    def test_lines_that_could_not_be_read_are_named(self):
+        self.use_molecules()
+
+        # An empty line is no molecule, and does not need a warning.
+        text = "CCO\nSecretSample\n\nCCC\n???"
+        response = self.client.post(self.url, {"SMILES": text})
+        self.assertEqual(list(response.context["outputs"]["value"]["Predicted"]), [7, 7])
+        self.assertContains(response, "These lines could not be read and have no prediction: 2, 5.")
+
+        response = self.client.post(self.url, {"SMILES": "CCO\n\nCCC\n"})
+        self.assertNotContains(response, "could not be read")
+
+    def test_only_the_first_unread_lines_are_named(self):
+        self.use_molecules()
+        response = self.client.post(self.url, {"SMILES": "CCO\n" + "???\n" * 25})
+        self.assertContains(response, "20, 21 and 5 more.")
+
+    def test_each_line_is_read_on_its_own(self):
+        self.use_molecules()
+        for text, predicted, unread in (
+            ("\nCCO\n???", 1, "3."),
+            # A quote that is not closed ends with its line.
+            ('CCO\n"???\nCCC', 2, "2."),
+            ('CCO\n""\nCCC', 2, "2."),
+        ):
+            with self.subTest(text):
+                response = self.client.post(self.url, {"SMILES": text})
+                self.assertEqual(len(response.context["outputs"]["value"]), predicted)
+                self.assertContains(response, f"have no prediction: {unread}")
+
+    def test_spaces_around_a_line_do_not_matter(self):
+        self.use_molecules()
+        response = self.client.post(self.url, {"SMILES": "  CCO 1.5 \n CCC  2 \n  "})
+        result = response.context["outputs"]["value"]
+        self.assertEqual(list(result["Real"]), [1.5, 2])
+        self.assertNotContains(response, "could not be read")
+
+    def test_a_number_or_solvent_is_no_molecule(self):
+        self.use_molecules()
+        response = self.client.post(self.url, {"SMILES": "CCO\n123\nwater"})
+        self.assertContains(response, "have no prediction: 2, 3.")
+
+        # Models with more columns use them.
+        self.pmodel.metadata["input_spec"] = ["SMILES", "temperature", "solvent"]
+        self.pmodel.save()
+        response = self.client.post(self.url, {"SMILES": "CCO 123 water"})
+        self.assertEqual(len(response.context["outputs"]["value"]), 1)
+        self.assertNotContains(response, "could not be read")
+
+    def test_text_that_is_almost_a_molecule_is_named(self):
+        self.use_molecules()
+        # An arrow without an end, an unknown isotope and a reaction.
+        for text in ("C>", "[999C]", "CCO>>CC=O"):
+            with self.subTest(text):
+                response = self.client.post(self.url, {"SMILES": f"CCO\n{text}"})
+                self.assertContains(response, "have no prediction: 2.")

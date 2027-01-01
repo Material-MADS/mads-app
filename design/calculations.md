@@ -31,7 +31,9 @@ the browser sent.
   they were typed.
 - Prediction (`prediction.views`, the detail view's `post`) loads that file
   with `joblib.load` and predicts from the form inputs. The result can also
-  be downloaded as CSV.
+  be downloaded as CSV. Lines of molecules that cannot be read have no
+  prediction; the page names them, but the CSV file only lacks them. If no
+  line can be read, the prediction fails.
 - joblib files are pickles, which run code when loaded. They are safe only
   because the server writes every model file itself; users cannot upload
   model files. Keep it that way.
