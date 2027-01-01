@@ -72,6 +72,10 @@ export default class Scatter3DView extends withCommandInterface(
       if (!newValues.featureColumns[0] || !newValues.targetColumn) {
         return;
       }
+      newValues.featureColumns = this.keepExistingColumns(
+        newValues.featureColumns,
+        { atLeast: 3 }
+      );
 
       if (!newValues.options) {
         newValues['options'] = { axisTitles: [] };

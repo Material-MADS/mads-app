@@ -47,15 +47,10 @@ class MLP_Base_Component extends withCommandInterface(
 
   handleSubmit = (values) => {
     if (this.props.customSubmit) {
-      const currentColumns =
-        typeof this.getColumnOptionArray === 'function'
-          ? this.getColumnOptionArray()
-          : [];
-
-      const { newValues, data } = this.props.customSubmit(
-        values,
-        currentColumns
-      );
+      const { newValues, data } = this.props.customSubmit({
+        ...values,
+        featureColumns: this.keepExistingColumns(values.featureColumns),
+      });
       this.calculateModel(newValues, data);
     }
   };
@@ -246,7 +241,7 @@ const MLP_Component_View = (props) => {
   }, [dataset, id, view, newValues]);
 
   // MLPForm submit
-  const mlpHandleSubmit = (values, availableColumns) => {
+  const mlpHandleSubmit = (values) => {
     let updatedValues = { ...values };
 
     // filter out non-existing columns & colorTags
@@ -256,15 +251,6 @@ const MLP_Component_View = (props) => {
         colorTagIds.includes(f)
       );
       updatedValues.filter = filteredFilters;
-    }
-
-    // filter out featureColumns
-    if (updatedValues.featureColumns) {
-      const cols = availableColumns || [];
-      const filteredColumns = updatedValues.featureColumns.filter((f) =>
-        cols.includes(f)
-      );
-      updatedValues.featureColumns = filteredColumns;
     }
 
     //----------data (→mlp.py)---------------------------------

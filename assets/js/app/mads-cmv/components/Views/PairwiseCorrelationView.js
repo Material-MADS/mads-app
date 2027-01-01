@@ -70,6 +70,11 @@ export default class PairwiseCorrelationView extends withCommandInterface(
       newValues.featureColumns = Object.keys(dataset.main.data[0]).filter(
         (col) => col != 'index'
       );
+    } else {
+      newValues.featureColumns = this.keepExistingColumns(
+        newValues.featureColumns,
+        { atLeast: 2 }
+      );
     }
 
     var mask = [];

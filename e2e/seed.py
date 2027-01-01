@@ -43,6 +43,16 @@ if not DataSource.objects.filter(name="E2E other data", owner=user).exists():
     )
     source.save()
 
+# It has one of the columns of "E2E data".
+if not DataSource.objects.filter(name="E2E partial data", owner=user).exists():
+    source = DataSource(name="E2E partial data", owner=user)
+    source.file = SimpleUploadedFile(
+        "e2e-partial.csv",
+        b"temperature,volume\n300,2\n400,4\n500,5\n",
+        content_type="text/csv",
+    )
+    source.save()
+
 
 # A public data source whose name, column and cell contain HTML. The pages must
 # show them as text (shared-content.spec.js).
