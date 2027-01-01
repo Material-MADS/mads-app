@@ -49,8 +49,8 @@ export default class PieView extends withCommandInterface(PieChart, PieForm) {
       newValues.filter = filteredFilters;
     }
 
-    if (newValues.targetColumn == undefined || newValues.bins == undefined) {
-      return;
+    if (!newValues.targetColumn || newValues.bins == undefined) {
+      this.refuse('Please select the target column and the number of bins.');
     }
 
     // extract data

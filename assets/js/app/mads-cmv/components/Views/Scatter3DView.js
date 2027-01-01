@@ -69,8 +69,8 @@ export default class Scatter3DView extends withCommandInterface(
     let data = {};
 
     if (newValues.method == 'PCA') {
-      if (!newValues.featureColumns[0] || !newValues.targetColumn) {
-        return;
+      if (!newValues.featureColumns?.[0] || !newValues.targetColumn) {
+        this.refuse('Please select the feature columns and the target column.');
       }
       newValues.featureColumns = this.keepExistingColumns(
         newValues.featureColumns,
@@ -93,11 +93,11 @@ export default class Scatter3DView extends withCommandInterface(
         newValues['method'] = 'Manual';
       }
       if (
-        !newValues.options.axisTitles[0] ||
+        !newValues.options.axisTitles?.[0] ||
         !newValues.options.axisTitles[1] ||
         !newValues.options.axisTitles[2]
       ) {
-        return;
+        this.refuse('Please select the columns of the three axes.');
       }
       data = {
         x: df.get(newValues.options.axisTitles[0]).values.toArray(),

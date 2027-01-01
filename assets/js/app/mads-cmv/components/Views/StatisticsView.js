@@ -33,8 +33,8 @@ export default class StatisticsView extends withCommandInterface(
   StatisticsForm
 ) {
   handleSubmit = (values) => {
-    if (values.featureColumns.length == 0) {
-      throw 'No data to work with';
+    if (!values.featureColumns?.length) {
+      this.refuse('Please select the feature columns.');
     }
 
     const { id, view, colorTags, actions, dataset } = this.props;

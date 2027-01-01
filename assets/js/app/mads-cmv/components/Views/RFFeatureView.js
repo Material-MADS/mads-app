@@ -78,7 +78,7 @@ export default class RFFeatureView extends withCommandInterface(
     }
 
     if (newValues.featureColumns.length === 0 || !newValues.targetColumn) {
-      return;
+      this.refuse('Please select the feature columns and the target column.');
     }
 
     // extract data

@@ -75,11 +75,10 @@ export default class ClusteringView extends withCommandInterface(
       newValues.filter = filteredFilters;
     }
 
-    if (values.featureColumns) {
-      newValues.featureColumns = this.keepExistingColumns(
-        values.featureColumns
-      );
+    if (!values.featureColumns?.length) {
+      this.refuse('Please select the feature columns.');
     }
+    newValues.featureColumns = this.keepExistingColumns(values.featureColumns);
 
     var data = {};
     if (newValues.visType == 'Bar Chart') {

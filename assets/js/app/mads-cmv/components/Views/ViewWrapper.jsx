@@ -526,6 +526,11 @@ export default function withCommandInterface(
       return kept;
     };
 
+    // handleSubmit calls this when the user has to change the settings first.
+    refuse = (advice) => {
+      throw Object.assign(new Error(advice), { advice });
+    };
+
     useSettings = (values) => {
       this.droppedColumns = [];
       this.handleSubmit(values);
@@ -561,6 +566,7 @@ export default function withCommandInterface(
     };
 
     explainFailure = (values, error) => {
+      if (error.advice) return error.advice;
       const { targetColumn, solventColumn } = values;
       const columns = this.getColumnOptionArray();
       const missing = [
