@@ -26,7 +26,7 @@ from itertools import zip_longest
 
 import joblib
 import pandas as pd
-from chython import smiles
+from chython import MoleculeContainer, smiles
 from chython.exceptions import IncorrectSmiles
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
@@ -45,6 +45,8 @@ from sklearn.svm import SVC
 from common.models import OwnedResourceModel
 
 logger = logging.getLogger(__name__)
+
+MAX_NAMED_LINES = 20  # in the warning about lines that could not be read
 
 # -------------------------------------------------------------------------------------------------
 
@@ -118,7 +120,7 @@ class PretrainedModel(OwnedResourceModel):
     )
     metadata = JSONField(blank=True, null=True)
 
-    prediction_warning = None  # set by predict()
+    prediction_warnings = ()  # set by predict()
 
     objects = models.Manager()
 
@@ -172,7 +174,8 @@ class PretrainedModel(OwnedResourceModel):
         outport = {}
         inputs = []
         model = self.load()
-        self.prediction_warning = self.warning_for(model)
+        warning = self.warning_for(model)
+        self.prediction_warnings = [warning] if warning else []
 
         # Model without DOPtools
         if (
@@ -194,14 +197,13 @@ class PretrainedModel(OwnedResourceModel):
             nb_mol_fields = len(mol_fields)
             to_pred = []
             real_props = []
-            for number, items in enumerate(
-                reader(
-                    [re.sub("\s+", " ", x) for x in inports["SMILES"].splitlines()],
-                    delimiter=" ",
-                    quotechar='"',
-                ),
-                start=1,
-            ):
+            unread = []  # the numbers of the lines
+            for number, line in enumerate(inports["SMILES"].splitlines(), start=1):
+                line = re.sub(r"\s+", " ", line.strip())
+                if not line:
+                    continue
+                # One by one, so that a quote that is not closed ends with its line.
+                items = next(reader([line], delimiter=" ", quotechar='"'))
                 line_dict = {}
                 line_error = False
                 for val, col in zip_longest(items, mol_fields):
@@ -211,12 +213,17 @@ class PretrainedModel(OwnedResourceModel):
                         break
                     try:
                         mol = smiles(val)
+                        if not isinstance(mol, MoleculeContainer):
+                            raise IncorrectSmiles("a reaction")
                         try:
                             mol.canonicalize(fix_tautomers=False)
                         except Exception:
                             mol.canonicalize(fix_tautomers=False)
                         line_dict[col] = mol
-                    except IncorrectSmiles:
+                    except (IncorrectSmiles, ValueError):
+                        if nb_mol_fields == 1:  # only a molecule fits
+                            line_error = True
+                            break
                         try:
                             nbr = float(val)
                             line_dict[col] = nbr
@@ -226,7 +233,9 @@ class PretrainedModel(OwnedResourceModel):
                             else:
                                 line_error = True
                                 break
-                if not line_error:
+                if line_error:
+                    unread.append(number)
+                else:
                     to_pred.append(line_dict)
                     try:
                         real_props.append(float(items[-1]) if len(items) > nb_mol_fields else None)
@@ -237,7 +246,17 @@ class PretrainedModel(OwnedResourceModel):
                         ) from None
 
             if not to_pred:
-                return pd.DataFrame.from_records([{"ERROR": "No correct item to predict"}])
+                raise PredictionInputError(
+                    "None of the lines could be read. Please check that they are written "
+                    "as described on this page."
+                )
+            if unread:
+                numbers = ", ".join(str(n) for n in unread[:MAX_NAMED_LINES])
+                if len(unread) > MAX_NAMED_LINES:
+                    numbers += f" and {len(unread) - MAX_NAMED_LINES} more"
+                self.prediction_warnings.append(
+                    f"These lines could not be read and have no prediction: {numbers}."
+                )
 
             to_pred = pd.DataFrame.from_records(to_pred)
             if any([x is not None for x in real_props]):

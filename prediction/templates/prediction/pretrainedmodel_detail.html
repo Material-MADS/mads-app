@@ -111,9 +111,9 @@ table {
 
 {% if outputs %}
   <h3>Prediction result</h3>
-  {% if pretrainedmodel.prediction_warning %}
-  <div class="ui warning message">{{ pretrainedmodel.prediction_warning }}</div>
-  {% endif %}
+  {% for warning in pretrainedmodel.prediction_warnings %}
+  <div class="ui warning message">{{ warning }}</div>
+  {% endfor %}
 
   {% if input_type == "SMILES" %}
     <table>
