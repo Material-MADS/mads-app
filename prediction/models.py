@@ -197,7 +197,8 @@ class PretrainedModel(OwnedResourceModel):
             nb_mol_fields = len(mol_fields)
             to_pred = []
             real_props = []
-            unread = []  # the numbers of the lines
+            read = []  # the numbers of the lines, from 1
+            unread = []
             for number, line in enumerate(inports["SMILES"].splitlines(), start=1):
                 line = re.sub(r"\s+", " ", line.strip())
                 if not line:
@@ -236,6 +237,7 @@ class PretrainedModel(OwnedResourceModel):
                 if line_error:
                     unread.append(number)
                 else:
+                    read.append(number)
                     to_pred.append(line_dict)
                     try:
                         real_props.append(float(items[-1]) if len(items) > nb_mol_fields else None)
@@ -265,6 +267,8 @@ class PretrainedModel(OwnedResourceModel):
             to_pred["Predicted"] = model.predict(
                 to_pred["SMILES"].to_list() if nb_mol_fields == 1 else to_pred
             )
+            # Row n is line n + 1, also when lines between them have no prediction.
+            to_pred.index = [number - 1 for number in read]
 
             if coloratom and type(model[2]) in [SVC, RandomForestClassifier]:
                 to_pred["ColorAtom"] = [

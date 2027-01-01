@@ -6,11 +6,18 @@ trees in another layout; loading it raised, and the page answered 500.
 """
 
 import io
+from unittest import mock
 
 import joblib
+from chython import smiles
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.urls import reverse
+from doptools.chem.chem_features import ChythonCircus
+from doptools.chem.coloratom import ColorAtom
 from sklearn.linear_model import LinearRegression
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.svm import SVR
 
 from .base import PASSWORD, SmokeTestCase
 
@@ -165,3 +172,64 @@ class PredictionTests(SmokeTestCase):
             with self.subTest(text):
                 response = self.client.post(self.url, {"SMILES": f"CCO\n{text}"})
                 self.assertContains(response, "have no prediction: 2.")
+
+    # chython writes some molecules in another way, but not these.
+    def csv_lines(self, text):
+        response = self.client.post(self.url, {"SMILES": text, "predict_save": "x"})
+        self.assertEqual(response["Content-Type"], "text/csv")
+        return response.content.decode().splitlines()
+
+    def test_the_csv_file_has_a_row_for_each_line(self):
+        self.use_molecules()
+        for text, rows in (
+            ("CC\nCCC", ["0,CC,7", "1,CCC,7"]),
+            ("CC\nSecretSample\nCCC", ["0,CC,7", "1,,", "2,CCC,7"]),
+            # Unread lines at the start and at the end.
+            ("???\nCC\n???", ["0,,", "1,CC,7", "2,,"]),
+            # Empty lines keep their place, but those at the end are no lines.
+            ("\nCC\n\nCCC\n \n\n", ["0,,", "1,CC,7", "2,,", "3,CCC,7"]),
+        ):
+            with self.subTest(text):
+                self.assertEqual(self.csv_lines(text), [",SMILES,Predicted", *rows])
+
+    def test_the_csv_file_keeps_the_experimental_values_in_their_rows(self):
+        self.use_molecules()
+        self.assertEqual(
+            self.csv_lines("CC 1.5\n??? 2.5\nCCC"),
+            [",SMILES,Real,Predicted", "0,CC,1.5,7", "1,,,", "2,CCC,,7"],
+        )
+
+    def test_the_page_shows_only_the_lines_with_a_prediction(self):
+        self.use_molecules()
+        response = self.client.post(self.url, {"SMILES": "CC\n???\nCCC"})
+        self.assertEqual(list(response.context["outputs"]["value"]["SMILES"]), ["CC", "CCC"])
+
+    def test_molecules_after_an_unread_line_are_colored(self):
+        self.use_molecules()
+        molecules = [smiles(text) for text in ("CC", "CCC", "CCCC", "CCN")]
+        model = Pipeline(
+            [
+                ("fragments", ChythonCircus(0, 1)),
+                ("scaler", StandardScaler()),
+                ("svr", SVR()),
+            ]
+        )
+        self.use_file(model_file(model.fit(molecules, [1, 2, 3, 4])))
+
+        # The drawing is left out: what counts is which molecule gets which colors.
+        def colored(text):
+            with mock.patch.object(
+                ColorAtom,
+                "output_html",
+                lambda _, molecule, contributions, **options: str(
+                    [dict(atoms) for atoms in contributions.values()]
+                ),
+            ):
+                response = self.client.post(self.url, {"SMILES": text, "predict_coloratom": "x"})
+            return response.context["outputs"]["value"]
+
+        with_gap, without = colored("CC\n???\nCCN"), colored("CC\nCCN")
+        self.assertEqual(len(with_gap), 3)  # the last row is the color scale
+        for column in ("SMILES", "Predicted", "ColorAtom"):
+            self.assertEqual(list(with_gap[column])[:2], list(without[column])[:2])
+        self.assertNotEqual(*list(with_gap["ColorAtom"])[:2])
