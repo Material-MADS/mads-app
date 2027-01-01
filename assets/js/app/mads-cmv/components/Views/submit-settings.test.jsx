@@ -8,14 +8,18 @@ import {
 } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import ClassificationView from './ClassificationView';
+import ClusteringView from './ClusteringView';
 import DescriptorsView from './DescriptorsView';
 import GaussianProcessView from './GaussianProcessView';
 import LineView from './LineView';
 import MLPView from './MLPView';
 import OptimizerClassificationView from './OptimizerClassificationView';
 import OptimizerView from './OptimizerView';
+import PairwiseCorrelationView from './PairwiseCorrelationView';
 import RegressionView from './RegressionView';
 import RFFeatureView from './RFFeatureView';
+import Scatter3DView from './Scatter3DView';
+import StatisticsView from './StatisticsView';
 
 // The settings form of a view, with the values that the user submits.
 const form = vi.hoisted(() => ({}));
@@ -57,42 +61,51 @@ vi.mock('pandas-js', () => ({
 }));
 vi.mock('../VisComponents/BarVis', mocks.chart);
 vi.mock('../VisComponents/ClassificationVis', mocks.chart);
+vi.mock('../VisComponents/ClusteringVis', mocks.chart);
 vi.mock('../VisComponents/DescriptorsVis', mocks.chart);
 vi.mock('../VisComponents/GaussianProcessVis', mocks.chart);
 vi.mock('../VisComponents/LineChartVis', mocks.chart);
 vi.mock('../VisComponents/MLPVis', mocks.chart);
 vi.mock('../VisComponents/OptimizerClassificationVis', mocks.chart);
 vi.mock('../VisComponents/OptimizerVis', mocks.chart);
+vi.mock('../VisComponents/HeatMapVis', mocks.chart);
+vi.mock('../VisComponents/Scatter3DVis', mocks.chart);
 vi.mock('../VisComponents/RegressionVis', mocks.chart);
 vi.mock('../VisComponents/QuadBarChartVis', mocks.chart);
+vi.mock('../VisComponents/StatisticsVis', mocks.chart);
 vi.mock('./ClassificationForm', mocks.form);
+vi.mock('./ClusteringForm', mocks.form);
 vi.mock('./DescriptorsForm', mocks.form);
 vi.mock('./GaussianProcessForm', mocks.form);
 vi.mock('./LineForm', mocks.form);
 vi.mock('./MLPForm', mocks.form);
 vi.mock('./OptimizerClassificationForm', mocks.form);
 vi.mock('./OptimizerForm', mocks.form);
+vi.mock('./PairwiseCorrelationForm', mocks.form);
+vi.mock('./Scatter3DForm', mocks.form);
 vi.mock('./RegressionForm', mocks.form);
 vi.mock('./RFFeatureForm', mocks.form);
+vi.mock('./StatisticsForm', mocks.form);
 
 const main = {
-  schema: { fields: [{ name: 'a' }, { name: 'b' }] },
-  data: [{ a: 1, b: 2 }],
+  schema: { fields: [{ name: 'a' }, { name: 'b' }, { name: 'c' }] },
+  data: [{ a: 1, b: 2, c: 3 }],
 };
 const settings = () => ({
   featureColumns: ['a'],
   targetColumn: 'b',
   mappings: {},
-  options: { title: 'Mine', extent: { width: 400, height: 400 } },
+  options: { title: 'Mine', extent: { width: 400, height: 400 }, marker: {} },
 });
 
 let actions;
 let showResult; // The answer of the server for a calculation.
-const open = (View) => {
+const open = (View, values) => {
+  const viewSettings = { ...settings(), ...values };
   const element = (result) => (
     <View
       id="1"
-      view={{ id: '1', name: 'View', settings: settings(), properties: {} }}
+      view={{ id: '1', name: 'View', settings: viewSettings, properties: {} }}
       dataset={{ main, 1: result }}
       selection={[]}
       colorTags={[]}
@@ -303,3 +316,120 @@ it.each([
     expect(isOpen()).toBe(false);
   }
 );
+
+const viewsWithFeatures = [
+  ...views,
+  ['Clustering', ClusteringView],
+  ['Statistics', StatisticsView],
+];
+
+it.each(viewsWithFeatures)(
+  '%s tells which features the data source lacks, and is calculated without them',
+  (_, View, [feature] = ['a']) => {
+    const gone = feature.column ? { column: 'gone' } : 'gone';
+    open(View);
+    submit({ featureColumns: [feature, gone], visType: 'Bar Chart' });
+    expect(actions.sendRequestViewUpdate).toHaveBeenCalledTimes(1);
+    const [, newValues, data] = actions.sendRequestViewUpdate.mock.calls[0];
+    expect(newValues.featureColumns).toEqual([feature]);
+    expect(data).not.toHaveProperty('gone');
+    expect(actions.showMessage).toHaveBeenCalledTimes(1);
+    const [message] = actions.showMessage.mock.calls[0];
+    expect(message.type).toBe('warning');
+    expect(message.content).toContain('"gone"');
+    expect(message.content).not.toContain('"a"');
+    expect(isOpen()).toBe(false);
+  }
+);
+
+it.each(viewsWithFeatures)(
+  '%s is not calculated when the data source has none of the features',
+  (_, View, [feature] = ['a']) => {
+    const gone = feature.column ? { column: 'gone' } : 'gone';
+    open(View);
+    submit({ featureColumns: [gone], visType: 'Bar Chart' });
+    expect(actions.sendRequestViewUpdate).not.toHaveBeenCalled();
+    expect(actions.showMessage).toHaveBeenCalledTimes(1);
+    const [message] = actions.showMessage.mock.calls[0];
+    expect(message.type).toBe('error');
+    expect(message.content).toContain('"gone"');
+    expect(isOpen()).toBe(true);
+  }
+);
+
+it.each([
+  ['Optimizer', OptimizerView],
+  ['Optimizer (classification)', OptimizerClassificationView],
+  ['Descriptors', DescriptorsView],
+])('%s tells which numerical features the data source lacks', (_, View) => {
+  open(View);
+  submit({ numericalFeatureColumns: ['gone'] });
+  expect(actions.sendRequestViewUpdate).toHaveBeenCalledTimes(1);
+  expect(actions.showMessage).toHaveBeenCalledTimes(1);
+  expect(actions.showMessage.mock.calls[0][0].content).toContain('"gone"');
+});
+
+it('tells which features a duplicated view lacks', () => {
+  open(RegressionView, { featureColumns: ['a', 'gone'], isDupli: true });
+  expect(actions.sendRequestViewUpdate).toHaveBeenCalledTimes(1);
+  expect(actions.showMessage).toHaveBeenCalledTimes(1);
+  expect(actions.showMessage.mock.calls[0][0].content).toContain('"gone"');
+});
+
+it.each([
+  ['Regression', RegressionView],
+  ['Classification', ClassificationView],
+  ['MLP', MLPView],
+])('%s tells after saving which features the model lacks', async (_, View) => {
+  // The message that the model is stored replaces the ones before it.
+  actions.saveModel.mockImplementation(async () => {
+    expect(actions.showMessage).not.toHaveBeenCalled();
+    return true;
+  });
+  open(View);
+  form.values = { ...settings(), featureColumns: ['a', 'gone'] };
+  form.props.onModelSave('first', false);
+  await vi.waitFor(() => expect(actions.showMessage).toHaveBeenCalledTimes(1));
+  const [message] = actions.showMessage.mock.calls[0];
+  expect(message.content).toContain('The model is stored');
+  expect(message.content).toContain('"gone"');
+});
+
+it('keeps the reason when a model with fewer features is not stored', async () => {
+  actions.saveModel.mockResolvedValue(false);
+  open(RegressionView);
+  form.values = { ...settings(), featureColumns: ['a', 'gone'] };
+  form.props.onModelSave('first', false);
+  await vi.waitFor(() => expect(actions.saveModel).toHaveBeenCalled());
+  await new Promise((resolve) => setTimeout(resolve));
+  expect(actions.showMessage).not.toHaveBeenCalled();
+});
+
+// The last two need more than one feature.
+it.each([
+  ['Clustering (scatter plot)', ClusteringView, 1, { visType: 'Scatter Plot' }],
+  ['Pairwise correlation', PairwiseCorrelationView, 2, {}],
+  ['Scatter 3D (PCA)', Scatter3DView, 3, { method: 'PCA' }],
+])('%s leaves out the features that are gone', (_, View, needed, values) => {
+  const enough = ['a', 'b', 'c'].slice(0, needed);
+  open(View);
+  submit({ ...values, featureColumns: [...enough.slice(1), 'gone'] });
+  expect(actions.sendRequestViewUpdate).not.toHaveBeenCalled();
+  expect(actions.showMessage.mock.calls[0][0].type).toBe('error');
+  expect(actions.showMessage.mock.calls[0][0].content).toContain('"gone"');
+
+  submit({ ...values, featureColumns: [...enough, 'gone'] });
+  expect(actions.sendRequestViewUpdate).toHaveBeenCalledTimes(1);
+  const [, newValues] = actions.sendRequestViewUpdate.mock.calls[0];
+  expect([...newValues.featureColumns].sort()).toEqual(enough);
+  expect(actions.showMessage).toHaveBeenCalledTimes(2);
+  expect(actions.showMessage.mock.calls[1][0].type).toBe('warning');
+});
+
+it('tells why a duplicated view without any feature is not calculated', () => {
+  open(RegressionView, { featureColumns: ['gone'], isDupli: true });
+  expect(actions.sendRequestViewUpdate).not.toHaveBeenCalled();
+  expect(actions.showMessage).toHaveBeenCalledTimes(1);
+  expect(actions.showMessage.mock.calls[0][0].type).toBe('error');
+  expect(actions.showMessage.mock.calls[0][0].content).toContain('"gone"');
+});

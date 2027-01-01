@@ -34,6 +34,8 @@ import { isEqual } from 'lodash';
 
 import DevStage from '../FormFields/DevStage';
 
+const quote = (names) => names.map((name) => `"${name}"`).join(', ');
+
 //-------------------------------------------------------------------------------------------------
 
 //-------------------------------------------------------------------------------------------------
@@ -371,9 +373,11 @@ export default function withCommandInterface(
       if (!viewSettings.isDupli || this.isColumnMissing()) return;
       viewSettings.isDupli = false;
       try {
-        this.handleSubmit(viewSettings);
+        this.useSettings(viewSettings);
+        this.tellDroppedColumns();
       } catch (error) {
-        // No need to do something, just dont try again with this one
+        // Other errors need no message, just dont try again with this one
+        if (error.missingColumns) this.tellFailure(viewSettings, error);
       }
     };
 
@@ -506,32 +510,70 @@ export default function withCommandInterface(
       return this.empty.settings;
     };
 
+    // handleSubmit calls this to leave out the features that the data source
+    // lacks. The user is told which ones, also if too few are left.
+    keepExistingColumns = (features, { atLeast = 1 } = {}) => {
+      const columns = this.getColumnOptionArray();
+      const nameOf = (feature) => feature.column ?? feature;
+      const kept = features.filter((f) => columns.includes(nameOf(f)));
+      const dropped = features.filter((f) => !kept.includes(f)).map(nameOf);
+      if (dropped.length > 0 && kept.length < atLeast) {
+        throw Object.assign(new Error('Too few features are left'), {
+          missingColumns: dropped,
+        });
+      }
+      this.droppedColumns.push(...dropped);
+      return kept;
+    };
+
+    useSettings = (values) => {
+      this.droppedColumns = [];
+      this.handleSubmit(values);
+    };
+
+    tellDroppedColumns = (columns = this.droppedColumns, before = '') => {
+      if (columns.length === 0) return;
+      this.props.actions.showMessage({
+        header: 'Some features were left out',
+        content: `${before}The data source has no column ${quote(columns)}. The calculation uses only the other features.`,
+        type: 'warning',
+      });
+    };
+
     // The form calls this with its values when they are valid.
     onFormSubmit = (values) => {
       try {
-        this.handleSubmit(values);
+        this.useSettings(values);
         this.submitted = true;
+        // The message that the model is stored would replace this one.
+        if (!this.isSavingModel) this.tellDroppedColumns();
       } catch (error) {
-        this.props.actions.showMessage({
-          header: 'The settings cannot be used',
-          content: this.explainFailure(values, error),
-          type: 'error',
-        });
+        this.tellFailure(values, error);
       }
+    };
+
+    tellFailure = (values, error) => {
+      this.props.actions.showMessage({
+        header: 'The settings cannot be used',
+        content: this.explainFailure(values, error),
+        type: 'error',
+      });
     };
 
     explainFailure = (values, error) => {
       const { targetColumn, solventColumn } = values;
       const columns = this.getColumnOptionArray();
-      const missing = [targetColumn, solventColumn].filter(
-        (c) => c && !columns.includes(c)
-      );
+      const missing = [
+        ...[targetColumn, solventColumn].filter(
+          (c) => c && !columns.includes(c)
+        ),
+        ...(error.missingColumns ?? []),
+      ];
       if (missing.length === 0) {
         console.error(error);
         return 'The chart could not be made with these settings. Please check the selected columns.';
       }
-      const names = missing.map((c) => `"${c}"`).join(', ');
-      return `The data source has no column ${names}. Please select another column, or the data source that the view was made with.`;
+      return `The data source has no column ${quote(missing)}. Please select another column, or the data source that the view was made with.`;
     };
 
     // Returns whether the settings were used. They are not if a field is wrong
@@ -570,10 +612,13 @@ export default function withCommandInterface(
       const isSubmitted = this.submitForm();
       this.isSavingModel = false;
       if (!isSubmitted) return;
-      const { modelParams } = this;
+      const { droppedColumns, modelParams } = this;
       // One after the other: both show the same loading indicator.
       if (!(await this.calculation)) return;
-      this.props.actions.saveModel(name, modelParams, overwrite, id);
+      const { saveModel } = this.props.actions;
+      if (await saveModel(name, modelParams, overwrite, id)) {
+        this.tellDroppedColumns(droppedColumns, 'The model is stored. ');
+      }
     };
 
     onSubmitClick = () => {

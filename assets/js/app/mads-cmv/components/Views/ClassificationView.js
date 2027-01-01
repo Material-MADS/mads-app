@@ -75,13 +75,10 @@ export default class ClassificationView extends withCommandInterface(
       newValues.filter = filteredFilters;
     }
 
-    // filter out featureColumns
-    const columns = this.getColumnOptionArray();
     if (values.featureColumns) {
-      const filteredColumns = values.featureColumns.filter((f) =>
-        columns.includes(f)
+      newValues.featureColumns = this.keepExistingColumns(
+        values.featureColumns
       );
-      newValues.featureColumns = filteredColumns;
     }
 
     // extract data

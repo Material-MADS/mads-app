@@ -75,17 +75,14 @@ export default class ClusteringView extends withCommandInterface(
       newValues.filter = filteredFilters;
     }
 
+    if (values.featureColumns) {
+      newValues.featureColumns = this.keepExistingColumns(
+        values.featureColumns
+      );
+    }
+
     var data = {};
     if (newValues.visType == 'Bar Chart') {
-      // filter out featureColumns
-      const columns = this.getColumnOptionArray();
-      if (values.featureColumns) {
-        const filteredColumns = values.featureColumns.filter((f) =>
-          columns.includes(f)
-        );
-        newValues.featureColumns = filteredColumns;
-      }
-
       // extract data
       const df = new DataFrame(dataset.main.data);
       newValues.featureColumns.forEach((c) => {

@@ -58,13 +58,10 @@ export default class DescriptorsView extends withCommandInterface(
       newValues.filter = filteredFilters;
     }
 
-    // filter out featureColumns
-    const columns = this.getColumnOptionArray();
     if (values.featureColumns) {
-      const filteredColumns = values.featureColumns.filter((f) =>
-        columns.includes(f)
+      newValues.featureColumns = this.keepExistingColumns(
+        values.featureColumns
       );
-      newValues.featureColumns = filteredColumns;
     }
 
     // filter out numericalFeatureColumns
@@ -72,10 +69,10 @@ export default class DescriptorsView extends withCommandInterface(
       values.numericalFeatureColumns &&
       values.numericalFeatureColumns.length > 0
     ) {
-      const filteredColumns2 = values.numericalFeatureColumns.filter((f) =>
-        columns.includes(f)
+      newValues.numericalFeatureColumns = this.keepExistingColumns(
+        values.numericalFeatureColumns,
+        { atLeast: 0 }
       );
-      newValues.numericalFeatureColumns = filteredColumns2;
     }
 
     // extract data
@@ -92,7 +89,6 @@ export default class DescriptorsView extends withCommandInterface(
       values.numericalFeatureColumns &&
       values.numericalFeatureColumns.length > 0
     ) {
-      const nfc = df.get(newValues.numericalFeatureColumns);
       newValues.numericalFeatureColumns.forEach((c) => {
         const nfc = df.get(c);
         data[c] = nfc.values.toArray();
