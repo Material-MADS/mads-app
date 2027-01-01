@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.3.1](https://github.com/Material-MADS/mads-app/compare/v2.3.0...v2.3.1) (2027-01-01)
+
+
+### Bug fixes
+
+* give each request an ID in the production log ([#271](https://github.com/Material-MADS/mads-app/issues/271)) ([c7458fb](https://github.com/Material-MADS/mads-app/commit/c7458fb25f4711d8aad60f08e649817f0fe95d7e))
+* keep the settings of more views when columns are missing ([#275](https://github.com/Material-MADS/mads-app/issues/275)) ([fbbe426](https://github.com/Material-MADS/mads-app/commit/fbbe426c867e2d315b71ef7980f5fb74a143d2a1))
+* report an edited image that cannot be written ([#274](https://github.com/Material-MADS/mads-app/issues/274)) ([d2b16e6](https://github.com/Material-MADS/mads-app/commit/d2b16e66223615bdbaa2d420f089dd6331aed2ee))
+* save a model with the settings in the form ([#277](https://github.com/Material-MADS/mads-app/issues/277)) ([d59da6c](https://github.com/Material-MADS/mads-app/commit/d59da6c2c4a28c81747243827874b1789c52a704))
+* tell which columns to select when the settings lack them ([#280](https://github.com/Material-MADS/mads-app/issues/280)) ([1ea1962](https://github.com/Material-MADS/mads-app/commit/1ea1962726d54ba4272e029c9f91e2af51d7fe8b))
+* tell which features a data source lacks ([#278](https://github.com/Material-MADS/mads-app/issues/278)) ([813a34d](https://github.com/Material-MADS/mads-app/commit/813a34d3d9ece8172f36ae2b7d001c650bb6a9fe))
+* tell which lines of molecules could not be read ([#279](https://github.com/Material-MADS/mads-app/issues/279)) ([03842dd](https://github.com/Material-MADS/mads-app/commit/03842dde3fdb4f9d02f718b0d554e32cf6bb1977))
+* tell why the settings of a view cannot be used ([#273](https://github.com/Material-MADS/mads-app/issues/273)) ([097cd3e](https://github.com/Material-MADS/mads-app/commit/097cd3ef8f13a78fe9a6f3243c20291c3bec951c))
+
 ## [2.3.0](https://github.com/Material-MADS/mads-app/compare/v2.2.1...v2.3.0) (2026-12-31)
 
 
