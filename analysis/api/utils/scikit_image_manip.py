@@ -497,6 +497,8 @@ def get_scikit_image_manip(data):
                 try:
                     PIL_image.save(output_bytes, "JPEG")  # Note JPG is not a vaild type here
                 except Exception:
+                    output_bytes.seek(0)
+                    output_bytes.truncate()
                     try:
                         PIL_image.save(output_bytes, "PNG")
                         imgStrStart = "data:image/png;base64,"
@@ -504,6 +506,10 @@ def get_scikit_image_manip(data):
                         logger.warning(
                             "The edited image could not be written: %s", type(e).__name__
                         )
+                        # Without the cause, which can hold a part of the image.
+                        raise ValueError(
+                            "The edited image could not be written. Try other settings."
+                        ) from None
                 bytes_data = output_bytes.getvalue()
 
             new_image_string = imgStrStart + str(base64.b64encode(bytes_data), "utf-8")

@@ -455,14 +455,36 @@ class ImageLimitTests(SmokeTestCase):
         self.assertIn("ValueError", logs.output[0])
         self.assertNotIn(self.SECRET, logs.output[0])
 
-    def test_an_image_that_cannot_be_written_is_a_warning_with_its_cause(self):
+    def test_an_image_that_cannot_be_written_is_an_error(self):
         image = self.image(10, 10)
         with mock.patch.object(Image.Image, "save", side_effect=OSError(self.SECRET)):
             with self.assertLogs(self.LOGGER, "WARNING") as logs:
-                self.edit(image)
+                response = self.edit(image)
         self.assertEqual(len(logs.output), 1)
         self.assertIn("OSError", logs.output[0])
         self.assertNotIn(self.SECRET, logs.output[0])
+        # Not an empty image, as if the edit had worked.
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(
+            response.json()["detail"],
+            ["The edited image could not be written. Try other settings."],
+        )
+
+    def test_an_image_that_jpeg_cannot_hold_is_written_as_png(self):
+        save = Image.Image.save
+
+        def fail_for_jpeg(image, out, file_format):
+            if file_format == "JPEG":
+                out.write(b"half a JPEG")
+                raise OSError
+            save(image, out, file_format)
+
+        image = self.image(10, 10)
+        with mock.patch.object(Image.Image, "save", fail_for_jpeg):
+            edited = self.edit(image).json()["manipVer"]
+        self.assertTrue(edited.startswith("data:image/png;base64,"))
+        content = base64.b64decode(edited.split(",")[1])
+        self.assertTrue(content.startswith(b"\x89PNG"), content[:20])
 
 
 class AseDownloadTests(SmokeTestCase):
