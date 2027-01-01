@@ -46,7 +46,7 @@ export default class HistView extends withCommandInterface(
   settings
 ) {
   getRequiredColumn({ targetColumns }) {
-    return targetColumns?.[0];
+    return targetColumns;
   }
 
   // Manages config settings changes (passed by the connected form) in the view
@@ -86,11 +86,7 @@ export default class HistView extends withCommandInterface(
     let data = {};
 
     if (dataset[id]) {
-      if (
-        dataset.main.schema.fields.some(
-          (e) => e.name === this.props.view.settings.targetColumns[0]
-        )
-      ) {
+      if (!this.isColumnMissing()) {
         data = dataset[id];
       } else {
         data['resetRequest'] = true;

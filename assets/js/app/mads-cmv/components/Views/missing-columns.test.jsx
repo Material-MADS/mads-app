@@ -6,6 +6,7 @@ import BarView from './BarView';
 import CatalystGeneView from './CatalystGeneView';
 import ClassificationView from './ClassificationView';
 import ClusteringView from './ClusteringView';
+import FeatureAssignmentView from './FeatureAssignmentView';
 import FeatureEngineeringView from './FeatureEngineeringView';
 import HeatMapView from './HeatMapView';
 import HistView from './HistView';
@@ -51,6 +52,7 @@ vi.mock('../VisComponents/ViolinPlotVis', mocks.chart);
 vi.mock('../VisComponents/HeatMapVis', mocks.chart);
 vi.mock('../VisComponents/BarVis', mocks.chart);
 vi.mock('../VisComponents/CatalystGeneVis', mocks.chart);
+vi.mock('../VisComponents/FeatureAssignmentVis', mocks.chart);
 vi.mock('../VisComponents/FeatureEngineeringVis', mocks.chart);
 vi.mock('../VisComponents/MonteCatVis', mocks.chart);
 vi.mock('../VisComponents/NodeGraphVis', mocks.chart);
@@ -66,6 +68,7 @@ vi.mock('../VisComponents/OptimizerVis', mocks.chart);
 vi.mock('../VisComponents/OptimizerClassificationVis', mocks.chart);
 vi.mock('./BarForm', mocks.form);
 vi.mock('./CatalystGeneForm', mocks.form);
+vi.mock('./FeatureAssignmentForm', mocks.form);
 vi.mock('./FeatureEngineeringForm', mocks.form);
 vi.mock('./MonteCatForm', mocks.form);
 vi.mock('./NodeGraphForm', mocks.form);
@@ -154,6 +157,10 @@ const viewWith = (settings) => ({
   settings: cloneDeep(settings),
 });
 
+// Why the selection in the settings is empty.
+const notice = () =>
+  document.querySelector('.ui.modal .ui.warning.message')?.textContent;
+
 beforeEach(() => {
   delete got.chart;
   delete got.form;
@@ -201,6 +208,7 @@ it.each(cases)(
     const { container } = render(element(View, view, other));
     fireEvent.click(container.querySelector('button:has(i.configure)'));
     expect(got.form).toBeDefined();
+    expect(notice()).toContain('The data source has no column');
     expect(got.form.featureColumns ?? []).toEqual([]);
     expect(got.form.options.numDataAxis).toBeUndefined();
     expect(got.form.isDupli).toBe(false);
@@ -252,6 +260,14 @@ it.each([
   ['pie', PieView, { targetColumn: 'a' }],
   ['histogram', HistView, { targetColumns: ['a'] }],
   ['clustering', ClusteringView, { featureColumns: ['a'], mappings: {} }],
+  ...[
+    { x: 'a', y: 'c' },
+    { x: 'c', y: 'a' },
+  ].map((mappings) => [
+    'clustering (scatter plot)',
+    ClusteringView,
+    { visType: 'Scatter Plot', featureColumns: ['c'], mappings },
+  ]),
   ['3D scatter', Scatter3DView, { targetColumn: 'a', mappings: {} }],
   ['regression', RegressionView, { targetColumn: 'a', mappings: { x: 'a' } }],
   [
@@ -277,6 +293,16 @@ it.each([
     { sourceNodeColumn: 'c', targetNodeColumn: 'a' },
   ],
   // Their forms clear all columns when one of them is missing.
+  ['histogram (two columns)', HistView, { targetColumns: ['c', 'a'] }],
+  ...[
+    { catalyst: ['c', 'a'], targetColumns: [], compositionColumns: [] },
+    { catalyst: ['c'], targetColumns: ['a'], compositionColumns: [] },
+    { catalyst: ['c'], targetColumns: [], compositionColumns: ['a'] },
+  ].map((settings) => [
+    'feature assignment',
+    FeatureAssignmentView,
+    { conversionMethod: 'Weighted Average (Format B)', ...settings },
+  ]),
   ['catalyst gene', CatalystGeneView, { featureColumns: ['c', 'a'] }],
   [
     'feature engineering (descriptors)',
@@ -320,8 +346,72 @@ it.each([
       expect(got.chart.mappings).not.toBe(view.settings.mappings);
     expect(got.form).not.toBe(view.settings);
     expect(view.settings).toEqual(settings);
+    expect(notice()).toContain('The data source has no column "a".');
+
+    rerender(element(View, view, all));
+    expect(notice()).toBeUndefined();
   }
 );
+
+// Their default options name columns that the user never selected.
+it.each([
+  [Scatter3DView, { axisTitles: ['x', 'y', 'z'], extent }],
+  [GapMinderView, { requiredFields: ['year', 'country'], extent }],
+])('the settings of a new view miss no columns', (View, defaultOptions) => {
+  const view = viewWith({ options: defaultOptions });
+  const { container } = render(element(View, view, other, { defaultOptions }));
+  fireEvent.click(container.querySelector('button:has(i.configure)'));
+  expect(notice()).toBeUndefined();
+});
+
+it('a selected column with the name of a default one is missed', () => {
+  const view = viewWith({
+    options: { axisTitles: ['x', 'temperature', 'yield'], extent },
+  });
+  const defaultOptions = { axisTitles: ['x', 'y', 'z'], extent };
+  const { container } = render(
+    element(Scatter3DView, view, other, { defaultOptions })
+  );
+  fireEvent.click(container.querySelector('button:has(i.configure)'));
+  expect(notice()).toContain('The data source has no column "x".');
+});
+
+it('a submitted view with the default options misses its columns', () => {
+  const defaultOptions = { requiredFields: ['year', 'country'], extent };
+  const view = viewWith({ options: defaultOptions, data: { data: own.data } });
+  const { container } = render(
+    element(GapMinderView, view, other, { defaultOptions })
+  );
+  fireEvent.click(container.querySelector('button:has(i.configure)'));
+  expect(notice()).toContain('The data source has no column "year".');
+});
+
+it('the settings name each missing column once', () => {
+  const settings = {
+    selectedDataSource: 'Data Management',
+    descriptorColumns: ['a', 'c', 'b'],
+    targetColumns: ['a'],
+    options: { extent },
+  };
+  const { container } = render(
+    element(FeatureEngineeringView, viewWith(settings), other)
+  );
+  fireEvent.click(container.querySelector('button:has(i.configure)'));
+  expect(notice()).toContain('The data source has no column "a", "b".');
+});
+
+it('a bar chart of clusters does not need the columns of the scatter plot', () => {
+  const view = viewWith({
+    visType: 'Bar Chart',
+    featureColumns: ['c'],
+    mappings: { x: 'a', y: 'a' },
+    options: { extent },
+  });
+  const { container } = render(element(ClusteringView, view, other));
+  expect(got.chart.options).toBe(view.settings.options);
+  fireEvent.click(container.querySelector('button:has(i.configure)'));
+  expect(notice()).toBeUndefined();
+});
 
 it('a classification view without options is shown empty', () => {
   const settings = { targetColumn: 'a', mappings: { x: 'a' } };

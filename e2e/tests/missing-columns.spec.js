@@ -176,9 +176,14 @@ for (const [name, fields] of Object.entries(columnFields)) {
       await expect(workspace.dialog).toBeHidden();
     };
     await workspace.selectDataSource('E2E other data');
-    await look(async () => {});
+    await look(async () => {
+      await expect(workspace.dialog.locator('.warning.message')).toContainText(
+        'The data source has no column "temperature"'
+      );
+    });
     await workspace.selectDataSource('E2E data');
     await look(async () => {
+      await expect(workspace.dialog.locator('.warning.message')).toHaveCount(0);
       for (const [field, [column]] of Object.entries(fields))
         // What is selected, not the options in the list.
         await expect(
@@ -188,5 +193,50 @@ for (const [name, fields] of Object.entries(columnFields)) {
             .first()
         ).toHaveText(column);
     });
+  });
+}
+
+// The data source has one of the columns, but not the other.
+const partlyMissing = {
+  'K-Means Clustering': {
+    featureColumns: ['temperature'],
+    'mappings.x': ['yield_c2'],
+    'mappings.y': ['temperature'],
+  },
+  Histogram: { targetColumns: ['temperature', 'yield_c2'] },
+};
+for (const [name, fields] of Object.entries(partlyMissing)) {
+  test(`looking at the settings of a ${name} view keeps them while one column is missing`, async ({
+    userPage: page,
+  }) => {
+    const workspace = new WorkspacePage(page);
+    await workspace.openNew();
+    await workspace.selectDataSource('E2E data');
+    const view = await workspace.addView(name);
+    await workspace.openSettings(view);
+    for (const [field, columns] of Object.entries(fields))
+      await workspace.chooseColumns(field, columns);
+    await workspace.submitSettings();
+    await expect.poll(() => coloredPixels(view)).toBeGreaterThan(100);
+
+    await workspace.selectDataSource('E2E partial data');
+    await workspace.openSettings(view);
+    await expect(workspace.dialog.locator('.warning.message')).toContainText(
+      'The data source has no column "yield_c2"'
+    );
+    await workspace.dialog.getByRole('button', { name: 'Cancel' }).click();
+    await expect(workspace.dialog).toBeHidden();
+
+    await workspace.selectDataSource('E2E data');
+    await expect.poll(() => coloredPixels(view)).toBeGreaterThan(100);
+    await workspace.openSettings(view);
+    await expect(workspace.dialog.locator('.warning.message')).toHaveCount(0);
+    for (const [field, columns] of Object.entries(fields))
+      await expect(
+        // A list of columns has a hidden text too.
+        workspace.dialog.locator(
+          `[name="${field}"] > .label, [name="${field}"]:not(.multiple) > .text`
+        )
+      ).toHaveText(columns);
   });
 }
