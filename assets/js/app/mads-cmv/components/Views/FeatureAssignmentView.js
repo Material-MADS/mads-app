@@ -34,6 +34,14 @@ export default class FeatureAssignmentView extends withCommandInterface(
   FeatureAssignment,
   FeatureAssignmentForm
 ) {
+  getRequiredColumn({ catalyst, targetColumns, compositionColumns }) {
+    return [
+      ...(catalyst ?? []),
+      ...(targetColumns ?? []),
+      ...(compositionColumns ?? []),
+    ];
+  }
+
   // Manages config settings changes (passed by the connected form) in the view
   handleSubmit = (values) => {
     const { id, view, updateView, colorTags, actions, dataset } = this.props;

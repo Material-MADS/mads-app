@@ -29,8 +29,9 @@ import {
   ModalActions,
   Header,
   Icon,
+  Message,
 } from 'semantic-ui-react';
-import { isEqual } from 'lodash';
+import { isEqual, uniq } from 'lodash';
 
 import DevStage from '../FormFields/DevStage';
 
@@ -476,14 +477,27 @@ export default function withCommandInterface(
       };
     }
 
-    isColumnMissing = () => {
+    getMissingColumns = () => {
       const { dataset, view } = this.props;
       const columns = [this.getRequiredColumn(view.settings)].flat();
       const fields = dataset.main.schema?.fields ?? [];
-      return (
-        fields.length > 0 &&
-        columns.some((c) => c && !fields.some((f) => f.name === c))
+      if (fields.length === 0) return [];
+      return uniq(columns).filter(
+        (c) => c && !fields.some((f) => f.name === c)
       );
+    };
+
+    isColumnMissing = () => this.getMissingColumns().length > 0;
+
+    // What the user has to know about in the settings. The default options of
+    // some views name columns too, which nobody selected.
+    getMissingSelection = () => {
+      const { defaultOptions, view } = this.props;
+      const { data, options } = view.settings;
+      const isNew = !data && isEqual(options, defaultOptions);
+      const defaults = { mappings: {}, options: defaultOptions ?? {} };
+      const names = isNew ? [this.getRequiredColumn(defaults)].flat() : [];
+      return this.getMissingColumns().filter((c) => !names.includes(c));
     };
 
     // The settings for the chart and the form. The settings of the view itself
@@ -668,6 +682,7 @@ export default function withCommandInterface(
       const columnOptions = this.getColumnOptions();
       const data = this.mapData(dataset);
       const shownSettings = this.getShownSettings();
+      const missingColumns = this.getMissingSelection();
       const selectionInternal = this.getSelection(selection);
 
       const tellWSSomething = (msg) => {
@@ -860,6 +875,14 @@ export default function withCommandInterface(
               {view.name} {`[${view.id}]`}
             </Modal.Header>
             <Modal.Content>
+              {/* The form clears what was selected, without telling why */}
+              {missingColumns.length > 0 && (
+                <Message warning>
+                  The data source has no column {quote(missingColumns)}. Select
+                  other columns, or press Cancel to keep the settings for the
+                  data source that the view was made with.
+                </Message>
+              )}
               <SettingForm
                 dataset={dataset}
                 initialValues={shownSettings}

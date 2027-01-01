@@ -57,8 +57,10 @@ export default class ClusteringView extends withCommandInterface(
     updateSelection(selections);
   };
 
-  getRequiredColumn({ featureColumns }) {
-    return featureColumns?.[0];
+  getRequiredColumn({ featureColumns, mappings, visType }) {
+    // A scatter plot needs its axes too. The form clears both without that of x.
+    const axes = visType === 'Bar Chart' ? [] : [mappings?.x, mappings?.y];
+    return [featureColumns?.[0], ...axes];
   }
 
   // Manages config settings changes (passed by the connected form) in the view
@@ -107,8 +109,7 @@ export default class ClusteringView extends withCommandInterface(
     const counts = [];
 
     if (dataset[id]) {
-      var testValue = this.props.view.settings.featureColumns[0];
-      if (dataset.main.schema.fields.some((e) => e.name === testValue)) {
+      if (!this.isColumnMissing()) {
         data.visType = dataset[id].vis_type;
 
         if (data.visType == 'Bar Chart') {
