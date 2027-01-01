@@ -63,8 +63,8 @@ export default class HistView extends withCommandInterface(
       newValues.filter = filteredFilters;
     }
 
-    if (!newValues.targetColumns[0] || !newValues.bins) {
-      return;
+    if (!newValues.targetColumns?.[0] || !newValues.bins) {
+      this.refuse('Please select the target columns and the number of bins.');
     }
 
     // extract data

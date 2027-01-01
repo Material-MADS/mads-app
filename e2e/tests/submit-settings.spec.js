@@ -1,5 +1,5 @@
 import { test, expect } from './fixtures.js';
-import { WorkspacePage } from './workspace-page.js';
+import { WorkspacePage, coloredPixels } from './workspace-page.js';
 
 test('submitting settings whose column the data source lacks tells which one', async ({
   userPage: page,
@@ -52,4 +52,23 @@ test('submitting settings tells which features the data source lacks', async ({
   await message.getByRole('button', { name: 'Dismiss' }).click();
   await expect(workspace.dialog).toBeHidden();
   await expect(view).toContainText('temperature');
+});
+
+test('submitting settings without a column tells to select one', async ({
+  userPage: page,
+}) => {
+  const workspace = new WorkspacePage(page);
+  await workspace.openNew();
+  await workspace.selectDataSource('E2E data');
+  const view = await workspace.addView('Histogram');
+  await workspace.openSettings(view);
+  await workspace.dialog.getByRole('button', { name: 'Submit' }).click();
+  const message = page.locator('.ui.modal.visible').last();
+  await expect(message).toContainText('Please select the target columns');
+  await message.getByRole('button', { name: 'Dismiss' }).click();
+
+  // The settings are still open, to select one.
+  await workspace.chooseColumns('targetColumns', ['temperature']);
+  await workspace.submitSettings();
+  await expect.poll(() => coloredPixels(view)).toBeGreaterThan(1000);
 });

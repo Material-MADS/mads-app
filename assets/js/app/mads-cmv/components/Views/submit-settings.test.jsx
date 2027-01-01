@@ -11,11 +11,13 @@ import ClassificationView from './ClassificationView';
 import ClusteringView from './ClusteringView';
 import DescriptorsView from './DescriptorsView';
 import GaussianProcessView from './GaussianProcessView';
+import HistView from './HistView';
 import LineView from './LineView';
 import MLPView from './MLPView';
 import OptimizerClassificationView from './OptimizerClassificationView';
 import OptimizerView from './OptimizerView';
 import PairwiseCorrelationView from './PairwiseCorrelationView';
+import PieView from './PieView';
 import RegressionView from './RegressionView';
 import RFFeatureView from './RFFeatureView';
 import Scatter3DView from './Scatter3DView';
@@ -70,6 +72,7 @@ vi.mock('../VisComponents/OptimizerClassificationVis', mocks.chart);
 vi.mock('../VisComponents/OptimizerVis', mocks.chart);
 vi.mock('../VisComponents/HeatMapVis', mocks.chart);
 vi.mock('../VisComponents/Scatter3DVis', mocks.chart);
+vi.mock('../VisComponents/PieChartVis', mocks.chart);
 vi.mock('../VisComponents/RegressionVis', mocks.chart);
 vi.mock('../VisComponents/QuadBarChartVis', mocks.chart);
 vi.mock('../VisComponents/StatisticsVis', mocks.chart);
@@ -77,6 +80,8 @@ vi.mock('./ClassificationForm', mocks.form);
 vi.mock('./ClusteringForm', mocks.form);
 vi.mock('./DescriptorsForm', mocks.form);
 vi.mock('./GaussianProcessForm', mocks.form);
+vi.mock('./HistForm', mocks.form);
+vi.mock('./PieForm', mocks.form);
 vi.mock('./LineForm', mocks.form);
 vi.mock('./MLPForm', mocks.form);
 vi.mock('./OptimizerClassificationForm', mocks.form);
@@ -94,6 +99,7 @@ const main = {
 const settings = () => ({
   featureColumns: ['a'],
   targetColumn: 'b',
+  targetColumns: ['a'],
   mappings: {},
   options: { title: 'Mine', extent: { width: 400, height: 400 }, marker: {} },
 });
@@ -432,4 +438,32 @@ it('tells why a duplicated view without any feature is not calculated', () => {
   expect(actions.showMessage).toHaveBeenCalledTimes(1);
   expect(actions.showMessage.mock.calls[0][0].type).toBe('error');
   expect(actions.showMessage.mock.calls[0][0].content).toContain('"gone"');
+});
+
+it.each([
+  ['Feature importance', RFFeatureView, { featureColumns: [] }],
+  ['Feature importance', RFFeatureView, { targetColumn: undefined }],
+  ['Clustering', ClusteringView, { featureColumns: [] }],
+  ['Statistics', StatisticsView, { featureColumns: [] }],
+  ['Histogram', HistView, { targetColumns: [], bins: 5 }],
+  ['Histogram', HistView, { targetColumns: ['a'], bins: 0 }],
+  ['Pie chart', PieView, { targetColumn: undefined, bins: 5 }],
+  ['Pie chart', PieView, { targetColumn: 'a', bins: undefined }],
+  ['Scatter 3D', Scatter3DView, { method: 'PCA', featureColumns: [] }],
+  ['Scatter 3D', Scatter3DView, { options: { axisTitles: ['a'] } }],
+])('%s tells what is missing in the settings (%#)', (_, View, values) => {
+  open(View);
+  submit(values);
+  expect(actions.sendRequestViewUpdate).not.toHaveBeenCalled();
+  expect(actions.showMessage).toHaveBeenCalledTimes(1);
+  const [message] = actions.showMessage.mock.calls[0];
+  expect(message.type).toBe('error');
+  expect(message.content).toMatch(/^Please select /);
+  expect(isOpen()).toBe(true);
+});
+
+it('tells nothing when a view without settings is duplicated', () => {
+  open(RFFeatureView, { featureColumns: [], isDupli: true });
+  expect(actions.sendRequestViewUpdate).not.toHaveBeenCalled();
+  expect(actions.showMessage).not.toHaveBeenCalled();
 });
