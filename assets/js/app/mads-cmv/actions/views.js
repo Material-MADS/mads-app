@@ -106,16 +106,20 @@ export const requestViewUpdateRemoteFailure = (error) => ({
 //-------------------------------------------------------------------------------------------------
 
 //-------------------------------------------------------------------------------------------------
-// Stores the settings of the view and calculates its data with them.
+// Stores the settings of the view and calculates its data with them. Returns whether that
+// worked.
 //-------------------------------------------------------------------------------------------------
-export const sendRequestViewUpdate = (view, values, data) => (dispatch) => {
-  dispatch(updateView(view.id, values));
-  return dispatch(
-    calculate(view, values, data, (result) => {
-      dispatch(datasetActions.addDatasetView(view.id, result));
-    })
-  );
-};
+export const sendRequestViewUpdate =
+  (view, values, data) => async (dispatch) => {
+    dispatch(updateView(view.id, values));
+    const isCalculated = await dispatch(
+      calculate(view, values, data, (result) => {
+        dispatch(datasetActions.addDatasetView(view.id, result));
+        return true;
+      })
+    );
+    return Boolean(isCalculated);
+  };
 //-------------------------------------------------------------------------------------------------
 
 //-------------------------------------------------------------------------------------------------

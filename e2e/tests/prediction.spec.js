@@ -49,6 +49,28 @@ test('a regression model is trained, saved and predicts', async ({
   });
 });
 
+test('a model is saved with the settings in the form, without Submit', async ({
+  userPage: page,
+}) => {
+  const workspace = new WorkspacePage(page);
+  await workspace.openNew();
+  await workspace.selectDataSource(DATA_SOURCE);
+  const regression = await workspace.addView('Regression');
+  await workspace.openSettings(regression);
+  await workspace.chooseColumns('featureColumns', ['temperature']);
+  await workspace.chooseColumns('targetColumn', ['yield_c2']);
+  const name = `E2E model ${randomUUID()}`;
+  await workspace.saveModelInSettings(name);
+  // The chart shows what was saved.
+  await expect(regression).toContainText('mean r2');
+
+  await page.goto('/prediction/');
+  await page.getByRole('link', { name, exact: true }).click();
+  await page.locator('[name="temperature"]').fill('750');
+  await page.getByRole('button', { name: 'Predict' }).click();
+  await expect(page.getByText(/^yield_c2: /)).toContainText(/7\.(5|49)/);
+});
+
 test('a classification model can be saved again under the same name', async ({
   userPage,
 }) => {

@@ -30,6 +30,7 @@ import {
   Header,
   Icon,
 } from 'semantic-ui-react';
+import { isEqual } from 'lodash';
 
 import DevStage from '../FormFields/DevStage';
 
@@ -539,6 +540,40 @@ export default function withCommandInterface(
       this.submitted = false;
       this.formReference.submit();
       return this.submitted;
+    };
+
+    // Calculate a view whose model can be saved. handleSubmit calls this.
+    calculateModel = (newValues, data) => {
+      const { actions, dataset, id, view } = this.props;
+      // Another result has arrived since the calculation was started.
+      const isShown =
+        dataset[id] &&
+        dataset[id] !== this.previousResult &&
+        isEqual(this.modelParams?.newValues, newValues) &&
+        isEqual(this.modelParams?.data, data);
+      if (!this.isSavingModel || !isShown) {
+        this.previousResult = dataset[id];
+        this.calculation = actions.sendRequestViewUpdate(view, newValues, data);
+      }
+      // The view of the props still has the settings from before.
+      this.modelParams = {
+        view: { ...view, settings: newValues },
+        newValues,
+        data,
+      };
+    };
+
+    // Save the model for the settings in the form, submitted or not. The chart
+    // is calculated too if it shows other settings.
+    submitAndSaveModel = async (name, overwrite, id) => {
+      this.isSavingModel = true;
+      const isSubmitted = this.submitForm();
+      this.isSavingModel = false;
+      if (!isSubmitted) return;
+      const { modelParams } = this;
+      // One after the other: both show the same loading indicator.
+      if (!(await this.calculation)) return;
+      this.props.actions.saveModel(name, modelParams, overwrite, id);
     };
 
     onSubmitClick = () => {
