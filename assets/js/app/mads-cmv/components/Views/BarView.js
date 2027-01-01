@@ -47,10 +47,11 @@ const getMedian = function (arr) {
 //-------------------------------------------------------------------------------------------------
 export default class BarView extends withCommandInterface(Bar, BarForm) {
   getRequiredColumn({ mappings, options }) {
-    // The dimension of a transposed chart is a name, not a column.
-    return options?.transposeEnabled
-      ? options.transposeSplitColumn
-      : mappings?.dimension;
+    // The dimension and measures of a transposed chart are names, not columns.
+    const columns = options?.transposeEnabled
+      ? [options.transposeSplitColumn, options.transposeGroup]
+      : [mappings?.dimension, mappings?.measures];
+    return columns.flat();
   }
 
   getEmptySettings(settings) {

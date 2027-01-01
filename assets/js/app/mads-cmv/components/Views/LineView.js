@@ -121,7 +121,7 @@ export default class LineView extends withCommandInterface(Line, LineForm) {
   mapData = () => ({});
 
   getRequiredColumn({ mappings }) {
-    return mappings.xData;
+    return [mappings.xData, mappings.yData].flat();
   }
 
   getEmptySettings(settings) {
@@ -129,6 +129,7 @@ export default class LineView extends withCommandInterface(Line, LineForm) {
     return {
       ...super.getEmptySettings(settings),
       data: {},
+      mappings: {},
       options: { extent },
     };
   }
