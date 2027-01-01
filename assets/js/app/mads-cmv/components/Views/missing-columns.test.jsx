@@ -346,7 +346,7 @@ it.each([
       expect(got.chart.mappings).not.toBe(view.settings.mappings);
     expect(got.form).not.toBe(view.settings);
     expect(view.settings).toEqual(settings);
-    expect(notice()).toContain('The data source has no column "a".');
+    expect(notice()).toContain('The data source has no column "a"');
 
     rerender(element(View, view, all));
     expect(notice()).toBeUndefined();
@@ -373,7 +373,9 @@ it('a selected column with the name of a default one is missed', () => {
     element(Scatter3DView, view, other, { defaultOptions })
   );
   fireEvent.click(container.querySelector('button:has(i.configure)'));
-  expect(notice()).toContain('The data source has no column "x".');
+  expect(notice()).toContain(
+    'The data source has no column "x", "temperature", "yield".'
+  );
 });
 
 it('a submitted view with the default options misses its columns', () => {
@@ -398,6 +400,117 @@ it('the settings name each missing column once', () => {
   );
   fireEvent.click(container.querySelector('button:has(i.configure)'));
   expect(notice()).toContain('The data source has no column "a", "b".');
+});
+
+// One column is missing, and the others are there.
+const scatter3D = { options: { axisTitles: ['c', 'd', 'c'] } };
+const pca = {
+  method: 'PCA',
+  featureColumns: ['c', 'd', 'a'],
+  targetColumn: 'd',
+  options: { axisTitles: ['PC 1', 'PC 2', 'PC 3'] },
+};
+const transposed = {
+  mappings: { dimension: 'group', measures: ['1'] },
+  options: {
+    transposeEnabled: true,
+    transposeSplitColumn: 'c',
+    transposeGroup: ['d', 'a'],
+  },
+};
+const violin = (options) => ({ options: { numDataAxis: 'c', ...options } });
+it.each([
+  ['scatter (y)', ScatterView, { mappings: { x: 'c', y: 'a' } }],
+  [
+    'scatter (color)',
+    ScatterView,
+    { mappings: { x: 'c', y: 'd', color: 'a' } },
+  ],
+  ['bar', BarView, { mappings: { dimension: 'c', measures: ['d', 'a'] } }],
+  ['transposed bar', BarView, transposed],
+  ['line', LineView, { mappings: { xData: 'c', yData: ['d', 'a'] } }],
+  ['heat map (y)', HeatMapView, { xData: 'c', yData: 'a', heatVal: 'd' }],
+  ['heat map (color)', HeatMapView, { xData: 'c', yData: 'd', heatVal: 'a' }],
+  ['violin (category)', ViolinPlotView, violin({ category: 'a' })],
+  [
+    'violin (group)',
+    ViolinPlotView,
+    violin({ category: 'd', groupCol: 'a', splitEnabled: true }),
+  ],
+  ...[1, 2].map((axis) => [
+    `3D scatter (axis ${axis})`,
+    Scatter3DView,
+    { options: { axisTitles: ['c', 'd', 'c'].with(axis, 'a') } },
+  ]),
+  [
+    '3D scatter (color)',
+    Scatter3DView,
+    { ...scatter3D, colorAssignmentEnabled: true, mappings: { color: 'a' } },
+  ],
+  [
+    '3D scatter (size)',
+    Scatter3DView,
+    { ...scatter3D, sizeAssignmentEnabled: true, mappings: { size: 'a' } },
+  ],
+])('a %s view is empty while one of its columns is missing', (_, View, own) => {
+  const settings = {
+    data: { c: [1] },
+    ...own,
+    options: { title: 'Mine', extent, ...own.options },
+  };
+  const view = viewWith(settings);
+  const { container, rerender } = render(element(View, view, all));
+  fireEvent.click(container.querySelector('button:has(i.configure)'));
+  expect(notice()).toBeUndefined();
+
+  rerender(element(View, view, other));
+  expect(notice()).toContain('The data source has no column "a".');
+  expect(got.chart.options.extent).toEqual(extent);
+  // Nothing is left that the user cannot see and remove in the form.
+  const { data, ...shown } = got.form;
+  expect(JSON.stringify(shown)).not.toContain('"a"');
+});
+
+it.each([
+  ['PCA features', Scatter3DView, pca],
+  [
+    '3D scatter colors that are turned off',
+    Scatter3DView,
+    { ...scatter3D, mappings: { color: 'a', size: 'a' } },
+  ],
+  [
+    'violin categories that are not used',
+    ViolinPlotView,
+    violin({ category: 'noneAtAll', groupCol: 'a' }),
+  ],
+  [
+    'a violin without a group',
+    ViolinPlotView,
+    violin({ category: 'd', groupCol: 'noneAtAll' }),
+  ],
+])('%s do not have to be in the data source', (_, View, own) => {
+  const view = viewWith({ ...own, options: { extent, ...own.options } });
+  render(element(View, view, other));
+  expect(got.chart.options).toBe(view.settings.options);
+});
+
+// Older saved views have a single column where there is a list now.
+it.each([
+  [LineView, (column) => ({ xData: 'c', yData: column })],
+  [BarView, (column) => ({ dimension: 'c', measures: column })],
+])('a single column is read as one', (View, mappingsFor) => {
+  const shownWith = (column) => {
+    const view = viewWith({
+      mappings: mappingsFor(column),
+      options: { extent },
+    });
+    const { unmount } = render(element(View, view, source('c', 'yield')));
+    const isShown = got.chart.options === view.settings.options;
+    unmount();
+    return isShown;
+  };
+  expect(shownWith('yield')).toBe(true);
+  expect(shownWith('gone')).toBe(false);
 });
 
 it('a bar chart of clusters does not need the columns of the scatter plot', () => {

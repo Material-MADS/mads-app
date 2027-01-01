@@ -35,8 +35,25 @@ export default class Scatter3DView extends withCommandInterface(
   Scatter3D,
   Scatter3DForm
 ) {
-  getRequiredColumn({ targetColumn, options }) {
-    return targetColumn || options?.axisTitles?.[0];
+  getRequiredColumn(settings) {
+    const { method, targetColumn, mappings, options } = settings;
+    return [
+      targetColumn,
+      // Those of a PCA are no columns.
+      ...(method === 'PCA' ? [] : (options?.axisTitles ?? [])),
+      settings.colorAssignmentEnabled && mappings?.color,
+      settings.sizeAssignmentEnabled && mappings?.size,
+    ];
+  }
+
+  getEmptySettings(settings) {
+    return {
+      ...settings,
+      featureColumns: undefined,
+      targetColumn: undefined,
+      mappings: {},
+      options: { ...settings.options, axisTitles: [] },
+    };
   }
 
   // Manages config settings changes (passed by the connected form) in the view
@@ -140,14 +157,7 @@ export default class Scatter3DView extends withCommandInterface(
     let data = {};
 
     if (dataset[id]) {
-      const testColumn =
-        this.props.view.settings.targetColumn ||
-        (this.props.view.settings.options
-          ? this.props.view.settings.options.axisTitles
-            ? this.props.view.settings.options.axisTitles[0]
-            : undefined
-          : undefined);
-      if (dataset.main.schema.fields.some((e) => e.name === testColumn)) {
+      if (!this.isColumnMissing()) {
         data = dataset[id];
       } else {
         data['resetRequest'] = true;

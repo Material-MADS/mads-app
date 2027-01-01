@@ -51,7 +51,11 @@ export default class ViolinPlotView extends withCommandInterface(
   mapData = () => ({});
 
   getRequiredColumn({ options }) {
-    return options.numDataAxis;
+    const { numDataAxis, category, groupCol } = options;
+    const isUsed = (column) => column && column !== 'noneAtAll';
+    // The groups divide the categories.
+    const categories = isUsed(category) ? [category, groupCol] : [];
+    return [numDataAxis, ...categories.filter(isUsed)];
   }
 
   getEmptySettings(settings) {

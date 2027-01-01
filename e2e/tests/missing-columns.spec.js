@@ -204,6 +204,17 @@ const partlyMissing = {
     'mappings.y': ['temperature'],
   },
   Histogram: { targetColumns: ['temperature', 'yield_c2'] },
+  Scatter: { 'mappings.x': ['temperature'], 'mappings.y': ['yield_c2'] },
+  Bar: {
+    'mappings.dimension': ['temperature'],
+    'mappings.measures': ['yield_c2'],
+  },
+  Line: { 'mappings.xData': ['temperature'], 'mappings.yData': ['yield_c2'] },
+  HeatMap: {
+    xData: ['temperature'],
+    yData: ['yield_c2'],
+    heatVal: ['temperature'],
+  },
 };
 for (const [name, fields] of Object.entries(partlyMissing)) {
   test(`looking at the settings of a ${name} view keeps them while one column is missing`, async ({
@@ -220,6 +231,7 @@ for (const [name, fields] of Object.entries(partlyMissing)) {
     await expect.poll(() => coloredPixels(view)).toBeGreaterThan(100);
 
     await workspace.selectDataSource('E2E partial data');
+    await expect.poll(() => coloredPixels(view)).toBe(0);
     await workspace.openSettings(view);
     await expect(workspace.dialog.locator('.warning.message')).toContainText(
       'The data source has no column "yield_c2"'

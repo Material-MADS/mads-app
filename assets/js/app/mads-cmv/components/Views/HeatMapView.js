@@ -31,8 +31,8 @@ import HeatMapForm from './HeatMapForm';
 // The View Class for this Visualization Component
 //-------------------------------------------------------------------------------------------------
 class HeatMapView extends withCommandInterface(HeatMap, HeatMapForm) {
-  getRequiredColumn({ xData }) {
-    return xData;
+  getRequiredColumn({ xData, yData, heatVal }) {
+    return [xData, yData, heatVal];
   }
 
   getEmptySettings(settings) {

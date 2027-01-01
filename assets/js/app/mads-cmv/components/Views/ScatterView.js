@@ -34,7 +34,11 @@ export default class ScatterView extends withCommandInterface(
   ScatterForm
 ) {
   getRequiredColumn({ mappings }) {
-    return mappings?.x;
+    return [mappings?.x, mappings?.y, mappings?.color];
+  }
+
+  getEmptySettings(settings) {
+    return { ...super.getEmptySettings(settings), mappings: {} };
   }
 
   // Manages config settings changes (passed by the connected form) in the view
