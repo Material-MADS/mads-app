@@ -18,7 +18,8 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React, { useState, useEffect, useRef } from 'react';
-import { Popup, Button } from 'semantic-ui-react';
+import { Button } from 'semantic-ui-react';
+import { InfoBox } from '../ui/Popup';
 import { Modal, ModalActions, ModalHeader } from '../ui/Modal';
 import PropTypes from 'prop-types';
 
@@ -1059,26 +1060,7 @@ export default function NetworkAnalysis({
     } catch (error) {}
   };
 
-  const PopupNodeInfo = () => (
-    <Popup
-      id={'infoPopup'}
-      context={rootNode}
-      position={'top left'}
-      wide={true}
-      offset={highlightedInfoOffset}
-      open={highlightedInfoOpen}
-      style={{ zIndex: '900' }}
-    >
-      <div>
-        <b>{highlightedInfo}</b>
-      </div>
-    </Popup>
-  );
-
-  const highlightedInfoOffset = ({ placement, popper }) => {
-    // return [popper.width-10, popper.height-85];
-    return [400, -25];
-  };
+  const highlightedInfoOffset = () => [400, -25];
 
   // Clear away the VizComp
   const clearChart = () => {
@@ -1138,7 +1120,18 @@ export default function NetworkAnalysis({
           Export Centrality
         </Button>
       </div>
-      <PopupNodeInfo />
+      <InfoBox
+        id="infoPopup"
+        anchor={rootNode}
+        wide
+        offset={highlightedInfoOffset}
+        open={highlightedInfoOpen}
+        style={{ zIndex: '900' }}
+      >
+        <div>
+          <b>{highlightedInfo}</b>
+        </div>
+      </InfoBox>
       {/* <input onChange={(e) => handleMarkingNode(e)}/> */}
       <svg
         ref={rootNode}

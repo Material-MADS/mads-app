@@ -17,7 +17,7 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React, { useState, useEffect, useRef } from 'react';
-import { Popup } from 'semantic-ui-react';
+import { Popup } from '../ui/Popup';
 import PropTypes from 'prop-types';
 import renderAtoms3D from './componentSupport/renderAtoms3D.js';
 

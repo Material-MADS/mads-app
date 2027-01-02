@@ -26,10 +26,10 @@ import {
   Table,
   GridColumn,
   Image,
-  Popup,
   Loader,
   Dimmer,
 } from 'semantic-ui-react';
+import { Popup } from '../ui/Popup';
 import { Modal, ModalActions, ModalContent, ModalHeader } from '../ui/Modal';
 import PropTypes from 'prop-types';
 
