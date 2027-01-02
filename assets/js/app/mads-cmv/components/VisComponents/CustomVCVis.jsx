@@ -83,7 +83,7 @@ export default function CustomVC({
   id,
   data,
   mappings,
-  options,
+  options = defaultOptions,
   colorTags,
   selectedIndices,
   onSelectedIndicesChange,
@@ -160,16 +160,6 @@ CustomVC.propTypes = {
       height: PropTypes.number,
     }),
   }),
-};
-//----------------------------------------------------------------------------------
-
-//----------------------------------------------------------------------------------
-// OPJECT DEFINES: defaultProps
-// Defining the default initial values for the various parameters this Visual
-// Component should use.
-//----------------------------------------------------------------------------------
-CustomVC.defaultProps = {
-  options: defaultOptions,
 };
 //----------------------------------------------------------------------------------
 

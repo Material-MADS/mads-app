@@ -53,16 +53,23 @@ const GridLayout = WidthProvider(ReactGridLayout);
 
 //-------------------------------------------------------------------------------------------------
 
+// Outside of the component: a new object each time would run its effects again.
+const noViews = [];
+const noActions = {};
+const noDataset = {};
+const noSelection = [];
+const noColorTags = [];
+
 //-------------------------------------------------------------------------------------------------
 // The Component Function
 //-------------------------------------------------------------------------------------------------
 export default function CmvBase({
-  views,
-  actions,
-  dataset,
+  views = noViews,
+  actions = noActions,
+  dataset = noDataset,
   selectedDataSource,
-  selection,
-  colorTags,
+  selection = noSelection,
+  colorTags = noColorTags,
   userInfo,
   showMessage,
 }) {
@@ -365,12 +372,4 @@ CmvBase.propTypes = {
   dataset: PropTypes.objectOf(PropTypes.any),
   selection: PropTypes.arrayOf(PropTypes.number),
   colorTags: PropTypes.arrayOf(PropTypes.any),
-};
-
-CmvBase.defaultProps = {
-  views: [],
-  actions: {},
-  dataset: {},
-  selection: [],
-  colorTags: [],
 };

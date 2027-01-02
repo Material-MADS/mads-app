@@ -1,0 +1,250 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`makes the elements that the stylesheet expects: a number 1`] = `
+[
+  "DIV",
+  {},
+  [
+    [
+      "DIV",
+      {
+        "class": [
+          "input",
+          "ui",
+        ],
+      },
+      [
+        [
+          "INPUT",
+          {
+            "max": "3",
+            "min": "1",
+            "step": "0.1",
+            "type": "number",
+            "value": "2",
+          },
+          [],
+        ],
+      ],
+    ],
+  ],
+]
+`;
+
+exports[`makes the elements that the stylesheet expects: a style 1`] = `
+[
+  "DIV",
+  {},
+  [
+    [
+      "DIV",
+      {
+        "class": [
+          "input",
+          "ui",
+        ],
+        "style": "width: 100%;",
+      },
+      [
+        [
+          "INPUT",
+          {
+            "type": "text",
+            "value": "",
+          },
+          [],
+        ],
+      ],
+    ],
+  ],
+]
+`;
+
+exports[`makes the elements that the stylesheet expects: an error 1`] = `
+[
+  "DIV",
+  {},
+  [
+    [
+      "DIV",
+      {
+        "class": [
+          "error",
+          "input",
+          "ui",
+        ],
+      },
+      [
+        [
+          "INPUT",
+          {
+            "type": "text",
+            "value": "",
+          },
+          [],
+        ],
+      ],
+    ],
+  ],
+]
+`;
+
+exports[`makes the elements that the stylesheet expects: as wide as the field 1`] = `
+[
+  "DIV",
+  {},
+  [
+    [
+      "DIV",
+      {
+        "class": [
+          "fluid",
+          "input",
+          "ui",
+        ],
+      },
+      [
+        [
+          "INPUT",
+          {
+            "type": "text",
+            "value": "",
+          },
+          [],
+        ],
+      ],
+    ],
+  ],
+]
+`;
+
+exports[`makes the elements that the stylesheet expects: disabled 1`] = `
+[
+  "DIV",
+  {},
+  [
+    [
+      "DIV",
+      {
+        "class": [
+          "disabled",
+          "input",
+          "ui",
+        ],
+      },
+      [
+        [
+          "INPUT",
+          {
+            "disabled": "",
+            "tabindex": "-1",
+            "type": "text",
+            "value": "",
+          },
+          [],
+        ],
+      ],
+    ],
+  ],
+]
+`;
+
+exports[`makes the elements that the stylesheet expects: read only 1`] = `
+[
+  "DIV",
+  {},
+  [
+    [
+      "DIV",
+      {
+        "class": [
+          "input",
+          "ui",
+        ],
+      },
+      [
+        [
+          "INPUT",
+          {
+            "readonly": "",
+            "type": "text",
+            "value": "",
+          },
+          [],
+        ],
+      ],
+    ],
+  ],
+]
+`;
+
+exports[`makes the elements that the stylesheet expects: text 1`] = `
+[
+  "DIV",
+  {},
+  [
+    [
+      "DIV",
+      {
+        "class": [
+          "input",
+          "ui",
+        ],
+      },
+      [
+        [
+          "INPUT",
+          {
+            "name": "a",
+            "placeholder": "c",
+            "type": "text",
+            "value": "b",
+          },
+          [],
+        ],
+      ],
+    ],
+  ],
+]
+`;
+
+exports[`makes the elements that the stylesheet expects: with a label 1`] = `
+[
+  "DIV",
+  {},
+  [
+    [
+      "DIV",
+      {
+        "class": [
+          "input",
+          "labeled",
+          "ui",
+        ],
+      },
+      [
+        [
+          "DIV",
+          {
+            "class": [
+              "label",
+              "ui",
+            ],
+          },
+          [
+            "Width",
+          ],
+        ],
+        [
+          "INPUT",
+          {
+            "type": "text",
+            "value": "400",
+          },
+          [],
+        ],
+      ],
+    ],
+  ],
+]
+`;

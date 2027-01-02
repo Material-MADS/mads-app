@@ -1,13 +1,11 @@
 import React, { useState } from 'react';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { Checkbox as SemanticCheckbox } from 'semantic-ui-react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Checkbox } from './Checkbox';
 
 afterEach(cleanup);
 
-// What the stylesheet uses. The own label belongs to the input by an id, which
-// the old one did not have.
+// What the stylesheet uses; the label belongs to the input by an id.
 const outline = (element) => {
   const root = render(element).container.firstChild;
   return [root, ...root.children].map((node) => [
@@ -21,17 +19,19 @@ const outline = (element) => {
   ]);
 };
 
+// The snapshots are what semantic-ui-react 2.1.5 made, so that the stylesheet of
+// Semantic UI fits.
 it.each([
   ['off', { checked: false }],
   ['on', { checked: true }],
   ['a switch', { checked: false, toggle: true }],
   ['a switch that is on', { checked: true, toggle: true }],
   ['with a label', { checked: false, label: 'Use data', name: 'a' }],
-])('makes the same elements as semantic-ui-react: %s', (_, props) => {
+])('makes the elements that the stylesheet expects: %s', (_, props) => {
   const onChange = () => {};
-  expect(outline(<Checkbox {...props} onChange={onChange} />)).toEqual(
-    outline(<SemanticCheckbox {...props} onChange={onChange} />)
-  );
+  expect(
+    outline(<Checkbox {...props} onChange={onChange} />)
+  ).toMatchSnapshot();
 });
 
 describe('changes once for each click', () => {

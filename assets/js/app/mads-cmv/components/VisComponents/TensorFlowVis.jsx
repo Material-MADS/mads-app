@@ -399,14 +399,19 @@ imgClassify['loadTFFromCDN'] = function (FILE_URL, async = true) {
 // ===================================
 //-------------------------------------------------------------------------------------------------
 
+// Outside of the component: a new object each time would run its effects again.
+const noData = {};
+const noMappings = {};
+const noColorTags = [];
+
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component Creation Method
 //-------------------------------------------------------------------------------------------------
 export default function TensorFlow({
-  data,
-  mappings,
-  options,
-  colorTags,
+  data = noData,
+  mappings = noMappings,
+  options = defaultOptions,
+  colorTags = noColorTags,
   originalOptions,
   id,
 }) {
@@ -640,16 +645,5 @@ TensorFlow.propTypes = {
       height: PropTypes.number,
     }),
   }),
-};
-//-------------------------------------------------------------------------------------------------
-
-//-------------------------------------------------------------------------------------------------
-// This Visualization Component's default initial start Property Values
-//-------------------------------------------------------------------------------------------------
-TensorFlow.defaultProps = {
-  data: {},
-  mappings: {},
-  options: defaultOptions,
-  colorTags: [],
 };
 //-------------------------------------------------------------------------------------------------

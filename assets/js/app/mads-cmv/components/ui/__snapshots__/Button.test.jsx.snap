@@ -1,0 +1,420 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`makes the elements that the stylesheet expects: a color 1`] = `
+[
+  "DIV",
+  {},
+  [
+    [
+      "BUTTON",
+      {
+        "class": [
+          "blue",
+          "button",
+          "ui",
+        ],
+        "id": "a",
+        "type": "button",
+      },
+      [],
+    ],
+  ],
+]
+`;
+
+exports[`makes the elements that the stylesheet expects: a group 1`] = `
+[
+  "DIV",
+  {},
+  [
+    [
+      "DIV",
+      {
+        "class": [
+          "buttons",
+          "ui",
+        ],
+      },
+      [
+        [
+          "BUTTON",
+          {
+            "class": [
+              "active",
+              "button",
+              "ui",
+            ],
+          },
+          [
+            "1",
+          ],
+        ],
+        [
+          "BUTTON",
+          {
+            "class": [
+              "button",
+              "ui",
+            ],
+          },
+          [
+            "2",
+          ],
+        ],
+      ],
+    ],
+  ],
+]
+`;
+
+exports[`makes the elements that the stylesheet expects: a label of a file input 1`] = `
+[
+  "DIV",
+  {},
+  [
+    [
+      "LABEL",
+      {
+        "class": [
+          "button",
+          "ui",
+        ],
+        "for": "file",
+        "role": "button",
+        "type": "button",
+      },
+      [
+        "Open",
+      ],
+    ],
+  ],
+]
+`;
+
+exports[`makes the elements that the stylesheet expects: a large icon 1`] = `
+[
+  "DIV",
+  {},
+  [
+    [
+      "I",
+      {
+        "aria-hidden": "true",
+        "class": [
+          "file",
+          "huge",
+          "icon",
+          "own",
+        ],
+      },
+      [],
+    ],
+  ],
+]
+`;
+
+exports[`makes the elements that the stylesheet expects: an icon 1`] = `
+[
+  "DIV",
+  {},
+  [
+    [
+      "BUTTON",
+      {
+        "class": [
+          "button",
+          "icon",
+          "mini",
+          "ui",
+        ],
+      },
+      [
+        [
+          "I",
+          {
+            "aria-hidden": "true",
+            "class": [
+              "file",
+              "icon",
+              "image",
+              "outline",
+            ],
+          },
+          [],
+        ],
+      ],
+    ],
+  ],
+]
+`;
+
+exports[`makes the elements that the stylesheet expects: an icon as a child 1`] = `
+[
+  "DIV",
+  {},
+  [
+    [
+      "BUTTON",
+      {
+        "class": [
+          "button",
+          "icon",
+          "own",
+          "ui",
+        ],
+      },
+      [
+        [
+          "I",
+          {
+            "aria-hidden": "true",
+            "class": [
+              "icon",
+              "minus",
+            ],
+          },
+          [],
+        ],
+      ],
+    ],
+  ],
+]
+`;
+
+exports[`makes the elements that the stylesheet expects: an icon with a label 1`] = `
+[
+  "DIV",
+  {},
+  [
+    [
+      "I",
+      {
+        "aria-label": "Link",
+        "class": [
+          "eye",
+          "icon",
+        ],
+      },
+      [],
+    ],
+  ],
+]
+`;
+
+exports[`makes the elements that the stylesheet expects: basic 1`] = `
+[
+  "DIV",
+  {},
+  [
+    [
+      "BUTTON",
+      {
+        "class": [
+          "basic",
+          "button",
+          "compact",
+          "mini",
+          "ui",
+        ],
+      },
+      [],
+    ],
+  ],
+]
+`;
+
+exports[`makes the elements that the stylesheet expects: disabled 1`] = `
+[
+  "DIV",
+  {},
+  [
+    [
+      "BUTTON",
+      {
+        "class": [
+          "button",
+          "disabled",
+          "ui",
+        ],
+        "disabled": "",
+        "tabindex": "-1",
+      },
+      [
+        "OK",
+      ],
+    ],
+  ],
+]
+`;
+
+exports[`makes the elements that the stylesheet expects: loading 1`] = `
+[
+  "DIV",
+  {},
+  [
+    [
+      "BUTTON",
+      {
+        "class": [
+          "button",
+          "disabled",
+          "loading",
+          "mini",
+          "ui",
+        ],
+        "disabled": "",
+        "tabindex": "-1",
+      },
+      [],
+    ],
+  ],
+]
+`;
+
+exports[`makes the elements that the stylesheet expects: negative 1`] = `
+[
+  "DIV",
+  {},
+  [
+    [
+      "BUTTON",
+      {
+        "class": [
+          "button",
+          "negative",
+          "ui",
+        ],
+        "style": "margin: 1px;",
+      },
+      [],
+    ],
+  ],
+]
+`;
+
+exports[`makes the elements that the stylesheet expects: only an icon 1`] = `
+[
+  "DIV",
+  {},
+  [
+    [
+      "I",
+      {
+        "aria-hidden": "true",
+        "class": [
+          "eye",
+          "icon",
+        ],
+      },
+      [],
+    ],
+  ],
+]
+`;
+
+exports[`makes the elements that the stylesheet expects: positive 1`] = `
+[
+  "DIV",
+  {},
+  [
+    [
+      "BUTTON",
+      {
+        "class": [
+          "button",
+          "positive",
+          "ui",
+        ],
+      },
+      [
+        "Save",
+      ],
+    ],
+  ],
+]
+`;
+
+exports[`makes the elements that the stylesheet expects: primary 1`] = `
+[
+  "DIV",
+  {},
+  [
+    [
+      "BUTTON",
+      {
+        "class": [
+          "button",
+          "primary",
+          "ui",
+        ],
+        "data-testid": "b",
+      },
+      [],
+    ],
+  ],
+]
+`;
+
+exports[`makes the elements that the stylesheet expects: text 1`] = `
+[
+  "DIV",
+  {},
+  [
+    [
+      "BUTTON",
+      {
+        "class": [
+          "button",
+          "ui",
+        ],
+      },
+      [
+        "OK",
+      ],
+    ],
+  ],
+]
+`;
+
+exports[`makes the elements that the stylesheet expects: toggle, off 1`] = `
+[
+  "DIV",
+  {},
+  [
+    [
+      "BUTTON",
+      {
+        "aria-pressed": "false",
+        "class": [
+          "button",
+          "toggle",
+          "ui",
+        ],
+      },
+      [],
+    ],
+  ],
+]
+`;
+
+exports[`makes the elements that the stylesheet expects: toggle, on 1`] = `
+[
+  "DIV",
+  {},
+  [
+    [
+      "BUTTON",
+      {
+        "aria-pressed": "true",
+        "class": [
+          "active",
+          "button",
+          "toggle",
+          "ui",
+        ],
+      },
+      [],
+    ],
+  ],
+]
+`;

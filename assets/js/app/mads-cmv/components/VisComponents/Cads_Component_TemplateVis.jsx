@@ -42,14 +42,18 @@ const defaultOptions = {
 
 //-------------------------------------------------------------------------------------------------
 
+// Outside of the component: a new object each time would run its effects again.
+const noData = {};
+const noColorTags = [];
+
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component Creation Method
 //-------------------------------------------------------------------------------------------------
 export default function Cads_Component_Template({
-  data,
+  data = noData,
   mappings,
-  options,
-  colorTags,
+  options = defaultOptions,
+  colorTags = noColorTags,
   originalOptions,
   id,
 }) {
@@ -143,15 +147,5 @@ Cads_Component_Template.propTypes = {
       height: PropTypes.number,
     }),
   }),
-};
-//-------------------------------------------------------------------------------------------------
-
-//-------------------------------------------------------------------------------------------------
-// This Visualization Component's default initial start Property Values
-//-------------------------------------------------------------------------------------------------
-Cads_Component_Template.defaultProps = {
-  data: {},
-  options: defaultOptions,
-  colorTags: [],
 };
 //-------------------------------------------------------------------------------------------------

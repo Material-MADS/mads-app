@@ -39,14 +39,17 @@ const defaultOptions = {
 
 //-------------------------------------------------------------------------------------------------
 
+// Outside of the component: a new object each time would run its effects again.
+const noData = {};
+
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component Creation Method
 //-------------------------------------------------------------------------------------------------
 export default function MonteCat({
-  data,
-  options,
-  temperature,
-  machineLearningModel,
+  data = noData,
+  options = defaultOptions,
+  temperature = 0,
+  machineLearningModel = '',
   id,
 }) {
   const [disabled, setdisabled] = useState(true);
@@ -279,23 +282,5 @@ MonteCat.propTypes = {
       height: PropTypes.number,
     }),
   }),
-};
-//-------------------------------------------------------------------------------------------------
-
-//-------------------------------------------------------------------------------------------------
-// This Visualization Component's default initial start Property Values
-//-------------------------------------------------------------------------------------------------
-MonteCat.defaultProps = {
-  data: {},
-  selectedDataSource: 'Data Management',
-  baseDescriptors: [],
-  featureEngineeringDS: {},
-  featureEngineeringId: '',
-  machineLearningModel: '',
-  temperature: 0,
-  targetColumn: '',
-  descriptorsFileName: 'Nothing loaded.',
-  randomSeed: false,
-  options: defaultOptions,
 };
 //-------------------------------------------------------------------------------------------------

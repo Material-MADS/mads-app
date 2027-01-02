@@ -58,7 +58,14 @@ const csvDownload = (csvData, fileName) => {
 
 // This Visualization Component Creation Method
 //-------------------------------------------------------------------------------------------------
-export default function FeatureEngineering({ data, options, id }) {
+// Outside of the component: a new object each time would run its effects again.
+const noData = {};
+
+export default function FeatureEngineering({
+  data = noData,
+  options = defaultOptions,
+  id,
+}) {
   const [disabled, setdisabled] = useState(true);
   const [open, setOpen] = useState(false); //manage Modal of Reault data
   // Initiation of the VizComp
@@ -297,17 +304,5 @@ FeatureEngineering.propTypes = {
       height: PropTypes.number,
     }),
   }),
-};
-//-------------------------------------------------------------------------------------------------
-
-//-------------------------------------------------------------------------------------------------
-// This Visualization Component's default initial start Property Values
-//-------------------------------------------------------------------------------------------------
-FeatureEngineering.defaultProps = {
-  data: {},
-  descriptorColumns: [],
-  targetColumns: [],
-  firstOrderDescriptors: [],
-  options: defaultOptions,
 };
 //-------------------------------------------------------------------------------------------------

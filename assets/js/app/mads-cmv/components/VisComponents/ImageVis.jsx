@@ -165,14 +165,19 @@ function saveBase64AsFile(base64, fileName, image, annotation, cssFilters) {
 }
 //-------------------------------------------------------------------------------------------------
 
+// Outside of the component: a new object each time would run its effects again.
+const noData = {};
+const noMappings = {};
+const noColorTags = [];
+
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component Creation Method
 //-------------------------------------------------------------------------------------------------
 export default function ImageView({
-  data,
-  mappings,
-  options,
-  colorTags,
+  data = noData,
+  mappings = noMappings,
+  options = defaultOptions,
+  colorTags = noColorTags,
   originalOptions,
   id,
 }) {
@@ -598,16 +603,5 @@ ImageView.propTypes = {
       height: PropTypes.number,
     }),
   }),
-};
-//-------------------------------------------------------------------------------------------------
-
-//-------------------------------------------------------------------------------------------------
-// This Visualization Component's default initial start Property Values
-//-------------------------------------------------------------------------------------------------
-ImageView.defaultProps = {
-  data: {},
-  mappings: {},
-  options: defaultOptions,
-  colorTags: [],
 };
 //-------------------------------------------------------------------------------------------------

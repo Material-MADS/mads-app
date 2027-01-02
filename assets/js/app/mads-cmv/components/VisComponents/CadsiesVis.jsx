@@ -518,14 +518,18 @@ const adjustSmallerAreaWidth = (rootNode, id) => {
 
 //-------------------------------------------------------------------------------------------------
 
+// Outside of the component: a new object each time would run its effects again.
+const noData = {};
+const noColorTags = [];
+
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component Creation Method
 //-------------------------------------------------------------------------------------------------
 export default function Cadsies({
-  data,
+  data = noData,
   mappings,
-  options,
-  colorTags,
+  options = defaultOptions,
+  colorTags = noColorTags,
   originalOptions,
   id,
 }) {
@@ -700,15 +704,5 @@ Cadsies.propTypes = {
       height: PropTypes.number,
     }),
   }),
-};
-//-------------------------------------------------------------------------------------------------
-
-//-------------------------------------------------------------------------------------------------
-// This Visualization Component's default initial start Property Values
-//-------------------------------------------------------------------------------------------------
-Cadsies.defaultProps = {
-  data: {},
-  options: defaultOptions,
-  colorTags: [],
 };
 //-------------------------------------------------------------------------------------------------
