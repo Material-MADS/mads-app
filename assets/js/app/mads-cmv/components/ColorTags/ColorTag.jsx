@@ -18,7 +18,8 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
-import { Button, Icon } from 'semantic-ui-react';
+import { Button } from '../ui/Button';
+import { Icon } from '../ui/Icon';
 import { ChromePicker } from 'react-color';
 import reactCSS from 'reactcss';
 

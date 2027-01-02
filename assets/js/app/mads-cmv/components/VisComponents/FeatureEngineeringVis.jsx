@@ -19,7 +19,6 @@
 //-------------------------------------------------------------------------------------------------
 import React, { useState, useEffect, useRef } from 'react';
 import {
-  Button,
   Header,
   Grid,
   GridRow,
@@ -29,6 +28,7 @@ import {
   Loader,
   Dimmer,
 } from 'semantic-ui-react';
+import { Button } from '../ui/Button';
 import { InfoSign } from '../ui/InfoSign';
 import { Modal, ModalActions, ModalContent, ModalHeader } from '../ui/Modal';
 import PropTypes from 'prop-types';
@@ -74,7 +74,7 @@ export default function FeatureEngineering({ data, options, id }) {
   let internalOptions = { ...defaultOptions, ...options };
 
   //Buttun Clicked Funtuion
-  const downloadButtonClick = (e, value) => {
+  const downloadButtonClick = () => {
     //generate csv dataset
     let csv = data.header.join(',') + '\n';
     Object.keys(data.data).forEach((key) => {
@@ -89,8 +89,8 @@ export default function FeatureEngineering({ data, options, id }) {
     csvDownload(csv, fileName);
   };
 
-  const baseDesctriptorsButtonClick = (e, data) => {
-    const { basedescriptors } = data;
+  const baseDesctriptorsButtonClick = () => {
+    const basedescriptors = data.base_descriptors;
     if (basedescriptors && basedescriptors.length !== 0) {
       const csvData = basedescriptors.join(',');
       const fileName = 'base_descriptors.csv';
@@ -144,13 +144,7 @@ export default function FeatureEngineering({ data, options, id }) {
             <Header as="h4">Result Data</Header>
           </GridColumn>
           <GridColumn textAlign={'justified'} verticalAlign={'middle'}>
-            <Button
-              disabled={disabled}
-              onClick={(e, value) => {
-                downloadButtonClick(e, value);
-              }}
-              csvdata={data}
-            >
+            <Button disabled={disabled} onClick={downloadButtonClick}>
               Download
             </Button>
           </GridColumn>
@@ -186,13 +180,7 @@ export default function FeatureEngineering({ data, options, id }) {
             </Header>
           </GridColumn>
           <GridColumn textAlign={'justified'} verticalAlign={'middle'}>
-            <Button
-              disabled={disabled}
-              onClick={(e, data) => {
-                baseDesctriptorsButtonClick(e, data);
-              }}
-              basedescriptors={data.base_descriptors}
-            >
+            <Button disabled={disabled} onClick={baseDesctriptorsButtonClick}>
               Download
             </Button>
           </GridColumn>

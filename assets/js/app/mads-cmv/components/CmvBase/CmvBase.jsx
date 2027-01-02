@@ -25,7 +25,7 @@ import PropTypes from 'prop-types';
 
 import ColorTags from '../../containers/ColorTags';
 import AddViewButton from '../../containers/AddView';
-import { Button } from 'semantic-ui-react';
+import { Button } from '../ui/Button';
 import { config } from '../Views/ViewCatalog';
 
 import { createNewId } from '../compUtils';

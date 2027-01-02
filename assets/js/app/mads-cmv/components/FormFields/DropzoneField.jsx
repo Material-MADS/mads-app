@@ -19,7 +19,7 @@
 //-------------------------------------------------------------------------------------------------
 import React, { useState, useCallback } from 'react';
 import { useDropzone } from 'react-dropzone';
-import { Icon } from 'semantic-ui-react';
+import { Icon } from '../ui/Icon';
 
 //-------------------------------------------------------------------------------------------------
 

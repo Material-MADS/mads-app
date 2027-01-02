@@ -19,7 +19,7 @@
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Button } from 'semantic-ui-react';
+import { Button } from '../ui/Button';
 import {
   Confirm,
   Modal,

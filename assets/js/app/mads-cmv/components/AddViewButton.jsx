@@ -21,7 +21,9 @@
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Button, Dropdown, Header, Icon } from 'semantic-ui-react';
+import { Dropdown, Header } from 'semantic-ui-react';
+import { Button } from './ui/Button';
+import { Icon } from './ui/Icon';
 import { Modal, ModalActions, ModalContent } from './ui/Modal';
 
 // import { config, specialPass } from './Views/ViewCatalog';

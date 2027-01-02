@@ -22,7 +22,8 @@
 //-------------------------------------------------------------------------------------------------
 import React, { useState, useRef, useEffect } from 'react';
 import { Field, reduxForm } from 'redux-form';
-import { Button, Checkbox } from 'semantic-ui-react';
+import { Checkbox } from 'semantic-ui-react';
+import { Button } from '../ui/Button';
 import { Form } from '../ui/Form';
 import { InfoSign } from '../ui/InfoSign';
 

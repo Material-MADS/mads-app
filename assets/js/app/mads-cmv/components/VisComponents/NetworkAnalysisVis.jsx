@@ -18,7 +18,7 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React, { useState, useEffect, useRef } from 'react';
-import { Button } from 'semantic-ui-react';
+import { Button } from '../ui/Button';
 import { InfoBox } from '../ui/Popup';
 import { Modal, ModalActions, ModalHeader } from '../ui/Modal';
 import PropTypes from 'prop-types';
