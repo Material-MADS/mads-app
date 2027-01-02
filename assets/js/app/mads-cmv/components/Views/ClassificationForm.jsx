@@ -25,7 +25,14 @@
 //-------------------------------------------------------------------------------------------------
 import React, { useState, useRef } from 'react';
 import { Field, reduxForm } from 'redux-form';
-import { Button, Confirm, Form, Modal } from 'semantic-ui-react';
+import { Button, Form } from 'semantic-ui-react';
+import {
+  Confirm,
+  Modal,
+  ModalActions,
+  ModalContent,
+  ModalHeader,
+} from '../ui/Modal';
 
 import MultiSelectDropdown from '../FormFields/MultiSelectDropdown';
 import SemanticDropdown from '../FormFields/Dropdown';
@@ -339,16 +346,16 @@ const ClassificationForm = (props) => {
       </Form>
 
       <Modal open={saveDialogOpen} onClose={closeSaveDialog}>
-        <Modal.Header>Save Model</Modal.Header>
-        <Modal.Content>
+        <ModalHeader>Save Model</ModalHeader>
+        <ModalContent>
           <ModelNameForm ref={saveForm} onSubmit={handleSaveFormSubmit} />
-        </Modal.Content>
-        <Modal.Actions>
+        </ModalContent>
+        <ModalActions>
           <Button negative onClick={() => closeSaveDialog()}>
             Cancel
           </Button>
           <Button positive content="Save" onClick={onSaveClick} />
-        </Modal.Actions>
+        </ModalActions>
       </Modal>
 
       <Confirm

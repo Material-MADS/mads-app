@@ -20,7 +20,8 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React, { Component } from 'react';
-import { Button, Modal } from 'semantic-ui-react';
+import { Button } from 'semantic-ui-react';
+import { Modal, ModalActions, ModalContent, ModalHeader } from './ui/Modal';
 
 //-------------------------------------------------------------------------------------------------
 
@@ -44,11 +45,11 @@ class MessagePanel extends Component {
 
     return (
       <Modal size="small" open={messageOpen}>
-        <Modal.Header>{header}</Modal.Header>
+        <ModalHeader>{header}</ModalHeader>
 
-        <Modal.Content>{content}</Modal.Content>
+        <ModalContent>{content}</ModalContent>
 
-        <Modal.Actions>
+        <ModalActions>
           {isWorkspaceDataChanged ? (
             <>
               <Button onClick={this.handleDismiss}>No</Button>
@@ -61,7 +62,7 @@ class MessagePanel extends Component {
               Dismiss
             </Button>
           )}
-        </Modal.Actions>
+        </ModalActions>
       </Modal>
     );
   }

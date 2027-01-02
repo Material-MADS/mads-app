@@ -208,8 +208,7 @@ function List({
   }, [query]);
 
   const onKeyDown = (event) => {
-    // Escape closes the list and not what is around it. The dialog of
-    // semantic-ui-react hears of it earlier, and closes nevertheless.
+    // Escape closes the list and not the dialog around it.
     if (event.key === 'Escape' && isOpen) event.stopPropagation();
     if (event.key === 'Backspace' && search && !query && values.length > 0)
       onChange?.(values.slice(0, -1));

@@ -29,15 +29,14 @@ import React, {
 import { Field, reduxForm, formValueSelector } from 'redux-form';
 import { useSelector } from 'react-redux';
 
+import { Button, Form, Popup, List, ListItem } from 'semantic-ui-react';
 import {
-  Button,
-  Form,
-  Popup,
-  Modal,
   Confirm,
-  List,
-  ListItem,
-} from 'semantic-ui-react';
+  Modal,
+  ModalActions,
+  ModalContent,
+  ModalHeader,
+} from '../ui/Modal';
 
 import SemanticDropdown from '../FormFields/Dropdown';
 import Input from '../FormFields/Input';
@@ -709,16 +708,16 @@ const MLP_Component_Form = forwardRef((props, ref) => {
       </Form>
 
       <Modal open={saveDialogOpen} onClose={closeSaveDialog}>
-        <Modal.Header>Save Model</Modal.Header>
-        <Modal.Content>
+        <ModalHeader>Save Model</ModalHeader>
+        <ModalContent>
           <ModelNameForm ref={saveForm} onSubmit={handleSaveFormSubmit} />
-        </Modal.Content>
-        <Modal.Actions>
+        </ModalContent>
+        <ModalActions>
           <Button negative onClick={() => closeSaveDialog()}>
             Cancel
           </Button>
           <Button positive content="Save" onClick={onSaveClick} />
-        </Modal.Actions>
+        </ModalActions>
       </Modal>
 
       <Confirm

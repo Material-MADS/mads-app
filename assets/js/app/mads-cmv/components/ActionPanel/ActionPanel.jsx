@@ -19,7 +19,14 @@
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Button, Confirm, Modal } from 'semantic-ui-react';
+import { Button } from 'semantic-ui-react';
+import {
+  Confirm,
+  Modal,
+  ModalActions,
+  ModalContent,
+  ModalHeader,
+} from '../ui/Modal';
 
 import WorkspaceNameForm from './WorkspaceNameForm';
 import api from '../../api';
@@ -137,8 +144,8 @@ class ActionPanel extends React.Component {
           Save
         </Button>
         <Modal open={saveDialogOpen} onClose={this.closeSaveDialog}>
-          <Modal.Header>Save Workspace</Modal.Header>
-          <Modal.Content>
+          <ModalHeader>Save Workspace</ModalHeader>
+          <ModalContent>
             <WorkspaceNameForm
               initialValues={workspaceInfo}
               ref={(form) => {
@@ -146,13 +153,13 @@ class ActionPanel extends React.Component {
               }}
               onSubmit={this.handleSubmit}
             />
-          </Modal.Content>
-          <Modal.Actions>
+          </ModalContent>
+          <ModalActions>
             <Button negative onClick={() => this.closeSaveDialog()}>
               Cancel
             </Button>
             <Button positive content="Save" onClick={this.onSaveClick} />
-          </Modal.Actions>
+          </ModalActions>
         </Modal>
 
         <Confirm

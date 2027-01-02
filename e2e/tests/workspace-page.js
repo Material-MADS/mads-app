@@ -47,7 +47,8 @@ export class WorkspacePage {
     for (const column of columns) {
       await dropdown.getByRole('option', { name: column, exact: true }).click();
     }
-    // Escape would close the whole dialog, so close the list by clicking elsewhere.
+    // Not with Escape: a list for one value is closed by now, so that would close
+    // the dialog.
     await this.dialog.locator('.header').first().click();
     await expect(dropdown.getByRole('listbox')).toBeHidden();
   }

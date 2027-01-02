@@ -18,7 +18,8 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React, { useState, useEffect, useRef } from 'react';
-import { Popup, Modal, Button } from 'semantic-ui-react';
+import { Popup, Button } from 'semantic-ui-react';
+import { Modal, ModalActions, ModalHeader } from '../ui/Modal';
 import PropTypes from 'prop-types';
 
 import * as d3 from 'd3';
@@ -1032,6 +1033,7 @@ export default function NetworkAnalysis({
   );
 
   const [isDisabled, setIsDisabled] = useState(true);
+  const [isStatisticOpen, setStatisticOpen] = useState(false);
   useEffect(() => {
     if (internalData && internalData.centralityType) {
       setIsDisabled(false);
@@ -1109,16 +1111,23 @@ export default function NetworkAnalysis({
           padding: '3px 0',
         }}
       >
+        <Button onClick={() => setStatisticOpen(true)}>Statistic</Button>
         <Modal
-          trigger={<Button>Statistic</Button>}
-          header="Statistical Analysis"
-          content={<pre>{message}</pre>}
-          actions={[{ key: 'done', content: 'OK', positive: true }]}
+          open={isStatisticOpen}
+          onClose={() => setStatisticOpen(false)}
           style={{
             backgroundColor: 'white',
             borderRadius: '8px',
           }}
-        />
+        >
+          <ModalHeader>Statistical Analysis</ModalHeader>
+          <pre>{message}</pre>
+          <ModalActions>
+            <Button positive onClick={() => setStatisticOpen(false)}>
+              OK
+            </Button>
+          </ModalActions>
+        </Modal>
         <Button
           onClick={() => {
             handleExport();
