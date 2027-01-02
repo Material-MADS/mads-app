@@ -23,7 +23,7 @@
 import React, { useState } from 'react';
 import { Field, reduxForm } from 'redux-form';
 import { Form } from 'semantic-ui-react';
-import { Popup } from '../ui/Popup';
+import { InfoSign } from '../ui/InfoSign';
 
 import SemanticDropdown from '../FormFields/Dropdown';
 import MultiSelectDropdown from '../FormFields/MultiSelectDropdown';
@@ -170,12 +170,7 @@ const FeatureAssignmentForm = (props) => {
       <Form.Field>
         <label>
           Feature Assignment Method
-          <Popup
-            trigger={<span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>}
-            content="How to assign feature columns"
-            size="small"
-          />
-          :
+          <InfoSign content="How to assign feature columns" />:
         </label>
         <Field
           name="conversionMethod"
@@ -194,12 +189,7 @@ const FeatureAssignmentForm = (props) => {
       <Form.Field>
         <label>
           Catalyst Columns
-          <Popup
-            trigger={<span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>}
-            content="Choose catalyst columns for simple average"
-            size="small"
-          />
-          :
+          <InfoSign content="Choose catalyst columns for simple average" />:
         </label>
         <Field
           name="catalyst"
@@ -222,13 +212,9 @@ const FeatureAssignmentForm = (props) => {
           <Form.Field>
             <label>
               Catalyst Composition Columns
-              <Popup
-                trigger={
-                  <span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>
-                }
+              <InfoSign
                 content="
           If you use Weighted Average Format B, select catalyst composition columns"
-                size="small"
               />
               :
             </label>
@@ -249,12 +235,7 @@ const FeatureAssignmentForm = (props) => {
       <Form.Field>
         <label>
           Target
-          <Popup
-            trigger={<span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>}
-            content="Choose target if you have target column"
-            size="small"
-          />
-          :
+          <InfoSign content="Choose target if you have target column" />:
         </label>
         <Field
           name="targetColumns"

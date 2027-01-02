@@ -21,7 +21,7 @@
 import React, { useState } from 'react';
 import { Field, reduxForm } from 'redux-form';
 import { Form } from 'semantic-ui-react';
-import { Popup } from '../ui/Popup';
+import { InfoSign } from '../ui/InfoSign';
 
 import Input from '../FormFields/Input';
 import SemanticDropdown from '../FormFields/Dropdown';
@@ -206,14 +206,7 @@ const NodeGraphForm = (props) => {
         <Form.Field>
           <label>
             Base Length{' '}
-            <Popup
-              trigger={
-                <span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>
-              }
-              content="Link Base Length without any weights"
-              size="small"
-            />
-            :
+            <InfoSign content="Link Base Length without any weights" />:
           </label>
           <Field
             fluid
@@ -226,13 +219,7 @@ const NodeGraphForm = (props) => {
         <Form.Field>
           <label>
             Min Length{' '}
-            <Popup
-              trigger={
-                <span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>
-              }
-              content="Link Minimum Length when weights are applied (Higher Weight = Shorter Link)"
-              size="small"
-            />
+            <InfoSign content="Link Minimum Length when weights are applied (Higher Weight = Shorter Link)" />
             :
           </label>
           <Field
@@ -268,13 +255,7 @@ const NodeGraphForm = (props) => {
         <Form.Field>
           <label>
             Bezier Curve Enabled{' '}
-            <Popup
-              trigger={
-                <span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>
-              }
-              content="Curved links are permanent blue and will not be affected by the static color settings"
-              size="small"
-            />
+            <InfoSign content="Curved links are permanent blue and will not be affected by the static color settings" />
             :
           </label>
           <Field
@@ -293,14 +274,7 @@ const NodeGraphForm = (props) => {
         <Form.Field>
           <label>
             SpringCoeff{' '}
-            <Popup
-              trigger={
-                <span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>
-              }
-              content="Hook's law coefficient. 1 = solid spring."
-              size="small"
-            />
-            :
+            <InfoSign content="Hook's law coefficient. 1 = solid spring." />:
           </label>
           <Field
             fluid
@@ -315,13 +289,7 @@ const NodeGraphForm = (props) => {
         <Form.Field>
           <label>
             DragCoeff{' '}
-            <Popup
-              trigger={
-                <span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>
-              }
-              content="Drag force coefficient. Used to slow down system, thus should be less than 1. The closer it is to 0 the less tight system will be."
-              size="small"
-            />
+            <InfoSign content="Drag force coefficient. Used to slow down system, thus should be less than 1. The closer it is to 0 the less tight system will be." />
             :
           </label>
           <Field
@@ -337,13 +305,7 @@ const NodeGraphForm = (props) => {
         <Form.Field>
           <label>
             Gravity{' '}
-            <Popup
-              trigger={
-                <span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>
-              }
-              content="Coulomb's law coefficient. It's used to repel nodes thus should be negative. If you make it positive, nodes start to attract each other."
-              size="small"
-            />
+            <InfoSign content="Coulomb's law coefficient. It's used to repel nodes thus should be negative. If you make it positive, nodes start to attract each other." />
             :
           </label>
           <Field
@@ -357,13 +319,7 @@ const NodeGraphForm = (props) => {
         <Form.Field>
           <label>
             Theta{' '}
-            <Popup
-              trigger={
-                <span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>
-              }
-              content="Theta coefficient from Barnes Hut simulation. Ranged between 0-1. The closer it's to 1 the more nodes algorithm will have to go through. Setting it to one makes Barnes Hut simulation no different from brute-force forces calculation (each node is considered)."
-              size="small"
-            />
+            <InfoSign content="Theta coefficient from Barnes Hut simulation. Ranged between 0-1. The closer it's to 1 the more nodes algorithm will have to go through. Setting it to one makes Barnes Hut simulation no different from brute-force forces calculation (each node is considered)." />
             :
           </label>
           <Field
@@ -379,13 +335,7 @@ const NodeGraphForm = (props) => {
         <Form.Field>
           <label>
             TimeStep{' '}
-            <Popup
-              trigger={
-                <span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>
-              }
-              content="Default time step (dt) for forces integration."
-              size="small"
-            />
+            <InfoSign content="Default time step (dt) for forces integration." />
             :
           </label>
           <Field

@@ -21,7 +21,7 @@
 import React from 'react';
 import { Field, reduxForm } from 'redux-form';
 import { Form } from 'semantic-ui-react';
-import { Popup } from '../ui/Popup';
+import { InfoSign } from '../ui/InfoSign';
 
 import DropzoneField from '../FormFields/DropzoneField';
 
@@ -70,8 +70,7 @@ const AseForm = (props) => {
         <label style={{ fontWeight: 'bold', textDecoration: 'underline' }}>
           File upload:
         </label>
-        <Popup
-          trigger={<span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>}
+        <InfoSign
           content={
             <div>
               <p>
@@ -95,7 +94,6 @@ const AseForm = (props) => {
               </p>
             </div>
           }
-          size="small"
           hoverable
         />
         <Form.Group widths="equal" style={{ paddingTop: '6px' }}>

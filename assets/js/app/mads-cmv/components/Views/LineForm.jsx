@@ -25,7 +25,7 @@
 import React, { useState } from 'react';
 import { Field, reduxForm } from 'redux-form';
 import { Form } from 'semantic-ui-react';
-import { Popup } from '../ui/Popup';
+import { InfoSign } from '../ui/InfoSign';
 
 import Input from '../FormFields/Input';
 import SemanticDropdown from '../FormFields/Dropdown';
@@ -171,11 +171,7 @@ const LineForm = (props) => {
       <Form.Field>
         <label>
           Y-Axis{' '}
-          <Popup
-            trigger={<span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>}
-            content="One column, or many (if data is of same type), of numerical data"
-            size="small"
-          />
+          <InfoSign content="One column, or many (if data is of same type), of numerical data" />
           :
         </label>
         <Field
@@ -192,11 +188,7 @@ const LineForm = (props) => {
       <Form.Field>
         <label>
           Title{' '}
-          <Popup
-            trigger={<span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>}
-            content="The Chart title. If none is provided, one will be created from the data information"
-            size="small"
-          />
+          <InfoSign content="The Chart title. If none is provided, one will be created from the data information" />
           :
         </label>
         <Field
@@ -211,13 +203,7 @@ const LineForm = (props) => {
         <Form.Field>
           <label>
             X Axis{' '}
-            <Popup
-              trigger={
-                <span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>
-              }
-              content="The X Axis Label. If none is provided, the x-axis column name will be used"
-              size="small"
-            />
+            <InfoSign content="The X Axis Label. If none is provided, the x-axis column name will be used" />
             :
           </label>
           <Field
@@ -231,13 +217,7 @@ const LineForm = (props) => {
         <Form.Field>
           <label>
             Y Axis{' '}
-            <Popup
-              trigger={
-                <span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>
-              }
-              content="The Y Axis Label. If none is provided, the first y-axis column name will be used"
-              size="small"
-            />
+            <InfoSign content="The Y Axis Label. If none is provided, the first y-axis column name will be used" />
             :
           </label>
           <Field
@@ -251,13 +231,7 @@ const LineForm = (props) => {
         <Form.Field>
           <label>
             Legend{' '}
-            <Popup
-              trigger={
-                <span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>
-              }
-              content="If multiple lines are displayed, what will be the collective Label for them? (Time, Temp, Value, Price, Day etc?)"
-              size="small"
-            />
+            <InfoSign content="If multiple lines are displayed, what will be the collective Label for them? (Time, Temp, Value, Price, Day etc?)" />
             :
           </label>
           <Field
@@ -339,14 +313,7 @@ const LineForm = (props) => {
         <Form.Field>
           <label>
             Enable Different Line Styles{' '}
-            <Popup
-              trigger={
-                <span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>
-              }
-              content="Such as Solid, Dotted, Dashed etc."
-              size="small"
-            />
-            :
+            <InfoSign content="Such as Solid, Dotted, Dashed etc." />:
           </label>
           <Field
             name="options.lineStylesEnabled"
@@ -358,13 +325,7 @@ const LineForm = (props) => {
         <Form.Field>
           <label>
             Enable Data point Markers{' '}
-            <Popup
-              trigger={
-                <span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>
-              }
-              content="Draw a circle at each data point in the line."
-              size="small"
-            />
+            <InfoSign content="Draw a circle at each data point in the line." />
             :
           </label>
           <Field

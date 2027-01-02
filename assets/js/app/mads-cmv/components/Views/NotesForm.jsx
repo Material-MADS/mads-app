@@ -7,7 +7,7 @@
 import React from 'react';
 import { Field, reduxForm } from 'redux-form';
 import { Form } from 'semantic-ui-react';
-import { Popup } from '../ui/Popup';
+import { InfoSign } from '../ui/InfoSign';
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 
@@ -112,11 +112,7 @@ const NotesForm = (props) => {
       <Form.Field>
         <label>
           Title{' '}
-          <Popup
-            trigger={<span style={{ fontSize: '16px', color: 'blue' }}>ⓘ</span>}
-            content="Optional title displayed at the top of the note."
-            size="small"
-          />
+          <InfoSign content="Optional title displayed at the top of the note." />
         </label>
         <Field
           name="options.title"
@@ -129,11 +125,7 @@ const NotesForm = (props) => {
       <Form.Field>
         <label>
           Note Type{' '}
-          <Popup
-            trigger={<span style={{ fontSize: '16px', color: 'blue' }}>ⓘ</span>}
-            content="Optional note category. This does not control the note color."
-            size="small"
-          />
+          <InfoSign content="Optional note category. This does not control the note color." />
         </label>
         <Field
           name="options.noteType"
@@ -146,11 +138,7 @@ const NotesForm = (props) => {
       <Form.Field>
         <label>
           Note Color{' '}
-          <Popup
-            trigger={<span style={{ fontSize: '16px', color: 'blue' }}>ⓘ</span>}
-            content="User-selected note background color. Independent from note type."
-            size="small"
-          />
+          <InfoSign content="User-selected note background color. Independent from note type." />
         </label>
         <Field name="options.noteColor" component={inputTrad} type="color" />
       </Form.Field>
@@ -163,11 +151,7 @@ const NotesForm = (props) => {
       <Form.Field>
         <label>
           Signature{' '}
-          <Popup
-            trigger={<span style={{ fontSize: '16px', color: 'blue' }}>ⓘ</span>}
-            content="Optional manually entered signature. Not connected to the CADS login account."
-            size="small"
-          />
+          <InfoSign content="Optional manually entered signature. Not connected to the CADS login account." />
         </label>
         <Field
           name="options.signature"

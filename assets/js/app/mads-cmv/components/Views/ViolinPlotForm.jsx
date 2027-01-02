@@ -20,7 +20,7 @@
 import React, { useState } from 'react';
 import { Field, reduxForm } from 'redux-form';
 import { Form } from 'semantic-ui-react';
-import { Popup } from '../ui/Popup';
+import { InfoSign } from '../ui/InfoSign';
 
 import SemanticDropdown from '../FormFields/Dropdown';
 import SemCheckbox from '../FormFields/Checkbox';
@@ -200,13 +200,7 @@ const ViolinPlotForm = (props) => {
           <Form.Field style={{ width: '250px' }}>
             <label>
               Number of categories (ranges){' '}
-              <Popup
-                trigger={
-                  <span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>
-                }
-                content="The grouping category has numerical data, so it should be slimmed down into a set number of ranges."
-                size="small"
-              />
+              <InfoSign content="The grouping category has numerical data, so it should be slimmed down into a set number of ranges." />
               :
             </label>
             <Field
@@ -307,11 +301,7 @@ const ViolinPlotForm = (props) => {
       <Form.Field>
         <label>
           Personal Colors(Manual){' '}
-          <Popup
-            trigger={<span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>}
-            content="Type the color names you wish to use with space or comma between."
-            size="small"
-          />
+          <InfoSign content="Type the color names you wish to use with space or comma between." />
           :
         </label>
         <Field

@@ -21,7 +21,7 @@
 import React, { useState } from 'react';
 import { Field, reduxForm } from 'redux-form';
 import { Form } from 'semantic-ui-react';
-import { Popup } from '../ui/Popup';
+import { InfoSign } from '../ui/InfoSign';
 
 import SemanticDropdown from '../FormFields/Dropdown';
 import Input from '../FormFields/Input';
@@ -100,11 +100,7 @@ const TensorFlowForm = (props) => {
       <Form.Field>
         <label>
           TensorFlow Mode
-          <Popup
-            trigger={<span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>}
-            content="Currently Available Tensorflow Modes and Usage Areas for this CADS component. Pick the one you want to use."
-            size="small"
-          />
+          <InfoSign content="Currently Available Tensorflow Modes and Usage Areas for this CADS component. Pick the one you want to use." />
         </label>
         <Field
           name="options.tfMode"

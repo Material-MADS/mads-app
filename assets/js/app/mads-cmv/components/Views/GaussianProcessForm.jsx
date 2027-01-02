@@ -21,7 +21,7 @@
 import React, { useState } from 'react';
 import { Field, reduxForm, FieldArray } from 'redux-form';
 import { Form, Button, Grid } from 'semantic-ui-react';
-import { Popup } from '../ui/Popup';
+import { InfoSign } from '../ui/InfoSign';
 
 import SemanticDropdown from '../FormFields/Dropdown';
 import Input from '../FormFields/Input';
@@ -138,9 +138,8 @@ const renderFeature = ({
           options={column}
           onChange={(e, data) => handleFeatureName(index, data)}
         />
-        <Popup
+        <InfoSign
           style={{ whiteSpace: 'pre-wrap', fontSize: '10px' }}
-          trigger={<span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>}
           content={
             <>
               Min and Max represent the range in which the user wants the
@@ -161,7 +160,6 @@ const renderFeature = ({
               </Grid>
             </>
           }
-          size="small"
           wide="very"
           position="bottom center"
         />
@@ -333,13 +331,7 @@ const GaussianProcessForm = (props) => {
         <Form.Field width={7}>
           <label>
             Number of divisions{' '}
-            <Popup
-              trigger={
-                <span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>
-              }
-              content="This represents how many divisions the machine divides that range into, thereby allowing the user to control how detailed or accurate the predictions may be. Maximum value is 500."
-              size="small"
-            />
+            <InfoSign content="This represents how many divisions the machine divides that range into, thereby allowing the user to control how detailed or accurate the predictions may be. Maximum value is 500." />
             :
           </label>
           <Field
@@ -375,11 +367,7 @@ const GaussianProcessForm = (props) => {
       <Form.Field>
         <label>
           Target EI{' '}
-          <Popup
-            trigger={<span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>}
-            content="To maximize or minimize depends on how the acquisition function is defined. If using Expected Improvement acquisition function, then you should maximize."
-            size="small"
-          />
+          <InfoSign content="To maximize or minimize depends on how the acquisition function is defined. If using Expected Improvement acquisition function, then you should maximize." />
           :
         </label>
         <Field
@@ -395,11 +383,7 @@ const GaussianProcessForm = (props) => {
       <Form.Field>
         <label>
           Kernel{' '}
-          <Popup
-            trigger={<span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>}
-            content="The kernel function essentially tells the model how similar two data points (xₙ, xₘ) are. Several kernel functions are available for use with different types of data."
-            size="small"
-          />
+          <InfoSign content="The kernel function essentially tells the model how similar two data points (xₙ, xₘ) are. Several kernel functions are available for use with different types of data." />
           :
         </label>
         <Field
@@ -419,9 +403,8 @@ const GaussianProcessForm = (props) => {
         >
           Get Score
         </Button>
-        <Popup
+        <InfoSign
           style={{ whiteSpace: 'pre-wrap' }}
-          trigger={<span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>}
           content={
             <>
               Returns R² score from cross validation, where data set is randomly
@@ -430,7 +413,6 @@ const GaussianProcessForm = (props) => {
               set.)
             </>
           }
-          size="small"
           wide
         />
 
@@ -442,13 +424,7 @@ const GaussianProcessForm = (props) => {
 
       <Form.Field>
         <label>
-          Information{' '}
-          <Popup
-            trigger={<span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>}
-            content="Select what you want to visualize."
-            size="small"
-          />
-          :
+          Information <InfoSign content="Select what you want to visualize." />:
         </label>
         <Field
           name="information"

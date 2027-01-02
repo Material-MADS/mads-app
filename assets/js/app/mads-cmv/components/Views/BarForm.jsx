@@ -26,7 +26,7 @@
 import React, { useState } from 'react';
 import { Field, reduxForm } from 'redux-form';
 import { Form } from 'semantic-ui-react';
-import { Popup } from '../ui/Popup';
+import { InfoSign } from '../ui/InfoSign';
 
 import Input from '../FormFields/Input';
 import SemanticDropdown from '../FormFields/Dropdown';
@@ -260,11 +260,7 @@ const BarForm = (props) => {
       <Form.Field width={4}>
         <label>
           Enable Transpose View{' '}
-          <Popup
-            trigger={<span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>}
-            content="This allows to engage with the data in a custom transposed state for better control of how to visualize the data."
-            size="small"
-          />
+          <InfoSign content="This allows to engage with the data in a custom transposed state for better control of how to visualize the data." />
           :
         </label>
         <Field
@@ -282,13 +278,7 @@ const BarForm = (props) => {
           <Form.Field>
             <label>
               Transpose Group Members{' '}
-              <Popup
-                trigger={
-                  <span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>
-                }
-                content="Select Columns from the original data and group them for a transposed view."
-                size="small"
-              />
+              <InfoSign content="Select Columns from the original data and group them for a transposed view." />
               :
             </label>
             <Field
@@ -303,13 +293,7 @@ const BarForm = (props) => {
           <Form.Field>
             <label>
               Transpose Group Label{' '}
-              <Popup
-                trigger={
-                  <span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>
-                }
-                content='A collective name for the columns chosen above for the Transpose view (e.g. "Years", "Names" etc.'
-                size="small"
-              />
+              <InfoSign content='A collective name for the columns chosen above for the Transpose view (e.g. "Years", "Names" etc.' />
               :
             </label>
             <Field
@@ -323,13 +307,7 @@ const BarForm = (props) => {
           <Form.Field>
             <label>
               Transpose Split Column{' '}
-              <Popup
-                trigger={
-                  <span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>
-                }
-                content='The column that will be split up into Transpose "rows" in the new view and available as measure columns. If this column contains duplicate values, the measuremnts will need to be calculated accordingly.'
-                size="small"
-              />
+              <InfoSign content='The column that will be split up into Transpose "rows" in the new view and available as measure columns. If this column contains duplicate values, the measuremnts will need to be calculated accordingly.' />
             </label>
             <Field
               name="options.transposeSplitColumn"
@@ -355,11 +333,7 @@ const BarForm = (props) => {
       <Form.Field>
         <label>
           Dimension{' '}
-          <Popup
-            trigger={<span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>}
-            content="This has to be a list of unique categorical values of string type (if numerical in nature it will be treated as strings) (If not unique, then some form of average of the measurements will be calculated in order to get one measurement per dimension)"
-            size="small"
-          />
+          <InfoSign content="This has to be a list of unique categorical values of string type (if numerical in nature it will be treated as strings) (If not unique, then some form of average of the measurements will be calculated in order to get one measurement per dimension)" />
         </label>
         <Field
           name="mappings.dimension"
@@ -383,13 +357,7 @@ const BarForm = (props) => {
           <Form.Field>
             <label>
               Value Calculation Method{' '}
-              <Popup
-                trigger={
-                  <span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>
-                }
-                content="Since your Dimension category value is not unique we need to do some calculations on those measurements which fall into the same category. Pick the one you prefer."
-                size="small"
-              />
+              <InfoSign content="Since your Dimension category value is not unique we need to do some calculations on those measurements which fall into the same category. Pick the one you prefer." />
             </label>
             <Field
               name="options.valCalcMethod"
@@ -405,11 +373,7 @@ const BarForm = (props) => {
       <Form.Field>
         <label>
           Mesures{' '}
-          <Popup
-            trigger={<span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>}
-            content="One or many lists of numerical measurements for the selected dimension"
-            size="small"
-          />
+          <InfoSign content="One or many lists of numerical measurements for the selected dimension" />
         </label>
         <Field
           name="mappings.measures"
