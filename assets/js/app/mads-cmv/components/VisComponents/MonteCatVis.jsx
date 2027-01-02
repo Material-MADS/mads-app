@@ -21,14 +21,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 
 import $ from 'jquery';
-import {
-  Header,
-  Grid,
-  GridRow,
-  Table,
-  GridColumn,
-  Image,
-} from 'semantic-ui-react';
 import { Button } from '../ui/Button';
 import { Modal, ModalActions, ModalContent, ModalHeader } from '../ui/Modal';
 
@@ -97,12 +89,12 @@ export default function MonteCat({
         boxSizing: 'border-box',
       }}
     >
-      <Header
-        as="h2"
+      <h2
+        className="ui header"
         style={{ margin: '15px auto 30px auto', textAlign: 'center' }}
       >
         Monte Cat
-      </Header>
+      </h2>
       <DataItemActions
         data={data['process']}
         content="Process Result"
@@ -159,7 +151,9 @@ const CSVFileModal = ({ image, title, attr }) => {
           image
           style={{ display: 'flex', justifyContent: 'center' }}
         >
-          <Image size="huge" src={image} wrapped />
+          <div className="ui huge image">
+            <img src={image} />
+          </div>
         </ModalContent>
         <ModalActions>
           <Button negative onClick={() => setOpen(false)}>
@@ -200,17 +194,17 @@ const DataItemActions = ({ data, content, disabled, filename }) => {
   };
 
   return (
-    <Grid>
-      <GridRow columns={3} centered>
-        <GridColumn textAlign={'center'} verticalAlign={'middle'}>
-          <Header as="h4">{content}</Header>
-        </GridColumn>
-        <GridColumn textAlign={'justified'} verticalAlign={'middle'}>
+    <div className="ui grid">
+      <div className="centered three column row">
+        <div className="center aligned middle aligned column">
+          <h4 className="ui header">{content}</h4>
+        </div>
+        <div className="justified middle aligned column">
           <Button disabled={disabled} onClick={downloadButtonClick}>
             Download
           </Button>
-        </GridColumn>
-        <GridColumn textAlign={'justified'} verticalAlign={'middle'}>
+        </div>
+        <div className="justified middle aligned column">
           <Button disabled={disabled} onClick={() => setOpen(true)}>
             View
           </Button>
@@ -229,9 +223,9 @@ const DataItemActions = ({ data, content, disabled, filename }) => {
               </Button>
             </ModalActions>
           </Modal>
-        </GridColumn>
-      </GridRow>
-    </Grid>
+        </div>
+      </div>
+    </div>
   );
 };
 
@@ -241,26 +235,26 @@ const ViewTable = ({ dataset }) => {
   const { header, data } = dataset;
   return (
     <div>
-      <Table celled compact>
-        <Table.Header>
-          <Table.Row>
-            <Table.HeaderCell>#</Table.HeaderCell>
+      <table className="ui celled compact table">
+        <thead>
+          <tr>
+            <th>#</th>
             {header.map((cell, index) => (
-              <Table.HeaderCell key={index}>{cell}</Table.HeaderCell>
+              <th key={index}>{cell}</th>
             ))}
-          </Table.Row>
-        </Table.Header>
-        <Table.Body>
+          </tr>
+        </thead>
+        <tbody>
           {Object.keys(data).map((key) => (
-            <Table.Row key={key}>
-              <Table.Cell>{key}</Table.Cell>
+            <tr key={key}>
+              <td>{key}</td>
               {data[key].map((cell, cellIndex) => (
-                <Table.Cell key={cellIndex}>{cell}</Table.Cell>
+                <td key={cellIndex}>{cell}</td>
               ))}
-            </Table.Row>
+            </tr>
           ))}
-        </Table.Body>
-      </Table>
+        </tbody>
+      </table>
     </div>
   );
 };

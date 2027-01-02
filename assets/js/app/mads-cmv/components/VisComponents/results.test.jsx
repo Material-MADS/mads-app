@@ -75,3 +75,47 @@ it('MonteCat gives the process and the best model', () => {
     ['SVR_T5', csv],
   ]);
 });
+
+it.each([
+  [
+    'FeatureAssignment',
+    () => (
+      <FeatureAssignment
+        data={table}
+        conversionMethod="Simple Average"
+        options={{}}
+        id="1"
+      />
+    ),
+  ],
+  [
+    'FeatureEngineering',
+    () => (
+      <FeatureEngineering
+        data={{ ...table, base_descriptors: ['x'] }}
+        options={{}}
+        id="1"
+      />
+    ),
+  ],
+  [
+    'MonteCat',
+    () => (
+      <MonteCat data={{ process: table, output: table }} options={{}} id="1" />
+    ),
+  ],
+])('%s shows the result as a table', async (_, build) => {
+  render(build());
+  fireEvent.click(
+    screen
+      .getAllByRole('button', { name: 'View' })
+      .find((button) => !button.disabled)
+  );
+  const rows = (await screen.findAllByRole('row')).map((row) =>
+    [...row.cells].map((cell) => `${cell.tagName} ${cell.textContent}`)
+  );
+  expect(rows).toEqual([
+    ['TH #', 'TH a', 'TH b'],
+    ['TD 0', 'TD 1', 'TD 2'],
+  ]);
+});

@@ -18,16 +18,7 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React, { useState, useEffect, useRef } from 'react';
-import {
-  Header,
-  Grid,
-  GridRow,
-  Table,
-  GridColumn,
-  Image,
-  Loader,
-  Dimmer,
-} from 'semantic-ui-react';
+import { Loading } from '../ui/Loading';
 import { Button } from '../ui/Button';
 import { Modal, ModalActions, ModalContent, ModalHeader } from '../ui/Modal';
 import PropTypes from 'prop-types';
@@ -112,12 +103,12 @@ export default function FeatureAssignment({
         boxSizing: 'border-box',
       }}
     >
-      <Header
-        as="h2"
+      <h2
+        className="ui header"
         style={{ margin: '15px auto 30px auto', textAlign: 'center' }}
       >
         Feature Assignment( id: {id})
-      </Header>
+      </h2>
       <DataItemActions
         data={data}
         conversionmethod={conversionMethod}
@@ -179,7 +170,9 @@ const CSVFileModal = ({ image, title, attr }) => {
           image
           style={{ display: 'flex', justifyContent: 'center' }}
         >
-          <Image size="huge" src={image} wrapped />
+          <div className="ui huge image">
+            <img src={image} />
+          </div>
         </ModalContent>
         <ModalActions>
           <Button negative onClick={() => setOpen(false)}>
@@ -230,17 +223,17 @@ const DataItemActions = ({ data, conversionmethod, disabled, name }) => {
   };
 
   return (
-    <Grid>
-      <GridRow columns={3} centered>
-        <GridColumn textAlign={'center'} verticalAlign={'middle'}>
-          <Header as="h4">{name}</Header>
-        </GridColumn>
-        <GridColumn textAlign={'justified'} verticalAlign={'middle'}>
+    <div className="ui grid">
+      <div className="centered three column row">
+        <div className="center aligned middle aligned column">
+          <h4 className="ui header">{name}</h4>
+        </div>
+        <div className="justified middle aligned column">
           <Button disabled={disabled} onClick={downloadButtonClick}>
             Download
           </Button>
-        </GridColumn>
-        <GridColumn textAlign={'justified'} verticalAlign={'middle'}>
+        </div>
+        <div className="justified middle aligned column">
           <Button
             disabled={disabled}
             type="button"
@@ -263,9 +256,9 @@ const DataItemActions = ({ data, conversionmethod, disabled, name }) => {
               </Button>
             </ModalActions>
           </Modal>
-        </GridColumn>
-      </GridRow>
-    </Grid>
+        </div>
+      </div>
+    </div>
   );
 };
 
@@ -287,30 +280,28 @@ const ViewTable = ({ dataset }) => {
   return (
     <div>
       {isLoading ? (
-        <Dimmer active>
-          <Loader indeterminate>Preparing Table</Loader>
-        </Dimmer>
+        <Loading>Preparing Table</Loading>
       ) : (
-        <Table celled compact>
-          <Table.Header>
-            <Table.Row>
-              <Table.HeaderCell>#</Table.HeaderCell>
+        <table className="ui celled compact table">
+          <thead>
+            <tr>
+              <th>#</th>
               {header.map((cell, index) => (
-                <Table.HeaderCell key={index}>{cell}</Table.HeaderCell>
+                <th key={index}>{cell}</th>
               ))}
-            </Table.Row>
-          </Table.Header>
-          <Table.Body>
+            </tr>
+          </thead>
+          <tbody>
             {Object.keys(data).map((key) => (
-              <Table.Row key={key}>
-                <Table.Cell>{key}</Table.Cell>
+              <tr key={key}>
+                <td>{key}</td>
                 {data[key].map((cell, cellIndex) => (
-                  <Table.Cell key={cellIndex}>{cell}</Table.Cell>
+                  <td key={cellIndex}>{cell}</td>
                 ))}
-              </Table.Row>
+              </tr>
             ))}
-          </Table.Body>
-        </Table>
+          </tbody>
+        </table>
       )}
     </div>
   );

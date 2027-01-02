@@ -20,7 +20,6 @@
 //-------------------------------------------------------------------------------------------------
 import React, { useState } from 'react';
 import { Field, reduxForm } from 'redux-form';
-import { Label } from 'semantic-ui-react';
 import { Button } from '../ui/Button';
 import { Icon } from '../ui/Icon';
 import { Form } from '../ui/Form';
@@ -1279,15 +1278,13 @@ const ImageViewForm = (props) => {
                       name="options.skImg.matchHistogramReferenceData"
                     />
                     {skImgMatchHistogramEnabled && !referenceImgLoaded && (
-                      <Label
-                        basic
-                        color="red"
-                        pointing="left"
+                      <div
+                        className="ui red left pointing basic label"
                         style={{ marginBottom: '10px' }}
                       >
                         Histogram matching is enabled but no reference image is
                         loaded.
-                      </Label>
+                      </div>
                     )}
                   </Form.Field>
                   <Form.Field>

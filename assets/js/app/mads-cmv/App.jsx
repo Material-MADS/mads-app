@@ -18,7 +18,7 @@
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Menu, Dimmer, Loader } from 'semantic-ui-react';
+import { PageLoading } from './components/ui/Loading';
 import DataSourceSelector from './containers/DataSourceSelector';
 import CmvBase from './containers/CmvBase';
 import ActionPanel from './containers/ActionPanel';
@@ -41,15 +41,15 @@ class App extends React.Component {
 
     return (
       <div>
-        <Menu borderless>
-          <Menu.Item>
+        <div className="ui borderless menu">
+          <div className="item">
             <DataSourceSelector />
-          </Menu.Item>
+          </div>
 
-          <Menu.Item position="right">
+          <div className="right item">
             <ActionPanel />
-          </Menu.Item>
-        </Menu>
+          </div>
+        </div>
 
         <div className="ui divider" />
 
@@ -59,9 +59,7 @@ class App extends React.Component {
 
         <MessagePanel />
 
-        <Dimmer active={isLoading} page>
-          <Loader size="huge">Loading and/or Processing Data</Loader>
-        </Dimmer>
+        {isLoading && <PageLoading>Loading and/or Processing Data</PageLoading>}
       </div>
     );
   }

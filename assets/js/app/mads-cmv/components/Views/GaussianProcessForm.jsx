@@ -20,7 +20,6 @@
 //-------------------------------------------------------------------------------------------------
 import React, { useState } from 'react';
 import { Field, reduxForm, FieldArray } from 'redux-form';
-import { Grid } from 'semantic-ui-react';
 import { Button } from '../ui/Button';
 import { Form } from '../ui/Form';
 import { InfoSign } from '../ui/InfoSign';
@@ -149,17 +148,17 @@ const renderFeature = ({
               ----------------------------------
               <br />
               {/* {datasetInfo} */}
-              <Grid centered divided columns={3}>
-                <Grid.Column textAlign="left">
+              <div className="ui centered divided three column grid">
+                <div className="left aligned column">
                   <p>{datasetInfoPack[0]}</p>
-                </Grid.Column>
-                <Grid.Column textAlign="left">
+                </div>
+                <div className="left aligned column">
                   <p>{datasetInfoPack[1]}</p>
-                </Grid.Column>
-                <Grid.Column textAlign="left">
+                </div>
+                <div className="left aligned column">
                   <p>{datasetInfoPack[2]}</p>
-                </Grid.Column>
-              </Grid>
+                </div>
+              </div>
             </>
           }
           wide="very"
