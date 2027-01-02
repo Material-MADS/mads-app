@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.3.3](https://github.com/Material-MADS/mads-app/compare/v2.3.2...v2.3.3) (2027-01-02)
+
+
+### Bug fixes
+
+* give the signs with an explanation one size ([#289](https://github.com/Material-MADS/mads-app/issues/289)) ([1b948d5](https://github.com/Material-MADS/mads-app/commit/1b948d5bc07621ec5069b9b1dda33872eb58c820))
+
 ## [2.3.2](https://github.com/Material-MADS/mads-app/compare/v2.3.1...v2.3.2) (2027-01-02)
 
 
