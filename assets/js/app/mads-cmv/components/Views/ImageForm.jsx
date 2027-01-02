@@ -21,6 +21,7 @@
 import React, { useState } from 'react';
 import { Field, reduxForm } from 'redux-form';
 import { Button, Form, Icon, Label } from 'semantic-ui-react';
+import { InfoSign } from '../ui/InfoSign';
 import { Popup } from '../ui/Popup';
 
 import SemanticDropdown from '../FormFields/Dropdown';
@@ -699,22 +700,7 @@ const ImageViewForm = (props) => {
         <Form.Field width={4}>
           <label>
             Enable SciKit Image Processing
-            <Popup
-              trigger={
-                <span style={{ fontSize: '20px', color: 'blue' }}>
-                  <a
-                    className="infohelp"
-                    href="https://scikit-image.org"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    ⓘ
-                  </a>
-                </span>
-              }
-              size="small"
-              wide="very"
-            >
+            <InfoSign href="https://scikit-image.org" wide="very">
               <h4>SciKit Image Library Info</h4>
               <p>
                 When enabled it allows the user to use a wide range of available
@@ -723,7 +709,7 @@ const ImageViewForm = (props) => {
                 clicks and discover the world of image maipulation.
                 <br />
               </p>
-            </Popup>
+            </InfoSign>
             :
           </label>
           <Field
@@ -744,13 +730,7 @@ const ImageViewForm = (props) => {
             <Form.Field>
               <label>
                 Apply to current (and not original)
-                <Popup
-                  trigger={
-                    <span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>
-                  }
-                  size="small"
-                  wide="very"
-                >
+                <InfoSign wide="very">
                   <h4>When Order Matters</h4>
                   <p>
                     Sometimes the effects of each algorithm&apos;s order matter.
@@ -765,7 +745,7 @@ const ImageViewForm = (props) => {
                     form setting in total disregard of the image currently being
                     affected in the work flow.
                   </p>
-                </Popup>
+                </InfoSign>
                 :
               </label>
               <Field
@@ -784,20 +764,8 @@ const ImageViewForm = (props) => {
             <Form.Field width={3}>
               <label>
                 Grayscale
-                <Popup
-                  trigger={
-                    <span style={{ fontSize: '20px', color: 'blue' }}>
-                      <a
-                        className="infohelp"
-                        href="https://scikit-image.org/docs/dev/api/skimage.color.html#skimage.color.rgb2gray"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        ⓘ
-                      </a>
-                    </span>
-                  }
-                  size="small"
+                <InfoSign
+                  href="https://scikit-image.org/docs/dev/api/skimage.color.html#skimage.color.rgb2gray"
                   wide="very"
                 >
                   <h4>skimage.color.rgba2rgb</h4>
@@ -812,7 +780,7 @@ const ImageViewForm = (props) => {
                     alt="Grayscale Example"
                     style={{ width: '220px' }}
                   />
-                </Popup>
+                </InfoSign>
                 : &nbsp;&nbsp;
                 <Popup
                   trigger={
@@ -843,20 +811,8 @@ const ImageViewForm = (props) => {
             <Form.Field width={3}>
               <label>
                 Rotate
-                <Popup
-                  trigger={
-                    <span style={{ fontSize: '20px', color: 'blue' }}>
-                      <a
-                        className="infohelp"
-                        href="https://scikit-image.org/docs/dev/api/skimage.transform.html#rotate"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        ⓘ
-                      </a>
-                    </span>
-                  }
-                  size="small"
+                <InfoSign
+                  href="https://scikit-image.org/docs/dev/api/skimage.transform.html#rotate"
                   wide="very"
                 >
                   <h4>skimage.transform.rotate</h4>
@@ -884,7 +840,7 @@ const ImageViewForm = (props) => {
                     alt="Rotate 2 Example"
                     style={{ width: '220px' }}
                   />
-                </Popup>
+                </InfoSign>
                 :
               </label>
               <Field
@@ -922,20 +878,8 @@ const ImageViewForm = (props) => {
             <Form.Field width={3}>
               <label>
                 Edge Detection
-                <Popup
-                  trigger={
-                    <span style={{ fontSize: '20px', color: 'blue' }}>
-                      <a
-                        className="infohelp"
-                        href="https://scikit-image.org/docs/dev/api/skimage.feature.html#canny"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        ⓘ
-                      </a>
-                    </span>
-                  }
-                  size="small"
+                <InfoSign
+                  href="https://scikit-image.org/docs/dev/api/skimage.feature.html#canny"
                   wide="very"
                 >
                   <h4>skimage.feature.canny</h4>
@@ -966,7 +910,7 @@ const ImageViewForm = (props) => {
                     alt="Canny Edge Detection 2 Example"
                     style={{ width: '220px' }}
                   />
-                </Popup>
+                </InfoSign>
                 : &nbsp;&nbsp;
                 <Popup
                   trigger={
@@ -1012,20 +956,8 @@ const ImageViewForm = (props) => {
             <Form.Field width={3}>
               <label>
                 Color Tint
-                <Popup
-                  trigger={
-                    <span style={{ fontSize: '20px', color: 'blue' }}>
-                      <a
-                        className="infohelp"
-                        href="https://scikit-image.org/docs/stable/auto_examples/color_exposure/plot_tinting_grayscale_images.html"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        ⓘ
-                      </a>
-                    </span>
-                  }
-                  size="small"
+                <InfoSign
+                  href="https://scikit-image.org/docs/stable/auto_examples/color_exposure/plot_tinting_grayscale_images.html"
                   wide="very"
                 >
                   <h4>Color Tinting</h4>
@@ -1051,7 +983,7 @@ const ImageViewForm = (props) => {
                     alt="Color Tint Example"
                     style={{ width: '220px' }}
                   />
-                </Popup>
+                </InfoSign>
                 : &nbsp;&nbsp;
                 <Popup
                   trigger={
@@ -1095,20 +1027,8 @@ const ImageViewForm = (props) => {
             <Form.Field width={3}>
               <label>
                 Invert Colors
-                <Popup
-                  trigger={
-                    <span style={{ fontSize: '20px', color: 'blue' }}>
-                      <a
-                        className="infohelp"
-                        href="https://scikit-image.org/docs/dev/api/skimage.util.html#invert"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        ⓘ
-                      </a>
-                    </span>
-                  }
-                  size="small"
+                <InfoSign
+                  href="https://scikit-image.org/docs/dev/api/skimage.util.html#invert"
                   wide="very"
                 >
                   <h4>skimage.util.invert</h4>
@@ -1125,7 +1045,7 @@ const ImageViewForm = (props) => {
                     alt="Invert Color Example"
                     style={{ width: '220px' }}
                   />
-                </Popup>
+                </InfoSign>
                 : &nbsp;&nbsp;
                 <Popup
                   trigger={
@@ -1158,20 +1078,8 @@ const ImageViewForm = (props) => {
             <Form.Field width={3}>
               <label>
                 Gamma Change
-                <Popup
-                  trigger={
-                    <span style={{ fontSize: '20px', color: 'blue' }}>
-                      <a
-                        className="infohelp"
-                        href="https://scikit-image.org/docs/dev/api/skimage.exposure.html#adjust-gamma"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        ⓘ
-                      </a>
-                    </span>
-                  }
-                  size="small"
+                <InfoSign
+                  href="https://scikit-image.org/docs/dev/api/skimage.exposure.html#adjust-gamma"
                   wide="very"
                 >
                   <h4>skimage.exposure.adjust_gamma</h4>
@@ -1196,7 +1104,7 @@ const ImageViewForm = (props) => {
                     alt="Gamma Correction 2 Example"
                     style={{ width: '220px' }}
                   />
-                </Popup>
+                </InfoSign>
                 : &nbsp;&nbsp;
                 <Popup
                   trigger={
@@ -1228,15 +1136,7 @@ const ImageViewForm = (props) => {
                   <Form.Field>
                     <label>
                       Gamma{' '}
-                      <Popup
-                        trigger={
-                          <span style={{ fontSize: '20px', color: 'blue' }}>
-                            ⓘ
-                          </span>
-                        }
-                        content="Lower than 1 = Lighter, Higher than 1 = Darker"
-                        size="small"
-                      />
+                      <InfoSign content="Lower than 1 = Lighter, Higher than 1 = Darker" />
                       :
                     </label>
                     <Field
@@ -1253,20 +1153,8 @@ const ImageViewForm = (props) => {
             <Form.Field width={3}>
               <label>
                 Enhance Contrast
-                <Popup
-                  trigger={
-                    <span style={{ fontSize: '20px', color: 'blue' }}>
-                      <a
-                        className="infohelp"
-                        href="https://scikit-image.org/docs/dev/api/skimage.exposure.html#equalize-adapthist"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        ⓘ
-                      </a>
-                    </span>
-                  }
-                  size="small"
+                <InfoSign
+                  href="https://scikit-image.org/docs/dev/api/skimage.exposure.html#equalize-adapthist"
                   wide="very"
                 >
                   <h4>skimage.exposure.equalize_adapthist</h4>
@@ -1286,7 +1174,7 @@ const ImageViewForm = (props) => {
                     alt="Contrast Example"
                     style={{ width: '220px' }}
                   />
-                </Popup>
+                </InfoSign>
                 : &nbsp;&nbsp;
                 <Popup
                   trigger={
@@ -1318,15 +1206,7 @@ const ImageViewForm = (props) => {
                   <Form.Field>
                     <label>
                       Clip Limit{' '}
-                      <Popup
-                        trigger={
-                          <span style={{ fontSize: '20px', color: 'blue' }}>
-                            ⓘ
-                          </span>
-                        }
-                        content="Value Between 0 and 1. The highet, the stronger contrast."
-                        size="small"
-                      />
+                      <InfoSign content="Value Between 0 and 1. The highet, the stronger contrast." />
                       :
                     </label>
                     <Field
@@ -1343,20 +1223,8 @@ const ImageViewForm = (props) => {
             <Form.Field width={3}>
               <label>
                 Histogram Matching
-                <Popup
-                  trigger={
-                    <span style={{ fontSize: '20px', color: 'blue' }}>
-                      <a
-                        className="infohelp"
-                        href="https://scikit-image.org/docs/dev/auto_examples/color_exposure/plot_histogram_matching.html"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        ⓘ
-                      </a>
-                    </span>
-                  }
-                  size="small"
+                <InfoSign
+                  href="https://scikit-image.org/docs/dev/auto_examples/color_exposure/plot_histogram_matching.html"
                   wide="very"
                 >
                   <h4>skimage.exposure.match_histograms</h4>
@@ -1365,7 +1233,7 @@ const ImageViewForm = (props) => {
                     distribution matches a reference image. You must provide a
                     reference image to use as the histogram target.
                   </p>
-                </Popup>
+                </InfoSign>
                 :
               </label>
               <Field
@@ -1434,20 +1302,8 @@ const ImageViewForm = (props) => {
             <Form.Field width={3}>
               <label>
                 Sharpen
-                <Popup
-                  trigger={
-                    <span style={{ fontSize: '20px', color: 'blue' }}>
-                      <a
-                        className="infohelp"
-                        href="https://scikit-image.org/docs/dev/api/skimage.filters.html#unsharp-mask"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        ⓘ
-                      </a>
-                    </span>
-                  }
-                  size="small"
+                <InfoSign
+                  href="https://scikit-image.org/docs/dev/api/skimage.filters.html#unsharp-mask"
                   wide="very"
                 >
                   <h4>skimage.filters.unsharp_mask</h4>
@@ -1471,7 +1327,7 @@ const ImageViewForm = (props) => {
                     alt="Sharpen Example"
                     style={{ width: '220px' }}
                   />
-                </Popup>
+                </InfoSign>
                 : &nbsp;&nbsp;
                 <Popup
                   trigger={
@@ -1503,15 +1359,7 @@ const ImageViewForm = (props) => {
                   <Form.Field>
                     <label>
                       Radius{' '}
-                      <Popup
-                        trigger={
-                          <span style={{ fontSize: '20px', color: 'blue' }}>
-                            ⓘ
-                          </span>
-                        }
-                        content="Determines how many pixels should be included to enhance the contrast."
-                        size="small"
-                      />
+                      <InfoSign content="Determines how many pixels should be included to enhance the contrast." />
                       :
                     </label>
                     <Field
@@ -1526,15 +1374,7 @@ const ImageViewForm = (props) => {
                   <Form.Field>
                     <label>
                       Amount{' '}
-                      <Popup
-                        trigger={
-                          <span style={{ fontSize: '20px', color: 'blue' }}>
-                            ⓘ
-                          </span>
-                        }
-                        content="Details will be amplified with this factor. The factor could be 0 or negative. Typically, it is a small positive number, e.g. 1.0"
-                        size="small"
-                      />
+                      <InfoSign content="Details will be amplified with this factor. The factor could be 0 or negative. Typically, it is a small positive number, e.g. 1.0" />
                       :
                     </label>
                     <Field
@@ -1551,20 +1391,8 @@ const ImageViewForm = (props) => {
             <Form.Field width={3}>
               <label>
                 Denoise
-                <Popup
-                  trigger={
-                    <span style={{ fontSize: '20px', color: 'blue' }}>
-                      <a
-                        className="infohelp"
-                        href="https://scikit-image.org/docs/dev/api/skimage.restoration.html#denoise-bilateral"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        ⓘ
-                      </a>
-                    </span>
-                  }
-                  size="small"
+                <InfoSign
+                  href="https://scikit-image.org/docs/dev/api/skimage.restoration.html#denoise-bilateral"
                   wide="very"
                 >
                   <h4>skimage.restoration.denoise_bilateral</h4>
@@ -1580,7 +1408,7 @@ const ImageViewForm = (props) => {
                     alt="Denoising Example"
                     style={{ width: '220px' }}
                   />
-                </Popup>
+                </InfoSign>
                 : &nbsp;&nbsp;
                 <Popup
                   trigger={
@@ -1611,20 +1439,8 @@ const ImageViewForm = (props) => {
             <Form.Field width={4}>
               <label>
                 Erosion, Holes & Peaks
-                <Popup
-                  trigger={
-                    <span style={{ fontSize: '20px', color: 'blue' }}>
-                      <a
-                        className="infohelp"
-                        href="https://scikit-image.org/docs/dev/api/skimage.morphology.html#reconstruction"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        ⓘ
-                      </a>
-                    </span>
-                  }
-                  size="small"
+                <InfoSign
+                  href="https://scikit-image.org/docs/dev/api/skimage.morphology.html#reconstruction"
                   wide="very"
                 >
                   <h4>skimage.morphology.reconstruction</h4>
@@ -1647,7 +1463,7 @@ const ImageViewForm = (props) => {
                     alt="Erosion Example"
                     style={{ width: '220px' }}
                   />
-                </Popup>
+                </InfoSign>
                 : &nbsp;&nbsp;
                 <Popup
                   trigger={
@@ -1692,20 +1508,8 @@ const ImageViewForm = (props) => {
             <Form.Field width={3}>
               <label>
                 HSV
-                <Popup
-                  trigger={
-                    <span style={{ fontSize: '20px', color: 'blue' }}>
-                      <a
-                        className="infohelp"
-                        href="https://scikit-image.org/docs/dev/api/skimage.color.html#rgb2hsv"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        ⓘ
-                      </a>
-                    </span>
-                  }
-                  size="small"
+                <InfoSign
+                  href="https://scikit-image.org/docs/dev/api/skimage.color.html#rgb2hsv"
                   wide="very"
                 >
                   <h4>skimage.color.rgb2hsv</h4>
@@ -1733,7 +1537,7 @@ const ImageViewForm = (props) => {
                     alt="HSV Example"
                     style={{ width: '220px' }}
                   />
-                </Popup>
+                </InfoSign>
                 : &nbsp;&nbsp;
                 <Popup
                   trigger={
@@ -1820,20 +1624,8 @@ const ImageViewForm = (props) => {
             <Form.Field width={3}>
               <label>
                 Regional Maxima
-                <Popup
-                  trigger={
-                    <span style={{ fontSize: '20px', color: 'blue' }}>
-                      <a
-                        className="infohelp"
-                        href="https://scikit-image.org/docs/stable/auto_examples/color_exposure/plot_regional_maxima.html"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        ⓘ
-                      </a>
-                    </span>
-                  }
-                  size="small"
+                <InfoSign
+                  href="https://scikit-image.org/docs/stable/auto_examples/color_exposure/plot_regional_maxima.html"
                   wide="very"
                 >
                   <h4>skimage.morphology.reconstruction</h4>
@@ -1850,7 +1642,7 @@ const ImageViewForm = (props) => {
                     alt="Regional Maxima Filter Example"
                     style={{ width: '220px' }}
                   />
-                </Popup>
+                </InfoSign>
                 :
               </label>
               <Field
@@ -1865,20 +1657,8 @@ const ImageViewForm = (props) => {
             <Form.Field width={3}>
               <label>
                 Convex Hull
-                <Popup
-                  trigger={
-                    <span style={{ fontSize: '20px', color: 'blue' }}>
-                      <a
-                        className="infohelp"
-                        href="https://scikit-image.org/docs/dev/api/skimage.morphology.html#convex-hull-image"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        ⓘ
-                      </a>
-                    </span>
-                  }
-                  size="small"
+                <InfoSign
+                  href="https://scikit-image.org/docs/dev/api/skimage.morphology.html#convex-hull-image"
                   wide="very"
                 >
                   <h4>skimage.morphology.convex_hull_image</h4>
@@ -1896,7 +1676,7 @@ const ImageViewForm = (props) => {
                     alt="Convex Hull Example"
                     style={{ width: '220px' }}
                   />
-                </Popup>
+                </InfoSign>
                 : &nbsp;&nbsp;
                 <Popup
                   trigger={
@@ -1927,20 +1707,8 @@ const ImageViewForm = (props) => {
             <Form.Field width={3}>
               <label>
                 Ridge Detection
-                <Popup
-                  trigger={
-                    <span style={{ fontSize: '20px', color: 'blue' }}>
-                      <a
-                        className="infohelp"
-                        href="https://scikit-image.org/docs/dev/auto_examples/edges/plot_ridge_filter.html#sphx-glr-auto-examples-edges-plot-ridge-filter-py"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        ⓘ
-                      </a>
-                    </span>
-                  }
-                  size="small"
+                <InfoSign
+                  href="https://scikit-image.org/docs/dev/auto_examples/edges/plot_ridge_filter.html#sphx-glr-auto-examples-edges-plot-ridge-filter-py"
                   wide="very"
                 >
                   <h4>skimagefilters.meijering</h4>
@@ -1969,7 +1737,7 @@ const ImageViewForm = (props) => {
                     alt="Ridge Detection hessian Example"
                     style={{ width: '220px' }}
                   />
-                </Popup>
+                </InfoSign>
                 : &nbsp;&nbsp;
                 <Popup
                   trigger={
@@ -2012,20 +1780,8 @@ const ImageViewForm = (props) => {
             <Form.Field width={3}>
               <label>
                 Swirl
-                <Popup
-                  trigger={
-                    <span style={{ fontSize: '20px', color: 'blue' }}>
-                      <a
-                        className="infohelp"
-                        href="https://scikit-image.org/docs/dev/api/skimage.transform.html#swirl"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        ⓘ
-                      </a>
-                    </span>
-                  }
-                  size="small"
+                <InfoSign
+                  href="https://scikit-image.org/docs/dev/api/skimage.transform.html#swirl"
                   wide="very"
                 >
                   <h4>skimage.transform.swirl</h4>
@@ -2048,7 +1804,7 @@ const ImageViewForm = (props) => {
                     alt="Swirl Example"
                     style={{ width: '220px' }}
                   />
-                </Popup>
+                </InfoSign>
                 :
               </label>
               <Field
@@ -2091,20 +1847,8 @@ const ImageViewForm = (props) => {
             <Form.Field width={3}>
               <label>
                 RAG
-                <Popup
-                  trigger={
-                    <span style={{ fontSize: '20px', color: 'blue' }}>
-                      <a
-                        className="infohelp"
-                        href="https://scikit-image.org/docs/stable/auto_examples/segmentation/plot_rag_mean_color.html"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        ⓘ
-                      </a>
-                    </span>
-                  }
-                  size="small"
+                <InfoSign
+                  href="https://scikit-image.org/docs/stable/auto_examples/segmentation/plot_rag_mean_color.html"
                   wide="very"
                 >
                   <h4>
@@ -2130,7 +1874,7 @@ const ImageViewForm = (props) => {
                     alt="RAG Example"
                     style={{ width: '220px' }}
                   />
-                </Popup>
+                </InfoSign>
                 :
               </label>
               <Field
@@ -2157,20 +1901,8 @@ const ImageViewForm = (props) => {
             <Form.Field width={3}>
               <label>
                 Thresholding
-                <Popup
-                  trigger={
-                    <span style={{ fontSize: '20px', color: 'blue' }}>
-                      <a
-                        className="infohelp"
-                        href="https://scikit-image.org/docs/dev/auto_examples/segmentation/plot_thresholding.html"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        ⓘ
-                      </a>
-                    </span>
-                  }
-                  size="small"
+                <InfoSign
+                  href="https://scikit-image.org/docs/dev/auto_examples/segmentation/plot_thresholding.html"
                   wide="very"
                 >
                   <h4>
@@ -2195,7 +1927,7 @@ const ImageViewForm = (props) => {
                     alt="Thresholding Example"
                     style={{ width: '220px' }}
                   />
-                </Popup>
+                </InfoSign>
                 : &nbsp;&nbsp;
                 <Popup
                   trigger={
@@ -2240,20 +1972,8 @@ const ImageViewForm = (props) => {
             <Form.Field width={3}>
               <label>
                 Chan-Vese Segmentation
-                <Popup
-                  trigger={
-                    <span style={{ fontSize: '20px', color: 'blue' }}>
-                      <a
-                        className="infohelp"
-                        href="https://scikit-image.org/docs/dev/api/skimage.segmentation.html#chan-vese"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        ⓘ
-                      </a>
-                    </span>
-                  }
-                  size="small"
+                <InfoSign
+                  href="https://scikit-image.org/docs/dev/api/skimage.segmentation.html#chan-vese"
                   wide="very"
                 >
                   <h4>skimage.segmentation.chan_vese</h4>
@@ -2268,7 +1988,7 @@ const ImageViewForm = (props) => {
                     alt="Chan-Vese Example"
                     style={{ width: '220px' }}
                   />
-                </Popup>
+                </InfoSign>
                 : &nbsp;&nbsp;
                 <Popup
                   trigger={
@@ -2299,20 +2019,8 @@ const ImageViewForm = (props) => {
             <Form.Field width={3}>
               <label>
                 Switch Color
-                <Popup
-                  trigger={
-                    <span style={{ fontSize: '20px', color: 'blue' }}>
-                      <a
-                        className="infohelp"
-                        href="https://scikit-image.org/docs/stable/user_guide/transforming_image_data.html"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        ⓘ
-                      </a>
-                    </span>
-                  }
-                  size="small"
+                <InfoSign
+                  href="https://scikit-image.org/docs/stable/user_guide/transforming_image_data.html"
                   wide="very"
                 >
                   <h4>skimage.color</h4>
@@ -2339,7 +2047,7 @@ const ImageViewForm = (props) => {
                     alt="Color switch Example"
                     style={{ width: '220px' }}
                   />
-                </Popup>
+                </InfoSign>
                 :
               </label>
               <Field
@@ -2373,15 +2081,7 @@ const ImageViewForm = (props) => {
                   <Form.Field>
                     <label>
                       Extend Range Value
-                      <Popup
-                        trigger={
-                          <span style={{ fontSize: '20px', color: 'blue' }}>
-                            ⓘ
-                          </span>
-                        }
-                        content="If you want to affect nearby colors on the RGB scale (0-255) provide a number of how many colors above and below for each R, G and B. (ex. value = 2, affects max 125 colors)."
-                        size="small"
-                      />
+                      <InfoSign content="If you want to affect nearby colors on the RGB scale (0-255) provide a number of how many colors above and below for each R, G and B. (ex. value = 2, affects max 125 colors)." />
                       :
                     </label>
                     <Field
@@ -2400,20 +2100,8 @@ const ImageViewForm = (props) => {
             <Form.Field width={3}>
               <label>
                 Flip
-                <Popup
-                  trigger={
-                    <span style={{ fontSize: '20px', color: 'blue' }}>
-                      <a
-                        className="infohelp"
-                        href="https://scikit-image.org/docs/stable/user_guide/numpy_images.html"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        ⓘ
-                      </a>
-                    </span>
-                  }
-                  size="small"
+                <InfoSign
+                  href="https://scikit-image.org/docs/stable/user_guide/numpy_images.html"
                   wide="very"
                 >
                   <h4>Flipping</h4>
@@ -2434,7 +2122,7 @@ const ImageViewForm = (props) => {
                     alt="Flip Example"
                     style={{ width: '220px' }}
                   />
-                </Popup>
+                </InfoSign>
                 :
               </label>
               <Field
@@ -2471,20 +2159,8 @@ const ImageViewForm = (props) => {
             <Form.Field width={3}>
               <label>
                 Circle Frame
-                <Popup
-                  trigger={
-                    <span style={{ fontSize: '20px', color: 'blue' }}>
-                      <a
-                        className="infohelp"
-                        href="https://scikit-image.org/docs/stable/auto_examples/numpy_operations/plot_camera_numpy.html#sphx-glr-auto-examples-numpy-operations-plot-camera-numpy-py"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        ⓘ
-                      </a>
-                    </span>
-                  }
-                  size="small"
+                <InfoSign
+                  href="https://scikit-image.org/docs/stable/auto_examples/numpy_operations/plot_camera_numpy.html#sphx-glr-auto-examples-numpy-operations-plot-camera-numpy-py"
                   wide="very"
                 >
                   <h4>Black Frame Mask</h4>
@@ -2512,7 +2188,7 @@ const ImageViewForm = (props) => {
                     alt="Circle Frame Example"
                     style={{ width: '220px' }}
                   />
-                </Popup>
+                </InfoSign>
                 :
               </label>
               <Field
@@ -2637,20 +2313,8 @@ const ImageViewForm = (props) => {
             <Form.Field width={3}>
               <label>
                 Skeletonize
-                <Popup
-                  trigger={
-                    <span style={{ fontSize: '20px', color: 'blue' }}>
-                      <a
-                        className="infohelp"
-                        href="https://scikit-image.org/docs/dev/api/skimage.morphology.html#skeletonize"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        ⓘ
-                      </a>
-                    </span>
-                  }
-                  size="small"
+                <InfoSign
+                  href="https://scikit-image.org/docs/dev/api/skimage.morphology.html#skeletonize"
                   wide="very"
                 >
                   <h4>skimage.morphology.skeletonize</h4>
@@ -2665,7 +2329,7 @@ const ImageViewForm = (props) => {
                     alt="Skeletonize Example"
                     style={{ width: '220px' }}
                   />
-                </Popup>
+                </InfoSign>
                 : &nbsp;&nbsp;
                 <Popup
                   trigger={
@@ -2696,20 +2360,8 @@ const ImageViewForm = (props) => {
             <Form.Field width={3}>
               <label>
                 HOG - Object Detect
-                <Popup
-                  trigger={
-                    <span style={{ fontSize: '20px', color: 'blue' }}>
-                      <a
-                        className="infohelp"
-                        href="https://scikit-image.org/docs/dev/api/skimage.feature.html#hog"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        ⓘ
-                      </a>
-                    </span>
-                  }
-                  size="small"
+                <InfoSign
+                  href="https://scikit-image.org/docs/dev/api/skimage.feature.html#hog"
                   wide="very"
                 >
                   <h4>skimage.feature.hog</h4>
@@ -2724,7 +2376,7 @@ const ImageViewForm = (props) => {
                     alt="Object Detection Example"
                     style={{ width: '220px' }}
                   />
-                </Popup>
+                </InfoSign>
                 : &nbsp;&nbsp;
                 <Popup
                   trigger={
@@ -2755,20 +2407,8 @@ const ImageViewForm = (props) => {
             <Form.Field width={3}>
               <label>
                 Contour Finding
-                <Popup
-                  trigger={
-                    <span style={{ fontSize: '20px', color: 'blue' }}>
-                      <a
-                        className="infohelp"
-                        href="https://scikit-image.org/docs/dev/api/skimage.measure.html#find-contours"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        ⓘ
-                      </a>
-                    </span>
-                  }
-                  size="small"
+                <InfoSign
+                  href="https://scikit-image.org/docs/dev/api/skimage.measure.html#find-contours"
                   wide="very"
                 >
                   <h4>skimage.measure.find_contours</h4>
@@ -2798,7 +2438,7 @@ const ImageViewForm = (props) => {
                     alt="Contour finding Example"
                     style={{ width: '220px' }}
                   />
-                </Popup>
+                </InfoSign>
                 :
               </label>
               <Field
@@ -2845,20 +2485,8 @@ const ImageViewForm = (props) => {
             <Form.Field width={3}>
               <label>
                 Florescent Colors
-                <Popup
-                  trigger={
-                    <span style={{ fontSize: '20px', color: 'blue' }}>
-                      <a
-                        className="infohelp"
-                        href="https://scikit-image.org/docs/dev/api/skimage.exposure.html#rescale-intensity"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        ⓘ
-                      </a>
-                    </span>
-                  }
-                  size="small"
+                <InfoSign
+                  href="https://scikit-image.org/docs/dev/api/skimage.exposure.html#rescale-intensity"
                   wide="very"
                 >
                   <h4>skimage.exposure.rescale_intensity</h4>
@@ -2874,7 +2502,7 @@ const ImageViewForm = (props) => {
                     alt="Florescent Example"
                     style={{ width: '220px' }}
                   />
-                </Popup>
+                </InfoSign>
                 : &nbsp;&nbsp;
                 <Popup
                   trigger={

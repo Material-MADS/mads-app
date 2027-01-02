@@ -23,7 +23,7 @@
 import React, { useState, useEffect } from 'react';
 import { Field, reduxForm } from 'redux-form';
 import { Form, Checkbox } from 'semantic-ui-react';
-import { Popup } from '../ui/Popup';
+import { InfoSign } from '../ui/InfoSign';
 
 import SemanticDropdown from '../FormFields/Dropdown';
 import MultiSelectDropdown from '../FormFields/MultiSelectDropdown';
@@ -279,11 +279,7 @@ const FeatureEngineeringForm = (props) => {
       <Form.Field>
         <label>
           Selected Data Source
-          <Popup
-            trigger={<span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>}
-            content="You can choose to use the Dataset of Data Management or Feature Assignment Component."
-            size="small"
-          />
+          <InfoSign content="You can choose to use the Dataset of Data Management or Feature Assignment Component." />
           :
         </label>
         <Field
@@ -306,13 +302,7 @@ const FeatureEngineeringForm = (props) => {
         <Form.Field>
           <label>
             Feature Assignment Data Source
-            <Popup
-              trigger={
-                <span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>
-              }
-              content="Choose which Feature Assignment Component to use."
-              size="small"
-            />
+            <InfoSign content="Choose which Feature Assignment Component to use." />
             :
           </label>
           {idHaveData.length === 0 ? (
@@ -342,11 +332,7 @@ const FeatureEngineeringForm = (props) => {
       <Form.Field>
         <label>
           Base Descriptor Columns
-          <Popup
-            trigger={<span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>}
-            content="select discriptors to generate First Order Descriptors When Selected Data Source is Data Management, you can choose Base Descriptor Columns from columns of Data Management. When Selected Data Source is Feature Assignment Component, you can choose from Columns of Feature Assignment Component Component."
-            size="small"
-          />
+          <InfoSign content="select discriptors to generate First Order Descriptors When Selected Data Source is Data Management, you can choose Base Descriptor Columns from columns of Data Management. When Selected Data Source is Feature Assignment Component, you can choose from Columns of Feature Assignment Component Component." />
         </label>
         <Field
           name="descriptorColumns"
@@ -367,11 +353,7 @@ const FeatureEngineeringForm = (props) => {
       <Form.Field>
         <label>
           Target Columns
-          <Popup
-            trigger={<span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>}
-            content="select targets for the dataset. When Selected Data Source is Data Management, you can choose Target Columns from columns of Data Management. When Selected Data Source is Feature Assignment Component, you can choose from Target Columns of Feature Assignment Component."
-            size="small"
-          />
+          <InfoSign content="select targets for the dataset. When Selected Data Source is Data Management, you can choose Target Columns from columns of Data Management. When Selected Data Source is Feature Assignment Component, you can choose from Target Columns of Feature Assignment Component." />
         </label>
         <Field
           name="targetColumns"
@@ -393,11 +375,7 @@ const FeatureEngineeringForm = (props) => {
       <Form.Field>
         <label>
           First Order Descriptors
-          <Popup
-            trigger={<span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>}
-            content="select first order descriptor you want to generate"
-            size="small"
-          />
+          <InfoSign content="select first order descriptor you want to generate" />
         </label>
         <Field
           name="firstOrderDescriptors"

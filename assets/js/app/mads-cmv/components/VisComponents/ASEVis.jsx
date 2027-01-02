@@ -17,6 +17,7 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React, { useState, useEffect, useRef } from 'react';
+import { InfoSign } from '../ui/InfoSign';
 import { Popup } from '../ui/Popup';
 import PropTypes from 'prop-types';
 import renderAtoms3D from './componentSupport/renderAtoms3D.js';
@@ -940,13 +941,7 @@ export default function ASE({ data, options, id, actions }) {
               value={element}
               onChange={(e) => setElement(e.target.value)}
             />
-            <Popup
-              trigger={
-                <span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>
-              }
-              content="Enter a chemical symbol."
-              size="small"
-            />
+            <InfoSign content="Enter a chemical symbol." />
           </div>
           <br />
           <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
@@ -995,13 +990,7 @@ export default function ASE({ data, options, id, actions }) {
                 placeholder="traj"
                 onChange={(e) => setFormat(e.target.value)}
               />
-              <Popup
-                trigger={
-                  <span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>
-                }
-                content="Enter the file name and a format: cif, xyz, extxyz, txt, traj, vasp, poscar, pdb, json, xsf or png."
-                size="small"
-              />
+              <InfoSign content="Enter the file name and a format: cif, xyz, extxyz, txt, traj, vasp, poscar, pdb, json, xsf or png." />
             </div>
           </div>
           <br />

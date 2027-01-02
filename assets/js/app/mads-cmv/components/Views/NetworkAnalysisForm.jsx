@@ -21,7 +21,7 @@
 import React, { useState } from 'react';
 import { Field, reduxForm } from 'redux-form';
 import { Form } from 'semantic-ui-react';
-import { Popup } from '../ui/Popup';
+import { InfoSign } from '../ui/InfoSign';
 
 import SemanticDropdown from '../FormFields/Dropdown';
 import SemCheckbox from '../FormFields/Checkbox';
@@ -269,11 +269,7 @@ const NetworkAnalysisForm = (props) => {
       <Form.Field>
         <label>
           Link/Edge Weight Column{' '}
-          <Popup
-            trigger={<span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>}
-            content="Please select numerical data. If no selection is made, all weights are calculated as 1."
-            size="small"
-          />
+          <InfoSign content="Please select numerical data. If no selection is made, all weights are calculated as 1." />
         </label>
         <Field
           name="linkWeightColumn"
@@ -287,11 +283,9 @@ const NetworkAnalysisForm = (props) => {
       <Form.Field>
         <label>
           Centrality{' '}
-          <Popup
-            trigger={<span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>}
+          <InfoSign
             content="You can choose which centrality measure to visualize based on. 
           The higher the centrality, the larger the node and the redder it is."
-            size="small"
           />
         </label>
         <Field
@@ -307,11 +301,7 @@ const NetworkAnalysisForm = (props) => {
       <Form.Field>
         <label>
           Change Colors{' '}
-          <Popup
-            trigger={<span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>}
-            content="Check this box if you want to change color gradation of Nodes or Links"
-            size="small"
-          />
+          <InfoSign content="Check this box if you want to change color gradation of Nodes or Links" />
         </label>
         <Field
           name="colorAssignmentEnabled"
@@ -397,13 +387,9 @@ const NetworkAnalysisForm = (props) => {
         <Form.Field>
           <label>
             Make it a Petri Net{' '}
-            <Popup
-              trigger={
-                <span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>
-              }
+            <InfoSign
               content="Check this box if you want to make it a Petri Net, 
                   When a node “A+B” is inserted in the “source” column, it creates a link that splits the node."
-              size="small"
             />
           </label>
           <Field name="makePetriNet" component={SemCheckbox} toggle />
@@ -411,13 +397,9 @@ const NetworkAnalysisForm = (props) => {
         <Form.Field>
           <label>
             Make it an undirected graph{' '}
-            <Popup
-              trigger={
-                <span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>
-              }
+            <InfoSign
               content="By default, a directed graph is generated. 
               Check this box if you want to make it an undirected graph"
-              size="small"
             />
           </label>
           <Field name="makeUndirectedGraph" component={SemCheckbox} toggle />
@@ -428,12 +410,10 @@ const NetworkAnalysisForm = (props) => {
       <Form.Field>
         <label>
           Marking Node{' '}
-          <Popup
-            trigger={<span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>}
+          <InfoSign
             content='You can mark the nodes you have entered. 
           Enter the name of the desired node with an exact match. 
           The name of node can be found in the "table".'
-            size="small"
           />
         </label>
         <Field
@@ -449,11 +429,9 @@ const NetworkAnalysisForm = (props) => {
       <Form.Field>
         <label>
           Clustering{' '}
-          <Popup
-            trigger={<span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>}
+          <InfoSign
             content="Check this box if you want clustering. In this case, nodes will be color-coded by cluster, 
           not by centrality."
-            size="small"
           />
         </label>
         <Field
@@ -500,11 +478,7 @@ const NetworkAnalysisForm = (props) => {
       <Form.Field>
         <label>
           Change Layout{' '}
-          <Popup
-            trigger={<span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>}
-            content="Check this box if you want to change layout. Default is Force-Directed Layouts applied"
-            size="small"
-          />
+          <InfoSign content="Check this box if you want to change layout. Default is Force-Directed Layouts applied" />
         </label>
         <Field
           name="layoutEnabled"
@@ -537,13 +511,7 @@ const NetworkAnalysisForm = (props) => {
         <Form.Field>
           <label>
             Delete isolated networks?{' '}
-            <Popup
-              trigger={
-                <span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>
-              }
-              content="Check this box if you want to delete networks not connected to the largest network"
-              size="small"
-            />
+            <InfoSign content="Check this box if you want to delete networks not connected to the largest network" />
           </label>
           <Field
             name="deleteIsolatedNetworks"
@@ -557,13 +525,7 @@ const NetworkAnalysisForm = (props) => {
         <Form.Field>
           <label>
             Remain lonely Nodes?{' '}
-            <Popup
-              trigger={
-                <span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>
-              }
-              content="Check this box if you want to remain a single node with no links"
-              size="small"
-            />
+            <InfoSign content="Check this box if you want to remain a single node with no links" />
           </label>
           <Field
             name="remainLonelyNodes"

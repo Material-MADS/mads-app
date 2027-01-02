@@ -30,7 +30,7 @@ import { Field, reduxForm, formValueSelector } from 'redux-form';
 import { useSelector } from 'react-redux';
 
 import { Button, Form, List, ListItem } from 'semantic-ui-react';
-import { Popup } from '../ui/Popup';
+import { InfoSign } from '../ui/InfoSign';
 import {
   Confirm,
   Modal,
@@ -346,13 +346,9 @@ const MLP_Component_Form = forwardRef((props, ref) => {
           <label>
             Metric
             <span style={{ marginLeft: '5px' }}>
-              <Popup
-                trigger={
-                  <span style={{ fontSize: '13px', color: 'blue' }}>ⓘ</span>
-                }
+              <InfoSign
                 content="Select the evaluation plot to display: training progression (Loss/R2) or prediction accuracy (True vs Predict)."
                 position="top left"
-                size="small"
               />
             </span>
           </label>
@@ -372,17 +368,13 @@ const MLP_Component_Form = forwardRef((props, ref) => {
               Split Mode
               {currentSplit && (
                 <span style={{ marginLeft: '5px' }}>
-                  <Popup
-                    trigger={
-                      <span style={{ fontSize: '13px', color: 'blue' }}>ⓘ</span>
-                    }
+                  <InfoSign
                     content={
                       currentSplit != 'Train-Val Split'
                         ? 'Split the data into training, validation, and testing sets.(3 split mode)'
                         : 'Split the data into training and validation sets.(2 split mode)'
                     }
                     position="top left"
-                    size="small"
                   />
                 </span>
               )}
@@ -433,13 +425,9 @@ const MLP_Component_Form = forwardRef((props, ref) => {
             <label>
               Data Preprocessing:
               <span style={{ marginLeft: '5px' }}>
-                <Popup
-                  trigger={
-                    <span style={{ fontSize: '13px', color: 'blue' }}>ⓘ</span>
-                  }
+                <InfoSign
                   content="if Data Preprocessing is enabled, StandardScaler will be applied to standardize the dataset."
                   position="top left"
-                  size="small"
                 />
               </span>
             </label>
@@ -457,15 +445,9 @@ const MLP_Component_Form = forwardRef((props, ref) => {
                 <label>
                   Early Stopping:
                   <span style={{ marginLeft: '5px' }}>
-                    <Popup
-                      trigger={
-                        <span style={{ fontSize: '13px', color: 'blue' }}>
-                          ⓘ
-                        </span>
-                      }
+                    <InfoSign
                       content="If Early stopping is enabled, training will automatically stop when the validation score stops improving."
                       position="top left"
-                      size="small"
                     />
                   </span>
                 </label>
@@ -484,13 +466,9 @@ const MLP_Component_Form = forwardRef((props, ref) => {
               <label>
                 Patience:
                 <span style={{ marginLeft: '5px' }}>
-                  <Popup
-                    trigger={
-                      <span style={{ fontSize: '13px', color: 'blue' }}>ⓘ</span>
-                    }
+                  <InfoSign
                     content="Number of epochs with no improvement after which training will be stopped."
                     position="top left"
-                    size="small"
                   />
                 </span>
               </label>
@@ -543,10 +521,7 @@ const MLP_Component_Form = forwardRef((props, ref) => {
             <label>
               Max iter:
               <span style={{ marginLeft: '5px' }}>
-                <Popup
-                  trigger={
-                    <span style={{ fontSize: '13px', color: 'blue' }}>ⓘ</span>
-                  }
+                <InfoSign
                   content={
                     <List>
                       <ListItem>
@@ -569,7 +544,6 @@ const MLP_Component_Form = forwardRef((props, ref) => {
                   }
 
                   position="top left"
-                  size="small"
                 />
               </span>
             </label>
@@ -605,13 +579,9 @@ const MLP_Component_Form = forwardRef((props, ref) => {
             <label>
               Learning rate init:
               <span style={{ marginLeft: '5px' }}>
-                <Popup
-                  trigger={
-                    <span style={{ fontSize: '13px', color: 'blue' }}>ⓘ</span>
-                  }
+                <InfoSign
                   content="Learning rate init controls the step size at each iteration while moving toward a minimum of a loss function."
                   position="top left"
-                  size="small"
                 />
               </span>
             </label>
@@ -649,14 +619,7 @@ const MLP_Component_Form = forwardRef((props, ref) => {
               <label>
                 Layer {index + 1}
                 <span style={{ marginLeft: '5px' }}>
-                  <Popup
-                    trigger={
-                      <span style={{ fontSize: '13px', color: 'blue' }}>ⓘ</span>
-                    }
-                    content="default: 4"
-                    position="top left"
-                    size="small"
-                  />
+                  <InfoSign content="default: 4" position="top left" />
                 </span>
               </label>
               <Field

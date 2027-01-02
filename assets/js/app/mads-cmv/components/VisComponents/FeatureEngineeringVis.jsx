@@ -29,7 +29,7 @@ import {
   Loader,
   Dimmer,
 } from 'semantic-ui-react';
-import { Popup } from '../ui/Popup';
+import { InfoSign } from '../ui/InfoSign';
 import { Modal, ModalActions, ModalContent, ModalHeader } from '../ui/Modal';
 import PropTypes from 'prop-types';
 
@@ -179,18 +179,7 @@ export default function FeatureEngineering({ data, options, id }) {
           <GridColumn textAlign={'center'} verticalAlign={'middle'}>
             <Header as="h4" style={{ display: 'inline-block' }}>
               Base Descriptors{' '}
-              <Popup
-                trigger={
-                  <span
-                    style={{
-                      fontSize: '20px',
-                      color: 'blue',
-                      display: 'inline',
-                    }}
-                  >
-                    ⓘ
-                  </span>
-                }
+              <InfoSign
                 content='In this csv file, feature columns list is included. Download this csv file if you use "MonteCat" with data source of data management. '
                 size="mini"
               />

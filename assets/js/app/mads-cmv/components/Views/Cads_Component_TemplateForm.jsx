@@ -22,7 +22,7 @@
 import React, { useState } from 'react';
 import { Field, reduxForm } from 'redux-form';
 import { Form } from 'semantic-ui-react';
-import { Popup } from '../ui/Popup';
+import { InfoSign } from '../ui/InfoSign';
 
 import SemanticDropdown from '../FormFields/Dropdown';
 import Input from '../FormFields/Input';
@@ -100,11 +100,7 @@ const Cads_Component_TemplateForm = (props) => {
       <Form.Field>
         <label>
           Whatever
-          <Popup
-            trigger={<span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>}
-            content="Bla bla bla"
-            size="small"
-          />
+          <InfoSign content="Bla bla bla" />
         </label>
         <Field
           name="options.something"

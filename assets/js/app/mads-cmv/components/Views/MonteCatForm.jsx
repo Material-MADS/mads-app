@@ -23,7 +23,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Field, reduxForm } from 'redux-form';
 import { Button, Form, Checkbox } from 'semantic-ui-react';
-import { Popup } from '../ui/Popup';
+import { InfoSign } from '../ui/InfoSign';
 
 import SemanticDropdown from '../FormFields/Dropdown';
 import Input from '../FormFields/Input';
@@ -257,11 +257,7 @@ const MonteCatForm = (props) => {
       <Form.Field>
         <label>
           Selected Data Source
-          <Popup
-            trigger={<span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>}
-            content="You can choose to use the Dataset of Data Management or Feature Engineering Component."
-            size="small"
-          />
+          <InfoSign content="You can choose to use the Dataset of Data Management or Feature Engineering Component." />
           :
         </label>
         <Field
@@ -282,13 +278,7 @@ const MonteCatForm = (props) => {
           <Form.Field width={4}>
             <label>
               Base Descriptors
-              <Popup
-                trigger={
-                  <span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>
-                }
-                content="This file contains a list of the base Descriptor names prior to engineering the different analogues."
-                size="small"
-              />
+              <InfoSign content="This file contains a list of the base Descriptor names prior to engineering the different analogues." />
               :
             </label>
             <Button
@@ -323,13 +313,7 @@ const MonteCatForm = (props) => {
         <Form.Field>
           <label>
             Feature Engineering Data Source
-            <Popup
-              trigger={
-                <span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>
-              }
-              content="Choose which Feature Engineering Component to use."
-              size="small"
-            />
+            <InfoSign content="Choose which Feature Engineering Component to use." />
             :
           </label>
           {idHaveData.length === 0 ? (
@@ -360,13 +344,7 @@ const MonteCatForm = (props) => {
         <Form.Field width={6}>
           <label>
             Macine Learning Model
-            <Popup
-              trigger={
-                <span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>
-              }
-              content="Select machine learning model to run MonteCat"
-              size="small"
-            />
+            <InfoSign content="Select machine learning model to run MonteCat" />
             :
           </label>
           <Field
@@ -384,13 +362,7 @@ const MonteCatForm = (props) => {
         <Form.Field width={12}>
           <label>
             Iterations
-            <Popup
-              trigger={
-                <span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>
-              }
-              content="Enter the number of iterations for the model, limited to 50-100 for RandomForest, 100-1000 for Linear and Support Vector Regression"
-              size="small"
-            />
+            <InfoSign content="Enter the number of iterations for the model, limited to 50-100 for RandomForest, 100-1000 for Linear and Support Vector Regression" />
             :
           </label>
           <Field
@@ -409,11 +381,7 @@ const MonteCatForm = (props) => {
       <Form.Field>
         <label>
           Target Column
-          <Popup
-            trigger={<span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>}
-            content="When Selected Data Source is Data Management, you can choose Target Column from columns of Data Management. When Selected Data Source is Feature Engineering Component, you can choose from Target Columns of Feature Engineering Component."
-            size="small"
-          />
+          <InfoSign content="When Selected Data Source is Data Management, you can choose Target Column from columns of Data Management. When Selected Data Source is Feature Engineering Component, you can choose from Target Columns of Feature Engineering Component." />
           :
         </label>
         <Field
@@ -435,13 +403,7 @@ const MonteCatForm = (props) => {
         <Form.Field>
           <label>
             Temperature
-            <Popup
-              trigger={
-                <span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>
-              }
-              content="Temperature parameter used to tune the Acceptance Probability curve behavior"
-              size="small"
-            />
+            <InfoSign content="Temperature parameter used to tune the Acceptance Probability curve behavior" />
             :
           </label>
           <Field
@@ -453,13 +415,7 @@ const MonteCatForm = (props) => {
         <Form.Field>
           <label>
             Random Seed
-            <Popup
-              trigger={
-                <span style={{ fontSize: '20px', color: 'blue' }}>ⓘ</span>
-              }
-              content="A specific random seed value can be selected by the user if reproducibility is desired. If not, the outcome will be randomized."
-              size="small"
-            />
+            <InfoSign content="A specific random seed value can be selected by the user if reproducibility is desired. If not, the outcome will be randomized." />
             :
           </label>
           <Field name="randomSeed" component={SemCheckbox} toggle />
