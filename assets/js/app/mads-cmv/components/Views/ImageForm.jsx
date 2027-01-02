@@ -20,7 +20,9 @@
 //-------------------------------------------------------------------------------------------------
 import React, { useState } from 'react';
 import { Field, reduxForm } from 'redux-form';
-import { Button, Icon, Label } from 'semantic-ui-react';
+import { Label } from 'semantic-ui-react';
+import { Button } from '../ui/Button';
+import { Icon } from '../ui/Icon';
 import { Form } from '../ui/Form';
 import { InfoSign } from '../ui/InfoSign';
 import { Popup } from '../ui/Popup';

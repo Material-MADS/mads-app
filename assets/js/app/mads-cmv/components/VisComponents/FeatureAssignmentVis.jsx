@@ -19,7 +19,6 @@
 //-------------------------------------------------------------------------------------------------
 import React, { useState, useEffect, useRef } from 'react';
 import {
-  Button,
   Header,
   Grid,
   GridRow,
@@ -29,6 +28,7 @@ import {
   Loader,
   Dimmer,
 } from 'semantic-ui-react';
+import { Button } from '../ui/Button';
 import { Modal, ModalActions, ModalContent, ModalHeader } from '../ui/Modal';
 import PropTypes from 'prop-types';
 import $ from 'jquery';
@@ -197,11 +197,8 @@ const DataItemActions = ({ data, conversionmethod, disabled, name }) => {
   const [open, setOpen] = useState(false);
 
   //Buttun Clicked Funtuion
-  const downloadButtonClick = (e, value) => {
-    const { conversionmethod } = value;
-
+  const downloadButtonClick = () => {
     //generate csv dataset
-    // console.log(value);
     // console.log(data);
     let csv = data.header.join(',') + '\n';
     Object.keys(data.data).forEach((key) => {
@@ -239,13 +236,7 @@ const DataItemActions = ({ data, conversionmethod, disabled, name }) => {
           <Header as="h4">{name}</Header>
         </GridColumn>
         <GridColumn textAlign={'justified'} verticalAlign={'middle'}>
-          <Button
-            disabled={disabled}
-            onClick={(e, value) => {
-              downloadButtonClick(e, value);
-            }}
-            conversionmethod={conversionmethod}
-          >
+          <Button disabled={disabled} onClick={downloadButtonClick}>
             Download
           </Button>
         </GridColumn>

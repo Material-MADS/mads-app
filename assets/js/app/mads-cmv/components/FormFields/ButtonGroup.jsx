@@ -22,7 +22,7 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React, { useState } from 'react';
-import { Button, ButtonGroup } from 'semantic-ui-react';
+import { Button, ButtonGroup } from '../ui/Button';
 import { Form } from '../ui/Form';
 
 //-------------------------------------------------------------------------------------------------

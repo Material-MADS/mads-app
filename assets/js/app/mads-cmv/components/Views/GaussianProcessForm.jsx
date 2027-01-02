@@ -20,7 +20,8 @@
 //-------------------------------------------------------------------------------------------------
 import React, { useState } from 'react';
 import { Field, reduxForm, FieldArray } from 'redux-form';
-import { Button, Grid } from 'semantic-ui-react';
+import { Grid } from 'semantic-ui-react';
+import { Button } from '../ui/Button';
 import { Form } from '../ui/Form';
 import { InfoSign } from '../ui/InfoSign';
 
@@ -292,7 +293,7 @@ const GaussianProcessForm = (props) => {
     updatedFeatureName[index] = value;
     setFeatureName(updatedFeatureName);
   };
-  const onGetServerInfoClick = async (e, value) => {
+  const onGetServerInfoClick = async () => {
     setServerInfo(
       'Score: Stand by, being calculated (might take some time) ...'
     );
@@ -303,7 +304,7 @@ const GaussianProcessForm = (props) => {
       targetColumn: targetName,
       kernel: kernelType,
     };
-    const df = new DataFrame(value.value.main.data);
+    const df = new DataFrame(dataset.main.data);
     const tc = df.get(targetName);
     data[targetName] = tc.values.toArray();
 
@@ -399,7 +400,6 @@ const GaussianProcessForm = (props) => {
         <Button
           color="blue"
           onClick={onGetServerInfoClick}
-          value={dataset}
           disabled={!(featureName.length && targetName && kernelType)}
         >
           Get Score

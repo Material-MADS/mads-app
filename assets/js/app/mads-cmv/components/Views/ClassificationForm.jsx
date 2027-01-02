@@ -25,7 +25,7 @@
 //-------------------------------------------------------------------------------------------------
 import React, { useState, useRef } from 'react';
 import { Field, reduxForm } from 'redux-form';
-import { Button } from 'semantic-ui-react';
+import { Button } from '../ui/Button';
 import { Form } from '../ui/Form';
 import {
   Confirm,

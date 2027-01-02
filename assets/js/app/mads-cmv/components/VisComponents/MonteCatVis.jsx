@@ -22,7 +22,6 @@ import PropTypes from 'prop-types';
 
 import $ from 'jquery';
 import {
-  Button,
   Header,
   Grid,
   GridRow,
@@ -30,6 +29,7 @@ import {
   GridColumn,
   Image,
 } from 'semantic-ui-react';
+import { Button } from '../ui/Button';
 import { Modal, ModalActions, ModalContent, ModalHeader } from '../ui/Modal';
 
 import csvinput from './images/monteCat/csvinput.png';
@@ -177,9 +177,7 @@ const DataItemActions = ({ data, content, disabled, filename }) => {
   const [open, setOpen] = useState(false);
 
   //Buttun Clicked Funtuion
-  const downloadButtonClick = (e, value) => {
-    const { filename } = value;
-
+  const downloadButtonClick = () => {
     //generate csv dataset
     let csv = data.header.join(',') + '\n';
     Object.keys(data.data).forEach((key) => {
@@ -208,13 +206,7 @@ const DataItemActions = ({ data, content, disabled, filename }) => {
           <Header as="h4">{content}</Header>
         </GridColumn>
         <GridColumn textAlign={'justified'} verticalAlign={'middle'}>
-          <Button
-            disabled={disabled}
-            onClick={(e, value) => {
-              downloadButtonClick(e, value);
-            }}
-            filename={filename}
-          >
+          <Button disabled={disabled} onClick={downloadButtonClick}>
             Download
           </Button>
         </GridColumn>

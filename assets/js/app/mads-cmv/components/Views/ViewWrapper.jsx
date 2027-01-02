@@ -19,7 +19,9 @@
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Button, Header, Icon, Message } from 'semantic-ui-react';
+import { Header, Message } from 'semantic-ui-react';
+import { Button } from '../ui/Button';
+import { Icon } from '../ui/Icon';
 import { Popup } from '../ui/Popup';
 import {
   Modal,

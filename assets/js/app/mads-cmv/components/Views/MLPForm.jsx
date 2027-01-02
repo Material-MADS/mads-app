@@ -29,7 +29,8 @@ import React, {
 import { Field, reduxForm, formValueSelector } from 'redux-form';
 import { useSelector } from 'react-redux';
 
-import { Button, List, ListItem } from 'semantic-ui-react';
+import { List, ListItem } from 'semantic-ui-react';
+import { Button } from '../ui/Button';
 import { Form } from '../ui/Form';
 import { InfoSign } from '../ui/InfoSign';
 import {
