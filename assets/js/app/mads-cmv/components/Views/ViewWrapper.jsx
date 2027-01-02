@@ -19,7 +19,6 @@
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Header, Message } from 'semantic-ui-react';
 import { Button } from '../ui/Button';
 import { Icon } from '../ui/Icon';
 import { Popup } from '../ui/Popup';
@@ -175,7 +174,9 @@ export default function withCommandInterface(
         return (
           <div>
             <ModalDescription>
-              <Header>Under the Supervision and Guiding Hand of</Header>
+              <div className="ui header">
+                Under the Supervision and Guiding Hand of
+              </div>
               <p
                 style={{
                   marginLeft: '10px',
@@ -206,7 +207,9 @@ export default function withCommandInterface(
         return (
           <div>
             <ModalDescription>
-              <Header>Under the Supervision and Guiding Hand of</Header>
+              <div className="ui header">
+                Under the Supervision and Guiding Hand of
+              </div>
               <ul>
                 {superInfo.map((si, index) => {
                   return (
@@ -311,26 +314,26 @@ export default function withCommandInterface(
           <ModalHeader>About {compName}</ModalHeader>
           <ModalContent>
             <ModalDescription>
-              <Header>Description</Header>
+              <div className="ui header">Description</div>
               <p style={{ marginLeft: '10px' }}>{theDescription}</p>
             </ModalDescription>
             <hr />
             <br />
             <ModalDescription>
-              <Header>Component Manual</Header>
+              <div className="ui header">Component Manual</div>
               <TheManual />
             </ModalDescription>
             <hr />
             <br />
             <ModalDescription>
-              <Header>This Component was Developed by</Header>
+              <div className="ui header">This Component was Developed by</div>
               <TheDeveloper />
             </ModalDescription>
             <hr />
             <br />
             <TheSupervisors />
             <ModalDescription>
-              <Header>Related Academic Papers</Header>
+              <div className="ui header">Related Academic Papers</div>
               <TheAcademicInfo />
             </ModalDescription>
           </ModalContent>
@@ -875,11 +878,11 @@ export default function withCommandInterface(
             <ModalContent>
               {/* The form clears what was selected, without telling why */}
               {missingColumns.length > 0 && (
-                <Message warning>
+                <div className="ui warning message">
                   The data source has no column {quote(missingColumns)}. Select
                   other columns, or press Cancel to keep the settings for the
                   data source that the view was made with.
-                </Message>
+                </div>
               )}
               <SettingForm
                 dataset={dataset}

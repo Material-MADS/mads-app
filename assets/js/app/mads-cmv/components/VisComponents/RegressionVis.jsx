@@ -22,7 +22,6 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React, { Component } from 'react';
-import { Card } from 'semantic-ui-react';
 import PropTypes from 'prop-types';
 
 import { DataFrame } from 'pandas-js';
@@ -348,15 +347,15 @@ export default class RegressionVis extends Component {
       <div style={{ display: 'flex' }}>
         <div ref={this.rootNode} />
         <div style={{ marginLeft: '10px', marginRight: '10px' }}>
-          <Card>
-            <Card.Content>
+          <div className="ui card">
+            <div className="content">
               <h3>CV scores:</h3>
               <ul>
                 <li>mean r2: {this.state.scores.meanR2}</li>
                 <li>mean MAE: {this.state.scores.meanMAE}</li>
               </ul>
-            </Card.Content>
-          </Card>
+            </div>
+          </div>
         </div>
       </div>
     );

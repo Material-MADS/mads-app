@@ -22,7 +22,6 @@
 import React, { useState, useEffect, useRef, memo } from 'react';
 import PropTypes from 'prop-types';
 
-import { Card } from 'semantic-ui-react';
 import * as Bokeh from '@bokeh/bokehjs';
 import deepEqual from 'deep-equal';
 
@@ -450,8 +449,8 @@ function MLP_Component(props) {
 
       {cardCondition() && (
         <div style={{ marginLeft: '10px', marginRight: '10px' }}>
-          <Card>
-            <Card.Content>
+          <div className="ui card">
+            <div className="content">
               {!isPlot && <hr />}
               <ul>
                 {/* <li>Best Epoch: {internalData.best_epoch}</li> */}
@@ -504,8 +503,8 @@ function MLP_Component(props) {
                 </ul>
               )}
               {score != {} && score != undefined && <hr />}
-            </Card.Content>
-          </Card>
+            </div>
+          </div>
         </div>
       )}
     </div>

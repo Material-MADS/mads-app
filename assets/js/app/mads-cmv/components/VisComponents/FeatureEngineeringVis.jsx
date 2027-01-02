@@ -18,16 +18,7 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React, { useState, useEffect, useRef } from 'react';
-import {
-  Header,
-  Grid,
-  GridRow,
-  Table,
-  GridColumn,
-  Image,
-  Loader,
-  Dimmer,
-} from 'semantic-ui-react';
+import { Loading } from '../ui/Loading';
 import { Button } from '../ui/Button';
 import { InfoSign } from '../ui/InfoSign';
 import { Modal, ModalActions, ModalContent, ModalHeader } from '../ui/Modal';
@@ -132,23 +123,23 @@ export default function FeatureEngineering({ data, options, id }) {
         boxSizing: 'border-box',
       }}
     >
-      <Header
-        as="h2"
+      <h2
+        className="ui header"
         style={{ margin: '15px auto 30px auto', textAlign: 'center' }}
       >
         Feature Engineering( id: {id})
-      </Header>
-      <Grid centered>
-        <GridRow columns={3} centered>
-          <GridColumn textAlign={'center'} verticalAlign={'middle'}>
-            <Header as="h4">Result Data</Header>
-          </GridColumn>
-          <GridColumn textAlign={'justified'} verticalAlign={'middle'}>
+      </h2>
+      <div className="ui centered grid">
+        <div className="centered three column row">
+          <div className="center aligned middle aligned column">
+            <h4 className="ui header">Result Data</h4>
+          </div>
+          <div className="justified middle aligned column">
             <Button disabled={disabled} onClick={downloadButtonClick}>
               Download
             </Button>
-          </GridColumn>
-          <GridColumn textAlign={'justified'} verticalAlign={'middle'}>
+          </div>
+          <div className="justified middle aligned column">
             <Button disabled={disabled} onClick={() => setOpen(true)}>
               View
             </Button>
@@ -167,26 +158,26 @@ export default function FeatureEngineering({ data, options, id }) {
                 </Button>
               </ModalActions>
             </Modal>
-          </GridColumn>
-        </GridRow>
-        <GridRow columns={2} centered>
-          <GridColumn textAlign={'center'} verticalAlign={'middle'}>
-            <Header as="h4" style={{ display: 'inline-block' }}>
+          </div>
+        </div>
+        <div className="centered two column row">
+          <div className="center aligned middle aligned column">
+            <h4 className="ui header" style={{ display: 'inline-block' }}>
               Base Descriptors{' '}
               <InfoSign
                 content='In this csv file, feature columns list is included. Download this csv file if you use "MonteCat" with data source of data management. '
                 size="mini"
               />
-            </Header>
-          </GridColumn>
-          <GridColumn textAlign={'justified'} verticalAlign={'middle'}>
+            </h4>
+          </div>
+          <div className="justified middle aligned column">
             <Button disabled={disabled} onClick={baseDesctriptorsButtonClick}>
               Download
             </Button>
-          </GridColumn>
-          <GridColumn />
-        </GridRow>
-      </Grid>
+          </div>
+          <div className="column" />
+        </div>
+      </div>
       <div>Feature Engineering id : {id}</div>
       <CSVFileModal
         image={csvinput}
@@ -231,7 +222,9 @@ const CSVFileModal = ({ image, title, attr }) => {
           image
           style={{ display: 'flex', justifyContent: 'center' }}
         >
-          <Image size="huge" src={image} wrapped />
+          <div className="ui huge image">
+            <img src={image} />
+          </div>
         </ModalContent>
         <ModalActions>
           <Button negative onClick={() => setOpen(false)}>
@@ -263,30 +256,28 @@ const ViewTable = ({ dataset }) => {
   return (
     <div>
       {isLoading ? (
-        <Dimmer active>
-          <Loader indeterminate>Preparing Table</Loader>
-        </Dimmer>
+        <Loading>Preparing Table</Loading>
       ) : (
-        <Table celled compact>
-          <Table.Header>
-            <Table.Row>
-              <Table.HeaderCell>#</Table.HeaderCell>
+        <table className="ui celled compact table">
+          <thead>
+            <tr>
+              <th>#</th>
               {header.map((cell, index) => (
-                <Table.HeaderCell key={index}>{cell}</Table.HeaderCell>
+                <th key={index}>{cell}</th>
               ))}
-            </Table.Row>
-          </Table.Header>
-          <Table.Body>
+            </tr>
+          </thead>
+          <tbody>
             {Object.keys(data).map((key) => (
-              <Table.Row key={key}>
-                <Table.Cell>{key}</Table.Cell>
+              <tr key={key}>
+                <td>{key}</td>
                 {data[key].map((cell, cellIndex) => (
-                  <Table.Cell key={cellIndex}>{cell}</Table.Cell>
+                  <td key={cellIndex}>{cell}</td>
                 ))}
-              </Table.Row>
+              </tr>
             ))}
-          </Table.Body>
-        </Table>
+          </tbody>
+        </table>
       )}
     </div>
   );

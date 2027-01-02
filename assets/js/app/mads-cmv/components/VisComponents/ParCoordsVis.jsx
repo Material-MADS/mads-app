@@ -21,7 +21,6 @@
 //-------------------------------------------------------------------------------------------------
 import React, { useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
-import { Header } from 'semantic-ui-react';
 
 import deepEqual from 'deep-equal';
 import 'parcoord-es/dist/parcoords.css';
@@ -287,9 +286,9 @@ export default function ParCoordsPlot({
   // Add the VizComp to the DOM
   return (
     <div style={style}>
-      <Header size="tiny" style={headerStyle}>
+      <div className="ui tiny header" style={headerStyle}>
         Parallel Coordinates
-      </Header>
+      </div>
       <div ref={rootNode} style={chartRoot} className="parcoords" />
     </div>
   );

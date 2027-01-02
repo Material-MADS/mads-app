@@ -29,7 +29,6 @@ import React, {
 import { Field, reduxForm, formValueSelector } from 'redux-form';
 import { useSelector } from 'react-redux';
 
-import { List, ListItem } from 'semantic-ui-react';
 import { Button } from '../ui/Button';
 import { Form } from '../ui/Form';
 import { InfoSign } from '../ui/InfoSign';
@@ -518,24 +517,24 @@ const MLP_Component_Form = forwardRef((props, ref) => {
               <span style={{ marginLeft: '5px' }}>
                 <InfoSign
                   content={
-                    <List>
-                      <ListItem>
+                    <div role="list" className="ui list">
+                      <div role="listitem" className="item">
                         Max iter is the Maximum number of iterations over the
                         training data.
-                      </ListItem>
+                      </div>
                       {!earlyStoppingValue && (
-                        <ListItem>
+                        <div role="listitem" className="item">
                           Early stopping disabled: Max iter is the same as the
                           number of epochs.
-                        </ListItem>
+                        </div>
                       )}
                       {earlyStoppingValue && (
-                        <ListItem>
+                        <div role="listitem" className="item">
                           Early stopping enabled: Max iter is the same as the
                           maximum number of epochs.
-                        </ListItem>
+                        </div>
                       )}
-                    </List>
+                    </div>
                   }
 
                   position="top left"

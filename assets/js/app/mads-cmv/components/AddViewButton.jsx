@@ -21,7 +21,7 @@
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Dropdown, Header } from 'semantic-ui-react';
+import { Dropdown } from 'semantic-ui-react';
 import { Button } from './ui/Button';
 import { Icon } from './ui/Icon';
 import { Modal, ModalActions, ModalContent } from './ui/Modal';
@@ -154,7 +154,7 @@ class AddViewButton extends React.Component {
         </Button>
         {/* Without onClose, as Escape in its list would close the dialog too */}
         <Modal open={open}>
-          <Header content="Select View" />
+          <div className="ui header">Select View</div>
           <ModalContent>
             <Dropdown
               onKeyDown={(e) => {

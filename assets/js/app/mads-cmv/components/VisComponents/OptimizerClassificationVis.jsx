@@ -21,7 +21,6 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React, { Component } from 'react';
-import { Card } from 'semantic-ui-react';
 import PropTypes from 'prop-types';
 
 import { DataFrame } from 'pandas-js';
@@ -388,8 +387,8 @@ export default class OptimizerClassificationVis extends Component {
       <div style={{ display: 'flex' }}>
         <div ref={this.rootNode} />
         <div style={{ marginLeft: '10px', marginRight: '10px' }}>
-          <Card>
-            <Card.Content>
+          <div className="ui card">
+            <div className="content">
               {Object.keys(this.state.scores).length === 0 ? (
                 <p>Optimization not yet performed.</p>
               ) : (
@@ -414,8 +413,8 @@ export default class OptimizerClassificationVis extends Component {
                   </ul>
                 </>
               )}
-            </Card.Content>
-          </Card>
+            </div>
+          </div>
         </div>
       </div>
     );
