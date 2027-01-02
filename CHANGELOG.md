@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.3.2](https://github.com/Material-MADS/mads-app/compare/v2.3.1...v2.3.2) (2027-01-02)
+
+
+### Bug fixes
+
+* keep a row for each line in the CSV file of a prediction ([#282](https://github.com/Material-MADS/mads-app/issues/282)) ([4f89f4c](https://github.com/Material-MADS/mads-app/commit/4f89f4c1104c3158fae9f6c66d1d84e5a3b89397))
+* show a chart empty while any of its columns is missing ([#285](https://github.com/Material-MADS/mads-app/issues/285)) ([6bd54e8](https://github.com/Material-MADS/mads-app/commit/6bd54e88527ec85016a4c1ca1a2395de9e4b3578))
+* tell in the settings which columns the data source lacks ([#284](https://github.com/Material-MADS/mads-app/issues/284)) ([a4f2e2e](https://github.com/Material-MADS/mads-app/commit/a4f2e2e7ab15479267162856ca6c11d45a3fe08f))
+
 ## [2.3.1](https://github.com/Material-MADS/mads-app/compare/v2.3.0...v2.3.1) (2027-01-01)
 
 
