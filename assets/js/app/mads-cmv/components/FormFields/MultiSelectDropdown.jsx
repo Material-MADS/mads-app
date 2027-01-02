@@ -19,7 +19,9 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
-import { Form, Dropdown } from 'semantic-ui-react';
+import { Form } from 'semantic-ui-react';
+
+import Dropdown from '../ui/Dropdown';
 
 //-------------------------------------------------------------------------------------------------
 
@@ -36,15 +38,15 @@ const MultiSelectDropdown = ({
 }) => (
   <Form.Field>
     <Dropdown
+      {...props}
+      name={input.name}
+      value={input.value || []}
+      onChange={input.onChange}
+      onFocus={input.onFocus}
+      onBlur={() => input.onBlur()}
       fluid
       multiple
-      selection
-      {...input}
-      {...props}
-      onBlur={() => input.onBlur()}
-      value={input.value || []}
-      onChange={(param, data) => input.onChange(data.value)}
-      error={true && error && warning}
+      error={Boolean(error && warning)}
       label={label}
       placeholder={placeholder}
     />

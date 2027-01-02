@@ -19,7 +19,9 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
-import { Form, Dropdown } from 'semantic-ui-react';
+import { Form } from 'semantic-ui-react';
+
+import Dropdown from '../ui/Dropdown';
 
 //-------------------------------------------------------------------------------------------------
 
@@ -39,15 +41,15 @@ const SemanticDropdown = ({
   return (
     <Form.Field>
       <Dropdown
-        style={styleMaker(input.value)}
-        fluid
-        selection
-        {...input}
         {...props}
-        onBlur={() => input.onBlur()}
+        name={input.name}
         value={input.value}
-        onChange={(param, data) => input.onChange(data.value)}
-        error={true && error && warning}
+        onChange={input.onChange}
+        onFocus={input.onFocus}
+        onBlur={() => input.onBlur()}
+        fluid
+        style={styleMaker(input.value)}
+        error={Boolean(error && warning)}
         label={label}
         placeholder={placeholder}
       />
