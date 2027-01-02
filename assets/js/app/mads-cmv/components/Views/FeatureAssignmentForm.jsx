@@ -22,7 +22,7 @@
 //-------------------------------------------------------------------------------------------------
 import React, { useState } from 'react';
 import { Field, reduxForm } from 'redux-form';
-import { Form } from 'semantic-ui-react';
+import { Form } from '../ui/Form';
 import { InfoSign } from '../ui/InfoSign';
 
 import SemanticDropdown from '../FormFields/Dropdown';

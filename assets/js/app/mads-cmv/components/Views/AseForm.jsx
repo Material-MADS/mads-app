@@ -20,7 +20,7 @@
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
 import { Field, reduxForm } from 'redux-form';
-import { Form } from 'semantic-ui-react';
+import { Form } from '../ui/Form';
 import { InfoSign } from '../ui/InfoSign';
 
 import DropzoneField from '../FormFields/DropzoneField';

@@ -20,7 +20,8 @@
 //-------------------------------------------------------------------------------------------------
 import React, { useState, useRef } from 'react';
 import { Field, reduxForm } from 'redux-form';
-import { Button, Form } from 'semantic-ui-react';
+import { Button } from 'semantic-ui-react';
+import { Form } from '../ui/Form';
 import {
   Confirm,
   Modal,
@@ -155,7 +156,6 @@ const OptimizerForm = (props) => {
   // input managers
   const [saveDialogOpen, setSaveDialogOpen] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
-  const formElement = useRef(null);
   const saveForm = useRef(null);
 
   const showSaveDialog = () => {
@@ -251,7 +251,7 @@ const OptimizerForm = (props) => {
   // The form itself, as being displayed in the DOM
   return (
     <>
-      <Form onSubmit={handleSubmit} ref={formElement}>
+      <Form onSubmit={handleSubmit}>
         <h4>Descriptors</h4>
         <Form.Field>
           <label>SMILES column(s)</label>

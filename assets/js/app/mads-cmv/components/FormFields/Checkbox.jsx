@@ -19,7 +19,8 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
-import { Form, Checkbox } from 'semantic-ui-react';
+import { Checkbox } from 'semantic-ui-react';
+import { Form } from '../ui/Form';
 
 //-------------------------------------------------------------------------------------------------
 

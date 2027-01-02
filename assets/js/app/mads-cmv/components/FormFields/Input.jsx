@@ -19,7 +19,8 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
-import { Form, Input } from 'semantic-ui-react';
+import { Input } from 'semantic-ui-react';
+import { Form } from '../ui/Form';
 
 //-------------------------------------------------------------------------------------------------
 

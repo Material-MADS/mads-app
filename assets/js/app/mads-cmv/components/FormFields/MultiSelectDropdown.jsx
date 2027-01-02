@@ -19,7 +19,7 @@
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
-import { Form } from 'semantic-ui-react';
+import { Form } from '../ui/Form';
 
 import Dropdown from '../ui/Dropdown';
 
