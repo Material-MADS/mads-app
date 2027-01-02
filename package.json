@@ -22,6 +22,7 @@
     "3dmol": "3.0.0",
     "@babel/runtime": "^7.26.10",
     "@bokeh/bokehjs": "^2.3.2",
+    "@floating-ui/react-dom": "2.1.10",
     "@tensorflow/tfjs": "^4.14.0",
     "axios": "^0.36.0",
     "chroma-js": "^2.1.2",

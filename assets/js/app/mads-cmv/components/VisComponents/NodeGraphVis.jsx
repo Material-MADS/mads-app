@@ -19,7 +19,7 @@
 //-------------------------------------------------------------------------------------------------
 import React, { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { Popup } from 'semantic-ui-react';
+import { InfoBox } from '../ui/Popup';
 
 import Viva from 'vivagraphjs';
 import ngraphPath from 'ngraph.path';
@@ -766,25 +766,11 @@ export default function NodeGraph({
     src: isSelectedImg,
   });
 
-  const PopupNodeInfo = () => (
-    <Popup
-      id={'infoPopup'}
-      context={rootNode}
-      position={'top left'}
-      offset={nodeInfoOffset}
-      open={nodeInfoOpen}
-      style={{ zIndex: '100' }}
-    >
-      <div>{nodeInfoContent}</div>
-    </Popup>
-  );
-
-  const nodeInfoOffset = ({ placement, popper }) => {
-    return [
-      internalOptions.extent.width - popper.width - 10,
-      -popper.height - 10,
-    ];
-  };
+  // In the upper right corner of the graph
+  const nodeInfoOffset = (box) => [
+    internalOptions.extent.width - box.width - 10,
+    -box.height - 10,
+  ];
 
   const handleMouseEnter = (node) => {
     const neighbours = node.links
@@ -1445,7 +1431,15 @@ export default function NodeGraph({
   // Add the VizComp to the DOM
   return (
     <div>
-      <PopupNodeInfo />
+      <InfoBox
+        id="infoPopup"
+        anchor={rootNode}
+        offset={nodeInfoOffset}
+        open={nodeInfoOpen}
+        style={{ zIndex: '100' }}
+      >
+        <div>{nodeInfoContent}</div>
+      </InfoBox>
       <div ref={rootNode} />
     </div>
   );

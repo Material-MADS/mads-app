@@ -22,7 +22,8 @@
 //-------------------------------------------------------------------------------------------------
 import React, { useState, useEffect } from 'react';
 import { Field, reduxForm } from 'redux-form';
-import { Form, Popup, Checkbox } from 'semantic-ui-react';
+import { Form, Checkbox } from 'semantic-ui-react';
+import { Popup } from '../ui/Popup';
 
 import SemanticDropdown from '../FormFields/Dropdown';
 import MultiSelectDropdown from '../FormFields/MultiSelectDropdown';

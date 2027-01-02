@@ -20,7 +20,8 @@
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
 import { Field, reduxForm } from 'redux-form';
-import { Form, Popup } from 'semantic-ui-react';
+import { Form } from 'semantic-ui-react';
+import { Popup } from '../ui/Popup';
 
 import DropzoneField from '../FormFields/DropzoneField';
 

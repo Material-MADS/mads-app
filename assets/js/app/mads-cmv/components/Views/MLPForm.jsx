@@ -29,7 +29,8 @@ import React, {
 import { Field, reduxForm, formValueSelector } from 'redux-form';
 import { useSelector } from 'react-redux';
 
-import { Button, Form, Popup, List, ListItem } from 'semantic-ui-react';
+import { Button, Form, List, ListItem } from 'semantic-ui-react';
+import { Popup } from '../ui/Popup';
 import {
   Confirm,
   Modal,
