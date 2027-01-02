@@ -1,14 +1,13 @@
 import React from 'react';
 import { cleanup, render, screen } from '@testing-library/react';
-import { Dimmer, Loader } from 'semantic-ui-react';
 import { afterEach, expect, it } from 'vitest';
 import { Loading, PageLoading } from './Loading';
 import { Modal } from './Modal';
 
 afterEach(cleanup);
 
-// The elements around the text and their classes. The old ones had two more for
-// an animation that was never used.
+// The elements around the text and their classes, without two for an animation
+// that is not used.
 const around = (text) => {
   const found = [];
   let node = screen.getByText(text);
@@ -22,32 +21,17 @@ const around = (text) => {
   return [...found, classes.sort(), node.parentNode === document.body];
 };
 
+// The snapshots are what semantic-ui-react 2.1.5 made, so that the stylesheet of
+// Semantic UI fits.
 it('covers what is around it', () => {
-  render(
-    <>
-      <Dimmer active>
-        <Loader indeterminate>old</Loader>
-      </Dimmer>
-      <Loading>new</Loading>
-    </>
-  );
-  expect(around('new')).toEqual(around('old'));
+  render(<Loading>text</Loading>);
+  expect(around('text')).toMatchSnapshot();
 });
 
 it('covers the page, which does not scroll meanwhile', () => {
-  const old = render(
-    <Dimmer active page>
-      <Loader size="huge">old</Loader>
-    </Dimmer>
-  );
-  const expected = [around('old'), document.body.className.split(' ').sort()];
-  old.unmount();
-  expect(document.body.className).toBe('');
-
-  const view = render(<PageLoading>new</PageLoading>);
-  expect([around('new'), document.body.className.split(' ').sort()]).toEqual(
-    expected
-  );
+  const view = render(<PageLoading>text</PageLoading>);
+  expect(around('text')).toMatchSnapshot();
+  expect(document.body.className.split(' ').sort()).toMatchSnapshot();
   view.unmount();
   expect(document.body.className).toBe('');
 });

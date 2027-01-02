@@ -44,10 +44,18 @@ const defaultOptions = {
 
 //-------------------------------------------------------------------------------------------------
 
+// Outside of the component: a new object each time would run its effects again.
+const noData = {};
+
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component Creation Method
 //-------------------------------------------------------------------------------------------------
-export default function ASE({ data, options, id, actions }) {
+export default function ASE({
+  data = noData,
+  options = defaultOptions,
+  id,
+  actions,
+}) {
   // Initiation of the VizComp
   const rootNode = useRef(null);
   const uid = 'id' + id;
@@ -1120,15 +1128,5 @@ ASE.propTypes = {
       height: PropTypes.number,
     }),
   }),
-};
-//-------------------------------------------------------------------------------------------------
-
-//-------------------------------------------------------------------------------------------------
-// This Visualization Component's default initial start Property Values
-//-------------------------------------------------------------------------------------------------
-ASE.defaultProps = {
-  data: {},
-  options: defaultOptions,
-  colorTags: [],
 };
 //-------------------------------------------------------------------------------------------------

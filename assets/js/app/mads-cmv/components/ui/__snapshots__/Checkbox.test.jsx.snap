@@ -1,0 +1,194 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`makes the elements that the stylesheet expects: a switch 1`] = `
+[
+  [
+    "DIV",
+    [
+      "checkbox",
+      "fitted",
+      "toggle",
+      "ui",
+    ],
+    null,
+    null,
+    undefined,
+    -1,
+    false,
+  ],
+  [
+    "INPUT",
+    [
+      "hidden",
+    ],
+    "checkbox",
+    null,
+    false,
+    0,
+    false,
+  ],
+  [
+    "LABEL",
+    [],
+    null,
+    null,
+    undefined,
+    -1,
+    "",
+  ],
+]
+`;
+
+exports[`makes the elements that the stylesheet expects: a switch that is on 1`] = `
+[
+  [
+    "DIV",
+    [
+      "checkbox",
+      "checked",
+      "fitted",
+      "toggle",
+      "ui",
+    ],
+    null,
+    null,
+    undefined,
+    -1,
+    false,
+  ],
+  [
+    "INPUT",
+    [
+      "hidden",
+    ],
+    "checkbox",
+    null,
+    true,
+    0,
+    false,
+  ],
+  [
+    "LABEL",
+    [],
+    null,
+    null,
+    undefined,
+    -1,
+    "",
+  ],
+]
+`;
+
+exports[`makes the elements that the stylesheet expects: off 1`] = `
+[
+  [
+    "DIV",
+    [
+      "checkbox",
+      "fitted",
+      "ui",
+    ],
+    null,
+    null,
+    undefined,
+    -1,
+    false,
+  ],
+  [
+    "INPUT",
+    [
+      "hidden",
+    ],
+    "checkbox",
+    null,
+    false,
+    0,
+    false,
+  ],
+  [
+    "LABEL",
+    [],
+    null,
+    null,
+    undefined,
+    -1,
+    "",
+  ],
+]
+`;
+
+exports[`makes the elements that the stylesheet expects: on 1`] = `
+[
+  [
+    "DIV",
+    [
+      "checkbox",
+      "checked",
+      "fitted",
+      "ui",
+    ],
+    null,
+    null,
+    undefined,
+    -1,
+    false,
+  ],
+  [
+    "INPUT",
+    [
+      "hidden",
+    ],
+    "checkbox",
+    null,
+    true,
+    0,
+    false,
+  ],
+  [
+    "LABEL",
+    [],
+    null,
+    null,
+    undefined,
+    -1,
+    "",
+  ],
+]
+`;
+
+exports[`makes the elements that the stylesheet expects: with a label 1`] = `
+[
+  [
+    "DIV",
+    [
+      "checkbox",
+      "ui",
+    ],
+    null,
+    null,
+    undefined,
+    -1,
+    false,
+  ],
+  [
+    "INPUT",
+    [
+      "hidden",
+    ],
+    "checkbox",
+    "a",
+    false,
+    0,
+    false,
+  ],
+  [
+    "LABEL",
+    [],
+    null,
+    null,
+    undefined,
+    -1,
+    "Use data",
+  ],
+]
+`;

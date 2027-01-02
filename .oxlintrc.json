@@ -17,6 +17,7 @@
     // Such a name throws only when its line runs, so nobody notices.
     "no-undef": "error",
     "mads/no-unused-imports": "error",
+    "mads/no-function-default-props": "error",
     // Development and build tools must not end up in the app bundle.
     "no-restricted-imports": [
       "error",
@@ -84,6 +85,7 @@
     "react/jsx-no-target-blank": "error",
     "react/jsx-no-undef": "error",
     "react/no-children-prop": "error",
+    "react/no-object-type-as-default-prop": "error",
     "react/no-danger-with-children": "error",
     "react/no-direct-mutation-state": "error",
     "react/no-find-dom-node": "error",
@@ -103,21 +105,6 @@
     {
       "files": ["**/*.stories.js", "**/*.stories.jsx"],
       "rules": { "no-restricted-imports": "off" }
-    },
-    {
-      // They compare the own components with the old ones.
-      "files": ["**/*.test.jsx"],
-      "rules": {
-        "no-restricted-imports": [
-          "error",
-          {
-            "patterns": [
-              {"group":["storybook","storybook/*","@storybook/*"],"message":"Import Storybook only in *.stories.js files."},
-              {"group":["postcss","postcss-*"],"message":"postcss is a build tool; the app must not import it."}
-            ]
-          }
-        ]
-      }
     }
   ]
 }

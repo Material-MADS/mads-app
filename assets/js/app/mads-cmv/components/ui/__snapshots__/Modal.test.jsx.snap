@@ -1,0 +1,56 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`makes the elements that the stylesheet expects > a dialog with {"basic":true,"size":"fullscreen"} 1`] = `
+[
+  "<div class="ui page modals dimmer transition visible active" style="display: flex !important;"><div class="active basic fullscreen modal transition ui visible"><div class="header">Title</div><div class="content image" style="display: flex;"><div class="description">Text</div></div><div class="content scrolling">More</div><div class="actions">Buttons</div></div></div>",
+  [
+    "dimmable",
+    "dimmed",
+  ],
+  true,
+]
+`;
+
+exports[`makes the elements that the stylesheet expects > a dialog with {"className":"mine","style":{"color":"red"}} 1`] = `
+[
+  "<div class="ui page modals dimmer transition visible active" style="display: flex !important;"><div class="active mine modal transition ui visible" style="color: red;"><div class="header">Title</div><div class="content image" style="display: flex;"><div class="description">Text</div></div><div class="content scrolling">More</div><div class="actions">Buttons</div></div></div>",
+  [
+    "dimmable",
+    "dimmed",
+  ],
+  true,
+]
+`;
+
+exports[`makes the elements that the stylesheet expects > a dialog with {"size":"small"} 1`] = `
+[
+  "<div class="ui page modals dimmer transition visible active" style="display: flex !important;"><div class="active modal small transition ui visible"><div class="header">Title</div><div class="content image" style="display: flex;"><div class="description">Text</div></div><div class="content scrolling">More</div><div class="actions">Buttons</div></div></div>",
+  [
+    "dimmable",
+    "dimmed",
+  ],
+  true,
+]
+`;
+
+exports[`makes the elements that the stylesheet expects > a dialog with {} 1`] = `
+[
+  "<div class="ui page modals dimmer transition visible active" style="display: flex !important;"><div class="active modal transition ui visible"><div class="header">Title</div><div class="content image" style="display: flex;"><div class="description">Text</div></div><div class="content scrolling">More</div><div class="actions">Buttons</div></div></div>",
+  [
+    "dimmable",
+    "dimmed",
+  ],
+  true,
+]
+`;
+
+exports[`makes the elements that the stylesheet expects > a question 1`] = `
+[
+  "<div class="ui page modals dimmer transition visible active" style="display: flex !important;"><div class="active modal small transition ui visible"><div class="content">Overwrite it?</div><div class="actions"><button class="button ui">Cancel</button><button class="button primary ui">OK</button></div></div></div>",
+  [
+    "dimmable",
+    "dimmed",
+  ],
+  true,
+]
+`;

@@ -1,0 +1,586 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`makes the elements that the stylesheet expects > a color, search false 1`] = `
+"
+div class="dropdown fluid selection ui" style="color: red;" name="field"
+  div class="divider text"
+    "Red"
+  i class="dropdown icon"
+  div class="menu transition""
+`;
+
+exports[`makes the elements that the stylesheet expects > a color, search false 2`] = `
+"
+div class="active dropdown fluid selection ui visible" style="color: red;" name="field"
+  div class="divider text"
+    "Red"
+  i class="dropdown icon"
+  div class="menu transition visible"
+    div class="active item" style="background-color: red;"
+      span class="text"
+        "Red"
+    div class="item" style="background-color: blue;"
+      span class="text"
+        "Blue""
+`;
+
+exports[`makes the elements that the stylesheet expects > a color, search true 1`] = `
+"
+div class="dropdown fluid search selection ui" style="color: red;" name="field"
+  input class="search"
+  div class="divider text"
+    "Red"
+  i class="dropdown icon"
+  div class="menu transition""
+`;
+
+exports[`makes the elements that the stylesheet expects > a color, search true 2`] = `
+"
+div class="active dropdown fluid search selection ui visible" style="color: red;" name="field"
+  input class="search"
+  div class="divider text"
+    "Red"
+  i class="dropdown icon"
+  div class="menu transition visible"
+    div class="active item" style="background-color: red;"
+      span class="text"
+        "Red"
+    div class="item" style="background-color: blue;"
+      span class="text"
+        "Blue""
+`;
+
+exports[`makes the elements that the stylesheet expects > a disabled option, search false 1`] = `
+"
+div class="dropdown fluid selection ui" name="field"
+  div class="default divider text"
+    "Columns"
+  i class="dropdown icon"
+  div class="menu transition""
+`;
+
+exports[`makes the elements that the stylesheet expects > a disabled option, search true 1`] = `
+"
+div class="dropdown fluid search selection ui" name="field"
+  input class="search"
+  div class="default divider text"
+    "Columns"
+  i class="dropdown icon"
+  div class="menu transition""
+`;
+
+exports[`makes the elements that the stylesheet expects > a heading among the options, search false 1`] = `
+"
+div class="dropdown fluid selection ui" name="field"
+  div class="divider text"
+    "temp"
+  i class="dropdown icon"
+  div class="menu transition""
+`;
+
+exports[`makes the elements that the stylesheet expects > a heading among the options, search false 2`] = `
+"
+div class="active dropdown fluid selection ui visible" name="field"
+  div class="divider text"
+    "temp"
+  i class="dropdown icon"
+  div class="menu transition visible"
+    div class="disabled item"
+      i
+        "Heading"
+    div class="active item"
+      span class="text"
+        "temp"
+    div class="item"
+      span class="text"
+        "yield (%)"
+    div class="item"
+      span class="text"
+        "yield.c2""
+`;
+
+exports[`makes the elements that the stylesheet expects > a heading among the options, search true 1`] = `
+"
+div class="dropdown fluid search selection ui" name="field"
+  input class="search"
+  div class="divider text"
+    "temp"
+  i class="dropdown icon"
+  div class="menu transition""
+`;
+
+exports[`makes the elements that the stylesheet expects > a heading among the options, search true 2`] = `
+"
+div class="active dropdown fluid search selection ui visible" name="field"
+  input class="search"
+  div class="divider text"
+    "temp"
+  i class="dropdown icon"
+  div class="menu transition visible"
+    div class="disabled item"
+      i
+        "Heading"
+    div class="active item"
+      span class="text"
+        "temp"
+    div class="item"
+      span class="text"
+        "yield (%)"
+    div class="item"
+      span class="text"
+        "yield.c2""
+`;
+
+exports[`makes the elements that the stylesheet expects > a place in a menu, search false 1`] = `
+"
+div class="dropdown fluid item selection ui" name="field" id="source"
+  div class="divider text"
+    "temp"
+  i class="dropdown icon"
+  div class="menu transition""
+`;
+
+exports[`makes the elements that the stylesheet expects > a place in a menu, search false 2`] = `
+"
+div class="active dropdown fluid item selection ui visible" name="field" id="source"
+  div class="divider text"
+    "temp"
+  i class="dropdown icon"
+  div class="menu transition visible"
+    div class="active item"
+      span class="text"
+        "temp"
+    div class="item"
+      span class="text"
+        "yield (%)"
+    div class="item"
+      span class="text"
+        "yield.c2""
+`;
+
+exports[`makes the elements that the stylesheet expects > a place in a menu, search true 1`] = `
+"
+div class="dropdown fluid item search selection ui" name="field" id="source"
+  input class="search"
+  div class="divider text"
+    "temp"
+  i class="dropdown icon"
+  div class="menu transition""
+`;
+
+exports[`makes the elements that the stylesheet expects > a place in a menu, search true 2`] = `
+"
+div class="active dropdown fluid item search selection ui visible" name="field" id="source"
+  input class="search"
+  div class="divider text"
+    "temp"
+  i class="dropdown icon"
+  div class="menu transition visible"
+    div class="active item"
+      span class="text"
+        "temp"
+    div class="item"
+      span class="text"
+        "yield (%)"
+    div class="item"
+      span class="text"
+        "yield.c2""
+`;
+
+exports[`makes the elements that the stylesheet expects > a value of 0, search false 1`] = `
+"
+div class="dropdown fluid selection ui" name="field"
+  div class="divider text"
+    "Pen"
+  i class="dropdown icon"
+  div class="menu transition""
+`;
+
+exports[`makes the elements that the stylesheet expects > a value of 0, search false 2`] = `
+"
+div class="active dropdown fluid selection ui visible" name="field"
+  div class="divider text"
+    "Pen"
+  i class="dropdown icon"
+  div class="menu transition visible"
+    div class="active item"
+      span class="text"
+        "Pen""
+`;
+
+exports[`makes the elements that the stylesheet expects > a value of 0, search true 1`] = `
+"
+div class="dropdown fluid search selection ui" name="field"
+  input class="search"
+  div class="divider text"
+    "Pen"
+  i class="dropdown icon"
+  div class="menu transition""
+`;
+
+exports[`makes the elements that the stylesheet expects > a value of 0, search true 2`] = `
+"
+div class="active dropdown fluid search selection ui visible" name="field"
+  input class="search"
+  div class="divider text"
+    "Pen"
+  i class="dropdown icon"
+  div class="menu transition visible"
+    div class="active item"
+      span class="text"
+        "Pen""
+`;
+
+exports[`makes the elements that the stylesheet expects > a value that is not an option, search false 1`] = `
+"
+div class="dropdown fluid selection ui" name="field"
+  div class="divider text"
+    "Columns"
+  i class="dropdown icon"
+  div class="menu transition""
+`;
+
+exports[`makes the elements that the stylesheet expects > a value that is not an option, search true 1`] = `
+"
+div class="dropdown fluid search selection ui" name="field"
+  input class="search"
+  div class="divider text"
+    "Columns"
+  i class="dropdown icon"
+  div class="menu transition""
+`;
+
+exports[`makes the elements that the stylesheet expects > an error, search false 1`] = `
+"
+div class="dropdown error fluid selection ui" name="field"
+  div class="default divider text"
+    "Columns"
+  i class="dropdown icon"
+  div class="menu transition""
+`;
+
+exports[`makes the elements that the stylesheet expects > an error, search true 1`] = `
+"
+div class="dropdown error fluid search selection ui" name="field"
+  input class="search"
+  div class="default divider text"
+    "Columns"
+  i class="dropdown icon"
+  div class="menu transition""
+`;
+
+exports[`makes the elements that the stylesheet expects > disabled, search false 1`] = `
+"
+div class="disabled dropdown fluid selection ui" name="field"
+  div class="divider text"
+    "temp"
+  i class="dropdown icon"
+  div class="menu transition""
+`;
+
+exports[`makes the elements that the stylesheet expects > disabled, search true 1`] = `
+"
+div class="disabled dropdown fluid search selection ui" name="field"
+  input class="search"
+  div class="divider text"
+    "temp"
+  i class="dropdown icon"
+  div class="menu transition""
+`;
+
+exports[`makes the elements that the stylesheet expects > no options, search false 1`] = `
+"
+div class="dropdown fluid selection ui" name="field"
+  div class="default divider text"
+    "Columns"
+  i class="dropdown icon"
+  div class="menu transition""
+`;
+
+exports[`makes the elements that the stylesheet expects > no options, search true 1`] = `
+"
+div class="dropdown fluid search selection ui" name="field"
+  input class="search"
+  div class="default divider text"
+    "Columns"
+  i class="dropdown icon"
+  div class="menu transition""
+`;
+
+exports[`makes the elements that the stylesheet expects > nothing selected, search false 1`] = `
+"
+div class="dropdown fluid selection ui" name="field"
+  div class="default divider text"
+    "Columns"
+  i class="dropdown icon"
+  div class="menu transition""
+`;
+
+exports[`makes the elements that the stylesheet expects > nothing selected, search true 1`] = `
+"
+div class="dropdown fluid search selection ui" name="field"
+  input class="search"
+  div class="default divider text"
+    "Columns"
+  i class="dropdown icon"
+  div class="menu transition""
+`;
+
+exports[`makes the elements that the stylesheet expects > nothing to clear, search false 1`] = `
+"
+div class="dropdown fluid selection ui" name="field"
+  div class="default divider text"
+    "Columns"
+  i class="dropdown icon"
+  div class="menu transition""
+`;
+
+exports[`makes the elements that the stylesheet expects > nothing to clear, search true 1`] = `
+"
+div class="dropdown fluid search selection ui" name="field"
+  input class="search"
+  div class="default divider text"
+    "Columns"
+  i class="dropdown icon"
+  div class="menu transition""
+`;
+
+exports[`makes the elements that the stylesheet expects > one selected, search false 1`] = `
+"
+div class="dropdown fluid selection ui" name="field"
+  div class="divider text"
+    "temp"
+  i class="dropdown icon"
+  div class="menu transition""
+`;
+
+exports[`makes the elements that the stylesheet expects > one selected, search false 2`] = `
+"
+div class="active dropdown fluid selection ui visible" name="field"
+  div class="divider text"
+    "temp"
+  i class="dropdown icon"
+  div class="menu transition visible"
+    div class="active item"
+      span class="text"
+        "temp"
+    div class="item"
+      span class="text"
+        "yield (%)"
+    div class="item"
+      span class="text"
+        "yield.c2""
+`;
+
+exports[`makes the elements that the stylesheet expects > one selected, search true 1`] = `
+"
+div class="dropdown fluid search selection ui" name="field"
+  input class="search"
+  div class="divider text"
+    "temp"
+  i class="dropdown icon"
+  div class="menu transition""
+`;
+
+exports[`makes the elements that the stylesheet expects > one selected, search true 2`] = `
+"
+div class="active dropdown fluid search selection ui visible" name="field"
+  input class="search"
+  div class="divider text"
+    "temp"
+  i class="dropdown icon"
+  div class="menu transition visible"
+    div class="active item"
+      span class="text"
+        "temp"
+    div class="item"
+      span class="text"
+        "yield (%)"
+    div class="item"
+      span class="text"
+        "yield.c2""
+`;
+
+exports[`makes the elements that the stylesheet expects > one to clear, search false 1`] = `
+"
+div class="dropdown fluid selection ui" name="field"
+  div class="divider text"
+    "temp"
+  i class="clear dropdown icon"
+  div class="menu transition""
+`;
+
+exports[`makes the elements that the stylesheet expects > one to clear, search false 2`] = `
+"
+div class="active dropdown fluid selection ui visible" name="field"
+  div class="divider text"
+    "temp"
+  i class="clear dropdown icon"
+  div class="menu transition visible"
+    div class="active item"
+      span class="text"
+        "temp"
+    div class="item"
+      span class="text"
+        "yield (%)"
+    div class="item"
+      span class="text"
+        "yield.c2""
+`;
+
+exports[`makes the elements that the stylesheet expects > one to clear, search true 1`] = `
+"
+div class="dropdown fluid search selection ui" name="field"
+  input class="search"
+  div class="divider text"
+    "temp"
+  i class="clear dropdown icon"
+  div class="menu transition""
+`;
+
+exports[`makes the elements that the stylesheet expects > one to clear, search true 2`] = `
+"
+div class="active dropdown fluid search selection ui visible" name="field"
+  input class="search"
+  div class="divider text"
+    "temp"
+  i class="clear dropdown icon"
+  div class="menu transition visible"
+    div class="active item"
+      span class="text"
+        "temp"
+    div class="item"
+      span class="text"
+        "yield (%)"
+    div class="item"
+      span class="text"
+        "yield.c2""
+`;
+
+exports[`makes the elements that the stylesheet expects > several, none selected, search false 1`] = `
+"
+div class="dropdown fluid multiple selection ui" name="field"
+  div class="default divider text"
+    "Columns"
+  i class="dropdown icon"
+  div class="menu transition""
+`;
+
+exports[`makes the elements that the stylesheet expects > several, none selected, search false 2`] = `
+"
+div class="active dropdown fluid multiple selection ui visible" name="field"
+  div class="default divider text"
+    "Columns"
+  i class="dropdown icon"
+  div class="menu transition visible"
+    div class="item"
+      span class="text"
+        "temp"
+    div class="item"
+      span class="text"
+        "yield (%)"
+    div class="item"
+      span class="text"
+        "yield.c2""
+`;
+
+exports[`makes the elements that the stylesheet expects > several, none selected, search true 1`] = `
+"
+div class="dropdown fluid multiple search selection ui" name="field"
+  input class="search"
+  span class="sizer"
+  div class="default divider text"
+    "Columns"
+  i class="dropdown icon"
+  div class="menu transition""
+`;
+
+exports[`makes the elements that the stylesheet expects > several, none selected, search true 2`] = `
+"
+div class="active dropdown fluid multiple search selection ui visible" name="field"
+  input class="search"
+  span class="sizer"
+  div class="default divider text"
+    "Columns"
+  i class="dropdown icon"
+  div class="menu transition visible"
+    div class="item"
+      span class="text"
+        "temp"
+    div class="item"
+      span class="text"
+        "yield (%)"
+    div class="item"
+      span class="text"
+        "yield.c2""
+`;
+
+exports[`makes the elements that the stylesheet expects > several, search false 1`] = `
+"
+div class="dropdown fluid multiple selection ui" name="field"
+  a class="label ui"
+    "temp"
+    i class="delete icon"
+  a class="label ui"
+    "yield.c2"
+    i class="delete icon"
+  div class="divider text"
+    "Columns"
+  i class="dropdown icon"
+  div class="menu transition""
+`;
+
+exports[`makes the elements that the stylesheet expects > several, search false 2`] = `
+"
+div class="active dropdown fluid multiple selection ui visible" name="field"
+  a class="label ui"
+    "temp"
+    i class="delete icon"
+  a class="label ui"
+    "yield.c2"
+    i class="delete icon"
+  div class="divider text"
+    "Columns"
+  i class="dropdown icon"
+  div class="menu transition visible"
+    div class="item"
+      span class="text"
+        "yield (%)""
+`;
+
+exports[`makes the elements that the stylesheet expects > several, search true 1`] = `
+"
+div class="dropdown fluid multiple search selection ui" name="field"
+  a class="label ui"
+    "temp"
+    i class="delete icon"
+  a class="label ui"
+    "yield.c2"
+    i class="delete icon"
+  input class="search"
+  span class="sizer"
+  div class="divider text"
+    "Columns"
+  i class="dropdown icon"
+  div class="menu transition""
+`;
+
+exports[`makes the elements that the stylesheet expects > several, search true 2`] = `
+"
+div class="active dropdown fluid multiple search selection ui visible" name="field"
+  a class="label ui"
+    "temp"
+    i class="delete icon"
+  a class="label ui"
+    "yield.c2"
+    i class="delete icon"
+  input class="search"
+  span class="sizer"
+  div class="divider text"
+    "Columns"
+  i class="dropdown icon"
+  div class="menu transition visible"
+    div class="item"
+      span class="text"
+        "yield (%)""
+`;

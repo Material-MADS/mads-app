@@ -355,7 +355,9 @@ function List({
   );
 }
 
-export default function Dropdown({ options = [], ...props }) {
+const noOptions = [];
+
+export default function Dropdown({ options = noOptions, ...props }) {
   // The two kinds use different hooks, so they must not change into each other.
   return (
     <List

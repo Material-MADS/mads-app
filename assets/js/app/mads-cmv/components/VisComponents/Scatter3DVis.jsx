@@ -276,13 +276,17 @@ function getChartConfig(options) {
 }
 //-------------------------------------------------------------------------------------------------
 
+// Outside of the component: a new object each time would run its effects again.
+const noData = {};
+const noColorTags = [];
+
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component Creation Method
 //-------------------------------------------------------------------------------------------------
 export default function Scatter3D({
-  data,
-  options,
-  colorTags,
+  data = noData,
+  options = defaultOptions,
+  colorTags = noColorTags,
   selectedIndices,
   isPropSheetOpen,
   actions,
@@ -394,16 +398,5 @@ Scatter3D.propTypes = {
     }),
   }),
   colorTags: PropTypes.arrayOf(PropTypes.object),
-};
-//-------------------------------------------------------------------------------------------------
-
-//-------------------------------------------------------------------------------------------------
-// This Visualization Component's default initial start Property Values
-//-------------------------------------------------------------------------------------------------
-Scatter3D.defaultProps = {
-  data: {},
-  mappings: {},
-  options: defaultOptions,
-  colorTags: [],
 };
 //-------------------------------------------------------------------------------------------------

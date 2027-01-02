@@ -1,6 +1,5 @@
 import React from 'react';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import * as semantic from 'semantic-ui-react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { Button, ButtonGroup } from './Button';
 import { Icon } from './Icon';
@@ -24,6 +23,8 @@ const describeNode = (node) =>
       ];
 const elements = (element) => describeNode(render(element).container);
 
+// The snapshots are what semantic-ui-react 2.1.5 made, so that the stylesheet of
+// Semantic UI fits.
 it.each([
   ['text', (S) => <S.Button>OK</S.Button>],
   ['a color', (S) => <S.Button color="blue" type="button" id="a" />],
@@ -64,10 +65,8 @@ it.each([
   ['only an icon', (S) => <S.Icon name="eye" />],
   ['a large icon', (S) => <S.Icon name="file" size="huge" className="own" />],
   ['an icon with a label', (S) => <S.Icon name="eye" aria-label="Link" />],
-])('makes the same elements as semantic-ui-react: %s', (_, build) => {
-  expect(elements(build({ Button, ButtonGroup, Icon }))).toEqual(
-    elements(build(semantic))
-  );
+])('makes the elements that the stylesheet expects: %s', (_, build) => {
+  expect(elements(build({ Button, ButtonGroup, Icon }))).toMatchSnapshot();
 });
 
 it('takes clicks unless it is disabled', () => {

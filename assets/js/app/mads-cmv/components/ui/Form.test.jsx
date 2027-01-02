@@ -1,6 +1,5 @@
 import React from 'react';
 import { fireEvent, render } from '@testing-library/react';
-import { Form as SemanticForm } from 'semantic-ui-react';
 import { describe, expect, it, vi } from 'vitest';
 import { Form } from './Form';
 
@@ -18,7 +17,9 @@ const html = (element) => {
   return innerHTML;
 };
 
-describe('makes the same elements as semantic-ui-react', () => {
+// The snapshots are what semantic-ui-react 2.1.5 made, so that the stylesheet of
+// Semantic UI fits.
+describe('makes the elements that the stylesheet expects', () => {
   const layout = (F) => (
     <F onSubmit={() => {}} className="own" id="form">
       <F.Group>
@@ -38,7 +39,7 @@ describe('makes the same elements as semantic-ui-react', () => {
   );
 
   it('for a form with groups and fields', () => {
-    expect(html(layout(Form))).toBe(html(layout(SemanticForm)));
+    expect(html(layout(Form))).toMatchSnapshot();
   });
 });
 

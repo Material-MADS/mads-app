@@ -275,15 +275,19 @@ function getChartConfig(options) {
 }
 //-------------------------------------------------------------------------------------------------
 
+// Outside of the component: a new object each time would run its effects again.
+const noData = {};
+const noColumns = [];
+
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component Creation Method
 //-------------------------------------------------------------------------------------------------
 export default function GaussianProcess({
-  data,
-  options,
-  information,
-  featureColumns,
-  targetColumn,
+  data = noData,
+  options = defaultOptions,
+  information = '',
+  featureColumns = noColumns,
+  targetColumn = '',
   colorTags,
   selectedIndices,
   isPropSheetOpen,
@@ -417,17 +421,5 @@ GaussianProcess.propTypes = {
       height: PropTypes.number.isRequired,
     }),
   }),
-};
-//-------------------------------------------------------------------------------------------------
-
-//-------------------------------------------------------------------------------------------------
-// This Visualization Component's default initial start Property Values
-//-------------------------------------------------------------------------------------------------
-GaussianProcess.defaultProps = {
-  data: {},
-  information: '',
-  featureColumns: [],
-  targetColumn: '',
-  options: defaultOptions,
 };
 //-------------------------------------------------------------------------------------------------

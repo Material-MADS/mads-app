@@ -76,7 +76,6 @@
     "oxlint": "1.100.0",
     "oxlint-plugin-eslint": "1.100.0",
     "postcss": "^8.5.35",
-    "semantic-ui-react": "^2.1.5",
     "storybook": "11.1.2",
     "typescript": "7.1.2",
     "vite": "8.4.4",

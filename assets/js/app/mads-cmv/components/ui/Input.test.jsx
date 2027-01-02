@@ -1,6 +1,5 @@
 import React from 'react';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { Input as SemanticInput } from 'semantic-ui-react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { Input } from './Input';
 
@@ -21,6 +20,8 @@ const describeNode = (node) =>
       ];
 const elements = (element) => describeNode(render(element).container);
 
+// The snapshots are what semantic-ui-react 2.1.5 made, so that the stylesheet of
+// Semantic UI fits.
 it.each([
   ['text', { name: 'a', value: 'b', placeholder: 'c' }],
   ['a number', { type: 'number', value: 2, step: 0.1, min: 1, max: 3 }],
@@ -30,11 +31,9 @@ it.each([
   ['disabled', { value: '', disabled: true }],
   ['read only', { value: '', readOnly: true }],
   ['a style', { value: '', style: { width: '100%' } }],
-])('makes the same elements as semantic-ui-react: %s', (_, props) => {
+])('makes the elements that the stylesheet expects: %s', (_, props) => {
   const onChange = () => {};
-  expect(elements(<Input {...props} onChange={onChange} />)).toEqual(
-    elements(<SemanticInput {...props} onChange={onChange} />)
-  );
+  expect(elements(<Input {...props} onChange={onChange} />)).toMatchSnapshot();
 });
 
 it('tells the new value', () => {

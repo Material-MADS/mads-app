@@ -110,15 +110,24 @@ function usePrevious(value) {
 }
 //-------------------------------------------------------------------------------------------------
 
+// Outside of the component: a new object each time would run its effects again.
+const noData = {};
+const defaultMappings = {
+  xData: 'xData',
+  yData: 'yData',
+};
+const noColorTags = [];
+const noIndices = [];
+
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component Creation Method
 //-------------------------------------------------------------------------------------------------
 export default function LineChart({
-  data,
-  mappings,
-  options,
-  colorTags,
-  selectedIndices,
+  data = noData,
+  mappings = defaultMappings,
+  options = defaultOptions,
+  colorTags = noColorTags,
+  selectedIndices = noIndices,
   onSelectedIndicesChange,
   originalOptions,
 }) {
@@ -310,21 +319,5 @@ LineChart.propTypes = {
   colorTags: PropTypes.arrayOf(PropTypes.object),
   selectedIndices: PropTypes.arrayOf(PropTypes.number),
   onSelectedIndicesChange: PropTypes.func,
-};
-//-------------------------------------------------------------------------------------------------
-
-//-------------------------------------------------------------------------------------------------
-// This Visualization Component's default initial start Property Values
-//-------------------------------------------------------------------------------------------------
-LineChart.defaultProps = {
-  data: {},
-  mappings: {
-    xData: 'xData',
-    yData: 'yData',
-  },
-  options: defaultOptions,
-  colorTags: [],
-  selectedIndices: [],
-  onSelectedIndicesChange: undefined,
 };
 //-------------------------------------------------------------------------------------------------

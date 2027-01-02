@@ -34,7 +34,7 @@ const SemanticDropdown = ({
   label,
   placeholder,
   renderLabel,
-  styleMaker = () => ({}),
+  styleMaker,
   meta: { touched, error, warning },
   ...props
 }) => {
@@ -48,7 +48,7 @@ const SemanticDropdown = ({
         onFocus={input.onFocus}
         onBlur={() => input.onBlur()}
         fluid
-        style={styleMaker(input.value)}
+        style={styleMaker?.(input.value)}
         error={Boolean(error && warning)}
         label={label}
         placeholder={placeholder}

@@ -381,13 +381,17 @@ function getChartConfig(options) {
 }
 //-------------------------------------------------------------------------------------------------
 
+// Outside of the component: a new object each time would run its effects again.
+const noData = {};
+const noColorTags = [];
+
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component Creation Method
 //-------------------------------------------------------------------------------------------------
 export default function ViolinPlotVis({
-  data,
-  options,
-  colorTags,
+  data = noData,
+  options = defaultOptions,
+  colorTags = noColorTags,
   selectedIndices,
   isPropSheetOpen,
   actions,
@@ -480,16 +484,5 @@ ViolinPlotVis.propTypes = {
     }),
   }),
   colorTags: PropTypes.arrayOf(PropTypes.object),
-};
-//-------------------------------------------------------------------------------------------------
-
-//-------------------------------------------------------------------------------------------------
-// This Visualization Component's default initial start Property Values
-//-------------------------------------------------------------------------------------------------
-ViolinPlotVis.defaultProps = {
-  data: {},
-  mappings: {},
-  options: defaultOptions,
-  colorTags: [],
 };
 //-------------------------------------------------------------------------------------------------

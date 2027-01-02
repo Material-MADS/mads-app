@@ -719,12 +719,15 @@ const getShortestPath = async (
 };
 //------------------------------------------------------------------------------------------------
 
+// Outside of the component: a new object each time would run its effects again.
+const noData = {};
+
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component Creation Method
 //-------------------------------------------------------------------------------------------------
 export default function NodeGraph({
-  data,
-  options,
+  data = noData,
+  options = defaultOptions,
   colorTags,
   id,
   selectedIndices,
@@ -1463,14 +1466,5 @@ NodeGraph.propTypes = {
     //   bkgGradientEnabled: PropTypes.bool,
     //   bkgGradientCols: PropTypes.arrayOf(PropTypes.string),
   }),
-};
-//-------------------------------------------------------------------------------------------------
-
-//-------------------------------------------------------------------------------------------------
-// This Visualization Component's default initial start Property Values
-//-------------------------------------------------------------------------------------------------
-NodeGraph.defaultProps = {
-  data: {},
-  options: defaultOptions,
 };
 //-------------------------------------------------------------------------------------------------

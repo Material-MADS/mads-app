@@ -90,7 +90,24 @@ const CASES = [
   ['v.js', "import 'storybook/actions';", 'no-restricted-imports'],
   ['h.js', "import 'postcss-x';", 'no-restricted-imports'],
   ['y.jsx', "import 'semantic-ui-react';", 'no-restricted-imports'],
-  ['z.test.jsx', "import 'storybook/actions';", 'no-restricted-imports'],
+  ['z.test.jsx', "import 'semantic-ui-react';", 'no-restricted-imports'],
+  // React 19 ignores them, without a message
+  [
+    'aa.jsx',
+    'export default function A({ b }) { return b; } A.defaultProps = { b: 1 };',
+    'no-function-default-props',
+  ],
+  [
+    'ab.jsx',
+    'const A = ({ b }) => b; A.defaultProps = { b: 1 }; export default A;',
+    'no-function-default-props',
+  ],
+  // A new object each time would run the effects that depend on it again
+  [
+    'ac.jsx',
+    "import React from 'react'; export default function A({ b = [] }) { return <p>{b}</p>; }",
+    'no-object-type-as-default-prop',
+  ],
   ['i.js', 'export default () => missing();', 'no-undef'],
   ['j.jsx', 'export default () => <Missing />;', 'jsx-no-undef'],
   [
@@ -119,7 +136,10 @@ const ALLOWED = [
     "import { html, sanitizeHtml } from './safeHtml'; export default (x) => { $('#a').html(html`<b>${x}</b>`); $('#a').html(sanitizeHtml(x)); };",
   ],
   ['ok-b.stories.jsx', "import 'storybook/actions';"],
-  ['ok-f.test.jsx', "import 'semantic-ui-react';"],
+  [
+    'ok-f.jsx',
+    "import React, { Component } from 'react'; const none = []; export function A({ b = none, c = 1 }) { return <p>{b}{c}</p>; } export class B extends Component {} B.defaultProps = { b: [] };",
+  ],
   [
     'ok-e.jsx',
     "import './a.css'; import React, { useState as state } from 'react'; import * as UI from './ui'; import { Button } from './ui'; import A from './A'; export { A }; export default function B() { return <UI.Label a={state()}><Button /><React.Fragment /></UI.Label>; }",

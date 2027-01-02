@@ -1,0 +1,48 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`makes the elements that the stylesheet expects > a popup with a position 1`] = `
+[
+  "<span>sign</span>",
+  "<div class="bottom center popup transition ui visible" style="left: auto; right: auto; position: initial;"><div class="content">text</div></div>",
+  1,
+]
+`;
+
+exports[`makes the elements that the stylesheet expects > a popup with a style 1`] = `
+[
+  "<span>sign</span>",
+  "<div class="left popup top transition ui visible" style="left: auto; right: auto; position: initial; color: red;"><div class="content">text</div></div>",
+  1,
+]
+`;
+
+exports[`makes the elements that the stylesheet expects > a popup with a text 1`] = `
+[
+  "<span>sign</span>",
+  "<div class="left popup small top transition ui visible" style="left: auto; right: auto; position: initial;"><div class="content">text</div></div>",
+  1,
+]
+`;
+
+exports[`makes the elements that the stylesheet expects > a popup with a wide element 1`] = `
+[
+  "<span>sign</span>",
+  "<div class="left mini popup top transition ui visible wide" style="left: auto; right: auto; position: initial;"><p>text</p></div>",
+  1,
+]
+`;
+
+exports[`makes the elements that the stylesheet expects > a popup with children 1`] = `
+[
+  "<span>sign</span>",
+  "<div class="left popup small top transition ui very visible wide" style="left: auto; right: auto; position: initial;"><p>text</p></div>",
+  1,
+]
+`;
+
+exports[`makes the elements that the stylesheet expects > the box over a chart 1`] = `
+[
+  "<div id="infoPopup" class="popup right top transition ui visible wide" style="left: auto; right: auto; position: initial; z-index: 900;"><div>text</div></div>",
+  1,
+]
+`;

@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
-import { Dropdown as SemanticDropdown } from 'semantic-ui-react';
 import Dropdown from './Dropdown';
 
 const options = ['temp', 'yield (%)', 'yield.c2'].map((text) => ({
@@ -16,11 +15,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   cleanup();
-  // The dropdown of semantic-ui-react causes it.
-  const others = consoleError.mock.calls.filter(
-    ([message]) => !String(message).includes('findDOMNode')
-  );
-  expect(others).toEqual([]);
+  expect(consoleError.mock.calls).toEqual([]);
 });
 
 const press = (element, key) => fireEvent.keyDown(element, { key });
@@ -85,20 +80,29 @@ function setUp(props) {
   };
 }
 
-// The stylesheet of Semantic UI makes the look, so the same elements with the
-// same classes look the same. Remove this part together with semantic-ui-react.
-describe('looks like the one of semantic-ui-react', () => {
+// The snapshots are what semantic-ui-react 2.1.5 made, so that the stylesheet of
+// Semantic UI fits.
+describe('makes the elements that the stylesheet expects', () => {
   // Without what the stylesheet does not use.
-  const outline = (element) => ({
-    tag: element.tagName,
-    classes: [...element.classList].filter((c) => c !== 'selected').sort(),
-    style: element.getAttribute('style') ?? '',
-    name: element.getAttribute('name'),
-    id: element.id.replace(/^downshift.*|^:.*|^_r_.*/, ''),
-    children: [...element.childNodes].map((node) =>
-      node.nodeType === 3 ? node.textContent : outline(node)
-    ),
-  });
+  const outline = (element, indent = '\n') => {
+    const classes = [...element.classList].filter((c) => c !== 'selected');
+    const attributes = {
+      class: classes.sort().join(' '),
+      style: element.getAttribute('style'),
+      name: element.getAttribute('name'),
+      id: element.id.replace(/^downshift.*|^:.*|^_r_.*/, ''),
+    };
+    const shown = Object.entries(attributes).filter(([, value]) => value);
+    return [
+      `${indent}${element.localName}`,
+      ...shown.map(([name, value]) => ` ${name}="${value}"`),
+      ...[...element.childNodes].map((node) =>
+        node.nodeType === Node.TEXT_NODE
+          ? `${indent}  "${node.data}"`
+          : outline(node, `${indent}  `)
+      ),
+    ].join('');
+  };
   const withoutItems = (root) => {
     const copy = root.cloneNode(true);
     copy.querySelectorAll('.item, .message').forEach((item) => item.remove());
@@ -143,37 +147,25 @@ describe('looks like the one of semantic-ui-react', () => {
 
   for (const search of [false, true]) {
     it.each(cases)(`%s, search ${search}`, (_, props) => {
-      const both = [SemanticDropdown, Dropdown].map((Component) => {
-        const { container } = render(
-          <Component
-            name="field"
-            fluid
-            selection
-            search={search}
-            placeholder="Columns"
-            options={options}
-            {...props}
-          />
-        );
-        return container.firstChild;
-      });
-      expect(withoutItems(both[1])).toEqual(withoutItems(both[0]));
+      const { container } = render(
+        <Dropdown
+          name="field"
+          fluid
+          search={search}
+          placeholder="Columns"
+          options={options}
+          {...props}
+        />
+      );
+      const root = container.firstChild;
+      expect(withoutItems(root)).toMatchSnapshot();
       if (props.disabled) return;
-      // Without a selection, the old one shows its first option while open.
+      // Without a selection, the old one showed its first option while open.
       if (!props.multiple && !['temp', 'Red', 0].includes(props.value)) return;
-      for (const root of both) {
-        click(root);
-        expect(root.classList).toContain('visible');
-        expect(root.querySelectorAll('.item').length).toBeGreaterThan(0);
-        // One closes when the other one opens.
-        root.dataset.outline = JSON.stringify(outline(root));
-        pressOutside();
-      }
-      const [before, after] = both.map((r) => JSON.parse(r.dataset.outline));
-      // The option's style lets a click through the menu; it needs none here.
-      const clean = (o) =>
-        JSON.parse(JSON.stringify(o).replaceAll(/ ?pointer-events: all;/g, ''));
-      expect(clean(after)).toEqual(clean(before));
+      click(root);
+      expect(root.classList).toContain('visible');
+      expect(root.querySelectorAll('.item').length).toBeGreaterThan(0);
+      expect(outline(root)).toMatchSnapshot();
     });
   }
 });

@@ -164,7 +164,7 @@ const CatalystSemanticDropdown = ({
   label,
   placeholder,
   renderLabel,
-  styleMaker = () => ({}),
+  styleMaker,
   meta: { touched, error, warning },
   ...props
 }) => {
@@ -180,7 +180,7 @@ const CatalystSemanticDropdown = ({
         onBlur={() => input.onBlur()}
         fluid
         search
-        style={styleMaker(input.value)}
+        style={styleMaker?.(input.value)}
         placeholder={placeholder}
       />
       {warning && <div>{JSON.stringify(error)}</div>}

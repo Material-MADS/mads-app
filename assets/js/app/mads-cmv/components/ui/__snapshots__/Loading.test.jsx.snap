@@ -1,0 +1,49 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`covers the page, which does not scroll meanwhile 1`] = `
+[
+  [
+    "huge",
+    "loader",
+    "text",
+    "ui",
+  ],
+  [
+    "content",
+  ],
+  [
+    "active",
+    "dimmer",
+    "page",
+    "ui",
+  ],
+  true,
+]
+`;
+
+exports[`covers the page, which does not scroll meanwhile 2`] = `
+[
+  "dimmable",
+  "dimmed",
+]
+`;
+
+exports[`covers what is around it 1`] = `
+[
+  [
+    "indeterminate",
+    "loader",
+    "text",
+    "ui",
+  ],
+  [
+    "content",
+  ],
+  [
+    "active",
+    "dimmer",
+    "ui",
+  ],
+  false,
+]
+`;

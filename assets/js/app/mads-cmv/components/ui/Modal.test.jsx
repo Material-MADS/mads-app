@@ -6,7 +6,6 @@ import {
   render,
   screen,
 } from '@testing-library/react';
-import * as semantic from 'semantic-ui-react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as own from './Modal';
 
@@ -40,8 +39,9 @@ const press = (down, up = down, click = up) => {
   fireEvent.click(click);
 };
 
-// To be removed together with semantic-ui-react.
-describe('makes the same elements as Semantic UI React', () => {
+// The snapshots are what semantic-ui-react 2.1.5 made, so that the stylesheet of
+// Semantic UI fits.
+describe('makes the elements that the stylesheet expects', () => {
   const html = (node) => {
     node.querySelectorAll('[type]').forEach((n) => n.removeAttribute('type'));
     node.querySelectorAll('[class]').forEach((n) => {
@@ -83,12 +83,12 @@ describe('makes the same elements as Semantic UI React', () => {
         <from.ModalActions>Buttons</from.ModalActions>
       </from.Modal>
     );
-    expect(made(dialog(own))).toEqual(made(dialog(semantic)));
+    expect(made(dialog(own))).toMatchSnapshot();
   });
 
   it('a question', () => {
     const question = (from) => <from.Confirm open content="Overwrite it?" />;
-    expect(made(question(own))).toEqual(made(question(semantic)));
+    expect(made(question(own))).toMatchSnapshot();
   });
 });
 

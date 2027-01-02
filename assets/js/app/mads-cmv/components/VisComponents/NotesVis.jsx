@@ -69,7 +69,7 @@ const makeSafeFilename = (title, extension) => {
   return `${baseName.replace(/[^a-z0-9_\-]+/gi, '_')}.${extension}`;
 };
 
-export default function Notes({ options }) {
+export default function Notes({ options = defaultOptions }) {
   const internalOptions = {
     ...defaultOptions,
     ...(options || {}),
@@ -277,8 +277,4 @@ Notes.propTypes = {
       height: PropTypes.number,
     }),
   }),
-};
-
-Notes.defaultProps = {
-  options: defaultOptions,
 };

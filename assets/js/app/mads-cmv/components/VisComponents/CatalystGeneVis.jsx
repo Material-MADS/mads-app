@@ -1015,7 +1015,7 @@ export default function CatalystGene({
   filteredIndices,
   id,
   data,
-  options,
+  options = defaultOptions,
   colorTags,
   selectedIndices,
   onSelectedIndicesChange,
@@ -1079,16 +1079,6 @@ CatalystGene.propTypes = {
   onSelectedIndicesChange: PropTypes.func,
 };
 
-//----------------------------------------------------------------------------------
-
-//----------------------------------------------------------------------------------
-// OPJECT DEFINES: defaultProps
-// Defining the default initial values for the various parameters this Visual
-// Component should use.
-//----------------------------------------------------------------------------------
-CatalystGene.defaultProps = {
-  options: defaultOptions,
-};
 //----------------------------------------------------------------------------------
 
 //===================================================================================================================

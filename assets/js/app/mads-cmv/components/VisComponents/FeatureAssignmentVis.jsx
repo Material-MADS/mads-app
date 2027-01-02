@@ -38,17 +38,20 @@ const defaultOptions = {
 
 //-------------------------------------------------------------------------------------------------
 
+// Outside of the component: a new object each time would run its effects again.
+const noData = {};
+
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component Creation Method
 //-------------------------------------------------------------------------------------------------
 export default function FeatureAssignment({
-  data,
+  data = noData,
   mappings,
-  options,
+  options = defaultOptions,
   colorTags,
   originalOptions,
   id,
-  conversionMethod,
+  conversionMethod = '',
 }) {
   let internalOptions = { ...defaultOptions, ...options };
 
@@ -322,18 +325,5 @@ FeatureAssignment.propTypes = {
       height: PropTypes.number,
     }),
   }),
-};
-//-------------------------------------------------------------------------------------------------
-
-//-------------------------------------------------------------------------------------------------
-// This Visualization Component's default initial start Property Values
-//-------------------------------------------------------------------------------------------------
-FeatureAssignment.defaultProps = {
-  data: {},
-  conversionMethod: '',
-  catalyst: [],
-  targetColumns: [],
-  compositionColumns: [],
-  options: defaultOptions,
 };
 //-------------------------------------------------------------------------------------------------

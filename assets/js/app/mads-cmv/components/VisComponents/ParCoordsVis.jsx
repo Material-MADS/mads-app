@@ -72,15 +72,22 @@ const headerStyle = {
 const pcMemory = {};
 //-------------------------------------------------------------------------------------------------
 
+// Outside of the component: a new object each time would run its effects again.
+const noData = [];
+const noAxes = [];
+const initialOptions = { extent: { width: 800, height: 400 } };
+const noColorTags = [];
+const noIndices = [];
+
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component Creation Method
 //-------------------------------------------------------------------------------------------------
 export default function ParCoordsPlot({
-  data,
-  axes,
-  options,
-  colorTags,
-  selectedIndices,
+  data = noData,
+  axes = noAxes,
+  options = initialOptions,
+  colorTags = noColorTags,
+  selectedIndices = noIndices,
   onSelectedIndicesChange,
   id,
   tellWSSomething,
@@ -311,18 +318,5 @@ ParCoordsPlot.propTypes = {
   selectedIndices: PropTypes.arrayOf(PropTypes.number),
   onSelectedIndicesChange: PropTypes.func,
   showMessage: PropTypes.func,
-};
-//-------------------------------------------------------------------------------------------------
-
-//-------------------------------------------------------------------------------------------------
-// This Visualization Component's default initial start Property Values
-//-------------------------------------------------------------------------------------------------
-ParCoordsPlot.defaultProps = {
-  data: [],
-  axes: [],
-  options: { extent: { width: 800, height: 400 } },
-  colorTags: [],
-  selectedIndices: [],
-  onSelectedIndicesChange: undefined,
 };
 //-------------------------------------------------------------------------------------------------

@@ -6,7 +6,6 @@ import {
   render,
   screen,
 } from '@testing-library/react';
-import { Popup as SemanticPopup } from 'semantic-ui-react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { InfoBox, Popup } from './Popup';
 
@@ -25,8 +24,9 @@ const open = async () => {
   expect(popup()).not.toBeNull();
 };
 
-// To be removed together with semantic-ui-react.
-describe('makes the same elements as Semantic UI React', () => {
+// The snapshots are what semantic-ui-react 2.1.5 made, so that the stylesheet of
+// Semantic UI fits.
+describe('makes the elements that the stylesheet expects', () => {
   const html = () => {
     const node = popup().cloneNode(true);
     node.className = [...node.classList].sort().join(' ');
@@ -45,34 +45,26 @@ describe('makes the same elements as Semantic UI React', () => {
   };
 
   it.each([
-    { content: 'text', size: 'small' },
-    { content: <p>text</p>, size: 'mini', wide: true },
-    { children: <p>text</p>, size: 'small', wide: 'very' },
-    { content: 'text', position: 'bottom center' },
-    { content: 'text', style: { color: 'red' } },
-  ])('a popup with %j', async (props) => {
+    ['a text', { content: 'text', size: 'small' }],
+    ['a wide element', { content: <p>text</p>, size: 'mini', wide: true }],
+    ['children', { children: <p>text</p>, size: 'small', wide: 'very' }],
+    ['a position', { content: 'text', position: 'bottom center' }],
+    ['a style', { content: 'text', style: { color: 'red' } }],
+  ])('a popup with %s', async (_, props) => {
     const ui = (From) => <From trigger={<span>sign</span>} {...props} />;
-    expect(await shown(ui(Popup))).toEqual(await shown(ui(SemanticPopup)));
+    expect(await shown(ui(Popup))).toMatchSnapshot();
   });
 
   it('the box over a chart', async () => {
     const anchor = { current: document.body };
     const props = { id: 'infoPopup', wide: true, style: { zIndex: '900' } };
-    const own = render(
+    render(
       <InfoBox anchor={anchor} offset={() => [400, -25]} open {...props}>
         <div>text</div>
       </InfoBox>
     );
     await wait(0);
-    const result = html();
-    own.unmount();
-    render(
-      <SemanticPopup context={anchor} offset={() => [400, -25]} open {...props}>
-        <div>text</div>
-      </SemanticPopup>
-    );
-    await wait(0);
-    expect(result).toEqual(html());
+    expect(html()).toMatchSnapshot();
   });
 });
 

@@ -103,10 +103,16 @@ const openImage = (url) => {
 const EMPTY = { count: '', atom: '', hasFailed: false };
 //-------------------------------------------------------------------------------------------------
 
+// Outside of the component: a new object each time would run its effects again.
+const noData = {};
+
 //-------------------------------------------------------------------------------------------------
 // This Visualization Component Creation Method
 //-------------------------------------------------------------------------------------------------
-export default function Molecule3D({ data, options }) {
+export default function Molecule3D({
+  data = noData,
+  options = defaultOptions,
+}) {
   const stage = useRef(null);
   const isMouseOver = useRef(false);
   const [info, setInfo] = useState(EMPTY);
@@ -370,15 +376,5 @@ Molecule3D.propTypes = {
     customBondsEnabled: PropTypes.bool,
     customBondsColAndSize: PropTypes.arrayOf(PropTypes.string),
   }),
-};
-//-------------------------------------------------------------------------------------------------
-
-//-------------------------------------------------------------------------------------------------
-// This Visualization Component's default initial start Property Values
-//-------------------------------------------------------------------------------------------------
-Molecule3D.defaultProps = {
-  data: {},
-  mappings: {},
-  options: defaultOptions,
 };
 //-------------------------------------------------------------------------------------------------
