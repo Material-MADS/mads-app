@@ -22,7 +22,7 @@
 //-------------------------------------------------------------------------------------------------
 import React, { useState, useRef, useEffect } from 'react';
 import { Field, reduxForm } from 'redux-form';
-import { Checkbox } from 'semantic-ui-react';
+import { Checkbox } from '../ui/Checkbox';
 import { Button } from '../ui/Button';
 import { Form } from '../ui/Form';
 import { InfoSign } from '../ui/InfoSign';
@@ -232,14 +232,14 @@ const MonteCatForm = (props) => {
     }
   };
 
-  const selectFEId = (e, data) => {
-    const selectedView = views.find((view) => view.id === data.value);
+  const selectFEId = (id) => {
+    const selectedView = views.find((view) => view.id === id);
     const targetColumns = selectedView.settings.targetColumns;
-    props.change('featureEngineeringDS', dataset[data.value]);
-    props.change('featureEngineeringId', data.value);
+    props.change('featureEngineeringDS', dataset[id]);
+    props.change('featureEngineeringId', id);
     props.change('featureEngineeringTC', targetColumns);
     props.change('targetColumn', '');
-    setFeId(data.value);
+    setFeId(id);
     setTargetColumnsFE(targetColumns);
   };
 
@@ -331,7 +331,7 @@ const MonteCatForm = (props) => {
                     name="featureEngineeringDS"
                     value={id}
                     checked={feId === id}
-                    onChange={(e, data) => selectFEId(e, data)}
+                    onChange={() => selectFEId(id)}
                   />
                 </Form.Field>
               );

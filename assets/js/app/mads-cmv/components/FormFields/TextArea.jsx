@@ -11,7 +11,7 @@
 // ------------------------------------------------------------------------------------------------
 // Notes: 'Form Fields' are component used inside all forms for editing and viewing connected data.
 //        'TextArea' is of classic TextArea type, look and feel.
-//        (that does not use semantic-ui-react)
+//        (that does not use components/ui)
 // ------------------------------------------------------------------------------------------------
 // References: React Lib
 =================================================================================================*/

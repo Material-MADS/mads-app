@@ -23,7 +23,8 @@
       {
         "patterns": [
           {"group":["storybook","storybook/*","@storybook/*"],"message":"Import Storybook only in *.stories.js files."},
-          {"group":["postcss","postcss-*"],"message":"postcss is a build tool; the app must not import it."}
+          {"group":["postcss","postcss-*"],"message":"postcss is a build tool; the app must not import it."},
+          {"group":["semantic-ui-react"],"message":"It does not work with React 19. Use components/ui, or HTML with the classes of Semantic UI."}
         ]
       }
     ],
@@ -102,6 +103,21 @@
     {
       "files": ["**/*.stories.js", "**/*.stories.jsx"],
       "rules": { "no-restricted-imports": "off" }
+    },
+    {
+      // They compare the own components with the old ones.
+      "files": ["**/*.test.jsx"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {"group":["storybook","storybook/*","@storybook/*"],"message":"Import Storybook only in *.stories.js files."},
+              {"group":["postcss","postcss-*"],"message":"postcss is a build tool; the app must not import it."}
+            ]
+          }
+        ]
+      }
     }
   ]
 }

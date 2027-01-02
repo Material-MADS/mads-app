@@ -147,6 +147,8 @@ function List({
   clearable = false,
   error = false,
   fluid = false,
+  id,
+  className,
   style,
 }) {
   const root = useRef(null);
@@ -235,17 +237,22 @@ function List({
   return (
     <div
       {...rootProps}
+      id={id ?? rootProps.id}
       name={name}
       style={style}
-      className={classNames('ui selection dropdown', {
-        'active visible': isOpen,
-        disabled,
-        error,
-        fluid,
-        multiple,
-        search,
-        upward,
-      })}
+      className={classNames(
+        'ui selection dropdown',
+        {
+          'active visible': isOpen,
+          disabled,
+          error,
+          fluid,
+          multiple,
+          search,
+          upward,
+        },
+        className
+      )}
       aria-disabled={disabled}
       onClick={() => {
         if (disabled) return;
@@ -337,7 +344,7 @@ function List({
                 selected: index === highlightedIndex,
               })}
             >
-              <span className="text">{option.text}</span>
+              {option.children ?? <span className="text">{option.text}</span>}
             </div>
           ))}
         {isOpen && search && items.length === 0 && (

@@ -11,7 +11,7 @@
 // Notes: 'ViewWrapper' is the View manager / controller that holds each various VisComp View
 //        and gives us the needed interface to remove or edit the VisComp.
 // ------------------------------------------------------------------------------------------------
-// References: react, prop-types and semantic-ui-react libs, Needed FormField components
+// References: react, prop-types and semantic-ui-css libs, Needed FormField components
 =================================================================================================*/
 
 //-------------------------------------------------------------------------------------------------

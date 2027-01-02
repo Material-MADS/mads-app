@@ -101,7 +101,7 @@ export const specialPass = [
 // academicInfo: [Optional] An array of objects containing title and URL-link about any academic papers related to the component, [{title: "", link: ""}]. Will appear in an 'About' modal accessed via the (i) symbol in the top right corner of the component
 // component: [Mandatory] The actual View object for the component, as imported at the top of this file. A must, or nothing will work.
 // customBtns: [Optional] An array of custom buttons that will appear at the top of the component (default color yellow). These buttons are assigned behavior inside the component's Vis code.
-//             {name: '', icon: '', text: ''} 'name' is the id found by code, 'icon' is the semantic-ui-react icon name that will be displayed on the button and 'text' is what the user will see when hovering the button
+//             {name: '', icon: '', text: ''} 'name' is the id found by code, 'icon' is the Semantic UI icon name that will be displayed on the button and 'text' is what the user will see when hovering the button
 // settings: {            [Mandatory] any settings or options besides extent: {width, height} (initial size of the component (in pixels)) are optional and component based
 //   options: {
 //     extent: {

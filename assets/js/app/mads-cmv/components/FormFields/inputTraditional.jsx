@@ -10,7 +10,7 @@
 // ------------------------------------------------------------------------------------------------
 // Notes: 'Form Fields' are component used inside all forms for editing and viewing connected data.
 //        'InputTraditional' is of classic Input type, look and feel.
-//        (that does not use semantic-ui-react)
+//        (that does not use components/ui)
 // ------------------------------------------------------------------------------------------------
 // References: React Lib
 =================================================================================================*/

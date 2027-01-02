@@ -21,7 +21,7 @@
 //-------------------------------------------------------------------------------------------------
 import React, { useState } from 'react';
 import { Field, reduxForm } from 'redux-form';
-import { Dropdown } from 'semantic-ui-react';
+import Dropdown from '../ui/Dropdown';
 import { Form } from '../ui/Form';
 
 import MultiSelectDropdown from '../FormFields/MultiSelectDropdown';
@@ -168,30 +168,19 @@ const CatalystSemanticDropdown = ({
   meta: { touched, error, warning },
   ...props
 }) => {
-  const [options, setOptions] = React.useState(props.options || []);
-
-  const handleSearchChange = (e, { searchQuery }) => {
-    const filteredOptions = props.options.filter((option) =>
-      option.text.toLowerCase().includes(searchQuery.toLowerCase())
-    );
-    setOptions(filteredOptions);
-  };
-
   return (
     <Form.Field>
       <label>{label}</label>
       <Dropdown
-        style={styleMaker(input.value)}
-        fluid
-        selection
-        search
-        {...input}
         {...props}
-        onBlur={() => input.onBlur()}
+        name={input.name}
         value={input.value}
-        onChange={(param, data) => input.onChange(data.value)}
-        onSearchChange={handleSearchChange}
-        options={options}
+        onChange={input.onChange}
+        onFocus={input.onFocus}
+        onBlur={() => input.onBlur()}
+        fluid
+        search
+        style={styleMaker(input.value)}
         placeholder={placeholder}
       />
       {warning && <div>{JSON.stringify(error)}</div>}

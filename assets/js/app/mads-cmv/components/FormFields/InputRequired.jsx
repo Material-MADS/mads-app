@@ -12,15 +12,15 @@
 // Notes: 'Form Fields' are component used inside all forms for editing and viewing connected data.
 //        'Input' is of classic Input type, look and feel.
 // ------------------------------------------------------------------------------------------------
-// References: React, prop-types & semantic-ui-react Libs
+// References: React, prop-types & semantic-ui-css Libs
 =================================================================================================*/
 
 //-------------------------------------------------------------------------------------------------
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
-import { Input } from 'semantic-ui-react';
 import { Form } from '../ui/Form';
+import { Input } from '../ui/Input';
 
 //-------------------------------------------------------------------------------------------------
 
@@ -42,9 +42,7 @@ const InputRequired = ({
         {...props}
         type={type}
         onBlur={() => input.onBlur()}
-        value={input.value}
-        onChange={(param, data) => input.onChange(data.value)}
-        error={touched && error && true}
+        error={touched && Boolean(error)}
         label={label}
         placeholder={placeholder}
       />

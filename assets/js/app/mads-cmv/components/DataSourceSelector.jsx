@@ -13,7 +13,7 @@
 //        'DataSourceSelector' is a drop down list that allows us to select which of our available
 //        data sources we wish to analyse in the current workspace.
 // ------------------------------------------------------------------------------------------------
-// References: React, prop-types & semantic-ui-react Libs
+// References: React, prop-types & semantic-ui-css Libs
 =================================================================================================*/
 
 //-------------------------------------------------------------------------------------------------
@@ -21,7 +21,7 @@
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Select } from 'semantic-ui-react';
+import Dropdown from './ui/Dropdown';
 
 //-------------------------------------------------------------------------------------------------
 
@@ -56,14 +56,13 @@ class DataSourceSelector extends React.Component {
     }));
 
     return (
-      <Select
+      <Dropdown
         className="item"
-        selectOnNavigation={false}
         placeholder="Select data source..."
         search
         id="dataSourceSelector"
         options={items}
-        onChange={(_, item) => onSelectionChange(item.value)}
+        onChange={onSelectionChange}
         value={selectedDataSource}
       />
     );

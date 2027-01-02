@@ -12,7 +12,7 @@
 // Notes: 'Form Fields' are component used inside all forms for editing and viewing connected data.
 //        'Multi Select DropDown' is of classic type, look and feel. (Multiple Select)
 // ------------------------------------------------------------------------------------------------
-// References: React, prop-types & semantic-ui-react Libs
+// References: React, prop-types & semantic-ui-css Libs
 =================================================================================================*/
 
 //-------------------------------------------------------------------------------------------------

@@ -13,7 +13,7 @@
 //        'Message Panel' is a modal message box for displaying a message that afterwards can be
 //        closed and dismissed.
 // ------------------------------------------------------------------------------------------------
-// References: React & semantic-ui-react Libs
+// References: React & semantic-ui-css Libs
 =================================================================================================*/
 
 //-------------------------------------------------------------------------------------------------

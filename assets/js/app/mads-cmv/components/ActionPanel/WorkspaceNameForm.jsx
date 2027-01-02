@@ -11,7 +11,7 @@
 // Notes: 'ActionPanel' is a part of the analysis page that provides us with possibilities that
 //        allows us to edit and save the current workspace.
 // ------------------------------------------------------------------------------------------------
-// References: React, redux-form & semantic-ui-react Libs together with used FormFields
+// References: React, redux-form & semantic-ui-css Libs together with used FormFields
 =================================================================================================*/
 
 //-------------------------------------------------------------------------------------------------
