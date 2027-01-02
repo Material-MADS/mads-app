@@ -10,7 +10,7 @@
 // ------------------------------------------------------------------------------------------------
 // Notes: 'Color Tags' let us assign specific colors to our data as displayed in the components
 // ------------------------------------------------------------------------------------------------
-// References: React, prop-types, semantic-ui-react & google-palette Libs, connected models and
+// References: React, prop-types, semantic-ui-css & google-palette Libs, connected models and
 //             ColorTag component, basic style.css
 =================================================================================================*/
 

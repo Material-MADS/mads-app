@@ -12,7 +12,7 @@
 //        various ways based on a range of available properties, and is rendered with the help of
 //        the ParCoords library.
 // ------------------------------------------------------------------------------------------------
-// References: React & prop-types, semantic-ui-react Libs, 3rd party deepEqual, parcoord-es and
+// References: React & prop-types, semantic-ui-css Libs, 3rd party deepEqual, parcoord-es and
 //             pandas libs with various color palettes.
 =================================================================================================*/
 

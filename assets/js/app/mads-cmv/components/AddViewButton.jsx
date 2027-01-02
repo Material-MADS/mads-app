@@ -13,7 +13,7 @@
 //        'AddViewButton' is a button that allows us to open a small form that let us create a new
 //        visualization component and load it into the current workspace.
 // ------------------------------------------------------------------------------------------------
-// References: React, prop-types & semantic-ui-react Libs, Views Factory and Catalog
+// References: React, prop-types & semantic-ui-css Libs, Views Factory and Catalog
 =================================================================================================*/
 
 //-------------------------------------------------------------------------------------------------
@@ -21,8 +21,8 @@
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Dropdown } from 'semantic-ui-react';
 import { Button } from './ui/Button';
+import Dropdown from './ui/Dropdown';
 import { Icon } from './ui/Icon';
 import { Modal, ModalActions, ModalContent } from './ui/Modal';
 
@@ -111,7 +111,7 @@ class AddViewButton extends React.Component {
 
   constructor(props) {
     super(props);
-    this.open = () => this.setState({ open: true });
+    this.open = () => this.setState({ open: true, selected: null });
     this.close = () => this.setState({ open: false });
 
     this.onOk = this.onOk.bind(this);
@@ -124,20 +124,18 @@ class AddViewButton extends React.Component {
     const { selected } = this.state;
     const { actions, views } = this.props;
 
-    this.setState({ selected: null });
-
     // create new id
     const id = createNewId(views, startId);
     const view = createView(selected, id);
     actions.addView(view);
   }
 
-  handleChange(e, data) {
-    this.setState({ selected: data.value });
+  handleChange(selected) {
+    this.setState({ selected });
   }
 
   render() {
-    const { open } = this.state;
+    const { open, selected } = this.state;
 
     const { userInfo } = this.props;
     const user_email =
@@ -152,19 +150,19 @@ class AddViewButton extends React.Component {
           <Icon name="add" />
           Add View
         </Button>
-        {/* Without onClose, as Escape in its list would close the dialog too */}
-        <Modal open={open}>
+        <Modal open={open} onClose={this.close}>
           <div className="ui header">Select View</div>
-          <ModalContent>
+          <ModalContent
+            onKeyDown={(e) => {
+              // In the open list, Enter selects and prevents the default.
+              if (e.key === 'Enter' && selected && !e.defaultPrevented)
+                this.onOk();
+            }}
+          >
             <Dropdown
-              onKeyDown={(e) => {
-                if (e.keyCode == 13 && this.state.selected != null) {
-                  this.onOk();
-                }
-              }}
               fluid
-              selection
               search
+              value={selected}
               placeholder="Select view..."
               options={options}
               onChange={this.handleChange}

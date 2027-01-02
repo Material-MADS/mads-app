@@ -11,7 +11,7 @@
 // Notes: 'Color Tag' is the individual custom color component that is assigned to a specific
 //        part of the data.
 // ------------------------------------------------------------------------------------------------
-// References: React, semantic-ui-react, react-color and reactCSS libs
+// References: React, semantic-ui-css, react-color and reactCSS libs
 =================================================================================================*/
 
 //-------------------------------------------------------------------------------------------------

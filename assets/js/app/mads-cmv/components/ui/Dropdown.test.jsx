@@ -94,6 +94,7 @@ describe('looks like the one of semantic-ui-react', () => {
     classes: [...element.classList].filter((c) => c !== 'selected').sort(),
     style: element.getAttribute('style') ?? '',
     name: element.getAttribute('name'),
+    id: element.id.replace(/^downshift.*|^:.*|^_r_.*/, ''),
     children: [...element.childNodes].map((node) =>
       node.nodeType === 3 ? node.textContent : outline(node)
     ),
@@ -125,6 +126,17 @@ describe('looks like the one of semantic-ui-react', () => {
     ['an error', { value: '', error: true }],
     ['a disabled option', { options: [{ ...options[0], disabled: true }] }],
     ['no options', { value: '', options: [] }],
+    ['a place in a menu', { value: 'temp', id: 'source', className: 'item' }],
+    [
+      'a heading among the options',
+      {
+        value: 'temp',
+        options: [
+          { key: 1, children: <i>Heading</i>, disabled: true },
+          ...options,
+        ],
+      },
+    ],
     ['several, none selected', { value: [], multiple: true }],
     ['several', { value: ['temp', 'yield.c2', 'gone'], multiple: true }],
   ];

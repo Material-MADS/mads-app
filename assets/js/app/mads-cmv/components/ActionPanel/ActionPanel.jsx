@@ -11,7 +11,7 @@
 // Notes: 'ActionPanel' is a part of the analysis page that provides us with possibilities that
 //        allows us to edit and save the current workspace.
 // ------------------------------------------------------------------------------------------------
-// References: React, prop-types & semantic-ui-react Libs, connected Forms and Api
+// References: React, prop-types & semantic-ui-css Libs, connected Forms and Api
 =================================================================================================*/
 
 //-------------------------------------------------------------------------------------------------

@@ -316,9 +316,6 @@ importers:
       semantic-ui-css:
         specifier: 2.4.1
         version: 2.4.1
-      semantic-ui-react:
-        specifier: ^2.1.5
-        version: 2.1.5(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       three:
         specifier: ^0.175.0
         version: 0.175.0
@@ -359,6 +356,9 @@ importers:
       postcss:
         specifier: ^8.5.35
         version: 8.5.35
+      semantic-ui-react:
+        specifier: ^2.1.5
+        version: 2.1.5(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       storybook:
         specifier: 11.1.2
         version: 11.1.2(react@18.3.1)

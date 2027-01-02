@@ -12,14 +12,14 @@
 // Notes: 'Form Fields' are component used inside all forms for editing and viewing connected data.
 //        'CheckBox' is of classic type, look and feel.
 // ------------------------------------------------------------------------------------------------
-// References: React, prop-types & semantic-ui-react Libs
+// References: React, prop-types & semantic-ui-css Libs
 =================================================================================================*/
 
 //-------------------------------------------------------------------------------------------------
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
-import { Checkbox } from 'semantic-ui-react';
+import { Checkbox } from '../ui/Checkbox';
 import { Form } from '../ui/Form';
 
 //-------------------------------------------------------------------------------------------------
@@ -41,11 +41,7 @@ const SemCheckbox = ({
       {...props}
       onBlur={() => input.onBlur()}
       checked={input.value || false}
-      onChange={(param, data) => {
-        input.onChange(data.checked);
-      }}
       label={label}
-      placeholder={placeholder}
       value=""
     />
     <Form.Field>

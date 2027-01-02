@@ -22,7 +22,7 @@
 //-------------------------------------------------------------------------------------------------
 import React, { useState, useEffect } from 'react';
 import { Field, reduxForm } from 'redux-form';
-import { Checkbox } from 'semantic-ui-react';
+import { Checkbox } from '../ui/Checkbox';
 import { Form } from '../ui/Form';
 import { InfoSign } from '../ui/InfoSign';
 
@@ -251,13 +251,13 @@ const FeatureEngineeringForm = (props) => {
       : []
   );
 
-  const selectCpcId = (e, data) => {
-    props.change('propertyConversionDS', dataset[data.value]);
-    props.change('propertyConversionId', data.value);
+  const selectCpcId = (id) => {
+    props.change('propertyConversionDS', dataset[id]);
+    props.change('propertyConversionId', id);
     props.change('targetColumns', []);
-    setCpcId(data.value);
+    setCpcId(id);
     setTargetColumnsCPC(() => {
-      const selectedView = views.find((view) => view.id === data.value);
+      const selectedView = views.find((view) => view.id === id);
       return selectedView.settings.targetColumns;
     });
   };
@@ -319,7 +319,7 @@ const FeatureEngineeringForm = (props) => {
                     name="propertyConversionDS"
                     value={id}
                     checked={cpcId === id}
-                    onChange={(e, data) => selectCpcId(e, data)}
+                    onChange={() => selectCpcId(id)}
                   />
                 </Form.Field>
               );
