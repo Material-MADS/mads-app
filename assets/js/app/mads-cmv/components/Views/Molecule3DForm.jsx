@@ -21,7 +21,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { Field, reduxForm, formValueSelector } from 'redux-form';
-import { Button, Form } from 'semantic-ui-react';
+import { Button } from 'semantic-ui-react';
+import { Form } from '../ui/Form';
 
 import Input from '../FormFields/Input';
 import inputTrad from '../FormFields/inputTraditional';

@@ -19,9 +19,9 @@
 //-------------------------------------------------------------------------------------------------
 // Load required libraries
 //-------------------------------------------------------------------------------------------------
-import React, { useState, useRef } from 'react';
+import React, { useState } from 'react';
 import { Field, reduxForm } from 'redux-form';
-import { Form } from 'semantic-ui-react';
+import { Form } from '../ui/Form';
 
 import MultiSelectDropdown from '../FormFields/MultiSelectDropdown';
 import SemanticDropdown from '../FormFields/Dropdown';
@@ -138,7 +138,6 @@ const DescriptorsForm = (props) => {
   };
 
   // input managers
-  const formElement = useRef(null);
 
   const [currentMethodVal, setValue] = useState(initialValues.method);
 
@@ -158,7 +157,7 @@ const DescriptorsForm = (props) => {
   // The form itself, as being displayed in the DOM
   return (
     <>
-      <Form onSubmit={handleSubmit} ref={formElement}>
+      <Form onSubmit={handleSubmit}>
         <h4>Descriptors</h4>
         <Form.Field>
           <label>SMILES column(s)</label>

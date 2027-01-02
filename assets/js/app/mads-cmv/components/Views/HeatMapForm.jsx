@@ -19,7 +19,7 @@
 //-------------------------------------------------------------------------------------------------
 import React, { useState } from 'react';
 import { Field, reduxForm } from 'redux-form';
-import { Form } from 'semantic-ui-react';
+import { Form } from '../ui/Form';
 
 import Input from '../FormFields/Input';
 import SemanticDropdown from '../FormFields/Dropdown';

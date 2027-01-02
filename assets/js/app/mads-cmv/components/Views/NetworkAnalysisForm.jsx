@@ -20,7 +20,7 @@
 //-------------------------------------------------------------------------------------------------
 import React, { useState } from 'react';
 import { Field, reduxForm } from 'redux-form';
-import { Form } from 'semantic-ui-react';
+import { Form } from '../ui/Form';
 import { InfoSign } from '../ui/InfoSign';
 
 import SemanticDropdown from '../FormFields/Dropdown';
@@ -371,7 +371,7 @@ const NetworkAnalysisForm = (props) => {
 
       <hr />
       <Form.Group widths="equal">
-        <Form.Field widths={1}>
+        <Form.Field>
           <label>Attraction between nodes </label>
           <Field
             fluid
@@ -446,7 +446,7 @@ const NetworkAnalysisForm = (props) => {
 
       {!clusteringDisabled && (
         <div>
-          <Form.Group width="equal">
+          <Form.Group>
             <Form.Field width={12}>
               <label>Clustering Method</label>
               <Field

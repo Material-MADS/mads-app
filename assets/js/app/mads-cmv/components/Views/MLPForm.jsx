@@ -29,7 +29,8 @@ import React, {
 import { Field, reduxForm, formValueSelector } from 'redux-form';
 import { useSelector } from 'react-redux';
 
-import { Button, Form, List, ListItem } from 'semantic-ui-react';
+import { Button, List, ListItem } from 'semantic-ui-react';
+import { Form } from '../ui/Form';
 import { InfoSign } from '../ui/InfoSign';
 import {
   Confirm,
@@ -138,7 +139,6 @@ const MLP_Component_Form = forwardRef((props, ref) => {
 
   const [saveDialogOpen, setSaveDialogOpen] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
-  const formElement = useRef(null);
   const saveForm = useRef(null);
 
   //----------------------------------------------------------------------------------------------------------------------------
@@ -341,7 +341,7 @@ const MLP_Component_Form = forwardRef((props, ref) => {
   // The form itself, as being displayed in the DOM
   return (
     <>
-      <Form onSubmit={handleSubmit} ref={formElement}>
+      <Form onSubmit={handleSubmit}>
         <Form.Field>
           <label>
             Metric
@@ -417,10 +417,7 @@ const MLP_Component_Form = forwardRef((props, ref) => {
 
         <hr />
 
-        <Form.Group
-          width="equal"
-          style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}
-        >
+        <Form.Group style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
           <Form.Field>
             <label>
               Data Preprocessing:
@@ -488,10 +485,7 @@ const MLP_Component_Form = forwardRef((props, ref) => {
           Parameters:{' '}
         </label>
 
-        <Form.Group
-          width="equal"
-          style={{ paddingTop: '6px', paddingLeft: '10px' }}
-        >
+        <Form.Group style={{ paddingTop: '6px', paddingLeft: '10px' }}>
           <Form.Field>
             <label>Alpha:</label>
             <Field
@@ -558,10 +552,7 @@ const MLP_Component_Form = forwardRef((props, ref) => {
           </Form.Field>
         </Form.Group>
 
-        <Form.Group
-          width="equal"
-          style={{ paddingTop: '6px', paddingLeft: '10px' }}
-        >
+        <Form.Group style={{ paddingTop: '6px', paddingLeft: '10px' }}>
           <Form.Field>
             <label>test_size:</label>
             <Field
@@ -610,10 +601,7 @@ const MLP_Component_Form = forwardRef((props, ref) => {
           />
         </Form.Field>
 
-        <Form.Group
-          width="equal"
-          style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}
-        >
+        <Form.Group style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
           {[...Array(layerChange)].map((_, index) => (
             <Form.Field key={index} style={{ flex: '0 0 auto' }}>
               <label>
