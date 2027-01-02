@@ -8,6 +8,7 @@ export default mergeConfig(
     test: {
       include: ['assets/js/**/*.{test,spec}.{js,jsx,mjs}', '*.{test,spec}.mjs'],
       environment: 'jsdom',
+      setupFiles: './vitest.setup.mjs',
       restoreMocks: true,
       coverage: {
         include: ['assets/js/**/*.{js,jsx}'],

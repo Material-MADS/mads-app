@@ -23,16 +23,13 @@ import {
   Header,
   Grid,
   GridRow,
-  Modal,
-  ModalActions,
-  ModalContent,
-  ModalHeader,
   Table,
   GridColumn,
   Image,
   Loader,
   Dimmer,
 } from 'semantic-ui-react';
+import { Modal, ModalActions, ModalContent, ModalHeader } from '../ui/Modal';
 import PropTypes from 'prop-types';
 import $ from 'jquery';
 
@@ -176,14 +173,7 @@ const CSVFileModal = ({ image, title, attr }) => {
 
   return (
     <div>
-      <Modal
-        onClose={() => setOpen(false)}
-        onOpen={() => setOpen(true)}
-        open={open}
-        // trigger={<Button size="mini" style={{margin:'15px 0.5em 30px 0px'}} color='red'>ⓘ</Button>}
-        centered
-        size="large"
-      >
+      <Modal onClose={() => setOpen(false)} open={open} size="large">
         <ModalHeader>{title}</ModalHeader>
         <ModalContent
           image
@@ -260,17 +250,17 @@ const DataItemActions = ({ data, conversionmethod, disabled, name }) => {
           </Button>
         </GridColumn>
         <GridColumn textAlign={'justified'} verticalAlign={'middle'}>
+          <Button
+            disabled={disabled}
+            type="button"
+            onClick={() => setOpen(true)}
+          >
+            View
+          </Button>
           <Modal
             basic
             onClose={() => setOpen(false)}
-            onOpen={() => setOpen(true)}
             open={open}
-            trigger={
-              <Button disabled={disabled} type="button">
-                View
-              </Button>
-            }
-            centered
             size="fullscreen"
           >
             <ModalContent scrolling>

@@ -21,7 +21,8 @@
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Button, Dropdown, Header, Modal, Icon } from 'semantic-ui-react';
+import { Button, Dropdown, Header, Icon } from 'semantic-ui-react';
+import { Modal, ModalActions, ModalContent } from './ui/Modal';
 
 // import { config, specialPass } from './Views/ViewCatalog';
 import { config, specialPass } from './Views/ViewCatalog';
@@ -134,7 +135,7 @@ class AddViewButton extends React.Component {
   }
 
   render() {
-    const { open, close } = this.state;
+    const { open } = this.state;
 
     const { userInfo } = this.props;
     const user_email =
@@ -144,41 +145,39 @@ class AddViewButton extends React.Component {
     const options = getAvailableComponentsList(hasSpecialPass);
 
     return (
-      <Modal
-        trigger={
-          <Button onClick={this.open} style={{ marginTop: '5px' }}>
-            <Icon name="add" />
-            Add View
-          </Button>
-        }
-        open={open}
-        onClose={close}
-      >
-        <Header content="Select View" />
-        <Modal.Content>
-          <Dropdown
-            onKeyDown={(e) => {
-              if (e.keyCode == 13 && this.state.selected != null) {
-                this.onOk();
-              }
-            }}
-            fluid
-            selection
-            search
-            placeholder="Select view..."
-            options={options}
-            onChange={this.handleChange}
-          />
-        </Modal.Content>
-        <Modal.Actions>
-          <Button onClick={this.close} negative>
-            Cancel
-          </Button>
-          <Button color="green" onClick={this.onOk}>
-            Ok
-          </Button>
-        </Modal.Actions>
-      </Modal>
+      <>
+        <Button onClick={this.open} style={{ marginTop: '5px' }}>
+          <Icon name="add" />
+          Add View
+        </Button>
+        {/* Without onClose, as Escape in its list would close the dialog too */}
+        <Modal open={open}>
+          <Header content="Select View" />
+          <ModalContent>
+            <Dropdown
+              onKeyDown={(e) => {
+                if (e.keyCode == 13 && this.state.selected != null) {
+                  this.onOk();
+                }
+              }}
+              fluid
+              selection
+              search
+              placeholder="Select view..."
+              options={options}
+              onChange={this.handleChange}
+            />
+          </ModalContent>
+          <ModalActions>
+            <Button onClick={this.close} negative>
+              Cancel
+            </Button>
+            <Button color="green" onClick={this.onOk}>
+              Ok
+            </Button>
+          </ModalActions>
+        </Modal>
+      </>
     );
   }
 }

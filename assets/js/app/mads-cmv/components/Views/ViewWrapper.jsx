@@ -19,18 +19,14 @@
 //-------------------------------------------------------------------------------------------------
 import React from 'react';
 import PropTypes from 'prop-types';
+import { Button, Popup, Header, Icon, Message } from 'semantic-ui-react';
 import {
-  Button,
   Modal,
-  Popup,
-  ModalHeader,
-  ModalDescription,
-  ModalContent,
   ModalActions,
-  Header,
-  Icon,
-  Message,
-} from 'semantic-ui-react';
+  ModalContent,
+  ModalDescription,
+  ModalHeader,
+} from '../ui/Modal';
 import { isEqual, uniq } from 'lodash';
 
 import DevStage from '../FormFields/DevStage';
@@ -291,56 +287,55 @@ export default function withCommandInterface(
     };
 
     return (
-      <Modal
-        onClose={() => setOpen(false)}
-        onOpen={() => setOpen(true)}
-        open={open}
-        trigger={
-          <div style={{ float: 'right', marginRight: '4px' }}>
-            <label>
-              <Popup
-                trigger={
-                  <span style={{ fontSize: '14px', color: 'blue' }}>ⓘ</span>
-                }
-                size="small"
-                wide="very"
-              >
-                <p>About {compName}</p>
-              </Popup>
-            </label>
-          </div>
-        }
-      >
-        <ModalHeader>About {compName}</ModalHeader>
-        <ModalContent>
-          <ModalDescription>
-            <Header>Description</Header>
-            <p style={{ marginLeft: '10px' }}>{theDescription}</p>
-          </ModalDescription>
-          <hr />
-          <br />
-          <ModalDescription>
-            <Header>Component Manual</Header>
-            <TheManual />
-          </ModalDescription>
-          <hr />
-          <br />
-          <ModalDescription>
-            <Header>This Component was Developed by</Header>
-            <TheDeveloper />
-          </ModalDescription>
-          <hr />
-          <br />
-          <TheSupervisors />
-          <ModalDescription>
-            <Header>Related Academic Papers</Header>
-            <TheAcademicInfo />
-          </ModalDescription>
-        </ModalContent>
-        <ModalActions>
-          <Button onClick={() => setOpen(false)}>Close</Button>
-        </ModalActions>
-      </Modal>
+      <>
+        <div
+          style={{ float: 'right', marginRight: '4px' }}
+          onClick={() => setOpen(true)}
+        >
+          <label>
+            <Popup
+              trigger={
+                <span style={{ fontSize: '14px', color: 'blue' }}>ⓘ</span>
+              }
+              size="small"
+              wide="very"
+            >
+              <p>About {compName}</p>
+            </Popup>
+          </label>
+        </div>
+        <Modal open={open} onClose={() => setOpen(false)}>
+          <ModalHeader>About {compName}</ModalHeader>
+          <ModalContent>
+            <ModalDescription>
+              <Header>Description</Header>
+              <p style={{ marginLeft: '10px' }}>{theDescription}</p>
+            </ModalDescription>
+            <hr />
+            <br />
+            <ModalDescription>
+              <Header>Component Manual</Header>
+              <TheManual />
+            </ModalDescription>
+            <hr />
+            <br />
+            <ModalDescription>
+              <Header>This Component was Developed by</Header>
+              <TheDeveloper />
+            </ModalDescription>
+            <hr />
+            <br />
+            <TheSupervisors />
+            <ModalDescription>
+              <Header>Related Academic Papers</Header>
+              <TheAcademicInfo />
+            </ModalDescription>
+          </ModalContent>
+          <ModalActions>
+            <Button onClick={() => setOpen(false)}>Close</Button>
+          </ModalActions>
+        </Modal>
+      </>
     );
   };
 
@@ -871,10 +866,10 @@ export default function withCommandInterface(
           >
             {' '}
             {/* FORTEST: [onMouseDown={ e => e.stopPropagation() }] */}
-            <Modal.Header>
+            <ModalHeader>
               {view.name} {`[${view.id}]`}
-            </Modal.Header>
-            <Modal.Content>
+            </ModalHeader>
+            <ModalContent>
               {/* The form clears what was selected, without telling why */}
               {missingColumns.length > 0 && (
                 <Message warning>
@@ -899,13 +894,13 @@ export default function withCommandInterface(
                 isLoggedIn={isLoggedIn}
                 actions={actions}
               />
-            </Modal.Content>
-            <Modal.Actions>
+            </ModalContent>
+            <ModalActions>
               <Button negative onClick={() => this.close()}>
                 Cancel
               </Button>
               <Button positive content="Submit" onClick={this.onSubmitClick} />
-            </Modal.Actions>
+            </ModalActions>
           </Modal>
         </div>
       );
